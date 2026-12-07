@@ -1,0 +1,826 @@
+{
+  "gram": {
+    "lead": [
+      "用一组向量搭一个斜盒子。Gram 行列式给出体积的平方；每一步垂直高度不超过那条边的全长，所以体积有上界。",
+      "Build a slanted box from a list of vectors. Its Gram determinant is its squared volume; each perpendicular height is at most the length of that edge, which bounds the volume."
+    ],
+    "terms": [
+      [
+        [
+          "内积与范数",
+          "Inner product and norm"
+        ],
+        [
+          "约定内积对第一个变量共轭线性、对第二个变量线性；⟦\\|v\\|=\\sqrt{\\langle v,v\\rangle}⟧ 是长度，⟦\\|v\\|^2=\\langle v,v\\rangle⟧ 是长度平方，不是长度。",
+          "Use an inner product conjugate-linear in the first variable and linear in the second. The length is ⟦\\|v\\|=\\sqrt{\\langle v,v\\rangle}⟧; ⟦\\|v\\|^2=\\langle v,v\\rangle⟧ is the squared length, not the length."
+        ]
+      ],
+      [
+        [
+          "Gram 矩阵 ⟦G⟧",
+          "Gram matrix ⟦G⟧"
+        ],
+        [
+          "第 ⟦i⟧ 行第 ⟦j⟧ 列是 ⟦\\langle v_i,v_j\\rangle⟧。以向量为列组成 ⟦V⟧（用正交单位坐标）时，⟦G=V^*V⟧，其中 ⟦*⟧ 表示共轭转置。",
+          "Entry ⟦i,j⟧ is ⟦\\langle v_i,v_j\\rangle⟧. With the vectors as columns of ⟦V⟧ in orthonormal coordinates, ⟦G=V^*V⟧, where ⟦*⟧ denotes conjugate transpose."
+        ]
+      ],
+      [
+        [
+          "张成空间与正交投影",
+          "Span and orthogonal projection"
+        ],
+        [
+          "张成空间是所有线性组合；投影是原向量在该空间里最近的点。减掉投影后，残差与该空间垂直。",
+          "The span consists of all linear combinations. The projection is the nearest vector in that space. Subtracting it leaves a residual perpendicular to the span."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "先处理退化情形：有线性关系就有某个非零系数列 ⟦c⟧ 满足 ⟦Vc=0⟧，于是 ⟦Gc=V^*Vc=0⟧，行列式为零。右端长度平方的乘积仍非负。",
+        "Handle the degenerate case first. A nontrivial relation gives a nonzero column ⟦c⟧ with ⟦Vc=0⟧, hence ⟦Gc=V^*Vc=0⟧, so the determinant is zero. The product of squared lengths on the right is still nonnegative."
+      ],
+      [
+        "对独立族，从 ⟦w_1=v_1⟧ 开始。第 ⟦j⟧ 步设 ⟦w_j=v_j-\\sum_{i<j}w_i\\langle w_i,v_j\\rangle/\\|w_i\\|^2⟧。分母是投影方向的长度平方；独立性保证它不为零。",
+        "For an independent family start at ⟦w_1=v_1⟧. At step ⟦j⟧ set ⟦w_j=v_j-\\sum_{i<j}w_i\\langle w_i,v_j\\rangle/\\|w_i\\|^2⟧. Each denominator is a squared length of a projection direction; independence keeps it nonzero."
+      ],
+      [
+        "用 ⟦w_k⟧ 与等式取内积：正交性令和里只有 ⟦i=k⟧ 项不为零，该项恰好抵消 ⟦\\langle w_k,v_j\\rangle⟧。所以残差是新垂直方向，且不为零（否则 ⟦v_j⟧ 已在前面的张成空间）。",
+        "Pair the equality with ⟦w_k⟧. Orthogonality leaves just the ⟦i=k⟧ term, which cancels ⟦\\langle w_k,v_j\\rangle⟧. So the residual is a new orthogonal direction, and is nonzero: otherwise ⟦v_j⟧ would already be in the earlier span."
+      ],
+      [
+        "每列只减更早的列，不改变本列系数 1。合在一起写 ⟦W=VU⟧，其中 ⟦U⟧ 为上三角、对角为 1，因此 ⟦\\det U=1⟧。于是 ⟦W^*W=U^*GU⟧，其行列式仍为 ⟦\\det G⟧。",
+        "Each column only subtracts earlier columns, leaving its own coefficient at 1. Together, ⟦W=VU⟧ where ⟦U⟧ is upper triangular with diagonal 1, so ⟦\\det U=1⟧. Thus ⟦W^*W=U^*GU⟧ has the same determinant as ⟦G⟧."
+      ],
+      [
+        "残差列两两正交，故 ⟦W^*W⟧ 是对角矩阵，行列式是 ⟦\\prod_j\\|w_j\\|^2>0⟧。这也证明独立族的 Gram 行列式必正。",
+        "The residual columns are orthogonal, so ⟦W^*W⟧ is diagonal with determinant ⟦\\prod_j\\|w_j\\|^2>0⟧. This also proves strict positivity for independent vectors."
+      ],
+      [
+        "勾股关系给出 ⟦\\|v_j\\|^2=\\|w_j\\|^2+\\|v_j-w_j\\|^2⟧。比较每个因子并相乘，得到 ⟦0\\le\\det G\\le\\prod_j\\|v_j\\|^2⟧。独立情形下只有每个投影都为零才取等号；若有零向量两边也都为零。",
+        "Pythagoras gives ⟦\\|v_j\\|^2=\\|w_j\\|^2+\\|v_j-w_j\\|^2⟧. Compare each factor and multiply to get ⟦0\\le\\det G\\le\\prod_j\\|v_j\\|^2⟧. In the independent case equality requires all projections to vanish; a zero vector also gives equality by making both sides zero."
+      ]
+    ],
+    "example": [
+      [
+        "取 ⟦u=(1,0),v=(1,1)⟧：两长度平方是 1 和 2，内积是 1，所以 ⟦G=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}⟧，⟦\\det G=2-1=1⟧。",
+        "For ⟦u=(1,0),v=(1,1)⟧, the squared lengths are 1 and 2 and their inner product is 1. So ⟦G=\\begin{pmatrix}1&1\\\\1&2\\end{pmatrix}⟧ and ⟦\\det G=2-1=1⟧."
+      ],
+      [
+        "从第二列减去 ⟦u⟧ 得 ⟦(0,1)⟧，两条垂直边都长 1；这比直接乘 ⟦1\\cdot\\sqrt2⟧ 更准确，因为斜边长度不是高度。",
+        "Subtract ⟦u⟧ from the second column and obtain ⟦(0,1)⟧. Both perpendicular sides have length 1. Multiplying ⟦1\\cdot\\sqrt2⟧ would overestimate the area because the slanted side is not the height."
+      ]
+    ],
+    "figure": [
+      "图没有数值刻度；以箭尾为原点，蓝箭头终点 ⟦(1,0)⟧，金箭头终点 ⟦(1,1)⟧，阴影第四顶点 ⟦(2,1)⟧。底边长 1，竖直高度 1，面积和面积平方恰好都等于 1。",
+      "The picture has no numerical axes. Relative to the common tail, the blue endpoint is ⟦(1,0)⟧, the gold endpoint is ⟦(1,1)⟧, and the fourth shaded vertex is ⟦(2,1)⟧. Base and vertical height are both 1, so both area and squared area happen to be 1."
+    ],
+    "why": [
+      "后面从“许多短的独立向量”得到余体积上界：取对数后，长度平方乘积成为长度平方对数的和。行列式为零不允许取对数，所以独立性至关重要。",
+      "Later, many short independent vectors give a covolume upper bound: taking logs turns the product of squared lengths into a sum. Logging a zero determinant is not allowed, which is why independence matters."
+    ],
+    "check": {
+      "q": [
+        "把第二向量换成 ⟦(2,0)⟧，范数平方乘积和 Gram 行列式各是多少？",
+        "Replace the second vector by ⟦(2,0)⟧. What are the product of squared norms and the Gram determinant?"
+      ],
+      "a": [
+        "乘积为 ⟦1\\cdot4=4⟧。残差为零，且 ⟦\\det G=1\\cdot4-2^2=0⟧。",
+        "The product is ⟦1\\cdot4=4⟧. The residual vanishes, and ⟦\\det G=1\\cdot4-2^2=0⟧."
+      ]
+    }
+  },
+  "spectral": {
+    "lead": [
+      "厄米矩阵可能混合你原来的坐标，但一定有一套彼此垂直的单位方向，矩阵在每个方向上只做实数倍缩放。秩就是缩放系数不为零的方向数。",
+      "A Hermitian matrix can mix your original coordinates. In the right perpendicular unit directions, however, it acts by real scaling on each direction. Rank counts the directions with nonzero scale."
+    ],
+    "terms": [
+      [
+        [
+          "厄米、伴随 ⟦A^*⟧",
+          "Hermitian, adjoint ⟦A^*⟧"
+        ],
+        [
+          "复矩阵满足 ⟦A=A^*⟧，即等于共轭转置；内积交给另一侧时 ⟦\\langle u,Av\\rangle=\\langle Au,v\\rangle⟧。实矩阵里这就是对称。",
+          "A complex matrix satisfies ⟦A=A^*⟧, its conjugate transpose, so ⟦\\langle u,Av\\rangle=\\langle Au,v\\rangle⟧. For real matrices this is ordinary symmetry."
+        ]
+      ],
+      [
+        [
+          "特征空间与正交补",
+          "Eigenspace and orthogonal complement"
+        ],
+        [
+          "特征空间是满足 ⟦Av=\\lambda v⟧ 的向量空间（含零）；方向 ⟦u⟧ 的正交补 ⟦u^\\perp⟧ 是所有满足 ⟦\\langle u,x\\rangle=0⟧ 的向量。",
+          "An eigenspace is the space of solutions of ⟦Av=\\lambda v⟧, including zero. The complement ⟦u^\\perp⟧ consists of vectors with ⟦\\langle u,x\\rangle=0⟧."
+        ]
+      ],
+      [
+        [
+          "核、像、酉矩阵",
+          "Kernel, image, unitary matrix"
+        ],
+        [
+          "核是被送为零的向量；像是能被输出的向量形成的空间。秩是像的维数。酉矩阵 ⟦U⟧ 的列组成正交单位基，故 ⟦U^*U=UU^*=I⟧。",
+          "The kernel consists of vectors sent to zero. The image consists of all possible outputs; rank is its dimension. The columns of a unitary ⟦U⟧ are an orthonormal basis, so ⟦U^*U=UU^*=I⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "在有限维复空间且维数大于 0，特征多项式有复根（代数基本定理）。因此选一个非零特征向量 ⟦u⟧ 并除以 ⟦\\|u\\|⟧，使 ⟦\\|u\\|=1⟧。",
+        "In positive finite complex dimension, the characteristic polynomial has a root by the fundamental theorem of algebra. Choose a nonzero eigenvector ⟦u⟧ and divide it by ⟦\\|u\\|⟧ to normalize it."
+      ],
+      [
+        "由 ⟦Au=\\lambda u⟧，⟦\\langle u,Au\\rangle=\\lambda\\|u\\|^2⟧；由厄米性，⟦\\langle u,Au\\rangle=\\langle Au,u\\rangle=\\bar\\lambda\\|u\\|^2⟧。消去非零因子得到 ⟦\\lambda=\\bar\\lambda⟧。",
+        "From ⟦Au=\\lambda u⟧, ⟦\\langle u,Au\\rangle=\\lambda\\|u\\|^2⟧. Hermitian symmetry also gives ⟦\\langle u,Au\\rangle=\\langle Au,u\\rangle=\\bar\\lambda\\|u\\|^2⟧. Cancel the nonzero factor to get ⟦\\lambda=\\bar\\lambda⟧."
+      ],
+      [
+        "若 ⟦x\\in u^\\perp⟧，则 ⟦\\langle u,Ax\\rangle=\\langle Au,x\\rangle=\\bar\\lambda\\langle u,x\\rangle=0⟧。所以 ⟦A⟧ 不会把剩余空间里的向量带出这个空间。",
+        "If ⟦x\\in u^\\perp⟧, then ⟦\\langle u,Ax\\rangle=\\langle Au,x\\rangle=\\bar\\lambda\\langle u,x\\rangle=0⟧. Thus ⟦A⟧ keeps the remaining space invariant."
+      ],
+      [
+        "限制在 ⟦u^\\perp⟧ 的算子仍厄米，维数小一。重复该论证，在零维停止；所得的单位特征向量作为 ⟦U⟧ 的列。由列等式 ⟦AU=U\\operatorname{diag}(\\lambda_i)⟧ 右乘 ⟦U^*⟧ 即得分解。",
+        "The restriction to ⟦u^\\perp⟧ remains Hermitian and has dimension one less. Repeat down to dimension zero; use the resulting orthonormal eigenvectors as columns of ⟦U⟧. The column identity ⟦AU=U\\operatorname{diag}(\\lambda_i)⟧ gives the decomposition on multiplying by ⟦U^*⟧."
+      ],
+      [
+        "若另一个厄米矩阵 ⟦B⟧ 与 ⟦A⟧ 交换，则 ⟦A(Bv)=B(Av)=\\lambda Bv⟧。所以 ⟦B⟧ 在每个 ⟦A⟧ 的特征空间内部行动，可在各块里对 ⟦B⟧ 再取正交单位特征基。有限个两两交换的厄米矩阵可进一步逐块细分。",
+        "If another Hermitian matrix ⟦B⟧ commutes with ⟦A⟧, then ⟦A(Bv)=B(Av)=\\lambda Bv⟧. Thus ⟦B⟧ acts within each eigenspace of ⟦A⟧; diagonalize ⟦B⟧ orthonormally within each block. For a finite pairwise commuting family, refine the blocks successively."
+      ],
+      [
+        "在这个基底里，零特征值坐标可以任意进入核，非零特征值坐标必须为零才能进入核。而像恰由对应非零特征值的方向张成。",
+        "In this basis the zero-eigenvalue coordinates are free in the kernel; nonzero-eigenvalue coordinates must vanish there. Conversely the image is spanned exactly by the nonzero-eigenvalue directions."
+      ]
+    ],
+    "example": [
+      [
+        "⟦A=\\operatorname{diag}(3,0,-2)⟧ 把 ⟦(a,b,c)⟧ 送到 ⟦(3a,0,-2c)⟧。只有 ⟦a=c=0⟧ 落到零，所以核是第二轴；像是第一、第三轴张成的平面，秩为 2。",
+        "⟦A=\\operatorname{diag}(3,0,-2)⟧ sends ⟦(a,b,c)⟧ to ⟦(3a,0,-2c)⟧. The output is zero exactly when ⟦a=c=0⟧, so the kernel is the second axis. The image is the plane spanned by axes one and three, of dimension 2."
+      ],
+      [
+        "负号只是把第三方向倒过来；只要比例不是零，就没有丢失这个方向。",
+        "The minus sign only reverses the third direction. A nonzero scale does not lose a direction."
+      ]
+    ],
+    "figure": [
+      "这不是带坐标轴的图。三张卡片从左到右依次记录标准基方向 ⟦e_1,e_2,e_3⟧ 的缩放 ⟦3,0,-2⟧；“active” 指在像里，“kernel” 指被压为零。",
+      "This is not a coordinate plot. The cards list the scales ⟦3,0,-2⟧ of the standard basis directions ⟦e_1,e_2,e_3⟧. “Active” means the direction belongs to the image; “kernel” means it is sent to zero."
+    ],
+    "why": [
+      "后面的秩估计把算子压缩成特征值列表，再用 Cauchy–Schwarz 比较特征值的和与平方和。那一步不是从正交性直接猜出秩。",
+      "Later rank estimates turn an operator into a list of eigenvalues and use Cauchy–Schwarz on their sum and sum of squares. Orthogonality itself does not supply that rank bound."
+    ],
+    "check": {
+      "q": [
+        "如果 ⟦A=2I⟧，任意厄米 ⟦B⟧ 都与它交换。这是否要求 ⟦B⟧ 在原来的坐标中已对角？",
+        "If ⟦A=2I⟧, every Hermitian ⟦B⟧ commutes with it. Must ⟦B⟧ already be diagonal in the original coordinates?"
+      ],
+      "a": [
+        "不用。⟦A⟧ 只有一个特征空间，即整个空间；换到 ⟦B⟧ 的正交单位特征基，⟦A⟧ 仍是 ⟦2I⟧。",
+        "No. The entire space is one eigenspace of ⟦A⟧. In an orthonormal eigenbasis of ⟦B⟧, ⟦A⟧ is still ⟦2I⟧."
+      ]
+    }
+  },
+  "euler": {
+    "lead": [
+      "同一个函数可以按全部正整数相加，也可以按素数相乘。乘积取对数后，每个素数的幂会单独出现；再求导，就得到以后反复出现的素数幂权重。",
+      "The same function can be built by adding over all positive integers or multiplying over primes. Taking logarithms separates each prime power; differentiation produces the prime-power weights used later."
+    ],
+    "terms": [
+      [
+        [
+          "右半平面 ⟦\\Re s>1⟧",
+          "Half-plane ⟦\\Re s>1⟧"
+        ],
+        [
+          "写 ⟦s=\\sigma+i\\tau⟧，用实对数定义 ⟦n^{-s}=e^{-s\\log n}⟧，所以 ⟦|n^{-s}|=n^{-\\sigma}⟧。",
+          "Write ⟦s=\\sigma+i\\tau⟧ and define ⟦n^{-s}=e^{-s\\log n}⟧ using the real logarithm. Then ⟦|n^{-s}|=n^{-\\sigma}⟧."
+        ]
+      ],
+      [
+        [
+          "绝对、局部一致收敛",
+          "Absolute and locally uniform convergence"
+        ],
+        [
+          "绝对收敛比较各项的模；局部一致指每个紧子集上同一个误差界有效。这里可在 ⟦\\Re s\\ge1+\\delta⟧ 用一个与 ⟦s⟧ 无关的可求和上界。",
+          "Absolute convergence sums the magnitudes. Locally uniform convergence uses one error bound for each compact subset. On ⟦\\Re s\\ge1+\\delta⟧ we can use a summable majorant independent of ⟦s⟧."
+        ]
+      ],
+      [
+        [
+          "对数导数",
+          "Logarithmic derivative"
+        ],
+        [
+          "如果 ⟦f(s)=e^{L(s)}⟧，链式法则给出 ⟦f'(s)=e^{L(s)}L'(s)=f(s)L'(s)⟧。指数函数不为零，所以可以两边除以 ⟦f(s)⟧，得到 ⟦L'(s)=f'(s)/f(s)⟧。这就是 ⟦f⟧ 的对数导数：先取对数，再求导。",
+          "If ⟦f(s)=e^{L(s)}⟧, the chain rule gives ⟦f'(s)=e^{L(s)}L'(s)=f(s)L'(s)⟧. An exponential is never zero, so dividing by ⟦f(s)⟧ gives ⟦L'(s)=f'(s)/f(s)⟧. This is the logarithmic derivative of ⟦f⟧: take a logarithm, then differentiate."
+        ]
+      ],
+      [
+        [
+          "冯·曼戈尔特函数 ⟦\\Lambda(n)⟧",
+          "The von Mangoldt function ⟦\\Lambda(n)⟧"
+        ],
+        [
+          "这是给正整数 ⟦n⟧ 分配权重的函数。先看 ⟦n⟧ 能不能写成同一个素数重复相乘的形式 ⟦p^k⟧，其中 ⟦k⟧ 是至少为 1 的整数。如果可以，权重就是这个素数的自然对数 ⟦\\log p⟧；否则权重为 0。⟦1⟧ 不是任何素数的正整数次幂，所以 ⟦\\Lambda(1)=0⟧。例如 ⟦8=2^3⟧，权重是 ⟦\\log 2⟧；⟦6=2\\cdot3⟧，有两种素因子，权重为 0。",
+          "This function assigns a weight to each positive integer ⟦n⟧. If ⟦n=p^k⟧ for a prime ⟦p⟧ and an integer ⟦k\\ge1⟧, its weight is the natural logarithm ⟦\\log p⟧. Otherwise its weight is zero. In particular, ⟦1⟧ is not a positive power of a prime, so ⟦\\Lambda(1)=0⟧. For example, ⟦8=2^3⟧ gets weight ⟦\\log 2⟧, whereas ⟦6=2\\cdot3⟧ has two distinct prime factors and gets weight zero."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "⟦\\sigma>1⟧ 时，⟦\\sum_{n\\ge1}n^{-\\sigma}⟧ 由积分比较收敛，故 ⟦\\zeta(s)=\\sum n^{-s}⟧ 绝对收敛。",
+        "For ⟦\\sigma>1⟧, ⟦\\sum_{n\\ge1}n^{-\\sigma}⟧ converges by integral comparison, so ⟦\\zeta(s)=\\sum n^{-s}⟧ converges absolutely."
+      ],
+      [
+        "对每个素数，几何级数给 ⟦(1-p^{-s})^{-1}=\\sum_{k\\ge0}p^{-ks}⟧。只把 ⟦p\\le P⟧ 的因子相乘，并展开：选每个 ⟦k_p⟧ 等于选整数 ⟦n=\\prod_{p\\le P}p^{k_p}⟧。唯一分解保证不重复；全选零指数得到 1。",
+        "For each prime the geometric series gives ⟦(1-p^{-s})^{-1}=\\sum_{k\\ge0}p^{-ks}⟧. Expand only the factors with ⟦p\\le P⟧. Choosing the exponents ⟦k_p⟧ selects the integer ⟦n=\\prod_{p\\le P}p^{k_p}⟧. Unique factorization prevents duplicates; all zero exponents give 1."
+      ],
+      [
+        "有限乘积漏掉的整数有某个素因子 ⟦>P⟧，因而本身 ⟦>P⟧。误差不超过 ⟦\\sum_{n>P}n^{-\\sigma}⟧，这证明乘积与级数在限定半平面内相等。",
+        "An integer absent from the finite product has a prime divisor ⟦>P⟧ and hence is itself ⟦>P⟧. The error is bounded by ⟦\\sum_{n>P}n^{-\\sigma}⟧, proving agreement on the stated half-plane."
+      ],
+      [
+        "要证明极限不为零，不能只说“每个因子非零”。用幂级数 ⟦-\\log(1-z)=\\sum_{k\\ge1}z^k/k⟧（⟦|z|<1⟧，取在 0 为零的分支），定义 ⟦L(s)=\\sum_{p,k\\ge1}p^{-ks}/k⟧。在 ⟦\\sigma\\ge1+\\delta⟧，按素数幂对应不同整数，绝对和被 ⟦\\sum_{n\\ge2}n^{-1-\\delta}⟧ 控住。",
+        "Nonzero finite factors alone do not make the limit nonzero. Use ⟦-\\log(1-z)=\\sum_{k\\ge1}z^k/k⟧ on ⟦|z|<1⟧ with the branch zero at the origin, to define ⟦L(s)=\\sum_{p,k\\ge1}p^{-ks}/k⟧. On ⟦\\sigma\\ge1+\\delta⟧ the sum is absolutely dominated by ⟦\\sum_{n\\ge2}n^{-1-\\delta}⟧ because distinct prime powers give distinct integers."
+      ],
+      [
+        "有限和取指数就是相应有限乘积，取极限便得 ⟦\\zeta(s)=e^{L(s)}\\ne0⟧。这样构造了对数，不必假设先有全局分支。",
+        "Exponentiating a sum over finitely many primes gives the corresponding finite product. Taking limits gives ⟦\\zeta(s)=e^{L(s)}\\ne0⟧. This constructs the logarithm rather than assuming a global branch in advance."
+      ],
+      [
+        "现在求 ⟦L'(s)⟧。先只看对数级数中的一项。把 ⟦p^{-ks}/k⟧ 写成 ⟦e^{-ks\\log p}/k⟧。指数 ⟦-ks\\log p⟧ 对 ⟦s⟧ 的导数是 ⟦-k\\log p⟧，所以链式法则给出 ⟪\\frac{\\mathrm d}{\\mathrm ds}\\frac{p^{-ks}}{k}=\\frac{1}{k}e^{-ks\\log p}(-k\\log p)=-(\\log p)(p^k)^{-s}.⟫ 分母的 ⟦k⟧ 和求导带下来的 ⟦k⟧ 正好约掉了。这就是系数里出现 ⟦\\log p⟧ 而不是 ⟦\\log(p^k)⟧ 的原因。",
+        "Now find ⟦L'(s)⟧. Start with one term of the logarithm series. Rewrite ⟦p^{-ks}/k⟧ as ⟦e^{-ks\\log p}/k⟧. The derivative of the exponent ⟦-ks\\log p⟧ with respect to ⟦s⟧ is ⟦-k\\log p⟧, so the chain rule gives ⟪\\frac{\\mathrm d}{\\mathrm ds}\\frac{p^{-ks}}{k}=\\frac{1}{k}e^{-ks\\log p}(-k\\log p)=-(\\log p)(p^k)^{-s}.⟫ The two factors of ⟦k⟧ cancel, which explains why the coefficient uses ⟦\\log p⟧, not ⟦\\log(p^k)⟧."
+      ],
+      [
+        "为什么可以对无限级数逐项求导？固定任意 ⟦\\delta>0⟧，在 ⟦\\Re s\\ge1+\\delta⟧ 上，令 ⟦n=p^k⟧。每项导数的模不超过 ⟦(\\log n)n^{-1-\\delta}⟧，因为 ⟦\\log p\\le\\log n⟧。不同的素数幂对应不同的 ⟦n⟧，所以上界可对所有 ⟦n\\ge2⟧ 求和。由 ⟦\\log n=\\int_1^n \\mathrm dt/t\\le\\int_1^n t^{\\delta/2-1}\\,\\mathrm dt\\le (2/\\delta)n^{\\delta/2}⟧，这又被一个常数倍的收敛级数 ⟦\\sum_{n\\ge2}n^{-1-\\delta/2}⟧ 控制。因此导数级数在每个这样的区域一致收敛，允许逐项求导。",
+        "Why can we differentiate the infinite series term by term? Fix any ⟦\\delta>0⟧. On ⟦\\Re s\\ge1+\\delta⟧ put ⟦n=p^k⟧. Each derivative has magnitude at most ⟦(\\log n)n^{-1-\\delta}⟧, since ⟦\\log p\\le\\log n⟧. Distinct prime powers give distinct ⟦n⟧, so we may bound the sum by summing over all ⟦n\\ge2⟧. Since ⟦\\log n=\\int_1^n \\mathrm dt/t\\le\\int_1^n t^{\\delta/2-1}\\,\\mathrm dt\\le (2/\\delta)n^{\\delta/2}⟧, the resulting bound is at most a constant times the convergent series ⟦\\sum_{n\\ge2}n^{-1-\\delta/2}⟧. The derivative series thus converges uniformly on each such region, justifying term-by-term differentiation."
+      ],
+      [
+        "最后，把 ⟦-L'(s)⟧ 改写成按整数 ⟦n⟧ 排列的级数。若 ⟦n=p^k⟧，刚算出的那一项给 ⟦n^{-s}⟧ 配上系数 ⟦\\log p⟧；若 ⟦n⟧ 不是素数幂，级数里没有对应项，补一个系数 0 不改变总和。这一整套系数正是 ⟦\\Lambda(n)⟧。用 ⟦\\zeta=e^L⟧ 的对数导数把两边接起来：⟪-\\frac{\\zeta'(s)}{\\zeta(s)}=-L'(s)=\\sum_{p\\ \\mathrm{prime}}\\sum_{k=1}^{\\infty}(\\log p)(p^k)^{-s}=\\sum_{n=1}^{\\infty}\\Lambda(n)n^{-s},\\qquad \\Re s>1.⟫",
+        "Finally, rewrite ⟦-L'(s)⟧ as a series indexed by positive integers ⟦n⟧. If ⟦n=p^k⟧, the term we just differentiated gives ⟦n^{-s}⟧ the coefficient ⟦\\log p⟧. If ⟦n⟧ is not a prime power, there is no corresponding term; inserting a zero coefficient leaves the sum unchanged. These coefficients are exactly ⟦\\Lambda(n)⟧. Using the logarithmic derivative of ⟦\\zeta=e^L⟧ now ties everything together: ⟪-\\frac{\\zeta'(s)}{\\zeta(s)}=-L'(s)=\\sum_{p\\ \\mathrm{prime}}\\sum_{k=1}^{\\infty}(\\log p)(p^k)^{-s}=\\sum_{n=1}^{\\infty}\\Lambda(n)n^{-s},\\qquad \\Re s>1.⟫"
+      ]
+    ],
+    "example": [
+      [
+        "在 ⟦s=2⟧，只取 ⟦p=2⟧ 得 ⟦4/3⟧；再乘 ⟦p=3⟧ 的 ⟦9/8⟧ 得 ⟦3/2⟧；再乘 ⟦p=5⟧ 的 ⟦25/24⟧ 得 ⟦25/16=1.5625⟧。",
+        "At ⟦s=2⟧ the prime ⟦2⟧ alone gives ⟦4/3⟧. Adding the factor ⟦9/8⟧ for ⟦3⟧ gives ⟦3/2⟧. Including ⟦25/24⟧ for ⟦5⟧ gives ⟦25/16=1.5625⟧."
+      ],
+      [
+        "⟦\\Lambda(4)=\\Lambda(8)=\\log2⟧，不是 ⟦\\log4,\\log8⟧；⟦\\Lambda(6)=0⟧，虽然 ⟦6^{-s}⟧ 在原来的 ⟦\\zeta⟧ 级数里出现。乘积记录任意组合，对数只记录单个素数的幂。",
+        "⟦\\Lambda(4)=\\Lambda(8)=\\log2⟧, not ⟦\\log4,\\log8⟧. And ⟦\\Lambda(6)=0⟧ even though ⟦6^{-s}⟧ is in the original zeta series. The product records arbitrary combinations; the logarithm retains powers of just one prime at a time."
+      ]
+    ],
+    "figure": [
+      "横轴位置是第几个截点，标签为 ⟦2,3,5,7,11,13,17,19⟧，相邻点等距不代表素数差相同。纵轴是截至该素数的有限乘积；前两点为 ⟦4/3,3/2⟧。虚线用独立已知的 Basel 值 ⟦\\zeta(2)=\\pi^2/6\\approx1.644934⟧。图中的实数值递增，因为每个因子大于 1；一般复数乘积没有“递增”概念。",
+      "The x-positions enumerate the cutoffs labeled ⟦2,3,5,7,11,13,17,19⟧; their spacing does not show prime gaps. The y-value is the finite product through the labeled prime, starting at ⟦4/3,3/2⟧. The dashed line uses the independently known Basel value ⟦\\zeta(2)=\\pi^2/6\\approx1.644934⟧. Here the factors are real and greater than 1; arbitrary complex products have no such ordering."
+    ],
+    "why": [
+      "这解释为何素数加权计数自然来自解析函数，也说明乘积不能直接排除临界带里的零点：这里的收敛论证只适用于 ⟦\\Re s>1⟧。",
+      "This explains why prime-weighted counts come from an analytic function, and why the product does not directly exclude zeros in the critical strip: this convergence argument only applies to ⟦\\Re s>1⟧."
+    ],
+    "check": {
+      "q": [
+        "⟦\\Lambda(27)⟧ 和 ⟦\\Lambda(12)⟧ 各是多少？",
+        "What are ⟦\\Lambda(27)⟧ and ⟦\\Lambda(12)⟧?"
+      ],
+      "a": [
+        "27 是 ⟦3^3⟧，权重 ⟦\\log3⟧；12 有两种素因子，权重 0。",
+        "27 is ⟦3^3⟧ and has weight ⟦\\log3⟧. The integer 12 has two distinct prime factors, so its weight is zero."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "NIST DLMF：Euler 乘积",
+          "NIST DLMF: Euler product"
+        ],
+        "url": "https://dlmf.nist.gov/25.2.E11"
+      },
+      {
+        "title": [
+          "NIST DLMF：偶数处的 ζ 值",
+          "NIST DLMF: zeta values at even integers"
+        ],
+        "url": "https://dlmf.nist.gov/25.6.E2"
+      },
+      {
+        "title": [
+          "NIST DLMF：zeta 对数导数",
+          "NIST DLMF: logarithmic derivative of zeta"
+        ],
+        "url": "https://dlmf.nist.gov/27.4.E12"
+      }
+    ]
+  },
+  "cauchy": {
+    "lead": [
+      "绕一圈的复积分像一道筛子。只要路径按逆时针绕一次，Laurent 展开里只有“分母一次幂”留下贡献；利用这个筛子还可从边界上的值恢复内部函数值。",
+      "A loop integral acts like a sieve. On one counterclockwise turn, only the inverse first power of a Laurent expansion contributes. This same sieve recovers the value of a holomorphic function from data around the boundary."
+    ],
+    "terms": [
+      [
+        [
+          "解析／全纯",
+          "Analytic / holomorphic"
+        ],
+        [
+          "在一个开集的每点复可微；围道上的“解析”要求函数在围道的开邻域内也全纯。",
+          "Complex differentiable at every point of an open set. Holomorphy “on the contour” means on an open neighborhood of it."
+        ]
+      ],
+      [
+        [
+          "围道 ⟦\\gamma⟧ 与正向",
+          "Contour ⟦\\gamma⟧ and positive orientation"
+        ],
+        [
+          "本课使用分段光滑的简单闭曲线，逆时针绕其内部一次。参数为 ⟦w=w(t)⟧ 时，⟦\\mathrm dw=w'(t)\\mathrm dt⟧。",
+          "Here the contour is a piecewise smooth simple closed curve making one counterclockwise turn around its interior. For a parameterization ⟦w=w(t)⟧, use ⟦\\mathrm dw=w'(t)\\mathrm dt⟧."
+        ]
+      ],
+      [
+        [
+          "Laurent 级数与留数",
+          "Laurent series and residue"
+        ],
+        [
+          "Laurent 级数允许负幂，形如 ⟦\\sum_{m\\in\\mathbb Z}a_m(w-z)^m⟧。留数是 ⟦a_{-1}⟧。极点只有有限多个非零负幂；留数结论也适用于任意孤立奇点。",
+          "A Laurent series ⟦\\sum_{m\\in\\mathbb Z}a_m(w-z)^m⟧ allows negative powers. The residue is ⟦a_{-1}⟧. A pole has finitely many nonzero negative powers; residue integration also applies to arbitrary isolated singularities."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "先把“可移动边界”当作 Cauchy–Goursat 定理的应用：若函数在两条围道间全纯，外边逆时针，内边作为孔洞边界顺时针；总积分为零，故两条分别按逆时针取向时积分相等。",
+        "Use Cauchy–Goursat to move the boundary: if the function is holomorphic between the loops, the outer boundary is counterclockwise and the inner boundary is clockwise as the edge of a hole. Their total is zero, so their separate counterclockwise integrals agree."
+      ],
+      [
+        "这个定理在实偏导连续时可由 Green 公式和 Cauchy–Riemann 方程得到：把 ⟦f=u+iv⟧ 和 ⟦\\mathrm dw=\\mathrm dx+i\\,\\mathrm dy⟧ 展开，两组面积被积函数分别是 ⟦-v_x-u_y⟧ 与 ⟦u_x-v_y⟧，均为零。只假设全纯时使用 Goursat 版本，不循环假设额外光滑性。",
+        "With continuous real partial derivatives, Green's theorem and Cauchy–Riemann give the theorem: expand ⟦f=u+iv⟧ and ⟦\\mathrm dw=\\mathrm dx+i\\,\\mathrm dy⟧. The two area integrands are ⟦-v_x-u_y⟧ and ⟦u_x-v_y⟧, both zero. With only holomorphy assumed, use Goursat rather than assuming extra regularity."
+      ],
+      [
+        "若 ⟦f⟧ 在曲线及其内部全纯，固定内部点 ⟦z⟧，则 ⟦f(w)/(w-z)⟧ 在除 ⟦z⟧ 外的区域全纯。外周积分等于 ⟦|w-z|=r⟧ 小圆的逆时针积分。",
+        "If ⟦f⟧ is holomorphic on and inside the contour, fix an interior point ⟦z⟧. Then ⟦f(w)/(w-z)⟧ is holomorphic away from ⟦z⟧, so the outer integral equals the counterclockwise integral on a small circle ⟦|w-z|=r⟧."
+      ],
+      [
+        "设 ⟦w=z+re^{it}⟧，⟦0\\le t\\le2\\pi⟧。此时 ⟦\\mathrm dw=i re^{it}\\mathrm dt⟧，所以 ⟦f(w)\\mathrm dw/(w-z)=i f(z+re^{it})\\mathrm dt⟧。让 ⟦r\\to0⟧，连续性使 integrand 一致趋于 ⟦if(z)⟧，得到 ⟦2\\pi i f(z)⟧。",
+        "Set ⟦w=z+re^{it}⟧ for ⟦0\\le t\\le2\\pi⟧. Then ⟦\\mathrm dw=i re^{it}\\mathrm dt⟧, so ⟦f(w)\\mathrm dw/(w-z)=i f(z+re^{it})\\mathrm dt⟧. As ⟦r\\to0⟧, continuity gives uniform convergence to ⟦if(z)⟧, whose integral is ⟦2\\pi i f(z)⟧."
+      ],
+      [
+        "对 Laurent 级数选收敛环带中的一圈。该固定圆上级数一致收敛，所以可逐项积分；一项 ⟦(w-z)^m\\mathrm dw⟧ 变成 ⟦i r^{m+1}e^{i(m+1)t}\\mathrm dt⟧。",
+        "For a Laurent series take a circle in its annulus of convergence. Uniform convergence on the fixed circle permits integrating term by term. A term ⟦(w-z)^m\\mathrm dw⟧ becomes ⟦i r^{m+1}e^{i(m+1)t}\\mathrm dt⟧."
+      ],
+      [
+        "若整数 ⟦m+1\\ne0⟧，指数项绕整圈的积分为零；若 ⟦m=-1⟧，半径与角度因子都消失，恰剩 ⟦2\\pi i⟧。多个孤立奇点挖出多个小圆，外周积分等于各留数和乘 ⟦2\\pi i⟧。",
+        "If the integer ⟦m+1\\ne0⟧, the exponential integrates to zero over a full turn. If ⟦m=-1⟧, the radius and angular factors disappear and exactly ⟦2\\pi i⟧ remains. Excising one circle per isolated singularity makes the outer integral ⟦2\\pi i⟧ times the sum of residues."
+      ]
+    ],
+    "example": [
+      [
+        "在单位圆逆时针取 ⟦w=e^{it}⟧：⟦\\mathrm dw/w=i\\mathrm dt⟧，故积分 ⟦2\\pi i⟧；⟦\\mathrm dw/w^2=i e^{-it}\\mathrm dt⟧，正负方向抵消，积分为 0。",
+        "On the counterclockwise unit circle use ⟦w=e^{it}⟧. Then ⟦\\mathrm dw/w=i\\mathrm dt⟧ integrates to ⟦2\\pi i⟧; ⟦\\mathrm dw/w^2=i e^{-it}\\mathrm dt⟧ integrates to zero."
+      ],
+      [
+        "对 ⟦(1+2w)/w^2=w^{-2}+2w^{-1}⟧，二阶极点的留数是 2，不是 1，积分是 ⟦4\\pi i⟧。",
+        "For ⟦(1+2w)/w^2=w^{-2}+2w^{-1}⟧ the residue at the double pole is 2, not 1, and the integral is ⟦4\\pi i⟧."
+      ]
+    ],
+    "figure": [
+      "横竖线是复平面的实轴和虚轴，无刻度。金点是原点（例如 ⟦1/w⟧ 的极点）；蓝圆数学半径 1，金箭头在角度约 ⟦\\pi/3⟧ 指向逆时针切向。图里的 ⟦z(t)⟧ 是运动点，本课公式使用 ⟦w(t)⟧ 以便区分固定内部点 ⟦z⟧。",
+      "The unnumbered horizontal and vertical lines represent real and imaginary axes. The gold dot is the origin, for example the pole of ⟦1/w⟧. The blue circle has mathematical radius 1; the gold arrow near angle ⟦\\pi/3⟧ points counterclockwise. The figure calls its moving point ⟦z(t)⟧; the formulas use ⟦w(t)⟧ to distinguish the fixed interior point ⟦z⟧."
+    ],
+    "why": [
+      "展开 Cauchy 的核给 Taylor 系数；留数则帮助分清后来 Mellin／对数导数公式里哪些奇点有贡献。围道穿过极点时不能直接用这些等式。",
+      "Expanding Cauchy's kernel gives Taylor coefficients; residues identify contributions of singularities in later Mellin and logarithmic-derivative arguments. These formulas do not apply unchanged if a pole lies on the contour."
+    ],
+    "check": {
+      "q": [
+        "把单位圆沿顺时针绕一圈，⟦\\oint\\mathrm dw/w⟧ 是多少？",
+        "What is ⟦\\oint\\mathrm dw/w⟧ for one clockwise turn?"
+      ],
+      "a": [
+        "是 ⟦-2\\pi i⟧；换方向让参数积分变号。",
+        "It is ⟦-2\\pi i⟧ because reversing orientation changes the sign of the integral."
+      ]
+    }
+  },
+  "poisson": {
+    "lead": [
+      "把同一条迅速衰减的曲线向左右每个整数平移并叠起来，得到周期为 1 的曲线。它的 Fourier 频率系数来自原曲线的积分，这把整数上的取样和值传到频率一侧。",
+      "Shift a rapidly decaying curve left and right by every integer and stack the copies. The result has period 1. Its Fourier coefficients come from integrating the original curve, linking sums of integer samples on the position and frequency sides."
+    ],
+    "terms": [
+      [
+        [
+          "Schwartz 函数",
+          "Schwartz function"
+        ],
+        [
+          "在实轴上无限次可导，而且 ⟦|x|^m|f^{(j)}(x)|⟧ 对任意非负整数 ⟦m,j⟧ 都有界。函数和各阶导数的尾部衰减比任给的负幂快。",
+          "A smooth function on the real line for which ⟦|x|^m|f^{(j)}(x)|⟧ is bounded for all nonnegative integers ⟦m,j⟧. The function and its derivatives decay faster than any prescribed inverse power."
+        ]
+      ],
+      [
+        [
+          "周期化 ⟦P(x)⟧",
+          "Periodization ⟦P(x)⟧"
+        ],
+        [
+          "定义 ⟦P(x)=\\sum_{n\\in\\mathbb Z}f(x+n)⟧；把 ⟦x⟧ 增加 1 只重命名整数 ⟦n⟧，故 ⟦P(x+1)=P(x)⟧。",
+          "Define ⟦P(x)=\\sum_{n\\in\\mathbb Z}f(x+n)⟧. Increasing ⟦x⟧ by 1 just relabels the integers ⟦n⟧, so ⟦P(x+1)=P(x)⟧."
+        ]
+      ],
+      [
+        [
+          "Fourier 变换与系数",
+          "Fourier transform and coefficients"
+        ],
+        [
+          "⟦x⟧ 是位置，⟦\\xi⟧ 是连续频率：⟦\\widehat f(\\xi)=\\int_{\\mathbb R}f(x)e^{-2\\pi i x\\xi}\\mathrm dx⟧。周期为 1 的函数则以整数频率 ⟦k⟧ 分解。",
+          "⟦x⟧ is position, ⟦\\xi⟧ continuous frequency: ⟦\\widehat f(\\xi)=\\int_{\\mathbb R}f(x)e^{-2\\pi i x\\xi}\\mathrm dx⟧. A period-one function decomposes at integer frequencies ⟦k⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "当 ⟦0\\le x\\le1⟧ 且 ⟦|n|\\ge2⟧ 时，⟦|x+n|\\ge|n|-1⟧。Schwartz 条件于是用 ⟦C(1+|n|)^{-2}⟧ 一致控制每族平移项及任意固定阶的导数。这保证可逐项积分或求导，而且 ⟦P⟧ 是光滑周期函数。",
+        "For ⟦0\\le x\\le1⟧ and ⟦|n|\\ge2⟧, ⟦|x+n|\\ge|n|-1⟧. Schwartz decay bounds shifted terms of any fixed derivative order uniformly by ⟦C(1+|n|)^{-2}⟧. This justifies termwise integration and differentiation and makes ⟦P⟧ a smooth periodic function."
+      ],
+      [
+        "算第 ⟦k⟧ 个 Fourier 系数：⟦c_k=\\int_0^1P(x)e^{-2\\pi i kx}\\mathrm dx=\\sum_n\\int_0^1 f(x+n)e^{-2\\pi i kx}\\mathrm dx⟧。",
+        "Compute coefficient ⟦k⟧: ⟦c_k=\\int_0^1P(x)e^{-2\\pi i kx}\\mathrm dx=\\sum_n\\int_0^1 f(x+n)e^{-2\\pi i kx}\\mathrm dx⟧."
+      ],
+      [
+        "令 ⟦u=x+n⟧，区间变成 ⟦[n,n+1]⟧，指数得到额外因子 ⟦e^{2\\pi i kn}=1⟧，因为 ⟦k,n⟧ 是整数。各区间拼成实线，故 ⟦c_k=\\widehat f(k)⟧。",
+        "Let ⟦u=x+n⟧. The interval becomes ⟦[n,n+1]⟧ and the exponential picks up ⟦e^{2\\pi i kn}=1⟧ because both numbers are integers. The intervals tile the real line, giving ⟦c_k=\\widehat f(k)⟧."
+      ],
+      [
+        "对 ⟦k\\ne0⟧ 分部积分两次，⟦P⟧、⟦P'⟧ 的端点相同且指数两端为 1，故 ⟦|c_k|\\le\\int_0^1|P''(x)|\\mathrm dx/(2\\pi |k|)^2⟧。因此 Fourier 级数绝对一致收敛，并由光滑周期函数的 Fourier 恢复定理等于 ⟦P⟧（见 DLMF §1.8）。在 ⟦x=0⟧ 每个指数都为 1，便得 Poisson 等式。",
+        "For ⟦k\\ne0⟧ integrate by parts twice. Endpoint values of ⟦P,P'⟧ match and both exponentials equal 1, so ⟦|c_k|\\le\\int_0^1|P''(x)|\\mathrm dx/(2\\pi|k|)^2⟧. The series thus converges absolutely and uniformly; Fourier reconstruction for smooth periodic functions (DLMF §1.8) identifies its sum with ⟦P⟧. Set ⟦x=0⟧ so each exponential is 1 to get Poisson summation."
+      ],
+      [
+        "计算缩放高斯：置 ⟦f(x)=e^{-\\pi t x^2}⟧（⟦t>0⟧）及 ⟦F=\\widehat f⟧。由 ⟦f'(x)=-2\\pi t x f(x)⟧，可对积分里 ⟦\\xi⟧ 求导（由可积的 ⟦2\\pi|x| f(x)⟧ 控制），得到 ⟦F'(\\xi)=(i/t)\\widehat{f'}(\\xi)⟧。",
+        "For the scaled Gaussian, take ⟦f(x)=e^{-\\pi t x^2}⟧ with ⟦t>0⟧ and ⟦F=\\widehat f⟧. Since ⟦f'(x)=-2\\pi t x f(x)⟧, differentiating under the integral in ⟦\\xi⟧ gives ⟦F'(\\xi)=(i/t)\\widehat{f'}(\\xi)⟧; the integrable ⟦2\\pi|x|f(x)⟧ dominates the derivative."
+      ],
+      [
+        "在 ⟦\\widehat{f'}⟧ 中分部积分，边界由高斯衰减为零，所以 ⟦\\widehat{f'}(\\xi)=2\\pi i\\xi F(\\xi)⟧，从而 ⟦F'=-(2\\pi\\xi/t)F⟧。这等价于 ⟦(e^{\\pi\\xi^2/t}F)'=0⟧。",
+        "In ⟦\\widehat{f'}⟧ integrate by parts. Gaussian decay kills the boundary term and gives ⟦\\widehat{f'}(\\xi)=2\\pi i\\xi F(\\xi)⟧, hence ⟦F'=-(2\\pi\\xi/t)F⟧. Equivalently ⟦(e^{\\pi\\xi^2/t}F)'=0⟧."
+      ],
+      [
+        "在零频处，令 ⟦u=\\sqrt t\\,x⟧，高斯积分给 ⟦F(0)=t^{-1/2}⟧。于是 ⟦F(\\xi)=t^{-1/2}e^{-\\pi\\xi^2/t}⟧；平方根来自变量缩放，不是另加的系数。",
+        "At zero frequency substitute ⟦u=\\sqrt t\\,x⟧; the Gaussian integral gives ⟦F(0)=t^{-1/2}⟧. Thus ⟦F(\\xi)=t^{-1/2}e^{-\\pi\\xi^2/t}⟧. The square root comes from scaling the integration variable, not an extra convention."
+      ]
+    ],
+    "example": [
+      [
+        "⟦t=4⟧ 时，⟦f(0)=1⟧，⟦\\widehat f(0)=1/2⟧。采样到整数时，左和近于 ⟦1+2e^{-4\\pi}=1.00000697\\ldots⟧；右和的 ⟦k=0,\\pm1⟧ 已给 ⟦1/2+e^{-\\pi/4}\\approx0.95594⟧，其余频率补齐差值。",
+        "At ⟦t=4⟧, ⟦f(0)=1⟧ but ⟦\\widehat f(0)=1/2⟧. Summing at integers on the left gives approximately ⟦1+2e^{-4\\pi}=1.00000697\\ldots⟧. The ⟦k=0,\\pm1⟧ terms on the right give ⟦1/2+e^{-\\pi/4}\\approx0.95594⟧; the other frequencies complete the sum."
+      ],
+      [
+        "因此不是逐点有 ⟦f(n)=\\widehat f(n)⟧，而是从所有整数求和才相等。",
+        "The identity is not ⟦f(n)=\\widehat f(n)⟧ term by term. It equates the sums over all integers."
+      ]
+    ],
+    "figure": [
+      "同一横轴对蓝线读为 ⟦x⟧，对金线读为 ⟦\\xi⟧；纵轴为各自函数值，不是累计和。蓝线 ⟦e^{-4\\pi x^2}⟧ 在 ⟦(0,1)⟧ 达峰，金线 ⟦e^{-\\pi\\xi^2/4}/2⟧ 在 ⟦(0,1/2)⟧ 达峰。到各自峰高的 ⟦e^{-1}⟧ 倍时，蓝线横距为 ⟦1/(2\\sqrt\\pi)⟧，金线为 ⟦2/\\sqrt\\pi⟧，宽四倍。",
+      "Read the shared horizontal coordinate as ⟦x⟧ for blue and ⟦\\xi⟧ for amber. The vertical coordinate is each function value, not a partial sum. Blue peaks at ⟦(0,1)⟧ and amber at ⟦(0,1/2)⟧. Their distances from the center at ⟦e^{-1}⟧ times peak height are ⟦1/(2\\sqrt\\pi)⟧ for blue and ⟦2/\\sqrt\\pi⟧ for amber: amber is four times wider."
+    ],
+    "why": [
+      "高斯做 Fourier 变换仍是高斯但尺度翻转，下一课将整数取样恒等式直接变为 θ 的倒数变换。",
+      "The Gaussian transforms into a Gaussian with inverted scale. The next lesson turns the integer-sampling identity directly into theta's reciprocal transformation."
+    ],
+    "check": {
+      "q": [
+        "平移积分换元时，如果 ⟦k⟧ 不是整数，为什么不能照搬这一拼接论证？",
+        "If ⟦k⟧ is not an integer, why does the same interval-tiling argument not immediately apply?"
+      ],
+      "a": [
+        "每段会多出 ⟦e^{2\\pi i kn}⟧，一般不是 1，不能把带不同因子的各段直接拼成同一个 Fourier 积分。",
+        "Each interval carries ⟦e^{2\\pi i kn}⟧, generally not 1, so the differently weighted integrals do not directly assemble into the same Fourier integral."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "NIST DLMF：Fourier 收敛与 Poisson 求和",
+          "NIST DLMF: Fourier convergence and Poisson summation"
+        ],
+        "url": "https://dlmf.nist.gov/1.8"
+      }
+    ]
+  },
+  "theta": {
+    "lead": [
+      "小的 ⟦t⟧ 让整数格点上的高斯变宽，直接求和需要很多项；由 Poisson 求和可改为计算尺度 ⟦1/t⟧ 的窄高斯，再乘一个明确因子。",
+      "A small ⟦t⟧ makes the lattice Gaussian broad and the direct sum long. Poisson summation replaces it by the narrow Gaussian at scale ⟦1/t⟧ and one explicit prefactor."
+    ],
+    "terms": [
+      [
+        [
+          "这里的 Jacobi θ",
+          "The Jacobi theta used here"
+        ],
+        [
+          "⟦\\theta(t)=\\sum_{n\\in\\mathbb Z}e^{-\\pi n^2t}⟧，只用正实数 ⟦t⟧。⟦n=0⟧ 的权重恒为 1，⟦n⟧ 与 ⟦-n⟧ 的权重相同。",
+          "⟦\\theta(t)=\\sum_{n\\in\\mathbb Z}e^{-\\pi n^2t}⟧ for positive real ⟦t⟧. The ⟦n=0⟧ term is always 1; terms for ⟦n⟧ and ⟦-n⟧ agree."
+        ]
+      ],
+      [
+        [
+          "倒数变换与截断",
+          "Reciprocal transformation and truncation"
+        ],
+        [
+          "倒数变换将 ⟦t⟧ 换成 ⟦1/t⟧。截断只保留 ⟦|n|\\le N⟧，因此计算图仅是有限和的比较。",
+          "The reciprocal transformation replaces ⟦t⟧ by ⟦1/t⟧. Truncation keeps only ⟦|n|\\le N⟧, so the plotted check compares finite sums."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "先验证级数存在：⟦t>0⟧ 时，⟦n\\ge1⟧ 有 ⟦e^{-\\pi t n^2}\\le e^{-\\pi t n}⟧，右端是比值小于 1 的几何级数。两侧尾巴由对称性一起受控。",
+        "First check the sum exists: for ⟦t>0⟧ and ⟦n\\ge1⟧, ⟦e^{-\\pi t n^2}\\le e^{-\\pi t n}⟧, a geometric sequence with ratio below one. Symmetry controls both tails."
+      ],
+      [
+        "函数 ⟦f_t(x)=e^{-\\pi t x^2}⟧ 是 Schwartz：每次求导都是多项式乘同一个高斯，指数尾部压过一切多项式。这满足 Poisson 求和的假设。",
+        "The function ⟦f_t(x)=e^{-\\pi t x^2}⟧ is Schwartz: every derivative is a polynomial times the same Gaussian, and the exponential tail dominates all polynomials. This meets the Poisson hypotheses."
+      ],
+      [
+        "上课算出 ⟦\\widehat f_t(k)=t^{-1/2}e^{-\\pi k^2/t}⟧。Poisson 求和让左侧 ⟦\\sum_n f_t(n)=\\theta(t)⟧ 等于右侧 ⟦\\sum_k t^{-1/2}e^{-\\pi k^2/t}=t^{-1/2}\\theta(1/t)⟧。",
+        "The preceding lesson gives ⟦\\widehat f_t(k)=t^{-1/2}e^{-\\pi k^2/t}⟧. Poisson equates the left side ⟦\\sum_n f_t(n)=\\theta(t)⟧ with the right side ⟦\\sum_k t^{-1/2}e^{-\\pi k^2/t}=t^{-1/2}\\theta(1/t)⟧."
+      ],
+      [
+        "两边乘 ⟦\\sqrt t⟧ 就得到课首写法 ⟦\\theta(1/t)=\\sqrt t\\,\\theta(t)⟧；同一等式，不是另一个定理。",
+        "Multiplying both sides by ⟦\\sqrt t⟧ gives the opening form ⟦\\theta(1/t)=\\sqrt t\\,\\theta(t)⟧; this is the same equation, not another theorem."
+      ],
+      [
+        "记 ⟦H(t)=(\\theta(t)-1)/2=\\sum_{n\\ge1}e^{-\\pi n^2t}⟧，减 1 去零点格项，除 2 合并正负对。变换后得到 ⟦H(t)=t^{-1/2}H(1/t)+(t^{-1/2}-1)/2⟧；不能漏掉最后的常数差。",
+        "Let ⟦H(t)=(\\theta(t)-1)/2=\\sum_{n\\ge1}e^{-\\pi n^2t}⟧. Subtract 1 to remove the zero lattice site and divide by 2 to merge positive and negative pairs. The transformation becomes ⟦H(t)=t^{-1/2}H(1/t)+(t^{-1/2}-1)/2⟧, with an essential correction from the constants."
+      ],
+      [
+        "当 ⟦t\\ge1⟧，⟦0<H(t)\\le e^{-\\pi t}/(1-e^{-\\pi t})\\le e^{-\\pi t}/(1-e^{-\\pi})⟧。所以倒数变换不仅是形式对称，还把难处理的小 ⟦t⟧ 端精确拆成显式项和指数尾。",
+        "When ⟦t\\ge1⟧, ⟦0<H(t)\\le e^{-\\pi t}/(1-e^{-\\pi t})\\le e^{-\\pi t}/(1-e^{-\\pi})⟧. This is more than formal symmetry: the reciprocal relation splits the difficult small-⟦t⟧ end into explicit terms and an exponential tail."
+      ]
+    ],
+    "example": [
+      [
+        "⟦t=4⟧ 时，⟦\\theta(4)=1+2e^{-4\\pi}+2e^{-16\\pi}+\\cdots\\approx1.00000697⟧。所以 ⟦\\theta(1/4)=2\\theta(4)\\approx2.00001395⟧，无需计算宽高斯长尾。",
+        "At ⟦t=4⟧, ⟦\\theta(4)=1+2e^{-4\\pi}+2e^{-16\\pi}+\\cdots\\approx1.00000697⟧. So ⟦\\theta(1/4)=2\\theta(4)\\approx2.00001395⟧ without a long sum over the broad Gaussian."
+      ],
+      [
+        "验证有限求和误差的方法：⟦n=N+1+j⟧ 时 ⟦n^2\\ge(N+1)^2+(2N+3)j⟧（⟦j⟧ 为非负整数），故两尾之和不超过 ⟦2e^{-\\pi t(N+1)^2}/(1-e^{-\\pi t(2N+3)})⟧。",
+        "One way to bound finite-sum error: for ⟦n=N+1+j⟧ with integer ⟦j\\ge0⟧, ⟦n^2\\ge(N+1)^2+(2N+3)j⟧. Thus the two tails total at most ⟦2e^{-\\pi t(N+1)^2}/(1-e^{-\\pi t(2N+3)})⟧."
+      ]
+    ],
+    "figure": [
+      "横轴是 ⟦t⟧ 从 ⟦1/4⟧ 到 4，纵轴为求和值。蓝线是 ⟦\\theta(t)⟧ 的截断值；金点在 ⟦t=1/4,1/2,1,2,4⟧，纵坐标是 ⟦\\theta(1/t)/\\sqrt{t}⟧ 的截断值。每个和都取了 -14 到 14 共 29 项。例：⟦t=4⟧ 时金点不是 2.00001395，而是其一半，约 1.00000697。",
+      "The horizontal axis is ⟦t⟧ from ⟦1/4⟧ to 4. The vertical axis is a sum value. Blue approximates ⟦\\theta(t)⟧. The amber dots at ⟦t=1/4,1/2,1,2,4⟧ approximate ⟦\\theta(1/t)/\\sqrt t⟧. Each sum uses the 29 terms from -14 to 14. At ⟦t=4⟧ the dot's height is not 2.00001395 but half that, about 1.00000697."
+    ],
+    "why": [
+      "函数方程在 ⟦t=1⟧ 拆积分后，用本课倒数变换把小参数范围搬到大参数范围。后面的自守 θ 提升是不同对象，不由这条一维高斯等式单独给出。",
+      "In the functional equation the integral is split at ⟦t=1⟧, and the reciprocal transformation moves the small-parameter range to the large one. Later automorphic theta lifts are different objects, not consequences of this one Gaussian identity alone."
+    ],
+    "check": {
+      "q": [
+        "去掉 ⟦n=0⟧ 后，⟦H(t)=t^{-1/2}H(1/t)⟧ 是否仍然成立？",
+        "After omitting ⟦n=0⟧, is ⟦H(t)=t^{-1/2}H(1/t)⟧ still true?"
+      ],
+      "a": [
+        "一般不成立。修正项是 ⟦(t^{-1/2}-1)/2⟧；只在 ⟦t=1⟧ 它才等于 0。",
+        "Not in general. The correction is ⟦(t^{-1/2}-1)/2⟧, which is zero only at ⟦t=1⟧."
+      ]
+    }
+  },
+  "gamma": {
+    "lead": [
+      "阶乘“只对整数做乘法”。Gamma 用带指数衰减的积分定义一个复函数，保留阶乘的递推，并说明在 zeta 完成式里为什么能安全地乘或除以它。",
+      "Factorials multiply integers. Gamma uses an exponentially decaying integral to make a complex function that keeps their recurrence. Its nonvanishing is what lets us safely multiply or divide by it in the completed zeta function."
+    ],
+    "terms": [
+      [
+        [
+          "Gamma 积分的幂",
+          "Powers in the Gamma integral"
+        ],
+        [
+          "⟦t>0⟧，故 ⟦t^{z-1}=e^{(z-1)\\log t}⟧ 用唯一的实对数，不涉复对数选支。这里要求 ⟦\\Re z>0⟧。",
+          "As ⟦t>0⟧, define ⟦t^{z-1}=e^{(z-1)\\log t}⟧ with the real logarithm. No complex logarithm branch is needed. The integral requires ⟦\\Re z>0⟧."
+        ]
+      ],
+      [
+        [
+          "亚纯延拓",
+          "Meromorphic continuation"
+        ],
+        [
+          "延拓用另一个公式在更大区域定义同一个函数；在原重叠区域须一致。亚纯允许有孤立极点，不意味着原积分在更大区域也收敛。",
+          "Continuation gives the same function on a larger domain by a different formula agreeing on the overlap. Meromorphic allows isolated poles; it does not mean the original integral converges on the larger domain."
+        ]
+      ],
+      [
+        [
+          "Mellin 缩放",
+          "Mellin scaling"
+        ],
+        [
+          "把 ⟦e^{-t}⟧ 的尺度换成 ⟦e^{-at}⟧（⟦a>0⟧），用正实量换元后，积分多出 ⟦a^{-z}⟧。",
+          "Replace the scale ⟦e^{-t}⟧ by ⟦e^{-at}⟧ with ⟦a>0⟧. Changing variables contributes a factor of ⟦a^{-z}⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "设 ⟦\\sigma=\\Re z>0⟧。被积函数模为 ⟦e^{-t}t^{\\sigma-1}⟧；在 0 附近 ⟦\\int_0^1t^{\\sigma-1}\\mathrm dt=1/\\sigma⟧，在无穷端指数快于所有幂，故积分绝对收敛。紧子集上 ⟦\\sigma⟧ 有正下界和有限上界，乘 ⟦\\log t⟧ 后仍有可积控制，可对 ⟦z⟧ 求导并得全纯。",
+        "Let ⟦\\sigma=\\Re z>0⟧. The magnitude is ⟦e^{-t}t^{\\sigma-1}⟧. Near zero ⟦\\int_0^1t^{\\sigma-1}\\mathrm dt=1/\\sigma⟧; at infinity the exponential beats any power. On compact subsets ⟦\\sigma⟧ is bounded above and bounded away from zero. The bounds remain integrable after multiplication by ⟦\\log t⟧, allowing differentiation in ⟦z⟧ and proving holomorphy."
+      ],
+      [
+        "为算 ⟦\\Gamma(z+1)=\\int_0^\\infty e^{-t}t^z\\mathrm dt⟧，在有限区间分部积分，原函数取 ⟦-e^{-t}⟧，被微分项取 ⟦t^z⟧，其导数是 ⟦zt^{z-1}⟧。边界 ⟦-e^{-t}t^z⟧ 在两端为零（0 端用 ⟦\\sigma>0⟧），所以得到 ⟦\\Gamma(z+1)=z\\Gamma(z)⟧。",
+        "To compute ⟦\\Gamma(z+1)=\\int_0^\\infty e^{-t}t^z\\mathrm dt⟧, integrate by parts on finite intervals. Use antiderivative ⟦-e^{-t}⟧ and differentiate ⟦t^z⟧ to get ⟦zt^{z-1}⟧. The boundary ⟦-e^{-t}t^z⟧ vanishes at both ends, using ⟦\\sigma>0⟧ at zero, and yields ⟦\\Gamma(z+1)=z\\Gamma(z)⟧."
+      ],
+      [
+        "直接积分有 ⟦\\Gamma(1)=1⟧。依次乘整数就得到 ⟦\\Gamma(n)=(n-1)!⟧，这里 ⟦0!=1⟧。因此阶乘值和 Gamma 的输入差 1。",
+        "Direct integration gives ⟦\\Gamma(1)=1⟧. Multiplying successive integers gives ⟦\\Gamma(n)=(n-1)!⟧ with ⟦0!=1⟧. The Gamma argument is therefore one larger than the factorial argument."
+      ],
+      [
+        "往左延拓时，选整数 ⟦m\\ge1⟧ 使 ⟦\\Re(z+m)>0⟧，定义 ⟦\\Gamma(z)=\\Gamma(z+m)/[z(z+1)\\cdots(z+m-1)]⟧。增加 ⟦m⟧ 时，递推使新因子抵消，故定义相容。分母只在非正整数出现零；在每个此类点选 ⟦m⟧ 足够大，分母恰有一个零因子且分子为正整数处的非零值，故是简单极点。",
+        "To continue leftwards, choose an integer ⟦m\\ge1⟧ with ⟦\\Re(z+m)>0⟧ and use ⟦\\Gamma(z)=\\Gamma(z+m)/[z(z+1)\\cdots(z+m-1)]⟧. Increasing ⟦m⟧ introduces a factor that cancels by the recurrence, making the definitions consistent. The denominator vanishes only at nonpositive integers; taking ⟦m⟧ sufficiently large leaves one simple zero factor there and a nonzero positive-integer Gamma value in the numerator, giving a simple pole."
+      ],
+      [
+        "递推与积分本身没有证明复域无零点。另用经典 Euler–Weierstrass 乘积（外部输入，DLMF 5.8.2）：⟪\\frac1{\\Gamma(z)}=z e^{\\gamma_{\\!E}z}\\prod_{k\\ge1}(1+z/k)e^{-z/k}.⟫ 这里 ⟦\\gamma_{\\!E}=\\lim_{m\\to\\infty}(\\sum_{k=1}^m1/k-\\log m)⟧ 是 Euler 常数。",
+        "The recurrence and integral alone do not prove complex nonvanishing. Use the classical Euler–Weierstrass product as a separate input (DLMF 5.8.2): ⟪\\frac1{\\Gamma(z)}=z e^{\\gamma_{\\!E}z}\\prod_{k\\ge1}(1+z/k)e^{-z/k}.⟫ Here ⟦\\gamma_{\\!E}=\\lim_{m\\to\\infty}(\\sum_{k=1}^m1/k-\\log m)⟧ is the Euler constant."
+      ],
+      [
+        "在任意有界 ⟦z⟧ 集合上，足够大的 ⟦k⟧ 使 ⟦|z/k|\\le1/2⟧。尾部取 0 附近的对数，则 ⟦\\log(1+z/k)-z/k=O(|z|^2/k^2)⟧，一次项正好抵消。尾积是收敛和的指数，处处非零；有限前缀只在 ⟦0,-1,-2,\\ldots⟧ 有零点。因此右端是整函数；若 ⟦\\Gamma⟧ 在有限处为零，倒数会有极点，与整性矛盾。",
+        "On bounded sets of ⟦z⟧, large ⟦k⟧ have ⟦|z/k|\\le1/2⟧. Taking the logarithm near 0 gives ⟦\\log(1+z/k)-z/k=O(|z|^2/k^2)⟧, with the linear term canceled. The tail product is the exponential of a convergent sum and never vanishes; the finite prefix vanishes only at ⟦0,-1,-2,\\ldots⟧. The right side is entire. A zero of finite Gamma would give a pole of its reciprocal, contradicting that fact."
+      ],
+      [
+        "最后令 ⟦u=at⟧，有 ⟦\\mathrm dt=\\mathrm du/a⟧，⟦t^{z-1}=(u/a)^{z-1}⟧。合并因子得 ⟦\\int_0^\\infty e^{-at}t^{z-1}\\mathrm dt=a^{-z}\\Gamma(z)⟧（⟦a>0,\\Re z>0⟧）。",
+        "Finally put ⟦u=at⟧, so ⟦\\mathrm dt=\\mathrm du/a⟧ and ⟦t^{z-1}=(u/a)^{z-1}⟧. Combining factors gives ⟦\\int_0^\\infty e^{-at}t^{z-1}\\mathrm dt=a^{-z}\\Gamma(z)⟧ for ⟦a>0,\\Re z>0⟧."
+      ]
+    ],
+    "example": [
+      [
+        "⟦\\Gamma(4)=3\\Gamma(3)=3\\cdot2\\Gamma(2)=3\\cdot2\\cdot1\\Gamma(1)=6⟧。",
+        "⟦\\Gamma(4)=3\\Gamma(3)=3\\cdot2\\Gamma(2)=3\\cdot2\\cdot1\\Gamma(1)=6⟧."
+      ],
+      [
+        "令 ⟦t=x^2⟧，则 ⟦\\Gamma(1/2)=2\\int_0^\\infty e^{-x^2}\\mathrm dx=\\sqrt\\pi⟧，最后一步用本册高斯积分和比例换元。取 ⟦a=4,z=1/2⟧ 时，缩放积分等于 ⟦4^{-1/2}\\sqrt\\pi=\\sqrt\\pi/2⟧。",
+        "Substitute ⟦t=x^2⟧ to find ⟦\\Gamma(1/2)=2\\int_0^\\infty e^{-x^2}\\mathrm dx=\\sqrt\\pi⟧, using the Gaussian integral and scaling. For ⟦a=4,z=1/2⟧, the scaled integral is ⟦4^{-1/2}\\sqrt\\pi=\\sqrt\\pi/2⟧."
+      ]
+    ],
+    "figure": [
+      "横轴只标正整数 ⟦n=1,2,3,4,5⟧，纵轴为 ⟦\\Gamma(n)⟧ 的精确值。柱高依次是 ⟦1,1,2,6,24⟧，金色第五柱是 ⟦4!=24⟧，不是 ⟦5!⟧；柱子不表示两个整数之间的函数走势。",
+      "The horizontal labels are only the integers ⟦n=1,2,3,4,5⟧. The vertical coordinate is the exact value ⟦\\Gamma(n)⟧. Heights are ⟦1,1,2,6,24⟧; the amber fifth bar is ⟦4!=24⟧, not ⟦5!⟧. The bars do not interpolate the function between integers."
+    ],
+    "why": [
+      "用 ⟦a=\\pi n^2,z=s/2⟧，Mellin 缩放让高斯和变为 ⟦\\pi^{-s/2}\\Gamma(s/2)\\sum n^{-s}⟧；无零点事实使这个乘子不改变临界带中的零点。不必先使用 Gamma 反射公式。",
+      "With ⟦a=\\pi n^2,z=s/2⟧, Mellin scaling turns the Gaussian sum into ⟦\\pi^{-s/2}\\Gamma(s/2)\\sum n^{-s}⟧. Nonvanishing ensures this multiplier does not change the zero set in the critical strip. The Gamma reflection formula is not needed first."
+    ],
+    "check": {
+      "q": [
+        "把积分公式直接代入 ⟦z=-1/2⟧ 合法吗？延拓后的值呢？",
+        "Can we substitute ⟦z=-1/2⟧ directly into the integral? What is the continued value?"
+      ],
+      "a": [
+        "不合法：零端像 ⟦t^{-3/2}⟧，积分发散。由递推延拓 ⟦\\Gamma(-1/2)=\\Gamma(1/2)/(-1/2)=-2\\sqrt\\pi⟧。",
+        "No: near zero it behaves like ⟦t^{-3/2}⟧ and diverges. Continuation by recurrence gives ⟦\\Gamma(-1/2)=\\Gamma(1/2)/(-1/2)=-2\\sqrt\\pi⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "NIST DLMF：Euler 积分",
+          "NIST DLMF: Euler integral"
+        ],
+        "url": "https://dlmf.nist.gov/5.2.E1"
+      },
+      {
+        "title": [
+          "NIST DLMF：倒数 Gamma 的无穷乘积",
+          "NIST DLMF: infinite product for reciprocal Gamma"
+        ],
+        "url": "https://dlmf.nist.gov/5.8.E2"
+      }
+    ]
+  },
+  "functional": {
+    "lead": [
+      "把 zeta 乘上 Gamma 和 π 的因子后，用一条从 0 到无穷的高斯积分表示它。把积分从 1 切开，再把下半段翻到上半段，⟦s⟧ 和 ⟦1-s⟧ 就出现在同一个公式里。",
+      "Multiply zeta by the Gamma and π factors and write it as a Gaussian integral from zero to infinity. Split the integral at 1 and flip its lower half up. The resulting expression contains ⟦s⟧ and ⟦1-s⟧ on equal footing."
+    ],
+    "terms": [
+      [
+        [
+          "完成函数 ⟦\\Lambda_\\zeta⟧",
+          "Completed function ⟦\\Lambda_\\zeta⟧"
+        ],
+        [
+          "⟦\\Lambda_\\zeta(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)⟧，不要与算术权重 ⟦\\Lambda(n)⟧ 混淆。此版本在 0 和 1 有极点；乘以 ⟦s(s-1)/2⟧ 才是整函数 ⟦\\xi(s)⟧。",
+          "⟦\\Lambda_\\zeta(s)=\\pi^{-s/2}\\Gamma(s/2)\\zeta(s)⟧ is not the arithmetic weight ⟦\\Lambda(n)⟧. This completion has poles at 0 and 1; multiplying by ⟦s(s-1)/2⟧ gives the entire ⟦\\xi(s)⟧."
+        ]
+      ],
+      [
+        [
+          "Mellin 积分与临界带",
+          "Mellin integral and critical strip"
+        ],
+        [
+          "把 ⟦H(t)=(\\theta(t)-1)/2⟧ 乘以幂权 ⟦t^{s/2-1}⟧ 再积分。临界带是 ⟦0<\\Re s<1⟧；临界线是 ⟦\\Re s=1/2⟧。",
+          "Integrate ⟦H(t)=(\\theta(t)-1)/2⟧ against the power weight ⟦t^{s/2-1}⟧. The critical strip is ⟦0<\\Re s<1⟧ and the critical line is ⟦\\Re s=1/2⟧."
+        ]
+      ],
+      [
+        [
+          "解析延拓与对称",
+          "Analytic continuation and symmetry"
+        ],
+        [
+          "原公式只在右端收敛，改写成在更大范围收敛的公式，且在原区间吻合。反射为 ⟦s\\mapsto1-s⟧，共轭为 ⟦s\\mapsto\\bar s⟧，两者不同。",
+          "The original formula converges only on the right; a new agreeing formula continues the function to a larger domain. Reflection ⟦s\\mapsto1-s⟧ and conjugation ⟦s\\mapsto\\bar s⟧ are different operations."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "先在 ⟦\\sigma=\\Re s>1⟧ 工作。⟦H(t)=\\sum_{n\\ge1}e^{-\\pi n^2t}⟧。逐项积分的绝对和是 ⟦\\sum_{n\\ge1}\\Gamma(\\sigma/2)(\\pi n^2)^{-\\sigma/2}⟧，收敛，因为剩余整数因子是 ⟦n^{-\\sigma}⟧。因此交换求和和积分合法。",
+        "Start at ⟦\\sigma=\\Re s>1⟧. Here ⟦H(t)=\\sum_{n\\ge1}e^{-\\pi n^2t}⟧. The sum of absolute integrals is ⟦\\sum_{n\\ge1}\\Gamma(\\sigma/2)(\\pi n^2)^{-\\sigma/2}⟧, finite because the remaining integer factor is ⟦n^{-\\sigma}⟧. This justifies interchanging sum and integral."
+      ],
+      [
+        "令每项的 ⟦u=\\pi n^2 t⟧，由 Gamma 缩放得 ⟦(\\pi n^2)^{-s/2}\\Gamma(s/2)=\\pi^{-s/2}n^{-s}\\Gamma(s/2)⟧。求和得到 ⟦\\Lambda_\\zeta(s)=\\int_0^\\infty H(t)t^{s/2-1}\\mathrm dt⟧。",
+        "Substitute ⟦u=\\pi n^2t⟧ in each term. Gamma scaling gives ⟦(\\pi n^2)^{-s/2}\\Gamma(s/2)=\\pi^{-s/2}n^{-s}\\Gamma(s/2)⟧. Summing gives ⟦\\Lambda_\\zeta(s)=\\int_0^\\infty H(t)t^{s/2-1}\\mathrm dt⟧."
+      ],
+      [
+        "拆在 ⟦t=1⟧。对 ⟦0<t<1⟧，用上一课的 ⟦H(t)=t^{-1/2}H(1/t)+(t^{-1/2}-1)/2⟧，把靠近 0 的部分分成变换后的尾部和两个简单幂。",
+        "Split at ⟦t=1⟧. On ⟦0<t<1⟧ use ⟦H(t)=t^{-1/2}H(1/t)+(t^{-1/2}-1)/2⟧ from the theta lesson. This isolates the transformed tail and two simple powers."
+      ],
+      [
+        "令 ⟦u=1/t⟧，下限和上限从 ⟦0,1⟧ 变为 ⟦\\infty,1⟧，⟦\\mathrm dt=-u^{-2}\\mathrm du⟧。幂 ⟦t^{(s-1)/2-1}\\mathrm dt⟧ 因此变为 ⟦-u^{(1-s)/2-1}\\mathrm du⟧；倒转上下限消去负号。于是下段的尾部变成 ⟦\\int_1^\\infty H(u)u^{(1-s)/2-1}\\mathrm du⟧。",
+        "Put ⟦u=1/t⟧: bounds ⟦0,1⟧ become ⟦\\infty,1⟧ and ⟦\\mathrm dt=-u^{-2}\\mathrm du⟧. Thus ⟦t^{(s-1)/2-1}\\mathrm dt⟧ becomes ⟦-u^{(1-s)/2-1}\\mathrm du⟧; reversing the bounds removes the minus sign. The transformed tail is ⟦\\int_1^\\infty H(u)u^{(1-s)/2-1}\\mathrm du⟧."
+      ],
+      [
+        "两简单幂积分是 ⟦\\tfrac12\\int_0^1[t^{(s-1)/2-1}-t^{s/2-1}]\\mathrm dt=1/(s-1)-1/s⟧。这里分别用 ⟦\\int_0^1t^{\\alpha-1}\\mathrm dt=1/\\alpha⟧（⟦\\Re\\alpha>0⟧），两个 2 与前面的 ⟦1/2⟧ 抵消。",
+        "The two powers contribute ⟦\\tfrac12\\int_0^1[t^{(s-1)/2-1}-t^{s/2-1}]\\mathrm dt=1/(s-1)-1/s⟧. This uses ⟦\\int_0^1t^{\\alpha-1}\\mathrm dt=1/\\alpha⟧ for ⟦\\Re\\alpha>0⟧; the factors of 2 cancel the prefactor ⟦1/2⟧."
+      ],
+      [
+        "收集得到 ⟪\\Lambda_\\zeta(s)=\\frac1{s-1}-\\frac1s+\\int_1^\\infty H(t)\\bigl(t^{s/2-1}+t^{(1-s)/2-1}\\bigr)\\,\\mathrm dt.⟫ 在任何 ⟦s⟧ 的紧集上，两项幂及其 ⟦s⟧ 导数可用固定多项式增长控制，而 ⟦H(t)=O(e^{-\\pi t})⟧，所以该积分是整函数。右端给出亚纯延拓；并非原级数突然在左半平面收敛。",
+        "Putting the pieces together gives ⟪\\Lambda_\\zeta(s)=\\frac1{s-1}-\\frac1s+\\int_1^\\infty H(t)\\bigl(t^{s/2-1}+t^{(1-s)/2-1}\\bigr)\\,\\mathrm dt.⟫ On each compact set of ⟦s⟧, both powers and their derivatives in ⟦s⟧ have fixed polynomial bounds, while ⟦H(t)=O(e^{-\\pi t})⟧. The integral is entire. The right side gives meromorphic continuation, not convergence of the original series on the left."
+      ],
+      [
+        "换成 ⟦1-s⟧ 会交换积分里两幂，且 ⟦1/(s-1)-1/s=1/[s(s-1)]⟧ 不变，故 ⟦\\Lambda_\\zeta(1-s)=\\Lambda_\\zeta(s)⟧。把 ⟦s⟧ 共轭则令上述表达式整体复共轭，因为 ⟦H(t)⟧ 与 ⟦\\log t⟧ 都是实数。",
+        "Replacing ⟦s⟧ by ⟦1-s⟧ swaps the integral powers and leaves ⟦1/(s-1)-1/s=1/[s(s-1)]⟧ unchanged. Hence ⟦\\Lambda_\\zeta(1-s)=\\Lambda_\\zeta(s)⟧. Conjugating ⟦s⟧ conjugates the entire expression, since ⟦H(t)⟧ and ⟦\\log t⟧ are real."
+      ],
+      [
+        "在临界带内，⟦\\pi^{-s/2}⟧ 是非零指数，⟦\\Gamma(s/2)⟧ 既有限又非零（Gamma 课的倒数乘积）。所以带内两种函数在同一处、以同一重数为零；若排除右半带的零，左半带也被反射排除。这不说明右半带已经被排除。",
+        "In the strip, ⟦\\pi^{-s/2}⟧ is a nonzero exponential and ⟦\\Gamma(s/2)⟧ is finite and nonzero by the Gamma lesson. Thus the two functions share zeros there with the same multiplicities. Excluding zeros in the right half would exclude them in the left half by reflection. This does not show that the right half has been excluded."
+      ]
+    ],
+    "example": [
+      [
+        "假设 ⟦0.7+8i⟧ 是带内零点（它不是实际零点）。作 ⟦1-s⟧ 得 ⟦0.3-8i⟧；先后各自取共轭，再得 ⟦0.7-8i⟧、⟦0.3+8i⟧。",
+        "Suppose ⟦0.7+8i⟧ were a zero in the strip (it is not an actual zero). Applying ⟦1-s⟧ gives ⟦0.3-8i⟧. Conjugating the original and reflected points gives ⟦0.7-8i⟧ and ⟦0.3+8i⟧."
+      ],
+      [
+        "检验极项：⟦s=2⟧ 时 ⟦1/(s-1)-1/s=1/2⟧；对应的 ⟦1-s=-1⟧ 给 ⟦-1/2+1=1/2⟧。原积分不能把 ⟦s=-1⟧ 直接代入，只有拆分后的延拓公式能这样做。",
+        "Check the polar term at ⟦s=2⟧: ⟦1/(s-1)-1/s=1/2⟧. The reflected argument ⟦1-s=-1⟧ gives ⟦-1/2+1=1/2⟧. One cannot substitute ⟦s=-1⟧ into the original integral, only into the split continuation."
+      ]
+    ],
+    "figure": [
+      "横轴是 ⟦\\Re s⟧，纵轴是 ⟦\\Im s⟧，标出 ⟦-8,0,8⟧。蓝竖线在 ⟦\\Re s=0.5⟧，两条灰虚线在 0、1。四个金点是坐标 ⟦(0.7,8),(0.3,-8),(0.7,-8),(0.3,8)⟧ 的示意矩形，不是实际计算的 ζ 零点。⟦1-s⟧ 绕矩形中心 ⟦(0.5,0)⟧ 半转，共轭才是绕实轴镜像。",
+      "The horizontal axis is ⟦\\Re s⟧; the vertical axis is ⟦\\Im s⟧, marked at ⟦-8,0,8⟧. Blue marks ⟦\\Re s=0.5⟧ and gray dashed lines mark 0 and 1. The four gold points ⟦(0.7,8),(0.3,-8),(0.7,-8),(0.3,8)⟧ form a schematic rectangle, not computed zeta zeros. The map ⟦1-s⟧ makes a half-turn about ⟦(0.5,0)⟧; conjugation reflects across the real axis."
+    ],
+    "why": [
+      "这一节只建立对称和右半带归约。Euler 乘积单独给 ⟦\\Re s>1⟧ 的无零点；两条事实合起来也不能把 ⟦1/2<\\Re s<1⟧ 排空。",
+      "This lesson establishes symmetry and the reduction to the right half of the strip. The Euler product separately gives nonvanishing for ⟦\\Re s>1⟧. Neither fact, nor the two together, clears the region ⟦1/2<\\Re s<1⟧."
+    ],
+    "check": {
+      "q": [
+        "如果已经知道 ⟦0.38+5i⟧ 是零点，函数方程首先给出哪个右侧零点？同高度的右侧点又如何得到？",
+        "If ⟦0.38+5i⟧ were a zero, which right-side zero would the functional equation give first? How do you obtain one at the same height?"
+      ],
+      "a": [
+        "先给 ⟦1-(0.38+5i)=0.62-5i⟧。再取复共轭得 ⟦0.62+5i⟧。",
+        "It first gives ⟦1-(0.38+5i)=0.62-5i⟧. Conjugating then gives ⟦0.62+5i⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "NIST DLMF：Riemann zeta 函数方程",
+          "NIST DLMF: zeta functional equation"
+        ],
+        "url": "https://dlmf.nist.gov/25.4"
+      },
+      {
+        "title": [
+          "NIST DLMF：zeta 的积分表示",
+          "NIST DLMF: zeta integral representations"
+        ],
+        "url": "https://dlmf.nist.gov/25.5"
+      }
+    ]
+  }
+}

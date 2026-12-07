@@ -1,0 +1,46 @@
+.rh-mindmap{position:relative;display:block;min-width:0;margin:0 0 18px;border:1px solid #334b78;border-radius:16px;background:#101d37;color:#f0f4ff;box-shadow:0 14px 30px #16295119;overflow:hidden;isolation:isolate}
+.mm-header{display:flex;align-items:flex-start;gap:12px;padding:20px 23px 11px;background:radial-gradient(ellipse at 65% 0,#273d6e 0,transparent 74%)}
+.mm-kicker{color:#b5caf8;font-size:.73rem;letter-spacing:.12em;font-weight:760}
+.mm-title{font-size:clamp(1.3rem,3vw,1.85rem);line-height:1.18;letter-spacing:-.025em;margin:4px 0;color:#f5f7ff}
+.mm-hint{margin:5px 0 0;color:#cad6ee;font-size:.91rem}
+.mm-controls{display:flex;flex-wrap:wrap;gap:8px;padding:0 23px 12px}
+.mm-button{cursor:pointer;display:inline-grid;place-items:center;min-height:40px!important;padding:5px 11px;border:1px solid #5e79ab;border-radius:8px;color:#f4f7ff;background:#20355d;line-height:1.25;font-size:.87rem;font-weight:680}
+.mm-button:hover,.mm-button[aria-pressed=true]{background:#355387;border-color:#90b2f2}
+.mm-button:disabled{color:#afbed9;cursor:default;opacity:.64}
+.mm-main{position:relative;min-width:0;overflow:hidden;border-block:1px solid #344a77;background:radial-gradient(circle,#819ccc38 1px,transparent 1.45px) 0 0/18px 18px,radial-gradient(ellipse at 50% 35%,#203a64,#0d172c 88%)}
+.mm-canvas{width:100%;height:clamp(390px,45vw,530px);display:block;cursor:grab;touch-action:none}
+.mm-canvas.is-panning{cursor:grabbing}
+.mm-hud{position:absolute;left:12px;right:12px;bottom:11px;display:flex;justify-content:space-between;align-items:end;gap:5px;pointer-events:none}
+.mm-count{padding:6px 9px;border:1px solid #617ba9;border-radius:7px;background:#142443ef;color:#dbe6fc;font-size:.81rem;font-variant-numeric:tabular-nums}
+.mm-zoom{display:flex;gap:5px;pointer-events:auto}
+.mm-zoom .mm-button{font-size:1.2rem;min-width:40px;padding:4px}
+.mm-foot{padding:11px 20px}
+.mm-key{display:flex;flex-wrap:wrap;gap:7px 12px}
+.mm-key span{font-size:.79rem;color:#d6e1f7;white-space:nowrap}
+.mm-level-F{--mm-accent:#9de5c8}
+.mm-level-L{--mm-accent:#a8c1fd}
+.mm-level-D{--mm-accent:#fcc383}
+.mm-level-S{--mm-accent:#debbff}
+.mm-level-key::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--mm-accent);margin-inline-end:5px}
+.mm-cross::before{content:"";display:inline-block;width:1.1em;border-top:1px dashed #f3c997;vertical-align:middle;margin-inline-end:5px}
+.mm-extra{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;color:#bccbec;font-size:.8rem}
+.mm-extra:not(:empty){margin-top:5px}
+.mm-extra a{color:#c3d6fe;padding:2px 0}.mm-extra .is-active{color:#ffcf8f}
+.mm-edge{fill:none;stroke:var(--mm-accent,#94aef0);stroke-width:1.45;stroke-opacity:.6}
+.mm-edge-strong{stroke-width:2.4;stroke-opacity:.94}
+.mm-edge-cross{stroke:#ffc588;stroke-dasharray:5 5;stroke-width:2.15;stroke-opacity:.88}
+.mm-node-link,.mm-toggle{cursor:pointer;outline:none}
+.mm-card{fill:#1b2f53;stroke:var(--mm-accent);stroke-width:1.4;stroke-opacity:.67;transition:fill .18s,stroke-width .18s}
+.mm-root .mm-card{fill:#304d86;stroke:#b6c8f7;stroke-opacity:1;stroke-width:1.9}
+.mm-selected .mm-card,.mm-node-link:hover .mm-card,.mm-node-link:focus-visible .mm-card{fill:#354f85;stroke:#ffcf8f;stroke-opacity:1;stroke-width:2.5}
+.mm-status{fill:var(--mm-accent)}
+.mm-text{font:650 13px system-ui,sans-serif;fill:#f3f6ff;pointer-events:none}
+.mm-root .mm-text{font-weight:790}
+.mm-toggle-bg{fill:#13233f;stroke:#abc0eb;stroke-width:1.1;transition:fill .15s}
+.mm-toggle:hover .mm-toggle-bg,.mm-toggle:focus-visible .mm-toggle-bg,.mm-toggle.mm-recent .mm-toggle-bg{fill:#3f5e97;stroke:#ffcf8f;stroke-width:1.8}
+.mm-toggle-text{fill:#f4f7ff;font:750 14px system-ui,sans-serif;pointer-events:none}
+.mm-items{animation:mm-reveal .22s ease-out}
+@keyframes mm-reveal{from{opacity:.55}to{opacity:1}}
+@media(max-width:540px){.mm-header{padding:15px 12px 9px}.mm-controls{padding:0 12px 10px;gap:6px}.mm-foot{padding:9px 12px}.mm-button{font-size:.8rem;padding-inline:7px;min-height:42px!important}.mm-zoom .mm-button{min-width:42px}.mm-canvas{height:412px}}
+@media(prefers-reduced-motion:reduce){.rh-mindmap *{animation:none!important;transition:none!important}}
+.mm-edge-path{stroke:#e9ab78;filter:drop-shadow(0 0 3px #f2be7c44)}.mm-root .mm-status{filter:drop-shadow(0 0 5px #d7c1ff)}

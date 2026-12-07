@@ -1,0 +1,722 @@
+{
+  "no-cancel": {
+    "lead": [
+      "知道素数和的误差永远不越过一条上界，为什么足以排除一个本来想在复平面上躲起来的零点？诀窍是先在实轴上逼出一个不可能的符号。",
+      "How can a ceiling on a prime-counting error rule out a zero hiding off the real axis? First force an impossible sign on the real axis."
+    ],
+    "terms": [
+      [
+        [
+          "去主项的余项",
+          "Centered remainder"
+        ],
+        [
+          "⟦R_d(y)⟧ 是指定加权素数和减去对数主项和常数。",
+          "⟦R_d(y)⟧ is the specified weighted prime sum after its logarithmic main term and constant are removed."
+        ]
+      ],
+      [
+        [
+          "留数",
+          "Residue"
+        ],
+        [
+          "简单极点处，⟦1/(s-z)⟧ 前面的系数。",
+          "The coefficient of ⟦1/(s-z)⟧ at a simple pole."
+        ]
+      ],
+      [
+        [
+          "收敛边界",
+          "Abscissa of convergence"
+        ],
+        [
+          "收敛半平面左边界的实坐标 ⟦\\sigma_c⟧。",
+          "The real coordinate ⟦\\sigma_c⟧ of the convergence half-plane’s left edge."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "先假设 ⟦\\zeta(\\rho)=0⟧，且 ⟦1/2<\\Re\\rho<1⟧。选 ⟦1/2<\\beta<\\Re\\rho⟧，再取高度 ⟦H=|\\Im\\rho|⟧。这一个盒子同时容纳 ⟦\\rho⟧ 和整段实轴 ⟦(\\beta,1)⟧。零密度定理给出一个合适的 ⟦d⟧，使所有扭转函数在盒里都没有零点，实零点也不例外。之后固定这个 ⟦d⟧。",
+        "Suppose ⟦\\zeta(\\rho)=0⟧ with ⟦1/2<\\Re\\rho<1⟧. Choose ⟦1/2<\\beta<\\Re\\rho⟧ and set ⟦H=|\\Im\\rho|⟧. The box contains both ⟦\\rho⟧ and the whole real interval ⟦(\\beta,1)⟧. Zero density supplies an admissible ⟦d⟧ with no twist zeros anywhere in that box, including on the real axis. Keep this ⟦d⟧ fixed."
+      ],
+      [
+        "把余项送进积分 ⟦\\Phi_d(s)=\\int_1^\\infty R_d(y)y^{-s}\\,\\mathrm dy⟧。先在 ⟦\\Re s>1⟧ 逐项积分：权重 ⟦(1/n-1/y)_+⟧ 变成 ⟦n^{-s}/[s(s-1)]⟧。减去主项和常数后，来源于 ⟦s=1⟧ 的奇点被去掉。",
+        "Put the remainder into ⟦\\Phi_d(s)=\\int_1^\\infty R_d(y)y^{-s}\\,\\mathrm dy⟧. First integrate term by term in ⟦\\Re s>1⟧: the weight ⟦(1/n-1/y)_+⟧ becomes ⟦n^{-s}/[s(s-1)]⟧. Removing the main term and constant cancels the singularity at ⟦s=1⟧."
+      ],
+      [
+        "若一个函数在 ⟦z⟧ 有 ⟦m⟧ 重零点，写成 ⟦(s-z)^m g(s)⟧，其对数导数就有一项 ⟦m/(s-z)⟧。同余类是 1 时，每个角色在 1 的值都是 1；同族的重数相加，不会彼此抵消。完整变换在 ⟦z\\ne1\\,\\text{、}\\,\\Re z>0⟧ 的留数是 ⟦[N(z)-N_d(z)]/[\\varphi(Q)z(1-z)]⟧，两组重数相减。",
+        "If a function has a zero of order ⟦m⟧ at ⟦z⟧, write it as ⟦(s-z)^m g(s)⟧; its logarithmic derivative contains ⟦m/(s-z)⟧. Each character has value 1 at the residue 1. Orthogonality therefore gives each logarithmic derivative the same coefficient before subtracting the twisted family, so orders of vanishing add within one family. At ⟦z\\ne1\\,\\text{ with }\\Re z>0⟧ the full transform has residue ⟦[N(z)-N_d(z)]/[\\varphi(Q)z(1-z)]⟧: the two multiplicity counts are subtracted."
+      ],
+      [
+        "用误差上界 ⟦R_d(y)\\le y^{\\beta-1}⟧。选足够大的 ⟦Y⟧，积分 ⟦F(s)=\\int_Y^\\infty(y^{\\beta-1}-R_d(y))y^{-s}\\,\\mathrm dy⟧ 的被积权重非负。它等于 ⟦1/(s-\\beta)-\\Phi_d(s)⟧ 加一个整函数。",
+        "Use the ceiling ⟦R_d(y)\\le y^{\\beta-1}⟧. Choose ⟦Y⟧ large enough that ⟦F(s)=\\int_Y^\\infty(y^{\\beta-1}-R_d(y))y^{-s}\\,\\mathrm dy⟧ has nonnegative weight. It equals ⟦1/(s-\\beta)-\\Phi_d(s)⟧ plus an entire function."
+      ],
+      [
+        "如果 ⟦\\sigma_c>\\beta⟧，Landau 强制 ⟦F⟧ 在实点 ⟦\\sigma_c⟧ 有奇点。这里只可能是简单极点，而且从右侧趋近时 ⟦F\\ge0⟧，故其留数必须为正。但在 ⟦(\\beta,1)⟧ 没有实扭转零点，⟦\\Phi_d⟧ 的留数为非负，⟦F⟧ 的则为非正；在 ⟦s\\ge1⟧ 又没有极点。矛盾。未经扭转的实零点不必另行排除，因为它只会给这个有利的符号。",
+        "If ⟦\\sigma_c>\\beta⟧, Landau forces a singularity of ⟦F⟧ at the real point ⟦\\sigma_c⟧. Only a simple pole is possible, and ⟦F\\ge0⟧ on the right, so its residue would have to be positive. But the real interval ⟦(\\beta,1)⟧ contains no twist zero: the residue of ⟦\\Phi_d⟧ is nonnegative, so that of ⟦F⟧ is nonpositive. There is no pole on ⟦s\\ge1⟧ either. Contradiction. Any untwisted real zero gives the favorable sign and needs no separate exclusion."
+      ],
+      [
+        "所以 ⟦F\\,\\text{和}\\,\\Phi_d⟧ 在 ⟦\\Re s>\\beta⟧ 全纯。但 ⟦\\rho⟧ 处本应留下一个极点：主角色的有限欧拉因子在这里不为零，故 ⟦N(\\rho)>0⟧，扭转重数又为零。这排除了右边的零点；函数方程排除其左边的镜像。",
+        "Thus ⟦F\\,\\text{and}\\,\\Phi_d⟧ are holomorphic in ⟦\\Re s>\\beta⟧. Yet ⟦\\rho⟧ should leave a pole: the principal character’s finite Euler factors do not vanish there, so ⟦N(\\rho)>0⟧, and the twist multiplicity is zero. That rules out a right-hand zero; the functional equation rules out its left-hand mirror."
+      ]
+    ],
+    "example": [
+      [
+        "假想在同一点两种未扭转函数各有 2 重、1 重零点，总数为 3。一个别处的扭转零点不能擦掉它；一个在同一点的 3 重扭转零点才可能正好擦掉它。",
+        "Suppose two untwisted functions vanish at the same point, with orders 2 and 1. The total is 3. A twist zero elsewhere cannot erase it; order 3 at that very point could."
+      ],
+      [
+        "若实轴上 ⟦u=3/4⟧ 处 ⟦N(u)=2,N_d(u)=0⟧，则 ⟦\\Phi_d⟧ 的留数为 ⟦32/[3\\varphi(Q)]>0⟧，而非负积分不可能从右边趋向由负留数造成的 ⟦-\\infty⟧。",
+        "If ⟦u=3/4⟧ is real with ⟦N(u)=2,N_d(u)=0⟧, the residue of ⟦\\Phi_d⟧ is ⟦32/[3\\varphi(Q)]>0⟧. A nonnegative integral cannot diverge to ⟦-\\infty⟧ on approach from the right."
+      ]
+    ],
+    "figure": [
+      "图中先画还没有除以 ⟦s(s-1)⟧ 的对数导数账。若实数 ⟦s⟧ 在 0 和 1 之间，分母一正一负相乘为负，因此真正变换的未扭转留数为正，扭转留数为负。相消逻辑一样，但解释 Landau 正性时要用变换后的符号。",
+      "The diagram shows the logarithmic-derivative ledger before dividing by ⟦s(s-1)⟧. For real ⟦s⟧ between 0 and 1 that product is negative: the transformed untwisted residue is positive and the twisted residue is negative. Cancellation logic is unchanged, but Landau positivity uses the transformed signs."
+    ],
+    "why": [
+      "局部避开扭转零点是一项输入，不是结论。单侧界与实轴符号把局部输入变成全半平面的解析性，再返过来检验目标零点。",
+      "Avoiding twist zeros locally is an input, not the conclusion. The ceiling plus the real-axis sign gives holomorphy in a half-plane, which you can then test at the target zero."
+    ],
+    "check": {
+      "q": [
+        "若只清空 ⟦\\rho⟧ 周围的一小圈，漏掉实轴，有什么不够？",
+        "Why is it not enough to clear a tiny disc around ⟦\\rho⟧ but leave out the real axis?"
+      ],
+      "a": [
+        "Landau 逼出的奇点在实点 ⟦\\sigma_c⟧，不在 ⟦\\rho⟧；实扭转零点可能给 ⟦F⟧ 正留数，破坏反证。",
+        "Landau forces a singularity at the real point ⟦\\sigma_c⟧, not at ⟦\\rho⟧. A real twist zero could give ⟦F⟧ a positive residue and spoil the contradiction."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "Rubinstein §§3–4：变换、符号与选扭转",
+          "Rubinstein §§3–4: transform, signs and twist choice"
+        ],
+        "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=6"
+      },
+      {
+        "title": [
+          "Robin Zhang §1：素数幂与对数导数",
+          "Robin Zhang §1: prime powers and logarithmic derivatives"
+        ],
+        "url": "https://www.ihes.fr/~rzhang/files/GRH%20note.pdf#page=3"
+      }
+    ]
+  },
+  "cheby": {
+    "lead": [
+      "不要从猜测素数有多少开始。先找一个不为零的整数，再问：它已知要容纳多少素因子？",
+      "Instead of guessing how many primes there are, find a nonzero integer and ask how many prime factors it is already known to contain."
+    ],
+    "terms": [
+      [
+        [
+          "赋值",
+          "Valuation"
+        ],
+        [
+          "⟦v_p(A)⟧ 数整数 ⟦A\\ne0⟧ 中有几份因子 ⟦p⟧。",
+          "⟦v_p(A)⟧ counts copies of ⟦p⟧ in a nonzero integer ⟦A⟧."
+        ]
+      ],
+      [
+        [
+          "范数",
+          "Field norm"
+        ],
+        [
+          "把一个代数数在所有嵌入中的值相乘；代数整数的范数是有理整数。",
+          "Multiply the images under all embeddings; an algebraic integer has rational integer norm."
+        ]
+      ],
+      [
+        [
+          "斜坡权重",
+          "Ramp weight"
+        ],
+        [
+          "⟦u_+=\\max(u,0)⟧；负数被截成零。",
+          "⟦u_+=\\max(u,0)⟧; negative values are clipped at zero."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "只记自己能证明的因子。对每个素数取整数 ⟦0\\le e_p\\le v_p(A)⟧，写 ⟦A=k\\prod_p p^{e_p}⟧。没记的素因子都留给整数 ⟦k⟧。",
+        "Record only factors you can prove. For each prime take an integer ⟦0\\le e_p\\le v_p(A)⟧ and write ⟦A=k\\prod_p p^{e_p}⟧. Any unrecorded prime factors remain in the integer ⟦k⟧."
+      ],
+      [
+        "因为 ⟦A\\ne0⟧，⟦|k|\\ge1⟧。取对数，乘积变成加法，得到 ⟦\\log|A|=\\log|k|+\\sum_p e_p\\log p\\ge\\sum_p e_p\\log p⟧。这是对已知因子的上界，不是下界。",
+        "Since ⟦A\\ne0⟧, ⟦|k|\\ge1⟧. Taking logarithms turns multiplication into addition: ⟦\\log|A|=\\log|k|+\\sum_p e_p\\log p\\ge\\sum_p e_p\\log p⟧. This is an upper bound on recorded factors, not a lower one."
+      ],
+      [
+        "经典选择是 ⟦A=\\binom{2n}{n}⟧。若 ⟦n<p\\le2n⟧，分子 ⟦(2n)!⟧ 恰有一个因子 ⟦p⟧，分母 ⟦n!^2⟧ 没有。所有二项式系数的和为 ⟦4^n⟧，故 ⟦\\sum_{n<p\\le2n}\\log p\\le n\\log4⟧。",
+        "The classical choice is ⟦A=\\binom{2n}{n}⟧. For ⟦n<p\\le2n⟧, the numerator ⟦(2n)!⟧ contains one factor of ⟦p⟧ and the denominator ⟦n!^2⟧ contains none. All the binomial coefficients sum to ⟦4^n⟧, so ⟦\\sum_{n<p\\le2n}\\log p\\le n\\log4⟧."
+      ],
+      [
+        "代数整数版本要控制每个嵌入，而不只是眼前看见的大小。若次数为 ⟦n\\,\\text{且}\\,|\\sigma(\\Delta)|\\le e^U⟧，则 ⟦\\log|N(\\Delta)|\\le nU⟧。若 ⟦p^{e_p}⟧ 整除 ⟦\\Delta⟧，它对范数的保证是 ⟦p^{ne_p}⟧；除以次数，仍能获得 ⟦\\sum_p e_p\\log p\\le U⟧。",
+        "For an algebraic integer, control every embedding, not just the visible size. In degree ⟦n\\,\\text{ with }\\,|\\sigma(\\Delta)|\\le e^U⟧, we get ⟦\\log|N(\\Delta)|\\le nU⟧. If ⟦p^{e_p}⟧ divides ⟦\\Delta⟧, it contributes ⟦p^{ne_p}⟧ to the norm. Divide by the degree to recover ⟦\\sum_p e_p\\log p\\le U⟧."
+      ],
+      [
+        "真实证明要把账记得比阶乘精细：阶乘在每个 ⟦p^h⟧ 都向下取整；局部 CM 界先叠加斜坡，再按素数取整。取 ⟦x=a/w⟧，每项 ⟦(a/p^h-w)_+=a(1/p^h-1/x)_+⟧，正是所需的平滑权重。证明里的 Gram 行列式可能有分母，再用乘积公式与指标处理，不能直接当作整数。",
+        "The proof needs finer bookkeeping than a factorial, whose count floors at every ⟦p^h⟧. The CM local bound adds ramps first and rounds by prime. Put ⟦x=a/w⟧: each ⟦(a/p^h-w)_+=a(1/p^h-1/x)_+⟧ matches the needed smoothing weight. The proof’s Gram determinant may have denominators; those require the product formula and an index, not the ordinary integer argument."
+      ]
+    ],
+    "example": [
+      [
+        "⟦84=2^2\\cdot3\\cdot7⟧。只记 ⟦2^2\\cdot3=12⟧，对数账本还剩 ⟦\\log7\\approx1.946⟧。",
+        "⟦84=2^2\\cdot3\\cdot7⟧. Record just ⟦2^2\\cdot3=12⟧. The unused part of the log ledger is ⟦\\log7\\approx1.946⟧."
+      ],
+      [
+        "⟦\\binom{10}{5}=252=2^2\\cdot3^2\\cdot7⟧。区间 ⟦(5,10]⟧ 只贡献 ⟦\\log7⟧，其他因子不妨先不记；已保证的部分也必须小于 ⟦\\log252\\le5\\log4⟧。",
+        "⟦\\binom{10}{5}=252=2^2\\cdot3^2\\cdot7⟧. The interval ⟦(5,10]⟧ contributes just ⟦\\log7⟧. You can ignore the other factors and still conclude ⟦\\log7\\le\\log252\\le5\\log4⟧."
+      ]
+    ],
+    "figure": [
+      "读图时先把 84 除以 12，看到余因子 7；取对数后除法才变成图上的减法。",
+      "First divide 84 by 12 to see the leftover factor 7. Only after taking logs does division become the subtraction shown."
+    ],
+    "why": [
+      "这给出了整篇证明要放大的方向：从可控的大小推出素数账本的上界。",
+      "This sets the direction the proof needs to scale up: controlled size gives an upper bound on the prime ledger."
+    ],
+    "check": {
+      "q": [
+        "为什么不能单凭 ⟦|1-\\sqrt2|<1⟧ 就否定它是非零代数整数？",
+        "Why doesn’t ⟦|1-\\sqrt2|<1⟧ contradict its being a nonzero algebraic integer?"
+      ],
+      "a": [
+        "另一个共轭是 ⟦1+\\sqrt2⟧；两者乘积为 ⟦-1⟧，绝对值恰好 1。",
+        "The other conjugate is ⟦1+\\sqrt2⟧. Their product is ⟦-1⟧, of absolute value exactly 1."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "Rubinstein §5：从整数到范数与斜坡",
+          "Rubinstein §5: from integers to norms and ramps"
+        ],
+        "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=10"
+      }
+    ]
+  },
+  "hensel": {
+    "lead": [
+      "你已经找到了根的最后几位。能否每次再补上一位，同时不改已经对的位数？简单根的答案是：能，而且每次只有一种选择。",
+      "You already know the last few digits of a root. Can you add one digit without spoiling the old ones? For a simple root, yes, and only one choice works each time."
+    ],
+    "terms": [
+      [
+        [
+          "模 ⟦p^k⟧ 的根",
+          "Root modulo ⟦p^k⟧"
+        ],
+        [
+          "代入后 ⟦f(a)⟧ 可被 ⟦p^k⟧ 整除。",
+          "Substitution makes ⟦f(a)⟧ divisible by ⟦p^k⟧."
+        ]
+      ],
+      [
+        [
+          "简单根",
+          "Simple root"
+        ],
+        [
+          "⟦f(a)\\equiv0\\pmod p⟧ 且 ⟦f'(a)\\not\\equiv0\\pmod p⟧。",
+          "⟦f(a)\\equiv0\\pmod p⟧ and ⟦f'(a)\\not\\equiv0\\pmod p⟧."
+        ]
+      ],
+      [
+        [
+          "⟦p⟧ 进整数",
+          "⟦p⟧-adic integer"
+        ],
+        [
+          "一串互相兼容的模 ⟦p,p^2,p^3,\\ldots⟧ 的余数。",
+          "A compatible sequence of residues modulo ⟦p,p^2,p^3,\\ldots⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "从 ⟦k\\ge1\\,\\text{且}\\,p^k\\mid f(a)⟧ 开始。保持旧位不变的新候选只有 ⟦a+tp^k\\,\\text{，}\\,t=0,\\ldots,p-1⟧。",
+        "Start with ⟦k\\ge1\\,\\text{ and }\\,p^k\\mid f(a)⟧. The candidates preserving all old digits are ⟦a+tp^k\\quad(t=0,\\ldots,p-1)⟧."
+      ],
+      [
+        "展开整数多项式。常数项是 ⟦f(a)⟧，一次项是 ⟦tp^k f'(a)⟧；其余项都有因子 ⟦p^{2k}⟧。因 ⟦2k\\ge k+1⟧，后者在模 ⟦p^{k+1}⟧ 看不见。",
+        "Expand the integer polynomial. The constant is ⟦f(a)⟧, the linear term is ⟦tp^k f'(a)⟧, and every later term contains ⟦p^{2k}⟧. Since ⟦2k\\ge k+1⟧, the later terms vanish modulo ⟦p^{k+1}⟧."
+      ],
+      [
+        "二者都含 ⟦p^k⟧，所以除掉它后只须解 ⟦f(a)/p^k+t f'(a)\\equiv0\\pmod p⟧。不是凭空在模 ⟦p^{k+1}⟧ 里把 ⟦p⟧ 取倒数，而是先对整数做除法。",
+        "Both surviving terms contain ⟦p^k⟧, so divide it out and solve ⟦f(a)/p^k+t f'(a)\\equiv0\\pmod p⟧. This is division in the integers, not an attempt to invert ⟦p⟧ modulo ⟦p^{k+1}⟧."
+      ],
+      [
+        "简单根确保斜率在模 ⟦p⟧ 可逆，因此得到唯一的 ⟦t⟧。新候选模 ⟦p⟧ 仍是旧根，所以斜率仍可逆，可以重复。",
+        "A simple root makes the slope invertible modulo ⟦p⟧, giving a unique ⟦t⟧. The new candidate has the same residue modulo ⟦p⟧, so the slope is still invertible and the step repeats."
+      ],
+      [
+        "所有新候选都与旧余数兼容，故定义一个 ⟦\\mathbb Z_p⟧ 元素。它是根，因为每个层级都使 ⟦f⟧ 变成零；唯一性来自每位都只有一个选项。",
+        "All new candidates are compatible with the old residues and define an element of ⟦\\mathbb Z_p⟧. It is a root because every residue of ⟦f⟧ is zero. It is unique because there was exactly one choice at every digit."
+      ]
+    ],
+    "example": [
+      [
+        "取 ⟦f(x)=x^2-2\\,\\text{、}\\,p=7⟧。⟦f(3)=7\\,\\text{且}\\,f'(3)=6⟧。第一步解 ⟦1+6t\\equiv0\\pmod7⟧ 得 ⟦t=1⟧，所以根提升到 ⟦3+7=10\\pmod{49}⟧。核对：⟦f(10)=98\\,\\text{，是}\\,49\\,\\text{的两倍}⟧。",
+        "Take ⟦f(x)=x^2-2\\,\\text{ and }\\,p=7⟧. We have ⟦f(3)=7\\,\\text{ and }\\,f'(3)=6⟧. The first step gives ⟦1+6t\\equiv0\\pmod7⟧, hence ⟦t=1⟧ and the new root ⟦10\\pmod{49}⟧. Check: ⟦f(10)=98\\,\\text{ is twice }\\,49⟧."
+      ],
+      [
+        "再上一层：⟦f(10)/49=2⟧，⟦f'(10)=20\\equiv6\\pmod7⟧。解 ⟦2+6t\\equiv0\\pmod7⟧，得 ⟦t=2⟧，根提升为 ⟦108\\pmod{343}⟧。",
+        "One more step: ⟦f(10)/49=2⟧ and ⟦f'(10)=20\\equiv6\\pmod7⟧. Solve ⟦2+6t\\equiv0\\pmod7⟧ for ⟦t=2⟧; the root lifts to ⟦108\\pmod{343}⟧."
+      ]
+    ],
+    "figure": [
+      "图给出了首个提升的两次代入。比较的不是 98 比 7 小，而是谁含有更多份 7。",
+      "The figure compares the two substitutions in the first lift. It is not about 98 being smaller than 7, but about which contains more factors of 7."
+    ],
+    "why": [
+      "这训练的是局部思维：逐层追踪整除，而非用实数大小判断。它不提供 CM 导数的整除下界；后者需要额外的局部恒等式。",
+      "This trains local thinking: track divisibility layer by layer instead of judging real size. It does not supply the CM derivative divisibility bound, which needs additional local identities."
+    ],
+    "check": {
+      "q": [
+        "若 ⟦f'(a)\\equiv0\\pmod p⟧，还能保证唯一一位吗？",
+        "If ⟦f'(a)\\equiv0\\pmod p⟧, do we still get one digit?"
+      ],
+      "a": [
+        "不能。一次同余要么对所有 ⟦t⟧ 成立，要么一个也不成立；还要额外信息。",
+        "No. The linear congruence either holds for every ⟦t⟧ or for none. More information is needed."
+      ]
+    }
+  },
+  "cm": {
+    "lead": [
+      "用一段曲线的泰勒系数记素数账。哪类素数会强迫导数多出几个因子？答案藏在曲线模该素数的加法规律里。",
+      "Use Taylor coefficients to keep a prime ledger. Which primes force more factors into the derivatives? Look at how the curve’s addition works after reducing modulo the prime."
+    ],
+    "terms": [
+      [
+        [
+          "复乘",
+          "Complex multiplication (CM)"
+        ],
+        [
+          "椭圆曲线的复格点模型除了整数倍，还有虚二次整环给出的乘法。",
+          "The curve’s complex lattice allows multiplication by an imaginary quadratic integer ring, not just by ordinary integers."
+        ]
+      ],
+      [
+        [
+          "形式群",
+          "Formal group"
+        ],
+        [
+          "用原点附近的幂级数写椭圆曲线的加法。例如 ⟦[p](T)⟧ 表示加自己 ⟦p⟧ 次。",
+          "A power-series version of addition near the identity; ⟦[p](T)⟧ means adding the point to itself ⟦p⟧ times."
+        ]
+      ],
+      [
+        [
+          "超奇异与高度二",
+          "Supersingular, height two"
+        ],
+        [
+          "在这里的良好惰性点，⟦[p](T)⟧ 模 ⟦p⟧ 的首项次数是 ⟦p^2⟧，而非普通情形的 ⟦p⟧。",
+          "At the good inert primes here, the first term of ⟦[p](T)⟧ mod ⟦p⟧ has degree ⟦p^2⟧ rather than the ordinary degree ⟦p⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "先看可手算的模型 ⟦K=\\mathbb Q(i)⟧。模 3 的平方只能是 0 或 1，故 ⟦T^2+1⟧ 没根；3 在这个二次域中惰性。模 5 则 ⟦2^2\\equiv-1⟧，5 分裂。",
+        "Start with ⟦K=\\mathbb Q(i)⟧. Modulo 3, a square is only 0 or 1, so ⟦T^2+1⟧ has no root and 3 is inert. Modulo 5, ⟦2^2\\equiv-1⟧, so 5 splits."
+      ],
+      [
+        "在好的惰性点，把形式群的两项 ⟦pT\\,\\text{和}\\,uT^{p^2}⟧（⟦u⟧ 是单位）放在一起看。两项有一样多的 ⟦p⟧ 因子时，⟦1+v_p(T)=p^2v_p(T)⟧，即 ⟦v_p(T)=1/(p^2-1)⟧。这解释局部合适的缩放，不单独证明导数定理。",
+        "At a good inert prime, compare ⟦pT\\,\\text{and}\\,uT^{p^2}⟧ with ⟦u⟧ a unit. Equal valuations mean ⟦1+v_p(T)=p^2v_p(T)⟧, or ⟦v_p(T)=1/(p^2-1)⟧. This explains the local scale; it does not by itself prove the derivative theorem."
+      ],
+      [
+        "教学模型用椭圆函数的形式指数和整数性。由系数转成 ⟦j⟧ 阶导数带来 ⟦v_p(j!)\\sim j/(p-1)⟧ 的主速率（差值是数字和校正），逆缩放约花 ⟦j/(p^2-1)⟧；差是 ⟦jp/(p^2-1)⟧。取整后仍成立的精确下界需要额外定理，不能把这个主速率推算直接当成证明。",
+        "The elliptic-function model uses integrality and the formal exponential. Turning a coefficient into a derivative brings the leading rate ⟦j/(p-1)⟧ from ⟦v_p(j!)⟧, with a digit-sum correction; undoing the scaling costs about ⟦j/(p^2-1)⟧. The difference is ⟦jp/(p^2-1)⟧. A sharp rounded bound needs a theorem, not just this leading-rate calculation."
+      ],
+      [
+        "回到真正的证明：它用的是整函数 theta 的多变量导数组合，不是那个椭圆函数。局部正规形把 theta 写成积分系数的幂级数乘上一个指数因子；带分母的指数因子会把一个变量和另一个变量耦合起来。不能套用上一段的单变量整除指数。",
+        "Return to the actual proof. It uses multivariable combinations of derivatives of an entire theta function, not the elliptic function above. The local normal form is an integral-coefficient series times an exponential; denominators in the exponential couple different variables. The one-variable derivative exponent does not carry over."
+      ],
+      [
+        "配对来自模 ⟦p⟧ 的 Frobenius：惰性时它把二次域的平方根变成其负值，把单位根送到其 ⟦p⟧ 次幂。对奇数 ⟦h⟧，以保持同一复嵌入约定的方式重标号，变量 ⟦z_\\tau⟧ 配到 ⟦z_{-p^h\\tau}⟧。",
+        "The pairing comes from Frobenius mod ⟦p⟧. In the inert case it negates the quadratic square root and raises a root of unity to its ⟦p⟧th power. For odd ⟦h⟧, relabeling back to the same convention for complex embeddings pairs ⟦z_\\tau⟧ with ⟦z_{-p^h\\tau}⟧."
+      ],
+      [
+        "在主方向做 ⟦a⟧ 次微分时，每个 ⟦p^h⟧ 的毛贡献约为 ⟦a/p^h⟧，配对方向的预算 ⟦\\kappa(-p^h\\tau)⟧ 要先扣掉。真实局部定理给出相应斜坡 ⟦(a/p^h-\\kappa(-p^h\\tau))_+⟧，并跟踪特殊素数和归一化损失。这里借用 §§6、12 的正规形和估计，不把 Hensel 引理当成它们的证明。",
+        "With ⟦a⟧ derivatives in a main direction, a prime power ⟦p^h⟧ has gross contribution about ⟦a/p^h⟧ before subtracting the partner’s budget ⟦\\kappa(-p^h\\tau)⟧. The local theorem supplies the resulting ramps ⟦(a/p^h-\\kappa(-p^h\\tau))_+⟧ and controls exceptional primes and normalization losses. We import the local normal form and estimates of §§6 and 12; Hensel lifting does not prove them."
+      ]
+    ],
+    "example": [
+      [
+        "先用有数值的单变量模型：lemniscatic sine 满足 ⟦f(0)=0,f'(0)=1,f''=-2f^3⟧，故 ⟦f(z)=z-z^5/10+\\cdots⟧，所以 ⟦f^{(5)}(0)=5!(-1/10)=-12⟧。3 的指数是 1，符合 ⟦\\lfloor 5\\cdot3/(3^2-1)\\rfloor=1⟧。",
+        "In the concrete one-variable model, the lemniscatic sine has ⟦f(0)=0,f'(0)=1,f''=-2f^3⟧, giving ⟦f(z)=z-z^5/10+\\cdots⟧ and ⟦f^{(5)}(0)=5!(-1/10)=-12⟧. The exponent of 3 is 1, as predicted by ⟦\\lfloor 5\\cdot3/(3^2-1)\\rfloor=1⟧."
+      ],
+      [
+        "另用小数值看斜坡：取 ⟦a=90,w=4,p=3\\,\\text{且}\\,h=1\\,\\text{或}\\,3⟧，贡献为 ⟦(30-4)_+=26\\,\\text{与}\\,(90/27-4)_+=0⟧。这只代入斜坡，不是在报告真实 theta 导数的赋值。",
+        "For a toy ramp with ⟦a=90,w=4,p=3\\,\\text{ and }\\,h=1\\,\\text{or}\\,3⟧, the contributions are ⟦(30-4)_+=26\\,\\text{ and }\\,(90/27-4)_+=0⟧. This computes the ramps, not valuations of actual theta derivatives."
+      ]
+    ],
+    "figure": [
+      "把结构图读成从「惰性类型」到「局部形式」再到「整除下界」的箭头；图不宣称绘出了实际赋值。",
+      "Read the schematic as arrows from inert local type to local normal form to a divisibility bound. It does not plot actual valuations."
+    ],
+    "why": [
+      "这一环节让先前的抽象账本真正收到指定素数的因子；斜坡形状恰把局部整除连到全局素数余项。",
+      "This is how factors from the selected primes enter the abstract ledger. The ramp shape links the local divisibility to the global prime remainder."
+    ],
+    "check": {
+      "q": [
+        "只知道 ⟦\\chi_d(p)=-1⟧，就能写出一个任意 theta 导数的精确 ⟦p⟧ 进赋值吗？",
+        "Does ⟦\\chi_d(p)=-1⟧ by itself give an exact valuation for any theta derivative?"
+      ],
+      "a": [
+        "不能。它只识别惰性局部类型；还需要正规化、配对和预算，以及局部定理。得到的首先是下界，而非等式。",
+        "No. It identifies the inert local type. Normalization, pairing, budgets and the local theorem are still needed, and the result is initially a lower bound, not an equality."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "Rubinstein §6：局部计算与 theta 正规形",
+          "Rubinstein §6: local calculation and theta normal form"
+        ],
+        "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=11"
+      },
+      {
+        "title": [
+          "Rubinstein §12：斜坡与特殊素数",
+          "Rubinstein §12: ramps and exceptional primes"
+        ],
+        "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=32"
+      }
+    ]
+  },
+  "period": {
+    "lead": [
+      "用高斯权长度衡量导数，还要选择格点的尺度。第一步给出准确的阶乘；第二步说明为什么长度估计里会出现与素数和相同的常数。",
+      "Measure derivatives with a Gaussian norm, then choose the lattice scale. The first gives an exact factorial. The second explains why the size estimate contains a constant also seen in the prime sum."
+    ],
+    "terms": [
+      [
+        [
+          "高斯平方范数",
+          "Gaussian squared norm"
+        ],
+        [
+          "⟦\\|g\\|^2=\\pi^{-1}\\int_{\\mathbb C}|g(z)|^2e^{-|z|^2}\\mathrm dA⟧。",
+          "⟦\\|g\\|^2=\\pi^{-1}\\int_{\\mathbb C}|g(z)|^2e^{-|z|^2}\\mathrm dA⟧."
+        ]
+      ],
+      [
+        [
+          "正交",
+          "Orthogonality"
+        ],
+        [
+          "不同幂的交叉积分为零，因此总平方长度可把各项直接相加。",
+          "The cross integrals for distinct powers vanish, so their squared lengths add."
+        ]
+      ],
+      [
+        [
+          "CM 周期",
+          "CM period"
+        ],
+        [
+          "把代数模型的周期格点写成 ⟦\\omega\\mathfrak a⟧；⟦\\omega\\ne0⟧ 是尺度，随模型可乘一个代数因子。",
+          "Write the period lattice of the algebraic model as ⟦\\omega\\mathfrak a⟧. The scale ⟦\\omega\\ne0⟧ is defined up to algebraic factors."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "代入极坐标 ⟦z=re^{i\\theta}\\,\\text{、}\\,\\mathrm dA=r\\,\\mathrm dr\\,\\mathrm d\\theta⟧。乘积 ⟦z^j\\bar z^k⟧ 的角度因子是 ⟦e^{i(j-k)\\theta}⟧。两个不同整数频率转一圈相消；若 ⟦j=k⟧，整圈积分正好 ⟦2\\pi⟧。",
+        "Set ⟦z=re^{i\\theta}\\,\\text{ and }\\,\\mathrm dA=r\\,\\mathrm dr\\,\\mathrm d\\theta⟧. The angular factor in ⟦z^j\\bar z^k⟧ is ⟦e^{i(j-k)\\theta}⟧. Distinct integer frequencies cancel over a full turn; for ⟦j=k⟧ the angular integral is ⟦2\\pi⟧."
+      ],
+      [
+        "对角项剩下 ⟦2\\int_0^\\infty r^{2j+1}e^{-r^2}\\mathrm dr⟧。令 ⟦u=r^2\\,\\text{则}\\,\\mathrm du=2r\\mathrm dr⟧，它就是 ⟦\\int_0^\\infty u^je^{-u}\\mathrm du=\\Gamma(j+1)=j!⟧。",
+        "The diagonal term leaves ⟦2\\int_0^\\infty r^{2j+1}e^{-r^2}\\mathrm dr⟧. Substitute ⟦u=r^2\\,\\text{ so }\\,\\mathrm du=2r\\mathrm dr⟧, obtaining ⟦\\int_0^\\infty u^je^{-u}\\mathrm du=\\Gamma(j+1)=j!⟧."
+      ],
+      [
+        "Taylor 第 ⟦j⟧ 项是 ⟦f^{(j)}(0)z^j/j!⟧，其平方长度因此为 ⟦|f^{(j)}(0)|^2/j!⟧。注意分子平方意味着局部整除算两份，分母 ⟦j!⟧ 又不是免费的。这个计算本身没有证明它是整数。",
+        "The ⟦j⟧th Taylor term is ⟦f^{(j)}(0)z^j/j!⟧, so its squared length is ⟦|f^{(j)}(0)|^2/j!⟧. Squaring doubles the numerator’s valuation, but the denominator ⟦j!⟧ is not free. This does not prove the result is an integer."
+      ],
+      [
+        "其次想象把坐标尺度换成 ⟦z/\\omega⟧。链式法则每微分一次就带一个 ⟦1/\\omega⟧；平方、取对数后，贡献 ⟦-2j\\log|\\omega|⟧，另有随函数归一化变化的因子。关键是它对 ⟦j⟧ 线性。",
+        "Next replace the coordinate by ⟦z/\\omega⟧. Each derivative brings a factor of ⟦1/\\omega⟧. Squaring and taking logs contributes ⟦-2j\\log|\\omega|⟧, apart from the function’s normalization factor. The key is that it is linear in ⟦j⟧."
+      ],
+      [
+        "借用 Chowla–Selberg，把尺度的对数写成加权的 ⟦\\log\\Gamma(a/d)⟧ 和常数。Lerch 公式把该加权和变成 ⟦L'(0,\\chi_d)+L(0,\\chi_d)\\log d⟧；类数公式给归一化，函数方程把 0 处的对数导数换到 1。这解释了大小账本中为何出现 ⟦L'(1,\\chi_d)/L(1,\\chi_d)-\\gamma⟧。",
+        "Import Chowla–Selberg to write the log of the scale using weighted ⟦\\log\\Gamma(a/d)⟧ and constants. Lerch converts the weighted sum to ⟦L'(0,\\chi_d)+L(0,\\chi_d)\\log d⟧; the class-number formula normalizes it and the functional equation moves the log derivative from 0 to 1. This explains the term ⟦L'(1,\\chi_d)/L(1,\\chi_d)-\\gamma⟧ in the size ledger."
+      ],
+      [
+        "它匹配的是素数和常数中主角色的部分，不是所有常数，也不说明两个账本完全相等。其余角色在双尺度恒等式中消掉，真实 theta 向量的统一大小界另由定理 A 给出。",
+        "It matches the principal-character part of the prime-sum constant, not every constant or the entire ledger. The other characters’ terms cancel in the two-scale identity, and Theorem A supplies the uniform size bound for the actual theta vectors."
+      ]
+    ],
+    "example": [
+      [
+        "对 ⟦g(z)=1+2z^3⟧，异次幂正交，故 ⟦\\|g\\|^2=1+4\\cdot3!=25⟧。不是先把长度相加再平方。",
+        "For ⟦g(z)=1+2z^3⟧, distinct powers are orthogonal, so ⟦\\|g\\|^2=1+4\\cdot3!=25⟧. Do not add lengths and then square."
+      ],
+      [
+        "若 ⟦f^{(3)}(0)=12⟧，三次 Taylor 项系数为 ⟦2⟧，贡献 ⟦4\\cdot6=24\\,\\text{，也等于}\\,144/6⟧。若改为 ⟦f(z/2)⟧，三次项系数变 ⟦2/8=1/4⟧，平方长度变为 ⟦6/16=3/8⟧。",
+        "If ⟦f^{(3)}(0)=12⟧, the cubic Taylor coefficient is ⟦2⟧ and contributes ⟦4\\cdot6=24\\,\\text{, also }\\,144/6⟧. For ⟦f(z/2)⟧, its coefficient becomes ⟦2/8=1/4⟧ and its squared length becomes ⟦6/16=3/8⟧."
+      ]
+    ],
+    "figure": [
+      "依次读出各个单项式的高斯平方长度。柱高是阶乘，不是原始导数大小，也不是周期。",
+      "Read each bar as one monomial’s Gaussian squared length. The heights are factorials, not raw derivative sizes or periods."
+    ],
+    "why": [
+      "只匹配增长最快的一项仍不够；周期给出线性项中来自二次域的那份常数，让加权大小和素数账本可精细比较。",
+      "Matching the fastest-growing term is not enough. The period supplies the quadratic field’s contribution to the linear term, enabling a finer size-versus-primes comparison."
+    ],
+    "check": {
+      "q": [
+        "为什么少写面积元里的 ⟦r⟧ 会算错？",
+        "What goes wrong if you drop the ⟦r⟧ in the area element?"
+      ],
+      "a": [
+        "半径越大，同样宽的圆环面积越大。那个 ⟦r\\mathrm dr⟧ 正好和 ⟦u=r^2⟧ 的微分配对；少了就不是所需的阶乘积分。",
+        "Rings of the same width have more area at greater radius. The factor ⟦r\\mathrm dr⟧ is exactly the one paired with ⟦u=r^2⟧; without it, the factorial integral is lost."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "Rubinstein §7：高斯范数、CM 周期和常数",
+          "Rubinstein §7: Gaussian norm, CM period and the constant"
+        ],
+        "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=16"
+      }
+    ]
+  },
+  "seesaw": {
+    "lead": [
+      "对象太大不能列成一张表时，不一定要去算原来的路径。若两条路径被同一个核联在一起，可以改走由有限矩阵组成的那条。",
+      "When the original route is too big to turn into a table, there may be another route. A shared kernel can let you replace it with finite matrix calculations."
+    ],
+    "terms": [
+      [
+        [
+          "酉群",
+          "Unitary group"
+        ],
+        [
+          "保持一个 Hermitian 型不变的线性变换群；这里的型可以正定，也可以不定。",
+          "The linear group preserving a Hermitian form, which here may be definite or indefinite."
+        ]
+      ],
+      [
+        [
+          "Theta 核与提升",
+          "Theta kernel and lift"
+        ],
+        [
+          "核同时依赖两边的变量；把一边的函数与核配对，得到另一边的函数。",
+          "The kernel depends on variables on both sides. Pair it with a function on one side to produce a function on the other."
+        ]
+      ],
+      [
+        [
+          "Weil 表示",
+          "Weil representation"
+        ],
+        [
+          "在共同空间上提供兼容的群作用，保证两个方向使用相匹配的 theta 核。",
+          "Supplies compatible group actions on a common space so both directions use matching theta kernels."
+        ]
+      ],
+      [
+        [
+          "格类",
+          "Lattice class"
+        ],
+        [
+          "固定算术条件下，同构格点的等价类；在所用正定设置里只有有限多个。",
+          "An equivalence class of lattices under the prescribed arithmetic conditions; in the definite setting used here there are finitely many."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "从一个普通表格开始。给定核 ⟦K_{ij}⟧ 和两个数组 ⟦u_i,v_j⟧，⟦\\sum_{i,j}u_iK_{ij}v_j⟧ 先按行或按列都相同：对每个格子都用了同一权重一次。先对一个下标求和，好比把一个函数“提升”到另一个下标。",
+        "Start with a table: given kernel ⟦K_{ij}⟧ and arrays ⟦u_i,v_j⟧, sum ⟦\\sum_{i,j}u_iK_{ij}v_j⟧ by rows or by columns. Every cell gets the same weight once. Summing over one index first models lifting a function to the other index."
+      ],
+      [
+        "真实跷跷板的交叉嵌套是 ⟦G_2\\subset G_1\\,\\text{、}\\,G'_1\\subset G'_2⟧。借用 Weil 表示使同一 theta 核可以在两条嵌套路径上使用；没有这个共同核，就不是同一个积分。",
+        "In the actual seesaw the inclusions cross: ⟦G_2\\subset G_1\\,\\text{ and }\\,G'_1\\subset G'_2⟧. The Weil representation supplies the shared theta kernel along the nested routes. Without that compatibility, the two integrals need not be the same."
+      ],
+      [
+        "把一边提升起来再与另一边配对，或先提升另一边再配对。适当的收敛和归一化条件允许更换积分次序。这是单次跷跷板的机制；那些条件以及与原证明映射的识别要从正式构造借用。",
+        "Lift one side and pair with the other, or lift the other side first and then pair. Suitable convergence and normalization justify the change of integration order. That is the one-step mechanism; the formal construction supplies the hypotheses and identifies the actual maps."
+      ],
+      [
+        "将这步沿 ⟦m⟧ 层反复使用。下路从不定的 ⟦Y_0⟧ 出发，没有所需的有限格类求和。上路由正定的 ⟦X_0,\\ldots,X_m⟧ 组成，每个箭头都是有限格类之间的矩阵，元素可用规范化 CM theta 导数描述。",
+        "Repeat the identity through ⟦m⟧ stages. The lower route starts at indefinite ⟦Y_0⟧, where there is no usable finite class sum. The upper route uses definite ⟦X_0,\\ldots,X_m⟧. Every arrow is a finite class matrix with entries described by normalized CM theta derivatives."
+      ],
+      [
+        "出口还须限制到指定的正交补，并除掉指定的代数因子。对满足在辅助素数 ⟦N⟧ 处零平均条件的源形式，原证明得到 ⟦\\Theta_\\xi(P\\phi)=c_{\\rm ss}\\,\\mathcal L_\\xi\\phi⟧，常数 ⟦c_{\\rm ss}\\ne0⟧ 不依赖 ⟦\\phi\\,\\text{或}\\,\\xi⟧。此处的扭转也不是零密度部分用来挑 ⟦d⟧ 的扭转。",
+        "The output also needs restriction to a prescribed orthogonal complement and division by prescribed algebraic factors. For source forms satisfying the zero-average condition at the auxiliary prime ⟦N⟧, the proof gives ⟦\\Theta_\\xi(P\\phi)=c_{\\rm ss}\\,\\mathcal L_\\xi\\phi⟧. The constant ⟦c_{\\rm ss}\\ne0⟧ is independent of ⟦\\phi\\,\\text{and}\\,\\xi⟧. This twist is not the twist used to select ⟦d⟧ in zero density."
+      ]
+    ],
+    "example": [
+      [
+        "用表格 ⟦\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}⟧，两行先加得到 ⟦3+7=10⟧；两列先加得到 ⟦4+6=10⟧。两条路都算了四个格子。",
+        "With ⟦\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}⟧, row-first gives ⟦3+7=10⟧, column-first gives ⟦4+6=10⟧. Both count the same four cells."
+      ],
+      [
+        "若行权为 ⟦(2,1)⟧、列权为 ⟦(1,3)⟧，行优先得 ⟦2(1+6)+(3+12)=29⟧；列优先得 ⟦(2+3)+3(4+4)=29⟧。权重不妨很不对称，只要两次算的是同一个加权表。",
+        "With row weights ⟦(2,1)⟧ and column weights ⟦(1,3)⟧, rows give ⟦2(1+6)+(3+12)=29⟧ and columns give ⟦(2+3)+3(4+4)=29⟧. Weights need not be symmetric; both orders must evaluate the same weighted table."
+      ]
+    ],
+    "figure": [
+      "图只展示换序的算术。真正难的是先制造可供两边使用的同一个核，再验证矩阵出口的归一化。",
+      "The figure only demonstrates reordering. The real work is constructing a common kernel and verifying the normalization at the matrix output."
+    ],
+    "why": [
+      "等式交付的不是关于零点的结论，而是可测量的输出。它允许在有限矩阵上逐层追踪整除和大小，再把这些估计送回原提升。",
+      "The identity does not say anything directly about zeros. It puts the lift into a form where divisibility and size can be tracked stage by stage and transferred back."
+    ],
+    "check": {
+      "q": [
+        "常数 ⟦c_{\\rm ss}\\ne0⟧，是不是说明任何非零源形式的提升都非零？",
+        "Does ⟦c_{\\rm ss}\\ne0⟧ mean every nonzero source form has a nonzero lift?"
+      ],
+      "a": [
+        "不是。等式只告诉我们两条路线同时为零或同时非零；是否非零或何时保持秩需要另外的论证。",
+        "No. The identity says the two routes vanish or do not vanish together. Nonvanishing or rank preservation requires another argument."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "Rubinstein §8，图 (8.13)：两条提升路径",
+          "Rubinstein §8, diagram (8.13): the two routes"
+        ],
+        "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=23"
+      },
+      {
+        "title": [
+          "Rubinstein §11：真实见证条件与等式",
+          "Rubinstein §11: hypotheses and exact identity"
+        ],
+        "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=32"
+      }
+    ]
+  },
+  "product": {
+    "lead": [
+      "同一个数可以在这里看起来很小，在那里看起来很大。把所有地点的大小按统一规则相乘，结果不是估计，恰好是 1。",
+      "A number can look small at one place and large at another. Multiply its sizes over all places with the correct normalization: the result is exactly 1."
+    ],
+    "terms": [
+      [
+        [
+          "有限素点",
+          "Finite place"
+        ],
+        [
+          "在 ⟦\\mathbb Q⟧ 上，它是素数 ⟦p⟧ 对应的测量 ⟦|a|_p=p^{-v_p(a)}⟧。",
+          "Over ⟦\\mathbb Q⟧, the measurement attached to a prime ⟦p⟧ is ⟦|a|_p=p^{-v_p(a)}⟧."
+        ]
+      ],
+      [
+        [
+          "无穷远处",
+          "Archimedean place"
+        ],
+        [
+          "用实嵌入的通常绝对值；一对复共轭嵌入合成一个地点，在此使用复模的平方。",
+          "Use the ordinary absolute value at a real embedding. A conjugate pair of complex embeddings is one place, measured by squared modulus here."
+        ]
+      ],
+      [
+        [
+          "素理想范数",
+          "Prime-ideal norm"
+        ],
+        [
+          "⟦N\\mathfrak p\\,\\text{是}\\,\\mathcal O_K/\\mathfrak p\\,\\text{的元素个数}⟧；有限地点用 ⟦(N\\mathfrak p)^{-v_\\mathfrak p(a)}⟧。",
+          "⟦N\\mathfrak p\\,\\text{is the size of}\\,\\mathcal O_K/\\mathfrak p⟧; the finite-place factor is ⟦(N\\mathfrak p)^{-v_\\mathfrak p(a)}⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "在有理数上把分子和分母约分，再写成 ⟦a=\\pm\\prod_p p^{e_p}⟧。分子里的指数是正，分母里的指数是负，绝大多数指数为零。",
+        "Over the rationals, cancel common factors and write ⟦a=\\pm\\prod_p p^{e_p}⟧. Numerator exponents are positive, denominator exponents are negative, and almost all exponents are zero."
+      ],
+      [
+        "普通绝对值就是 ⟦\\prod_p p^{e_p}⟧，有限素点的乘积是 ⟦\\prod_p p^{-e_p}⟧。逐项互为倒数，所以乘积为 1。取对数就变成一份总和为零的账。",
+        "Ordinary absolute value is ⟦\\prod_p p^{e_p}⟧; the finite factors multiply to ⟦\\prod_p p^{-e_p}⟧. These terms are inverse pair by pair, giving 1. Taking logs turns the formula into a ledger that sums to zero."
+      ],
+      [
+        "数域里改分解主分式理想 ⟦(a)=\\prod_\\mathfrak p\\mathfrak p^{v_\\mathfrak p(a)}⟧。有限地点乘积就是其理想范数的倒数。",
+        "In a number field, factor the principal fractional ideal ⟦(a)=\\prod_\\mathfrak p\\mathfrak p^{v_\\mathfrak p(a)}⟧. The product of the finite factors is exactly its inverse ideal norm."
+      ],
+      [
+        "另一方面，主理想的范数等于域范数 ⟦|N_{K/\\mathbb Q}(a)|⟧。域范数是所有嵌入的像相乘；实嵌入取模，复共轭的一对乘起来就是 ⟦|\\sigma(a)|^2⟧。所以无穷远一侧刚好补上前面的倒数。",
+        "The principal ideal’s norm equals ⟦|N_{K/\\mathbb Q}(a)|⟧. The field norm multiplies the images under all embeddings. Take real absolute values, and a complex conjugate pair contributes ⟦|\\sigma(a)|^2⟧. The infinite-place side exactly cancels the inverse from the finite places."
+      ],
+      [
+        "行列式账本使用它时需要一个非零代数数；并且要真的控制分母。若在某个地点有分母，有限因子可以大于 1，不能直接扔掉。定理 C 用逐个素点的扭转比较和分母控制给出下界；乘积公式负责把这些估值合在一起，本身不负责构造那个下界。",
+        "Applying this to the determinant ledger requires a nonzero algebraic number and honest denominator control. A denominator can make a finite factor greater than 1; you cannot simply discard that place. Theorem C uses place-by-place twist comparisons and denominator bounds; the product formula assembles them but does not supply the local bounds."
+      ]
+    ],
+    "example": [
+      [
+        "⟦12/5=2^2\\cdot3\\cdot5^{-1}⟧。有限因子为 ⟦1/4,1/3,5⟧，乘积是 ⟦5/12⟧；再乘无穷远因子 ⟦12/5⟧ 就得到 1。",
+        "⟦12/5=2^2\\cdot3\\cdot5^{-1}⟧. The finite factors are ⟦1/4,1/3,5⟧, with product ⟦5/12⟧. Multiply by ⟦12/5⟧ at infinity to get 1."
+      ],
+      [
+        "在 ⟦\\mathbb Q(i)⟧ 中，⟦a=1+i⟧ 有唯一的有限非平凡因子 ⟦1/2⟧。复地点必须记 ⟦|1+i|^2=2\\,\\text{，而不是}\\,\\sqrt{2}⟧，账才会平。",
+        "In ⟦\\mathbb Q(i)⟧, ⟦a=1+i⟧ has one nontrivial finite factor, ⟦1/2⟧. The complex place must contribute ⟦|1+i|^2=2\\,\\text{, not }\\,\\sqrt{2}⟧, for the two sides to balance."
+      ]
+    ],
+    "figure": [
+      "四个标记是四个需要相乘的因子，不是相加的四个量。等取对数之后才改用加法。",
+      "The four marks multiply; they do not add. The accounting becomes additive only after taking logarithms."
+    ],
+    "why": [
+      "非零整数至少为 1 的简单比较被推广到允许代数数和分母的场景，这恰好是行列式下界需要的全局换算。",
+      "This replaces “a nonzero integer has magnitude at least 1” with a global identity suited to algebraic numbers that may have denominators."
+    ],
+    "check": {
+      "q": [
+        "为什么不能把有限因子一概视为小于或等于 1？",
+        "Why can’t all finite factors be treated as at most 1?"
+      ],
+      "a": [
+        "因为分母让赋值为负，例如 ⟦v_5(12/5)=-1⟧，因子因而是 5。",
+        "A denominator gives a negative valuation: ⟦v_5(12/5)=-1⟧, so the factor is 5."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "Rubinstein §8：行列式的乘积公式",
+          "Rubinstein §8: product formula for the determinant"
+        ],
+        "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=19"
+      },
+      {
+        "title": [
+          "Rubinstein §14：逐素点比较",
+          "Rubinstein §14: place-by-place comparisons"
+        ],
+        "url": "https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=37"
+      }
+    ]
+  }
+}

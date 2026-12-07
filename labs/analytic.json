@@ -1,0 +1,268 @@
+{
+  "gamma": {
+    "goal": [
+      "用同一个积分对比两种尺度；把答案和 Gamma 函数的公式核对。",
+      "Integrate the same shape at two scales and check the result against the gamma formula."
+    ],
+    "code": "Module[{power = 3, scales = {1, 2}, u, scale},\n Table[{scale,\n   Integrate[Exp[-scale u] u^(power - 1), {u, 0, Infinity}],\n   Gamma[power]/scale^power}, {scale, scales}]\n]",
+    "expected": [
+      "输出 {{1, 2, 2}, {2, 1/4, 1/4}}。每行是 {尺度, 积分, 公式}。",
+      "Expect {{1, 2, 2}, {2, 1/4, 1/4}}. Each row gives {scale, integral, formula}."
+    ],
+    "task": [
+      "只把 power 改成 4。运行前写出两行结果。",
+      "Change only power to 4. Predict both rows before running."
+    ],
+    "solution": [
+      "得到 {{1, 6, 6}, {2, 3/8, 3/8}}。换元后，三次幂带来三份 1/2，微分再带来一份。",
+      "You get {{1, 6, 6}, {2, 3/8, 3/8}}. After substitution, the cubic supplies three factors of 1/2 and the differential supplies the fourth."
+    ]
+  },
+  "functional": {
+    "goal": [
+      "在一个不靠近极点的样本比较补全 zeta 在 s 与 1−s 的值；这只是数值核对。",
+      "Compare completed zeta at s and 1−s away from poles. This is a numerical check, not a proof."
+    ],
+    "code": "Module[{s = 3/4 + 2 I, completed, reflection, residual},\n completed[z_] := z (z - 1) Pi^(-z/2) Gamma[z/2] Zeta[z]/2;\n reflection = 1 - s;\n residual = N[completed[s], 45] - N[completed[reflection], 45];\n {reflection, Abs[residual] < 10^-30}\n]",
+    "expected": [
+      "得到 {1/4 - 2 I, True}。True 只表示这个样本的残差小。",
+      "Expect {1/4 - 2 I, True}. True means only that this sampled residual is small."
+    ],
+    "task": [
+      "只把 s 改成 2/3 + 5 I。先算镜像位置，再预测布尔结果。",
+      "Set only s to 2/3 + 5 I. Compute the reflected position and predict the Boolean result."
+    ],
+    "solution": [
+      "得到 {1/3 - 5 I, True}。实部从右半侧移到左半侧，虚部翻号。这个点也不是一个已知零点。",
+      "Expect {1/3 - 5 I, True}. The real part moves to the left of the critical line and the imaginary part changes sign. This point is not a known zero either."
+    ]
+  },
+  "pringsheim": {
+    "goal": [
+      "比较两条半径相同的几何级数。让系数变号，观察极点移到哪里。",
+      "Compare two geometric series with the same convergence radius. Change the coefficient signs and locate the poles."
+    ],
+    "code": "Module[{ratio = 2, z, sign, series},\n Table[\n  series = 1/(1 - sign ratio z);\n  {First@SolveValues[Denominator[series] == 0, z], 1/ratio,\n   CoefficientList[Normal@Series[series, {z, 0, 4}], z]},\n  {sign, {1, -1}}]\n]",
+    "expected": [
+      "第一行 {1/2, 1/2, {1,2,4,8,16}}，第二行 {-1/2, 1/2, {1,-2,4,-8,16}}。列为 {极点, 半径, 前五个系数}。",
+      "First row {1/2, 1/2, {1,2,4,8,16}}; second row {-1/2, 1/2, {1,-2,4,-8,16}}. Columns give {pole, radius, first five coefficients}."
+    ],
+    "task": [
+      "只把 ratio 改成 3，预测第二行。系数变号，会把半径也变负吗？",
+      "Set only ratio to 3. Predict the second row. Does changing coefficient signs also make the radius negative?"
+    ],
+    "solution": [
+      "第二行 {-1/3, 1/3, {1,-3,9,-27,81}}。半径是到极点的距离，不是极点的位置。两个例子不证明一般定理。",
+      "The second row is {-1/3, 1/3, {1,-3,9,-27,81}}. A radius is a distance, not a pole’s coordinate. These two examples do not establish the general theorem."
+    ]
+  },
+  "landau": {
+    "goal": [
+      "非负函数的示例：直接积分得到一个实轴上的奇点，看右侧正值如何逐次翻倍。",
+      "Integrate a nonnegative example to obtain a real singularity, then watch the values double on approach from the right."
+    ],
+    "code": "Module[{edge = 1/2, offsets = {1/2, 1/4, 1/8, 1/16}, h, y, integral},\n integral = Integrate[y^(-1 - h), {y, 1, Infinity}, Assumptions -> h > 0];\n {FullSimplify[h integral, Assumptions -> h > 0], ({edge + #, integral /. h -> #} & /@ offsets)}\n]",
+    "expected": [
+      "第一项为 1，核对了「距离 h × 积分 = 1」，所以积分是 1/h。随后输出 {s, 积分} 的四行：{{1,2},{3/4,4},{5/8,8},{9/16,16}}。",
+      "The leading 1 verifies distance h × integral = 1, so the integral is 1/h. The four {s, integral} rows are {{1,2},{3/4,4},{5/8,8},{9/16,16}}."
+    ],
+    "task": [
+      "只把 edge 改成 2/3。奇点在哪里，最后一个点是什么？",
+      "Change only edge to 2/3. Where is the singularity, and what is the final sample?"
+    ],
+    "solution": [
+      "实轴奇点移到 2/3，最后的点是 {35/48,16}。因为距离仍是 1/16，函数值不变。这个例子演示机制，不取代 Landau 的证明。",
+      "The real singularity moves to 2/3; the last sample is {35/48,16}. The distance is still 1/16, so the value is unchanged. This illustrates the mechanism, not the general proof."
+    ]
+  },
+  "mellin": {
+    "goal": [
+      "用单个整数 n 的正部权重做 Mellin 变换，把积分与显式分母逐项核对。",
+      "Mellin-transform the positive-part weight of one integer n and check the explicit denominator."
+    ],
+    "code": "Module[{n = 4, powers = {2, 3}, s, y},\n Table[{s,\n   Integrate[(1/n - 1/y) y^-s, {y, n, Infinity}],\n   n^-s/(s (s - 1))}, {s, powers}]\n]",
+    "expected": [
+      "输出 {{2,1/32,1/32},{3,1/384,1/384}}。y<n 时权重为零，故从 n 积起。",
+      "Expect {{2,1/32,1/32},{3,1/384,1/384}}. The weight is zero for y<n, so integration begins at n."
+    ],
+    "task": [
+      "只把 n 改为 2，先算 s=3 的积分。",
+      "Change only n to 2. Calculate the integral for s=3 before running."
+    ],
+    "solution": [
+      "s=3 的一行为 {3,1/48,1/48}：2 的负三次幂为 1/8，再除以 3×2。",
+      "The s=3 row is {3,1/48,1/48}: 2 to the power −3 gives 1/8, and the remaining denominator is 3×2."
+    ]
+  },
+  "pnt": {
+    "goal": [
+      "在两个互素类里数素数幂，用 Mangoldt 权做有限样本。这不是等差数列素数定理的数值证明。",
+      "Count prime powers in two reduced classes with Mangoldt weights. This finite sample does not prove the arithmetic-progression prime number theorem."
+    ],
+    "code": "Module[{cutoff = 10, modulus = 4, residue, integers, rows},\n rows = Table[\n   integers = Select[Range[2, cutoff], Mod[#, modulus] == residue && MangoldtLambda[#] > 0 &];\n   {residue, integers, Times @@ (First@First@FactorInteger[#] & /@ integers)},\n   {residue, Select[Range[1, modulus], CoprimeQ[#, modulus] &]}];\n {rows, cutoff/EulerPhi[modulus]}\n]",
+    "expected": [
+      "输出 {{{1,{5,9},15},{3,{3,7},21}},5}。第三列取对数才是该类的加权和：9 按底数 3 记一次。最后的 5 是渐近主项，不是当前计数。",
+      "Expect {{{1,{5,9},15},{3,{3,7},21}},5}. Log of column three gives the weighted sum; 9 contributes its base 3 once. The final 5 is the asymptotic main term, not an observed count."
+    ],
+    "task": [
+      "只把 cutoff 改为 20。预测两个素数幂列表和两个乘积。",
+      "Set only cutoff to 20. Predict the two prime-power lists and their products."
+    ],
+    "solution": [
+      "类 1 为 {5,9,13,17}，乘积 3315；类 3 为 {3,7,11,19}，乘积 4389；渐近主项是 10。",
+      "Class 1 gives {5,9,13,17}, product 3315. Class 3 gives {3,7,11,19}, product 4389. The main-term value is 10."
+    ]
+  },
+  "inert": {
+    "goal": [
+      "对每个奇素数枚举 x²≡−1 的根，再与高斯整数中的分裂、惰性类型核对。",
+      "Enumerate square roots of −1 modulo each odd prime and compare with splitting or inertness in the Gaussian integers."
+    ],
+    "code": "Module[{primes = {3, 5, 7, 13}, p, roots},\n Table[\n  roots = Select[Range[0, p - 1], PowerMod[#, 2, p] == Mod[-1, p] &];\n  {p, roots, JacobiSymbol[-1, p]}, {p, primes}]\n]",
+    "expected": [
+      "输出 {{3,{},-1},{5,{2,3},1},{7,{},-1},{13,{5,8},1}}。偶素数 2 分歧，不能按这个未分歧二分法分类。",
+      "Expect {{3,{},-1},{5,{2,3},1},{7,{},-1},{13,{5,8},1}}. The prime 2 ramifies and is not covered by this unramified split/inert test."
+    ],
+    "task": [
+      "只把 primes 改为 {11,17}。预测输出并核对 17 的两个根。",
+      "Set only primes to {11,17}. Predict the output and check the two roots modulo 17."
+    ],
+    "solution": [
+      "输出 {{11,{},-1},{17,{4,13},1}}。因为 4²≡−1，而另一个根是 −4≡13。",
+      "Expect {{11,{},-1},{17,{4,13},1}}. The square of 4 is −1 mod 17, and the other root is −4≡13."
+    ]
+  },
+  "gauss": {
+    "goal": [
+      "对模 4 的本原角色做离散 Fourier 求和，对比频率 1 和频率 2。",
+      "Compute a discrete Fourier sum for the primitive character mod 4. Compare frequencies 1 and 2."
+    ],
+    "code": "Module[{frequency = 1, q = 4, chi, terms},\n chi[n_] := If[EvenQ[n], 0, If[Mod[n, q] == 1, 1, -1]];\n terms = Table[FullSimplify[chi[n] Exp[2 Pi I frequency n/q]], {n, 0, q - 1}];\n {terms, Total[terms], Abs[Total[terms]]}\n]",
+    "expected": [
+      "得到 {{0,I,0,I},2 I,2}。两个非零项都指向正虚轴；模长为 √4。",
+      "Expect {{0,I,0,I},2 I,2}. Both nonzero terms point along the positive imaginary axis; the modulus is √4."
+    ],
+    "task": [
+      "只把 frequency 改成 2。先预测两个非零项。",
+      "Change only frequency to 2. Predict the two nonzero terms first."
+    ],
+    "solution": [
+      "输出 {{0,-1,0,1},0,0}。频率 2 与 4 不互素；原来频率 1 的模长结论不能不加条件地套在这里。",
+      "Expect {{0,-1,0,1},0,0}. Frequency 2 is not coprime to 4. The modulus statement for frequency 1 cannot be transferred without a hypothesis."
+    ]
+  },
+  "density": {
+    "goal": [
+      "玩具计数：给候选名单和坏候选上界，做减法证明至少还剩多少个。没有计算真实 L 函数或零点。",
+      "Toy count: given a candidate pool and an upper bound on bad candidates, subtract to certify survivors. No actual L-functions or zeros are computed."
+    ],
+    "code": "Module[{scale = 10^4, candidates, badUpper},\n candidates = Floor[scale/10];\n badUpper = Floor[scale^(3/4)/2];\n {candidates, badUpper, Max[0, candidates - badUpper], badUpper < candidates}\n]",
+    "expected": [
+      "输出 {1000,500,500,True}。这些人为计数只演示「坏候选比候选少」怎样推出存在性。",
+      "Expect {1000,500,500,True}. These invented counts show how “fewer bad candidates than candidates” implies existence."
+    ],
+    "task": [
+      "只把 scale 改成 10^8。预测坏候选上界、至少留下多少个。",
+      "Change only scale to 10^8. Predict the upper bound on bad candidates and the guaranteed number of survivors."
+    ],
+    "solution": [
+      "输出 {10000000,500000,9500000,True}。真实定理需证明坏候选界，且一个真实候选必须同时避开所有相关角色的零点，含盒内实轴。",
+      "Expect {10000000,500000,9500000,True}. The real theorem must prove the bad-candidate bound, and a real survivor must avoid zeros from every relevant character, including on the box’s real segment."
+    ]
+  },
+  "prime-rem": {
+    "goal": [
+      "用小模数把「选类、选惰性权重、截点平滑」算成一张表。这里只算原始和，不减真实主项或证明误差界。",
+      "With a small modulus, compute a table for class selection, inert weights and cutoff smoothing. This is the raw sum, not the real centered remainder."
+    ],
+    "code": "Module[{cutoff = 30, modulus = 3, disc = -4, rows, n, pp},\n rows = Reap[\n    Do[\n     If[Mod[n, modulus] == 1 && n < cutoff,\n      pp = FactorInteger[n];\n      If[Length[pp] == 1 && KroneckerSymbol[disc, n] != 1,\n       Sow[{n, pp[[1, 1]], 1 - KroneckerSymbol[disc, n], 1/n - 1/cutoff}]]\n      ], {n, 2, cutoff}]][[2]];\n rows = If[rows == {}, {}, First[rows]];\n {rows, Total[(#[[3]] #[[4]] Log[#[[2]]] &) /@ rows]}\n]",
+    "expected": [
+      "行的四列是 {素数幂, 底数, 角色权, 平滑权}。n 为 4、7、16、19，对应角色权 1、2、1、2。4 与 16 是分歧项，保留的不是只有惰性项。",
+      "Rows give {prime power, base prime, character weight, smoothing weight}. Values of n are 4, 7, 16, 19, with character weights 1, 2, 1, 2. The rows 4 and 16 are ramified contributions, not inert ones."
+    ],
+    "task": [
+      "只把 cutoff 改成 35。哪个新 n 出现？给出其平滑权与单项贡献。",
+      "Change only cutoff to 35. Which new n appears? Give its smoothing weight and term."
+    ],
+    "solution": [
+      "新行 {31,31,2,4/1085}，贡献为 (8/1085) Log[31]。旧行的平滑权也随截点变化；不能只把新项加到旧总和。",
+      "The new row is {31,31,2,4/1085}; its contribution is (8/1085) Log[31]. The older weights also change with the cutoff, so you cannot just add the new term to the previous total."
+    ]
+  },
+  "no-cancel": {
+    "goal": [
+      "手造一个有共轭极点对的变换，同时看非实目标与 Landau 所用的实轴极点。这里不触碰实际 zeta 的零点。",
+      "Build a toy transform with a conjugate pair, and inspect both the nonreal target and the real pole used in the Landau argument. This does not locate actual zeta zeros."
+    ],
+    "code": "Module[{z = 3/4 + I, u = 2/3, beta = 3/5, targetTwist = 0,\n  realTwist = 0, s, phi, positiveTest, residue},\n phi = (3 - targetTwist) (1/(s - z) + 1/(s - Conjugate[z]))\n       + (2 - realTwist)/(s - u);\n positiveTest = 1/(s - beta) - phi;\n residue[expr_, at_] := SeriesCoefficient[expr, {s, at, -1}];\n {residue[phi, z], residue[phi, u], residue[positiveTest, u]}\n]",
+    "expected": [
+      "输出 {3,2,-2}：目标未被擦掉；实点处，假设的非负积分 F 有负留数，不可能从右侧趋近时保持非负。",
+      "Expect {3,2,−2}: the target pole is unmasked. On the real axis a negative residue is incompatible with a nonnegative integral on the right."
+    ],
+    "task": [
+      "只把 realTwist 改成 3。目标非实极点还在吗？实轴处的符号反证还能用吗？",
+      "Change only realTwist to 3. Is the nonreal pole still there? Does the real-axis sign argument still work?"
+    ],
+    "solution": [
+      "输出 {3,−1,1}。目标极点仍在，但 F 的正留数不再与非负冲突。这就是为什么不能只围着非实目标选一个小圆。",
+      "Expect {3,−1,1}. The target pole stays, but F’s positive residue is no longer incompatible with nonnegativity. That is why a tiny disc around the nonreal target is insufficient."
+    ]
+  },
+  "cheby": {
+    "goal": [
+      "从中央二项式系数里只扣除一段区间中保证整除它的素因子，直接核对整除账本。",
+      "Remove only the primes guaranteed to divide a central binomial coefficient, and check the divisibility ledger exactly."
+    ],
+    "code": "Module[{n = 5, a, pr, known},\n a = Binomial[2 n, n];\n pr = Select[Range[n + 1, 2 n], PrimeQ];\n known = Times @@ pr;\n {pr, a, known, a/known, known <= a <= 4^n}\n]",
+    "expected": [
+      "输出 {{7},252,7,36,True}。余因子 36 是整数；取对数才得到原节点的不等式。",
+      "Expect {{7},252,7,36,True}. The cofactor 36 is an integer. Taking logs gives the node’s inequality."
+    ],
+    "task": [
+      "只把 n 改成 6。哪些素数被计入？余因子是多少？",
+      "Change only n to 6. Which primes are recorded, and what is the cofactor?"
+    ],
+    "solution": [
+      "输出 {{7,11},924,77,12,True}。每个区间素数在 (2n)! 有一个副本，在 n!² 没有。",
+      "Expect {{7,11},924,77,12,True}. Each interval prime occurs once in (2n)! and not in n!²."
+    ]
+  },
+  "hensel": {
+    "goal": [
+      "从 x²−2 的模 7 简单根开始，逐位计算提升；每一步输出新余数与验算残差。",
+      "Lift a simple root of x²−2 mod 7 one digit at a time. Print each new residue and its checked remainder."
+    ],
+    "code": "Module[{p = 7, start = 3, steps = 2, a, k, digit, f},\n f[x_] := x^2 - 2;\n a = start;\n Table[\n  digit = Mod[-(f[a]/p^k) PowerMod[2 a, -1, p], p];\n  a = a + digit p^k;\n  {p^(k + 1), digit, a, Mod[f[a], p^(k + 1)]},\n  {k, 1, steps}]\n]",
+    "expected": [
+      "输出 {{49,1,10,0},{343,2,108,0}}。每行是 {新模数, 新数字, 新代表, 余数}。",
+      "Expect {{49,1,10,0},{343,2,108,0}}. Columns give {new modulus, new digit, new representative, remainder}."
+    ],
+    "task": [
+      "只把 start 改成另一个简单根 4，预测模 49 的代表。",
+      "Change only start to the other simple root 4 and predict the representative mod 49."
+    ],
+    "solution": [
+      "第一行 {49,5,39,0}，第二行 {343,4,235,0}。39≡−10 mod 49，235≡−108 mod 343，两支对应相反数。",
+      "First row {49,5,39,0}; second row {343,4,235,0}. The two branches are negatives: 39≡−10 mod 49 and 235≡−108 mod 343."
+    ]
+  },
+  "cm": {
+    "goal": [
+      "计算单变量 lemniscatic sine 的两个导数，用已知精确下界检查惰性素数 3。它只是教学模型，不是主证明中多变量 theta 的局部估计。",
+      "Compute two derivatives of the one-variable lemniscatic sine and compare with the known sharp lower bound at inert prime 3. This is a teaching model, not the multivariable theta estimate in the proof."
+    ],
+    "code": "Module[{orders = {5, 9}, p = 3, c, z, k, j, poly, derivative, v, orderMax},\n orderMax = Max[orders];\n c = ConstantArray[0, orderMax + 1];\n c[[2]] = 1;\n Do[\n  poly = Sum[c[[j + 1]] z^j, {j, 0, k + 1}];\n  c[[k + 3]] = -2 Coefficient[Expand[poly^3], z, k]/((k + 1) (k + 2)),\n  {k, 0, orderMax - 2}];\n Table[\n  derivative = k! c[[k + 1]];\n  v = If[derivative == 0, Infinity, IntegerExponent[Abs[derivative], p]];\n  {k, derivative, v, Floor[k p/(p^2 - 1)]}, {k, orders}]\n]",
+    "expected": [
+      "输出 {{5,-12,1,1},{9,3024,3,3}}。列为 {阶数, 导数, 3 的指数, 理论下界}。递推来自 f″=−2 f³、f(0)=0、f′(0)=1。",
+      "Expect {{5,-12,1,1},{9,3024,3,3}}. Columns give {order, derivative, exponent of 3, theoretical lower bound}. The recurrence uses f″=−2 f³, f(0)=0 and f′(0)=1."
+    ],
+    "task": [
+      "只把 orders 改成 {4,5}。预测 4 阶导数，以及程序为什么不能对 0 用普通的有限指数。",
+      "Change only orders to {4,5}. Predict derivative 4 and explain why the code should not use a finite exponent for zero."
+    ],
+    "solution": [
+      "输出 {{4,0,Infinity,1},{5,-12,1,1}}。0 被任意高次幂整除；对奇函数，偶阶导数在原点为 0。零导数不能算作有限赋值的检验点。",
+      "Expect {{4,0,Infinity,1},{5,-12,1,1}}. Zero is divisible by every prime power; an odd function’s even derivatives vanish at the origin. A zero derivative is not a finite-valuation test case."
+    ]
+  }
+}

@@ -1,0 +1,744 @@
+{
+  "geo": {
+    "lead": [
+      "把无穷多个数相加，并不是要做完无穷次加法。我们只做有限次，然后问：当我们多加一些项时，结果是否逼近同一个数？本节先得到一个能精确计算的例子，再教你给未知级数装上一条上界。",
+      "Adding infinitely many numbers doesn’t mean finishing infinitely many additions. Add finitely many terms, then ask whether those totals approach one number. We’ll compute an exact example and then use a known series to bound an unknown one."
+    ],
+    "terms": [
+      [
+        [
+          "部分和 ⟦S_N⟧",
+          "Partial sum ⟦S_N⟧"
+        ],
+        [
+          "把下标从 ⟦0⟧ 到 ⟦N⟧ 的项相加。注意一共有 ⟦N+1⟧ 项。",
+          "The sum of terms indexed from ⟦0⟧ to ⟦N⟧, a total of ⟦N+1⟧ terms."
+        ]
+      ],
+      [
+        [
+          "公比 ⟦r⟧",
+          "Common ratio ⟦r⟧"
+        ],
+        [
+          "后一项由前一项乘同一个数 ⟦r⟧ 得到。这里从常数项 ⟦1⟧ 开始。",
+          "Multiply one term by the same number ⟦r⟧ to get the next. Here the starting term is ⟦1⟧."
+        ]
+      ],
+      [
+        [
+          "绝对收敛",
+          "Absolute convergence"
+        ],
+        [
+          "先对每项取绝对值，再相加；若所得级数收敛，原级数称绝对收敛。这能保证重排不改变和。",
+          "Take the absolute value of every term before summing. If that series converges, the original series converges absolutely. Rearrangement then preserves the sum."
+        ]
+      ],
+      [
+        [
+          "上确界",
+          "Least upper bound"
+        ],
+        [
+          "能盖住所有项的最小上界。它不一定等于某一项：例如 1/2、3/4、7/8 都低于 1，但可以无限接近 1。",
+          "The smallest number bounding every term from above. It need not be a term: 1/2, 3/4, 7/8, … lie below 1 while approaching it."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "写下有限问题：⟦S_N=1+r+r^2+\\cdots+r^N⟧。先不碰无穷。",
+        "Start with the finite problem: ⟦S_N=1+r+r^2+\\cdots+r^N⟧. Don’t manipulate an infinite sum yet."
+      ],
+      [
+        "乘以 ⟦r⟧，每项的幂次都加一：⟦rS_N=r+r^2+\\cdots+r^N+r^{N+1}⟧。",
+        "Multiply by ⟦r⟧ to shift every power up by one: ⟦rS_N=r+r^2+\\cdots+r^N+r^{N+1}⟧."
+      ],
+      [
+        "上式从原式减掉。两式中共有的 ⟦r,r^2,\\ldots,r^N⟧ 全抵消，所以 ⟦S_N-rS_N=1-r^{N+1}⟧。",
+        "Subtract the shifted sum from the original. The shared terms ⟦r,r^2,\\ldots,r^N⟧ cancel, leaving ⟦S_N-rS_N=1-r^{N+1}⟧."
+      ],
+      [
+        "左边提出 ⟦S_N⟧，因 ⟦|r|<1⟧ 蕴含 ⟦r\\ne1⟧，可以除：⟦S_N=(1-r^{N+1})/(1-r)⟧。",
+        "Factor out ⟦S_N⟧. Since ⟦|r|<1⟧ implies ⟦r\\ne1⟧, divide to get ⟦S_N=(1-r^{N+1})/(1-r)⟧."
+      ],
+      [
+        "为什么 ⟦r^{N+1}\\,⟧ 趋向零？若 ⟦r=0\\,⟧，从下一项起就是零。否则令 ⟦u=1/|r|-1>0\\,⟧，便有 ⟦|r|=1/(1+u)\\,⟧。每次把 ⟦1+ku\\,⟧ 再乘 ⟦1+u\\,⟧ 得 ⟦1+(k+1)u+ku^2\\,⟧，最后一项非负。从 ⟦k=1\\,⟧ 开始重复，就有 ⟦(1+u)^k\\ge1+ku\\,⟧。取倒数得 ⟦0<|r|^k\\le1/(1+ku)\\,⟧，右边随 ⟦k\\,⟧ 增大趋向零。",
+        "Why does ⟦r^{N+1}\\,⟧ go to zero? For ⟦r=0\\,⟧ all later terms vanish. Otherwise let ⟦u=1/|r|-1>0\\,⟧, so ⟦|r|=1/(1+u)\\,⟧. Multiplying ⟦1+ku\\,⟧ by ⟦1+u\\,⟧ gives ⟦1+(k+1)u+ku^2\\,⟧, with the final term nonnegative. Starting at ⟦k=1\\,⟧ and repeating yields ⟦(1+u)^k\\ge1+ku\\,⟧. Invert to get ⟦0<|r|^k\\le1/(1+ku)\\,⟧, which tends to zero."
+      ],
+      [
+        "所以有限和的分子 ⟦1-r^{N+1}\\,⟧ 趋向 1，分母 ⟦1-r\\,⟧ 不变，无穷和为 ⟦1/(1-r)\\,⟧。反过来，若 ⟦|r|\\ge1\\,⟧，各项的绝对值至少为 1，不可能趋向零。如果部分和趋向同一个有限值，相邻部分和之差却必须趋向零，因此这种情形不收敛。",
+        "The numerator ⟦1-r^{N+1}\\,⟧ therefore tends to 1 and the denominator ⟦1-r\\,⟧ is unchanged, giving the claimed sum. For ⟦|r|\\ge1\\,⟧ the terms have magnitude at least 1, so cannot tend to zero. Adjacent partial sums would have difference tending to zero if both converged to the same finite limit, a contradiction."
+      ],
+      [
+        "比较判别：若 ⟦0\\le a_n\\le b_n⟧ 且 ⟦\\sum b_n=B<\\infty⟧，则 ⟦\\sum_{n=0}^N a_n\\le\\sum_{n=0}^N b_n\\le B⟧。非负性让左边随 ⟦N⟧ 不下降。递增有界序列趋近于自己的上确界，所以 ⟦\\sum a_n⟧ 收敛。",
+        "For comparison, if ⟦0\\le a_n\\le b_n⟧ and ⟦\\sum b_n=B<\\infty⟧, then ⟦\\sum_{n=0}^N a_n\\le\\sum_{n=0}^N b_n\\le B⟧. Nonnegativity makes the left side nondecreasing. A bounded nondecreasing sequence converges to its supremum, so ⟦\\sum a_n⟧ converges."
+      ]
+    ],
+    "example": [
+      [
+        "取 ⟦r=1/2⟧。前三个部分和是 ⟦S_0=1⟧、⟦S_1=1+1/2=3/2⟧、⟦S_2=3/2+1/4=7/4⟧。",
+        "For ⟦r=1/2⟧, the first three partial sums are ⟦S_0=1⟧, ⟦S_1=1+1/2=3/2⟧, and ⟦S_2=3/2+1/4=7/4⟧."
+      ],
+      [
+        "公式给 ⟦S_7=(1-1/256)/(1/2)=255/128=1.9921875⟧。离 ⟦2⟧ 还差 ⟦1/128=0.0078125⟧。",
+        "The formula gives ⟦S_7=(1-1/256)/(1/2)=255/128=1.9921875⟧. The remaining gap to ⟦2⟧ is ⟦1/128=0.0078125⟧."
+      ],
+      [
+        "比较例：对 ⟦n\\ge0⟧ 有 ⟦0\\le[2^n(n+1)]^{-1}\\le2^{-n}⟧。所以这个新级数收敛，且和不超过 ⟦2⟧。这没有说它的和等于 ⟦2⟧。",
+        "For comparison, ⟦0\\le[2^n(n+1)]^{-1}\\le2^{-n}⟧ for ⟦n\\ge0⟧. The new series converges and its sum is at most ⟦2⟧. That doesn’t say its sum equals ⟦2⟧."
+      ]
+    ],
+    "figure": [
+      "横轴 ⟦N⟧ 是最后一个下标，从 ⟦0⟧ 到 ⟦7⟧；蓝柱高度是整个 ⟦S_N=2-2^{-N}⟧，不是单项 ⟦2^{-N}⟧。金色虚线高度是 ⟦2⟧。柱子越来越靠近虚线，但图只展示有限个柱子；极限由代数证明。",
+      "The horizontal axis ⟦N⟧ is the last index, from ⟦0⟧ through ⟦7⟧. The blue bars show the total ⟦S_N=2-2^{-N}⟧, not the single term ⟦2^{-N}⟧. The dashed gold line is at ⟦2⟧. The plot shows finitely many bars; the algebra proves the limit."
+    ],
+    "why": [
+      "Euler 乘积对每个素数展开一个几何级数；比较判别随后确保我们能把所有局部展开拼起来，而不是把条件收敛误当可自由重排。",
+      "The Euler product expands a geometric series at each prime. Comparison then licenses assembling the local expansions without incorrectly treating a conditionally convergent series as freely rearrangeable."
+    ],
+    "check": {
+      "q": [
+        "对 ⟦r=-1/2⟧，无穷和是多少？部分和仍递增吗？",
+        "For ⟦r=-1/2⟧, what is the infinite sum? Are the partial sums still increasing?"
+      ],
+      "a": [
+        "和是 ⟦1/(1+1/2)=2/3⟧；不递增，因为从 ⟦S_0=1⟧ 降到 ⟦S_1=1/2⟧。收敛靠余项趋零，不靠正项单调性。",
+        "The sum is ⟦1/(1+1/2)=2/3⟧. It is not increasing: the total falls from ⟦S_0=1⟧ to ⟦S_1=1/2⟧. Here the vanishing remainder proves convergence, not positive-term monotonicity."
+      ]
+    }
+  },
+  "calculus": {
+    "lead": [
+      "如果手头是逐项记录的计数，却想对每一项乘一个随位置改变的权重，直接逐项相加未必方便。分部求和把任务改写为：用累计计数去配权重的变化率。",
+      "Suppose you know a running count but need to weight each item differently. Instead of adding each weighted entry separately, pair the running count with the rate of change of the weight."
+    ],
+    "terms": [
+      [
+        [
+          "累计量 ⟦A(t)⟧",
+          "Running count ⟦A(t)⟧"
+        ],
+        [
+          "⟦A(t)=\\sum_{1\\le n\\le t}a_n⟧。这里 ⟦n⟧ 是整数，而 ⟦t⟧ 可以是实数，所以图像是阶梯。",
+          "⟦A(t)=\\sum_{1\\le n\\le t}a_n⟧. The index ⟦n⟧ is an integer but ⟦t⟧ may be real, so the graph is a staircase."
+        ]
+      ],
+      [
+        [
+          "权重 ⟦f⟧",
+          "Weight ⟦f⟧"
+        ],
+        [
+          "在区间上连续可微的函数。第 ⟦n⟧ 项实际贡献是 ⟦a_n f(n)⟧。",
+          "A continuously differentiable function on the interval. The contribution of the ⟦n⟧th term is ⟦a_n f(n)⟧."
+        ]
+      ],
+      [
+        [
+          "下取整 ⟦\\lfloor t\\rfloor⟧",
+          "Floor ⟦\\lfloor t\\rfloor⟧"
+        ],
+        [
+          "不超过 ⟦t⟧ 的最大整数。例如 ⟦\\lfloor3.7\\rfloor=3⟧。",
+          "The greatest integer no larger than ⟦t⟧, for example ⟦\\lfloor3.7\\rfloor=3⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "连续版来自乘积求导：⟦(uv)'=u'v+uv'⟧。把 ⟦uv'⟧ 留在一边并积分，得 ⟦\\int_\\alpha^\\beta uv'=[uv]_\\alpha^\\beta-\\int_\\alpha^\\beta u'v⟧。",
+        "Start from the product rule ⟦(uv)'=u'v+uv'⟧. Isolate ⟦uv'⟧ and integrate: ⟦\\int_\\alpha^\\beta uv'=[uv]_\\alpha^\\beta-\\int_\\alpha^\\beta u'v⟧."
+      ],
+      [
+        "离散版令 ⟦N=\\lfloor x\\rfloor⟧、⟦A(0)=0⟧。阶梯在 ⟦n⟧ 处上跳 ⟦a_n⟧，即 ⟦a_n=A(n)-A(n-1)⟧。负的 ⟦a_n⟧ 代表向下跳。",
+        "For the discrete version, set ⟦N=\\lfloor x\\rfloor⟧ and ⟦A(0)=0⟧. The jump at ⟦n⟧ is ⟦a_n=A(n)-A(n-1)⟧, downward when ⟦a_n⟧ is negative."
+      ],
+      [
+        "代入，并把减号后的和改用下标 ⟦k=n-1⟧：⟦\\sum_{n=1}^N a_n f(n)=\\sum_{n=1}^N A(n)f(n)-\\sum_{k=0}^{N-1}A(k)f(k+1)⟧。",
+        "Substitute, then reindex the subtracted sum with ⟦k=n-1⟧: ⟦\\sum_{n=1}^N a_n f(n)=\\sum_{n=1}^N A(n)f(n)-\\sum_{k=0}^{N-1}A(k)f(k+1)⟧."
+      ],
+      [
+        "下端的 ⟦A(0)f(1)⟧ 为零；首和的末项 ⟦A(N)f(N)⟧ 无配对。其余项合并为 ⟦-\\sum_{n=1}^{N-1}A(n)[f(n+1)-f(n)]⟧。",
+        "The lower-end term ⟦A(0)f(1)⟧ vanishes. The endpoint ⟦A(N)f(N)⟧ has no partner. The remaining terms combine to ⟦-\\sum_{n=1}^{N-1}A(n)[f(n+1)-f(n)]⟧."
+      ],
+      [
+        "在 ⟦[n,n+1)⟧ 上阶梯等于 ⟦A(n)⟧；微积分基本定理把差改写为 ⟦f(n+1)-f(n)=\\int_n^{n+1}f'(t)\\,\\mathrm dt⟧。相加后便是 ⟦-\\int_1^N A(t)f'(t)\\,\\mathrm dt⟧。",
+        "On ⟦[n,n+1)⟧ the staircase equals ⟦A(n)⟧. The fundamental theorem gives ⟦f(n+1)-f(n)=\\int_n^{n+1}f'(t)\\,\\mathrm dt⟧. Adding the interval integrals gives ⟦-\\int_1^N A(t)f'(t)\\,\\mathrm dt⟧."
+      ],
+      [
+        "若 ⟦x>N⟧，则 ⟦\\int_N^x A(t)f'(t)\\,\\mathrm dt=A(N)[f(x)-f(N)]⟧。右边加入并减去这个量，就可用 ⟦A(x)f(x)-\\int_1^x A(t)f'(t)\\,\\mathrm dt⟧ 表示同一个和。",
+        "If ⟦x>N⟧, the added tail is ⟦\\int_N^x A(t)f'(t)\\,\\mathrm dt=A(N)[f(x)-f(N)]⟧. Adding and subtracting it lets us write the same sum as ⟦A(x)f(x)-\\int_1^x A(t)f'(t)\\,\\mathrm dt⟧."
+      ]
+    ],
+    "example": [
+      [
+        "取 ⟦a_n=1⟧、⟦f(t)=1/t⟧、⟦x=3⟧。此时 ⟦A(3)f(3)=3/3=1⟧；⟦f'(t)=-1/t^2⟧，因此公式中的负号把积分变成加号。",
+        "Take ⟦a_n=1⟧, ⟦f(t)=1/t⟧, and ⟦x=3⟧. The endpoint is ⟦A(3)f(3)=3/3=1⟧. Since ⟦f'(t)=-1/t^2⟧, the minus sign in the formula makes the integral positive."
+      ],
+      [
+        "第一段贡献 ⟦\\int_1^2 t^{-2}\\,\\mathrm dt=1-1/2=1/2⟧；第二段贡献 ⟦2\\int_2^3 t^{-2}\\,\\mathrm dt=2(1/2-1/3)=1/3⟧。所以得到 ⟦1+1/2+1/3=11/6⟧，与逐项相加完全相同。",
+        "The first interval contributes ⟦\\int_1^2 t^{-2}\\,\\mathrm dt=1-1/2=1/2⟧; the second contributes ⟦2\\int_2^3 t^{-2}\\,\\mathrm dt=2(1/2-1/3)=1/3⟧. The total is ⟦1+1/2+1/3=11/6⟧, the same as direct summation."
+      ]
+    ],
+    "figure": [
+      "横轴是实数 ⟦t⟧，纵轴是已计入的整数数目。蓝线在 ⟦[n,n+1)⟧ 平着走，图上的蓝点标出在整数处取跳高后的值。⟦f(t)=1/t⟧ 只是标注，并没有另画一条权重曲线。",
+      "The horizontal axis is real ⟦t⟧, and the vertical axis counts integers included so far. The blue staircase is flat on ⟦[n,n+1)⟧, with dots marking the values after the jumps. The weight ⟦f(t)=1/t⟧ is annotated, not separately plotted."
+    ],
+    "why": [
+      "惰性素数余项用的是平滑权重，不是简单数素数。这条等式把一个按整数加权的和改写成计数误差的积分。",
+      "The inert-prime remainder is a smoothed sum, not a raw count. This identity converts a weighted sum over integers into an integral involving a counting error."
+    ],
+    "check": {
+      "q": [
+        "若 ⟦f(t)=5⟧ 为常数，积分项怎样？公式还对吗？",
+        "If the weight is the constant ⟦f(t)=5⟧, what happens to the integral, and why does the formula still work?"
+      ],
+      "a": [
+        "因为 ⟦f'=0⟧，积分为零；端点值 ⟦5A(x)⟧ 正好等于各项乘 5 后相加。",
+        "Since ⟦f'=0⟧, the integral vanishes, and the endpoint term ⟦5A(x)⟧ equals five times the original count."
+      ]
+    }
+  },
+  "polar": {
+    "lead": [
+      "一条钟形曲线的面积不好直接算。把这个面积乘自己，问题就从一条线变成一个平面：二维指数只看离原点多远，于是我们改用一圈圈圆环来加。",
+      "The area under a bell curve is awkward to integrate directly. Multiply that area by itself and the problem moves to the plane. The two-dimensional exponent depends only on distance from the origin, so add rings instead."
+    ],
+    "terms": [
+      [
+        [
+          "反常积分",
+          "Improper integral"
+        ],
+        [
+          "⟦\\int_{-\\infty}^\\infty⟧ 是把有限区间拉长所得的极限，不是把无穷作为普通端点代入。",
+          "⟦\\int_{-\\infty}^\\infty⟧ is a limit over expanding finite intervals, not a substitution of infinity as an ordinary endpoint."
+        ]
+      ],
+      [
+        [
+          "径向距离 ⟦r⟧",
+          "Radial distance ⟦r⟧"
+        ],
+        [
+          "平面坐标 ⟦u,v⟧ 满足 ⟦u^2+v^2=r^2⟧。角度 ⟦\\theta⟧ 从 ⟦0⟧ 到 ⟦2\\pi⟧ 扫一整圈。",
+          "Cartesian coordinates ⟦u,v⟧ obey ⟦u^2+v^2=r^2⟧. The angle ⟦\\theta⟧ sweeps a full circle from ⟦0⟧ to ⟦2\\pi⟧."
+        ]
+      ],
+      [
+        [
+          "面积元",
+          "Area element"
+        ],
+        [
+          "半径方向小边长 ⟦\\mathrm dr⟧，角方向小边长约 ⟦r\\,\\mathrm d\\theta⟧，故局部面积因子为 ⟦r\\,\\mathrm dr\\,\\mathrm d\\theta⟧。",
+          "The radial side has length ⟦\\mathrm dr⟧ and the angular side has length ⟦r\\,\\mathrm d\\theta⟧, so the area element is ⟦r\\,\\mathrm dr\\,\\mathrm d\\theta⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "令 ⟦I=\\int_{\\mathbb R}e^{-\\pi u^2}\\,\\mathrm du⟧。它为正且有限：当 ⟦|u|\\ge1⟧，⟦u^2\\ge|u|⟧，可与可积的 ⟦e^{-\\pi|u|}⟧ 比较。",
+        "Let ⟦I=\\int_{\\mathbb R}e^{-\\pi u^2}\\,\\mathrm du⟧. It is positive and finite: for ⟦|u|\\ge1⟧, ⟦u^2\\ge|u|⟧ and the integrand is bounded by the integrable ⟦e^{-\\pi|u|}⟧."
+      ],
+      [
+        "把两个积分用不同变量命名。乘积成为 ⟦I^2=\\iint_{\\mathbb R^2}e^{-\\pi u^2}e^{-\\pi v^2}\\,\\mathrm du\\,\\mathrm dv⟧；可先在正方形上乘，再让边长增长。被积函数为正，极限没有互相抵消的问题。",
+        "Give the two copies different variables. Their product is ⟦I^2=\\iint_{\\mathbb R^2}e^{-\\pi u^2}e^{-\\pi v^2}\\,\\mathrm du\\,\\mathrm dv⟧. Multiply first on squares, then increase their size. Nonnegative integrands eliminate cancellation in the limit."
+      ],
+      [
+        "指数相加得 ⟦e^{-\\pi(u^2+v^2)}=e^{-\\pi r^2}⟧。同一个圆环上的高度相同，因此只要知道每层圆环的面积。",
+        "Combine exponents: ⟦e^{-\\pi(u^2+v^2)}=e^{-\\pi r^2}⟧. The height is constant on a circle of radius ⟦r⟧, so we only need the area of each ring."
+      ],
+      [
+        "用极坐标，固定 ⟦r⟧ 后对角度积分得到因子 ⟦2\\pi⟧，故 ⟦I^2=2\\pi\\int_0^\\infty r e^{-\\pi r^2}\\,\\mathrm dr⟧。也可先在圆盘内算，再让半径增长，仍覆盖整个平面。",
+        "In polar coordinates, integrating the angle at fixed ⟦r⟧ gives factor ⟦2\\pi⟧. Thus ⟦I^2=2\\pi\\int_0^\\infty r e^{-\\pi r^2}\\,\\mathrm dr⟧. Integrating over progressively larger disks also exhausts the plane."
+      ],
+      [
+        "令 ⟦w=\\pi r^2⟧，则 ⟦\\mathrm dw=2\\pi r\\,\\mathrm dr⟧，得到 ⟦I^2=\\int_0^\\infty e^{-w}\\,\\mathrm dw=[-e^{-w}]_0^\\infty=1⟧。因 ⟦I>0⟧，取正平方根，得 ⟦I=1⟧。",
+        "Set ⟦w=\\pi r^2⟧ so that ⟦\\mathrm dw=2\\pi r\\,\\mathrm dr⟧. Then ⟦I^2=\\int_0^\\infty e^{-w}\\,\\mathrm dw=[-e^{-w}]_0^\\infty=1⟧. Since ⟦I>0⟧, the positive square root gives ⟦I=1⟧."
+      ]
+    ],
+    "example": [
+      [
+        "若把曲线压窄为 ⟦e^{-4\\pi x^2}⟧，令 ⟦u=2x⟧、⟦\\mathrm dx=\\mathrm du/2⟧。指数变成 ⟦-\\pi u^2⟧，所以这条曲线面积为 ⟦(1/2)\\cdot1=1/2⟧。",
+        "For the narrower curve ⟦e^{-4\\pi x^2}⟧, set ⟦u=2x⟧ and ⟦\\mathrm dx=\\mathrm du/2⟧. The exponent becomes ⟦-\\pi u^2⟧, so the area is ⟦(1/2)\\cdot1=1/2⟧."
+      ],
+      [
+        "若二维积分只取单位圆盘，积分上端从无穷改为 ⟦w=\\pi⟧，结果为 ⟦[-e^{-w}]_0^\\pi=1-e^{-\\pi}⟧。",
+        "For the two-dimensional integral over the unit disk only, the upper endpoint becomes ⟦w=\\pi⟧, giving ⟦[-e^{-w}]_0^\\pi=1-e^{-\\pi}⟧."
+      ]
+    ],
+    "figure": [
+      "蓝线纵轴不是原来一维高斯的高度，而是圆环在积分中的径向贡献 ⟦2\\pi r e^{-\\pi r^2}⟧。在 ⟦r=0⟧ 它为零，因为圆周长度为零。图只画初段，曲线下面积取到无穷才是 ⟦I^2=1⟧。",
+      "The blue curve is not the original one-dimensional Gaussian. It is the radial contribution ⟦2\\pi r e^{-\\pi r^2}⟧. Its height at ⟦r=0⟧ is zero because the circumference there is zero. The plotted interval is finite; the area out to infinity equals ⟦I^2=1⟧."
+    ],
+    "why": [
+      "此处的正规化给 Fourier 高斯变换固定了常数。尺度变换随后在 Poisson 求和里得到 theta 函数的对称公式。",
+      "This normalization fixes the constant in the Fourier transform of the Gaussian. The scaling law in Poisson summation then yields the theta symmetry."
+    ],
+    "check": {
+      "q": [
+        "为什么不能在极坐标里用 ⟦\\mathrm dr\\,\\mathrm d\\theta⟧ 代替面积元？",
+        "Why can’t we use ⟦\\mathrm dr\\,\\mathrm d\\theta⟧ alone as the polar area element?"
+      ],
+      "a": [
+        "同样的小角度在半径 ⟦r⟧ 处切出的弧长是 ⟦r\\,\\mathrm d\\theta⟧，半径越大面积越大。漏掉 ⟦r⟧ 就漏了这种增长。",
+        "The same change of angle cuts an arc of length ⟦r\\,\\mathrm d\\theta⟧ at radius ⟦r⟧. A larger radius gives more area; omitting ⟦r⟧ loses that growth."
+      ]
+    }
+  },
+  "fta": {
+    "lead": [
+      "把整数看成一件可以拆成原子零件的物品。存在性说一定能拆完；唯一性说不管先劈哪一刀，最后的素数零件和数量都相同。",
+      "Think of an integer as an object made of atomic pieces. Existence says it can be broken all the way down. Uniqueness says the final prime pieces and multiplicities are the same regardless of the first cut."
+    ],
+    "terms": [
+      [
+        [
+          "素数／合数",
+          "Prime / composite"
+        ],
+        [
+          "大于 1 的正整数若只有正因子 1 和自己就是素数，否则是合数。1 不算素数。",
+          "An integer greater than 1 is prime if its only positive divisors are 1 and itself; otherwise it is composite. The integer 1 is not prime."
+        ]
+      ],
+      [
+        [
+          "整除 ⟦p\\mid a⟧",
+          "Divisibility ⟦p\\mid a⟧"
+        ],
+        [
+          "存在整数 ⟦k⟧ 使 ⟦a=pk⟧。符号 ⟦p\\nmid a⟧ 表示没有这样的整数。",
+          "There is an integer ⟦k⟧ with ⟦a=pk⟧. The symbol ⟦p\\nmid a⟧ means no such integer exists."
+        ]
+      ],
+      [
+        [
+          "赋值 ⟦v_p(a)⟧",
+          "Valuation ⟦v_p(a)⟧"
+        ],
+        [
+          "当 ⟦a\\ne0⟧ 为整数，⟦v_p(a)⟧ 是满足 ⟦p^e\\mid a⟧ 的最大非负整数 ⟦e⟧。",
+          "For a nonzero integer ⟦a⟧, ⟦v_p(a)⟧ is the largest nonnegative integer ⟦e⟧ with ⟦p^e\\mid a⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "存在性从最小情形 ⟦n=2⟧ 开始，它已经是素数。假设每个介于 ⟦2⟧ 和 ⟦n-1⟧ 的整数都可拆成素数。",
+        "Start at ⟦n=2⟧, already prime. Assume every integer from ⟦2⟧ to ⟦n-1⟧ has a prime factorization."
+      ],
+      [
+        "如果 ⟦n⟧ 是素数，只有一个零件；否则写 ⟦n=ab⟧，其中 ⟦1<a,b<n⟧。归纳假设分别拆开 ⟦a,b⟧，把结果拼起来，就是 ⟦n⟧ 的分解。",
+        "If ⟦n⟧ is prime, it needs one piece. Otherwise write ⟦n=ab⟧ with ⟦1<a,b<n⟧. Factor both by induction and combine the pieces."
+      ],
+      [
+        "唯一性的钥匙是 Euclid 引理。若素数 ⟦p⟧ 不整除 ⟦a⟧，则 ⟦\\gcd(p,a)=1⟧。Euclid 算法反向代入得到 Bézout 等式 ⟦up+va=1⟧（⟦u,v⟧ 为整数）。",
+        "The key to uniqueness is Euclid’s lemma. If prime ⟦p⟧ does not divide ⟦a⟧, then ⟦\\gcd(p,a)=1⟧. Back-substitution in Euclid’s algorithm gives Bézout’s equation ⟦up+va=1⟧ for integers ⟦u,v⟧."
+      ],
+      [
+        "把它乘以 ⟦b⟧ 得 ⟦upb+vab=b⟧。如果另知 ⟦p\\mid ab⟧，左边两项都被 ⟦p⟧ 整除，因此 ⟦p\\mid b⟧。所以素数整除一个乘积，就必须整除其中一个因子。",
+        "Multiply by ⟦b⟧ to get ⟦upb+vab=b⟧. If ⟦p\\mid ab⟧, both terms on the left are divisible by ⟦p⟧, so ⟦p\\mid b⟧. Thus a prime dividing a product must divide one of its factors."
+      ],
+      [
+        "现在假设同一整数有两组素因子。取第一组的第一个素数 ⟦p⟧，它整除另一组的积；重复使用引理，它整除另一组的某个素数。一个素数被 ⟦p⟧ 整除，只能等于 ⟦p⟧。",
+        "If the same integer has two prime lists, take the first prime ⟦p⟧ in one. It divides the product of the other list. Repeated use of the lemma puts it in one prime factor; that factor must equal ⟦p⟧."
+      ],
+      [
+        "左右约去匹配的一对，继续做。若一边先空了，它的积是 ⟦1⟧，另一边也只能是空的，因为任意非空素数积至少为 ⟦2⟧。因此两组只差顺序。",
+        "Cancel the matched pair and repeat. If one list is exhausted, its product is ⟦1⟧; the other must also be empty since a nonempty product of primes is at least ⟦2⟧. The lists differ only in order."
+      ]
+    ],
+    "example": [
+      [
+        "两种拆法：⟦84=12\\cdot7=(2\\cdot2\\cdot3)\\cdot7⟧，或 ⟦84=6\\cdot14=(2\\cdot3)(2\\cdot7)⟧。两条路都得到 ⟦2^2\\cdot3\\cdot7⟧。",
+        "Two routes: ⟦84=12\\cdot7=(2\\cdot2\\cdot3)\\cdot7⟧, or ⟦84=6\\cdot14=(2\\cdot3)(2\\cdot7)⟧. Both give ⟦2^2\\cdot3\\cdot7⟧."
+      ],
+      [
+        "⟦84/4=21⟧ 是整数，⟦84/8=10.5⟧ 不是。所以 ⟦v_2(84)=2⟧，而 ⟦v_5(84)=0⟧。",
+        "⟦84/4=21⟧ is an integer and ⟦84/8=10.5⟧ is not. Thus ⟦v_2(84)=2⟧ and ⟦v_5(84)=0⟧."
+      ]
+    ],
+    "figure": [
+      "图中三个卡片分别记录素数 ⟦2,3,7⟧。卡片上的指数 ⟦2,1,1⟧ 表示每个零件重复几次，不代表排序；未画出的素数指数都是 ⟦0⟧。",
+      "The three cards record primes ⟦2,3,7⟧. The exponents ⟦2,1,1⟧ count repetitions, not position or order. Every unshown prime has exponent ⟦0⟧."
+    ],
+    "why": [
+      "唯一分解让 Euler 乘积中的每个整数只出现一次。取对数之后，乘积变成各个素数的加法账本，正是 Chebyshev 整除性和乘积公式的初级版本。",
+      "Unique factorization makes every integer occur exactly once in the Euler product. Taking logarithms makes the product an additive prime ledger, the beginner’s version of divisibility bookkeeping and the product formula."
+    ],
+    "check": {
+      "q": [
+        "求 ⟦v_3(84^2)⟧ 和 ⟦v_2(84^2)⟧。必须把 ⟦84^2⟧ 算出来吗？",
+        "Find ⟦v_3(84^2)⟧ and ⟦v_2(84^2)⟧. Must you calculate ⟦84^2⟧ in decimal?"
+      ],
+      "a": [
+        "不用。平方把每个素数的出现次数加倍，故 ⟦v_3(84^2)=2⟧、⟦v_2(84^2)=4⟧。",
+        "No. Squaring doubles each prime exponent, so ⟦v_3(84^2)=2⟧ and ⟦v_2(84^2)=4⟧."
+      ]
+    }
+  },
+  "cs": {
+    "lead": [
+      "一支箭头在另一支箭头的方向上，能有多长的影子？影子不会比箭头本身更长。Cauchy–Schwarz 不等式把这个几何事实写成可用于实数和复数向量的公式。",
+      "How long can the shadow of one arrow be along another arrow? Never longer than the original arrow. Cauchy–Schwarz expresses that geometric fact for both real and complex vectors."
+    ],
+    "terms": [
+      [
+        [
+          "内积 ⟦\\langle u,v\\rangle⟧",
+          "Inner product ⟦\\langle u,v\\rangle⟧"
+        ],
+        [
+          "这里采用对第一槽线性的约定：在 ⟦\\mathbb C^n⟧ 上是 ⟦\\sum_i u_i\\overline{v_i}⟧。实坐标时省去共轭。",
+          "We use linearity in the first slot: on ⟦\\mathbb C^n⟧ the inner product is ⟦\\sum_i u_i\\overline{v_i}⟧. Omit the conjugation for real coordinates."
+        ]
+      ],
+      [
+        [
+          "范数 ⟦\\|v\\|⟧",
+          "Norm ⟦\\|v\\|⟧"
+        ],
+        [
+          "向量长度 ⟦\\sqrt{\\langle v,v\\rangle}⟧。双竖线是长度，单竖线 ⟦|z|⟧ 是标量模长。",
+          "Vector length ⟦\\sqrt{\\langle v,v\\rangle}⟧. Double bars denote vector length; single bars ⟦|z|⟧ denote scalar magnitude."
+        ]
+      ],
+      [
+        [
+          "正交",
+          "Orthogonal"
+        ],
+        [
+          "两个向量的内积为 ⟦0⟧。实平面中非零向量正交表示相互垂直。",
+          "Two vectors are orthogonal if their inner product is ⟦0⟧. For nonzero vectors in the real plane, they are perpendicular."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "先处理 ⟦v=0⟧：不等式两边都为零，无需除以它的长度。现在设 ⟦v\\ne0⟧。",
+        "Handle ⟦v=0⟧ first: both sides are zero, so do not divide by its length. Now suppose ⟦v\\ne0⟧."
+      ],
+      [
+        "在沿 ⟦v⟧ 的直线上找投影 ⟦P=cv⟧。要求余差 ⟦u-P⟧ 与 ⟦v⟧ 正交，故 ⟦0=\\langle u-cv,v\\rangle=\\langle u,v\\rangle-c\\|v\\|^2⟧。",
+        "Find a projection ⟦P=cv⟧ on the line through ⟦v⟧. The residual ⟦u-P⟧ should be orthogonal to ⟦v⟧, so ⟦0=\\langle u-cv,v\\rangle=\\langle u,v\\rangle-c\\|v\\|^2⟧."
+      ],
+      [
+        "解一元方程得 ⟦c=\\langle u,v\\rangle/\\|v\\|^2⟧。所以 ⟦\\|P\\|^2=|c|^2\\|v\\|^2=|\\langle u,v\\rangle|^2/\\|v\\|^2⟧。",
+        "Solving gives ⟦c=\\langle u,v\\rangle/\\|v\\|^2⟧. Thus ⟦\\|P\\|^2=|c|^2\\|v\\|^2=|\\langle u,v\\rangle|^2/\\|v\\|^2⟧."
+      ],
+      [
+        "写 ⟦u=P+(u-P)⟧。对平方长度展开内积时，两个交叉项都为零，因为余差与 ⟦v⟧ 正交，也就与 ⟦P⟧ 正交。于是 ⟦\\|u\\|^2=\\|P\\|^2+\\|u-P\\|^2\\ge\\|P\\|^2⟧。",
+        "Write ⟦u=P+(u-P)⟧. Expanding the squared norm gives two cross terms, both zero since the residual is orthogonal to ⟦v⟧ and hence to ⟦P⟧. Therefore ⟦\\|u\\|^2=\\|P\\|^2+\\|u-P\\|^2\\ge\\|P\\|^2⟧."
+      ],
+      [
+        "代入投影长度并乘上正数 ⟦\\|v\\|^2⟧，得 ⟦|\\langle u,v\\rangle|^2\\le\\|u\\|^2\\|v\\|^2⟧。等号要求余差长度为零，即 ⟦u=cv⟧；连同零向量的情形，这正是线性相关。",
+        "Substitute the projection length and multiply by positive ⟦\\|v\\|^2⟧ to get ⟦|\\langle u,v\\rangle|^2\\le\\|u\\|^2\\|v\\|^2⟧. Equality requires a zero residual, or ⟦u=cv⟧; including the zero cases, this is linear dependence."
+      ]
+    ],
+    "example": [
+      [
+        "⟦u=(1,2),\\ v=(2,1)⟧。内积是 ⟦1\\cdot2+2\\cdot1=4⟧；两个范数平方分别是 ⟦1^2+2^2=5⟧ 和 ⟦2^2+1^2=5⟧，所以 ⟦4^2=16\\le25=5\\cdot5⟧。",
+        "Take ⟦u=(1,2),\\ v=(2,1)⟧. Their inner product is ⟦1\\cdot2+2\\cdot1=4⟧. Squared lengths are ⟦1^2+2^2=5⟧ and ⟦2^2+1^2=5⟧, so ⟦4^2=16\\le25=5\\cdot5⟧."
+      ],
+      [
+        "投影为 ⟦P=(4/5)(2,1)=(8/5,4/5)⟧，余差为 ⟦(-3/5,6/5)⟧。核对垂直：⟦(-3/5)\\cdot2+(6/5)\\cdot1=0⟧。",
+        "The projection is ⟦P=(4/5)(2,1)=(8/5,4/5)⟧, leaving residual ⟦(-3/5,6/5)⟧. Check orthogonality: ⟦(-3/5)\\cdot2+(6/5)\\cdot1=0⟧."
+      ]
+    ],
+    "figure": [
+      "蓝箭头是 ⟦u=(1,2)⟧，金箭头是 ⟦v=(2,1)⟧。绿点是上面算得的投影 ⟦P⟧；从蓝箭头尖端到绿点的绿虚线是余差线段，和金箭头所在直线垂直。",
+      "Blue is ⟦u=(1,2)⟧ and gold is ⟦v=(2,1)⟧. The green point is the computed projection ⟦P⟧. The dashed green residual segment joins the tip of ⟦u⟧ to ⟦P⟧, perpendicular to the line of ⟦v⟧."
+    ],
+    "why": [
+      "Gram–Schmidt 用反复投影测实际的独立方向；二阶矩法把同一不等式用到一列特征值。这两种用法最后分别进入体积上界与张成论证。",
+      "Gram–Schmidt repeatedly projects to measure independent directions. The second moment argument applies the same inequality to a list of eigenvalues. These feed the upper volume bound and the spanning argument, respectively."
+    ],
+    "check": {
+      "q": [
+        "若 ⟦u=(2,2),v=(1,1)⟧，残差长多少？哪一步取等号？",
+        "If ⟦u=(2,2),v=(1,1)⟧, how long is the residual, and where does equality occur?"
+      ],
+      "a": [
+        "⟦u=2v⟧，故投影就是 ⟦u⟧，余差为零。舍去平方余差项时没有损失，所以取等号；数值上 ⟦4^2=8\\cdot2⟧。",
+        "Since ⟦u=2v⟧, the projection is already ⟦u⟧ and the residual is zero. Dropping its squared norm loses nothing; numerically ⟦4^2=8\\cdot2⟧."
+      ]
+    }
+  },
+  "balance": {
+    "lead": [
+      "在玩具模型中，一项随 ⟦m⟧ 变大而上涨，另一项下降。最省的做法不是把某一项压到最小，而是让两项刚好一样大。",
+      "In this toy model, one cost rises with ⟦m⟧ and the other falls. The cheapest choice does not minimize one cost by itself: make the costs equal."
+    ],
+    "terms": [
+      [
+        [
+          "算术平均",
+          "Arithmetic mean"
+        ],
+        [
+          "两个正数相加再除以二。",
+          "The sum of two positive numbers divided by two."
+        ]
+      ],
+      [
+        [
+          "几何平均",
+          "Geometric mean"
+        ],
+        [
+          "两个正数之积的正平方根，如 ⟦\\sqrt{4\\cdot9}=6⟧。",
+          "The positive square root of the product; for example, ⟦\\sqrt{4\\cdot9}=6⟧."
+        ]
+      ],
+      [
+        [
+          "量级类比",
+          "Scale analogy"
+        ],
+        [
+          "说明为何出现平方根，但不替代真正构造中的完整误差预算。",
+          "An explanation of why a square root is natural, not a replacement for the construction’s full error budget."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "假设 ⟦x>0⟧ 和 ⟦m>0⟧。这保证了 ⟦x/m⟧ 存在，两个平方根都是正实数。",
+        "Assume ⟦x>0⟧ and ⟦m>0⟧. This makes ⟦x/m⟧ and both positive real square roots well defined."
+      ],
+      [
+        "从一个平方不小于零出发：⟦(\\sqrt m-\\sqrt{x/m})^2\\ge0⟧。",
+        "Start with a nonnegative square: ⟦(\\sqrt m-\\sqrt{x/m})^2\\ge0⟧."
+      ],
+      [
+        "展开得 ⟦m-2\\sqrt m\\sqrt{x/m}+x/m\\ge0⟧。中项里的根号相乘等于 ⟦\\sqrt{m(x/m)}=\\sqrt x⟧，因为两数都非负。",
+        "Expansion gives ⟦m-2\\sqrt m\\sqrt{x/m}+x/m\\ge0⟧. Because both factors are nonnegative, the product of roots is ⟦\\sqrt{m(x/m)}=\\sqrt x⟧."
+      ],
+      [
+        "移项得 ⟦m+x/m\\ge2\\sqrt x⟧。等号恰在两个平方根相同，即 ⟦m=x/m⟧。再乘 ⟦m⟧ 得 ⟦m^2=x⟧；只取正根 ⟦m=\\sqrt x⟧。",
+        "Move the middle term to get ⟦m+x/m\\ge2\\sqrt x⟧. Equality holds when the two roots agree, or ⟦m=x/m⟧. Multiplying by ⟦m⟧ gives ⟦m^2=x⟧, with positive root ⟦m=\\sqrt x⟧."
+      ],
+      [
+        "若 ⟦m⟧ 必须取正整数，检查 ⟦\\sqrt x⟧ 两侧最近的正整数。函数导数是 ⟦1-x/m^2⟧：在根左侧为负、右侧为正；因此更远的整数不可能更优。若根小于 1，则直接取 1。",
+        "For positive integer ⟦m⟧, check the nearest positive integer on each side of ⟦\\sqrt x⟧. The derivative ⟦1-x/m^2⟧ is negative to the left and positive to the right, so no farther integer can be better. If the root is less than 1, use 1."
+      ]
+    ],
+    "example": [
+      [
+        "取 ⟦x=100⟧。⟦m=5⟧ 时 ⟦5+100/5=5+20=25⟧；⟦m=10⟧ 时 ⟦10+100/10=20⟧；⟦m=20⟧ 时 ⟦20+100/20=20+5=25⟧。",
+        "For ⟦x=100⟧: at ⟦m=5⟧ the cost is ⟦5+100/5=5+20=25⟧; at ⟦m=10⟧ it is ⟦10+100/10=20⟧; at ⟦m=20⟧ it is ⟦20+100/20=20+5=25⟧."
+      ],
+      [
+        "取 ⟦x=20⟧，正根在 4 和 5 之间，两整数的代价为 ⟦4+20/4=9⟧ 和 ⟦5+20/5=9⟧，刚好并列。整数约束可以使最小点不唯一。",
+        "For ⟦x=20⟧ the positive root lies between 4 and 5, whose costs are ⟦4+20/4=9⟧ and ⟦5+20/5=9⟧. The two integer minima tie, unlike the positive real minimum."
+      ]
+    ],
+    "figure": [
+      "横轴是 ⟦m⟧，蓝线纵坐标是 ⟦m+100/m⟧。三个标点对应 ⟦5,10,20⟧；虚线标最低点的横坐标 ⟦10⟧。两端不是靠对称作图，而是按公式计算。实际证明不使用这条曲线。",
+      "The horizontal axis is ⟦m⟧ and the blue curve’s height is ⟦m+100/m⟧. Points mark ⟦5,10,20⟧, and the dashed guide marks the minimizer ⟦10⟧. The curve is computed from the formula, not assumed symmetric; the actual proof does not use it."
+    ],
+    "why": [
+      "平方根增益一课用的是实际的两尺度估计，包含 ⟦(\\log b)^6/m⟧ 和第二截点误差。把这节当辨认尺度的练习，不要把它当作 RH 推导的直接依赖。",
+      "The square-root-gain lesson uses the real two-scale estimate, including ⟦(\\log b)^6/m⟧ and errors at a second cutoff. Treat this lesson as scale intuition, not a logical dependency in the RH proof."
+    ],
+    "check": {
+      "q": [
+        "若 ⟦x=36⟧，何时取等号？代价是多少？",
+        "If ⟦x=36⟧, when is there equality, and what does it cost?"
+      ],
+      "a": [
+        "⟦m=\\sqrt{36}=6⟧；另一项为 ⟦36/6=6⟧，所以总价 ⟦12⟧。",
+        "At ⟦m=\\sqrt{36}=6⟧. The other term is also ⟦36/6=6⟧, for a total of ⟦12⟧."
+      ]
+    }
+  },
+  "taylor": {
+    "lead": [
+      "把函数在一点的数值、斜率、弯曲程度都记下来，就能写出越来越贴近它的多项式。关键问题是：多项式的极限真是原函数吗？在解析性成立时答案是肯定的；光有无穷阶导数不够。",
+      "Record a function’s value, slope, and higher derivatives at one point to build progressively better polynomials. But does their limit equal the original function? Yes under analyticity; infinitely many derivatives alone do not suffice."
+    ],
+    "terms": [
+      [
+        [
+          "展开点 ⟦a⟧",
+          "Center ⟦a⟧"
+        ],
+        [
+          "所有导数都在这一点计算，所以第 ⟦n⟧ 项用位移的幂 ⟦(z-a)^n⟧。",
+          "All derivatives are evaluated at this point, so the ⟦n⟧th term uses the displacement power ⟦(z-a)^n⟧."
+        ]
+      ],
+      [
+        [
+          "阶乘 ⟦n!⟧",
+          "Factorial ⟦n!⟧"
+        ],
+        [
+          "⟦1\\cdot2\\cdots n⟧，约定 ⟦0!=1⟧。连续求 ⟦n⟧ 次导数时，它是 ⟦(z-a)^n⟧ 所产生的倍率。",
+          "⟦1\\cdot2\\cdots n⟧, with ⟦0!=1⟧. Differentiating ⟦(z-a)^n⟧ exactly ⟦n⟧ times produces this factor."
+        ]
+      ],
+      [
+        [
+          "解析及收敛圆",
+          "Analyticity and convergence disk"
+        ],
+        [
+          "若复函数在开区域内复可微，则它在每个内点附近可由收敛 Taylor 级数表示。证明中取闭圆盘位于该区域内。",
+          "A holomorphic function is complex differentiable on an open region and has a convergent Taylor expansion near each interior point. The proof uses a closed disk lying within that region."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "取半径为 ⟦R⟧、圆心 ⟦a⟧ 的圆周 ⟦\\gamma⟧，整个闭圆盘上函数解析（严格说在它的一个开邻域解析）。只考虑 ⟦|z-a|<R⟧ 的内点。",
+        "Choose the circle ⟦\\gamma⟧ of radius ⟦R⟧ centered at ⟦a⟧, with the function holomorphic on an open neighborhood of the closed disk. Consider ⟦|z-a|<R⟧."
+      ],
+      [
+        "Cauchy 公式写成 ⟦f(z)=(2\\pi i)^{-1}\\oint_\\gamma f(w)/(w-z)\\,\\mathrm dw⟧，其中 ⟦w⟧ 在圆上走，⟦z⟧ 固定在里面。",
+        "Cauchy’s formula gives ⟦f(z)=(2\\pi i)^{-1}\\oint_\\gamma f(w)/(w-z)\\,\\mathrm dw⟧, where ⟦w⟧ moves on the circle and ⟦z⟧ is fixed inside."
+      ],
+      [
+        "把分母改写为 ⟦w-z=(w-a)[1-(z-a)/(w-a)]⟧。因 ⟦|w-a|=R⟧，括号内的比值模长恒为 ⟦|z-a|/R<1⟧。",
+        "Rewrite the denominator as ⟦w-z=(w-a)[1-(z-a)/(w-a)]⟧. Since ⟦|w-a|=R⟧, the ratio has constant magnitude ⟦|z-a|/R<1⟧."
+      ],
+      [
+        "用几何级数展开这个倒数：⟦(w-z)^{-1}=\\sum_{n=0}^\\infty (z-a)^n/(w-a)^{n+1}⟧。尾项被一个比值小于 1 的几何尾统一控制，所以可以逐项积分。",
+        "Expand the reciprocal as ⟦(w-z)^{-1}=\\sum_{n=0}^\\infty (z-a)^n/(w-a)^{n+1}⟧. A single geometric tail bound controls all ⟦w⟧, so one may integrate term by term."
+      ],
+      [
+        "由 Cauchy 公式对 ⟦z⟧ 求导可知，⟦(2\\pi i)^{-1}\\oint_\\gamma f(w)/(w-a)^{n+1}\\,\\mathrm dw=f^{(n)}(a)/n!⟧：每次求导使分母幂加一，并乘上旧的幂次，连乘就是 ⟦n!⟧。",
+        "Differentiating the Cauchy kernel in ⟦z⟧ shows that ⟦(2\\pi i)^{-1}\\oint_\\gamma f(w)/(w-a)^{n+1}\\,\\mathrm dw=f^{(n)}(a)/n!⟧. Each differentiation increases the denominator exponent by one and contributes the previous exponent; their product is ⟦n!⟧."
+      ],
+      [
+        "故每一项系数都已确定，Taylor 级数等于原函数。另一个将用到的事实：非负双重和不依赖求和次序，因为任何有限项集合都被某个足够大的有限矩形覆盖，所有有限矩形和的上确界给出同一个总和（可以是无穷）。",
+        "This identifies every coefficient and proves equality with the Taylor series. A second fact used later: a nonnegative double sum has the same total in either order, because any finite collection is contained in a large enough finite rectangle. The supremum over such rectangles is the common total, possibly infinite."
+      ]
+    ],
+    "example": [
+      [
+        "⟦f(x)=e^x⟧ 的每阶导数都是 ⟦e^x⟧，在 ⟦0⟧ 处都是 ⟦1⟧。所以一次近似是 ⟦1+x⟧，三次近似是 ⟦1+x+x^2/2+x^3/6⟧。",
+        "Every derivative of ⟦f(x)=e^x⟧ is ⟦e^x⟧, with value ⟦1⟧ at ⟦0⟧. The degree-one approximation is ⟦1+x⟧, and degree three gives ⟦1+x+x^2/2+x^3/6⟧."
+      ],
+      [
+        "在 ⟦x=1⟧，两近似分别是 ⟦2⟧ 和 ⟦1+1+1/2+1/6=8/3\\approx2.6667⟧，而 ⟦e\\approx2.7183⟧。三次多项式在此例确实更接近。",
+        "At ⟦x=1⟧ the approximations are ⟦2⟧ and ⟦1+1+1/2+1/6=8/3\\approx2.6667⟧, versus ⟦e\\approx2.7183⟧. The cubic is indeed closer in this example."
+      ]
+    ],
+    "figure": [
+      "横轴是 ⟦x⟧，蓝线是 ⟦e^x⟧；金线用一次多项式，绿线用三次。它们都在 ⟦x=0⟧ 经过高度 ⟦1⟧，且同斜率。三次线在画出的范围内更贴近蓝线；图不能代替收敛定理。",
+      "The horizontal axis is ⟦x⟧. Blue shows ⟦e^x⟧, gold the linear polynomial, and green the cubic. They all have height ⟦1⟧ and the same slope at ⟦x=0⟧. The cubic stays closer over the plotted range, but the figure does not prove convergence."
+    ],
+    "why": [
+      "Pringsheim 和 Landau 使用非负系数的 Taylor 展开。因为非负，可以交换求和顺序，并从解析性推出关于实轴收敛的结论。",
+      "Pringsheim and Landau use Taylor expansions with nonnegative coefficients. Nonnegativity permits interchanging sums, revealing what analytic continuation would force about convergence on the real axis."
+    ],
+    "check": {
+      "q": [
+        "几何展开在圆周上每个 ⟦w⟧ 处的公比是什么？为什么同一个界适用于整个圆？",
+        "What is the common ratio of the geometric expansion at a point ⟦w⟧, and why does one bound work all around the circle?"
+      ],
+      "a": [
+        "公比 ⟦(z-a)/(w-a)⟧。所有圆周点都满足 ⟦|w-a|=R⟧，故其模长都是 ⟦|z-a|/R⟧，小于 1。",
+        "It is ⟦(z-a)/(w-a)⟧. Every point on the circle has ⟦|w-a|=R⟧, so the magnitude is always ⟦|z-a|/R<1⟧."
+      ]
+    }
+  },
+  "mod": {
+    "lead": [
+      "模算术只关心除法剩下多少。角色则给这些余数贴上可相乘的复数标签：在正确的余数类上保留信号，在其余地方用相反的标签互相抵消。",
+      "Modular arithmetic keeps only remainders. Characters label those remainders with multiplicative complex numbers, giving a filter that preserves the wanted class and cancels the others."
+    ],
+    "terms": [
+      [
+        [
+          "同余 ⟦a\\equiv b\\pmod q⟧",
+          "Congruence ⟦a\\equiv b\\pmod q⟧"
+        ],
+        [
+          "⟦q\\mid(a-b)⟧。比如 ⟦7\\equiv3\\pmod4⟧，因为 ⟦7-3=4⟧。",
+          "⟦q\\mid(a-b)⟧. For example, ⟦7\\equiv3\\pmod4⟧ because ⟦7-3=4⟧."
+        ]
+      ],
+      [
+        [
+          "可逆剩余类／单位",
+          "Unit residue class"
+        ],
+        [
+          "模 ⟦q⟧ 与 ⟦q⟧ 互素的类，即能找到乘法逆元的类。所有这些类在模乘法下构成有限交换群 ⟦G=(\\mathbb Z/q\\mathbb Z)^\\times⟧。",
+          "A residue class coprime to ⟦q⟧, equivalently one with a multiplicative inverse. Such classes form a finite abelian group ⟦G=(\\mathbb Z/q\\mathbb Z)^\\times⟧ under multiplication."
+        ]
+      ],
+      [
+        [
+          "角色 ⟦\\chi⟧",
+          "Character ⟦\\chi⟧"
+        ],
+        [
+          "角色 ⟦\\chi⟧ 把每个 ⟦g\\in G⟧ 送到单位圆上的数，并满足 ⟦\\chi(gh)=\\chi(g)\\chi(h)⟧。平凡角色恒为 ⟦1⟧。",
+          "A character, written ⟦\\chi⟧, maps each ⟦g\\in G⟧ to a unit-circle value and satisfies ⟦\\chi(gh)=\\chi(g)\\chi(h)⟧. The trivial character is constantly ⟦1⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "把非平凡角色的所有值加起来：⟦S=\\sum_{g\\in G}\\chi(g)⟧。非平凡保证存在 ⟦h\\in G⟧ 使 ⟦\\chi(h)\\ne1⟧。",
+        "Add all values of a nontrivial character: ⟦S=\\sum_{g\\in G}\\chi(g)⟧. Nontriviality supplies some ⟦h\\in G⟧ with ⟦\\chi(h)\\ne1⟧."
+      ],
+      [
+        "令每个下标 ⟦g⟧ 乘以固定的 ⟦h⟧。这只是重排：操作可逆，逆操作是乘 ⟦h^{-1}⟧。所以 ⟦S=\\sum_{g\\in G}\\chi(hg)⟧。",
+        "Multiply every index ⟦g⟧ by the fixed element ⟦h⟧. This only permutes the group, since its inverse is multiplication by ⟦h^{-1}⟧. Thus ⟦S=\\sum_{g\\in G}\\chi(hg)⟧."
+      ],
+      [
+        "使用角色相乘规律，右边等于 ⟦\\chi(h)\\sum_{g\\in G}\\chi(g)=\\chi(h)S⟧。所以 ⟦[1-\\chi(h)]S=0⟧；括号不为零，迫使 ⟦S=0⟧。",
+        "Multiplicativity makes the right side ⟦\\chi(h)\\sum_{g\\in G}\\chi(g)=\\chi(h)S⟧. So ⟦[1-\\chi(h)]S=0⟧. The bracket is nonzero, hence ⟦S=0⟧."
+      ],
+      [
+        "比较两个角色 ⟦\\chi,\\psi⟧ 时，用 ⟦\\chi(g)\\overline{\\psi(g)}⟧。在单位圆上共轭是倒数，所以这仍是角色，也就是二者的商。",
+        "To compare two characters ⟦\\chi,\\psi⟧, use ⟦\\chi(g)\\overline{\\psi(g)}⟧. On the unit circle, the conjugate is the reciprocal, so this is the quotient character."
+      ],
+      [
+        "若 ⟦\\chi=\\psi⟧，商恒为 1，和为 ⟦|G|⟧（群的元素数）；若不同，商非平凡，和为 0。统一写成 ⟦|G|^{-1}\\sum_g\\chi(g)\\overline{\\psi(g)}=\\delta_{\\chi,\\psi}⟧，右边表示相同时为 1、否则 0。",
+        "If ⟦\\chi=\\psi⟧, the quotient is the constant 1 and its sum is ⟦|G|⟧, the number of group elements. If they differ, the sum vanishes. In one formula, ⟦|G|^{-1}\\sum_g\\chi(g)\\overline{\\psi(g)}=\\delta_{\\chi,\\psi}⟧, with the right side 1 for equal characters and 0 otherwise."
+      ],
+      [
+        "本网站还用“倒过来的”平均：固定 ⟦g⟧ 而对角色求和。在有限交换群里，若 ⟦g\\ne1_G⟧，就有角色 ⟦\\eta⟧ 满足 ⟦\\eta(g)\\ne1⟧；可把群拆成循环群，在 ⟦g⟧ 的一个非平凡坐标上取根单位角色。再用同样的重排法（将每个角色乘 ⟦\\eta⟧）得平均值为 0；若 ⟦g=1_G⟧，平均值为 1。",
+        "This site also uses the reversed average: fix ⟦g⟧ and sum over characters. In a finite abelian group, if ⟦g\\ne1_G⟧, some character ⟦\\eta⟧ has ⟦\\eta(g)\\ne1⟧: decompose the group into cyclic factors and use a root-of-unity character on a nontrivial coordinate of ⟦g⟧. Permute characters by multiplying by ⟦\\eta⟧. Their average is then 0 off the identity and 1 at the identity."
+      ]
+    ],
+    "example": [
+      [
+        "模 4 的类是 ⟦0,1,2,3⟧，只有 ⟦1,3⟧ 与 4 互素，且 ⟦3\\cdot3=9\\equiv1\\pmod4⟧。令非平凡角色 ⟦\\chi(1)=1,\\ \\chi(3)=-1⟧，角色乘法正好符合 ⟦(-1)(-1)=1⟧。",
+        "Modulo 4 the classes are ⟦0,1,2,3⟧. Only ⟦1,3⟧ are coprime to 4, and ⟦3\\cdot3=9\\equiv1\\pmod4⟧. Assign ⟦\\chi(1)=1,\\ \\chi(3)=-1⟧: multiplicativity matches ⟦(-1)(-1)=1⟧."
+      ],
+      [
+        "角色值按类相加是 ⟦1+(-1)=0⟧。反过来，在类 1 上平均两个角色，得到 ⟦(1+1)/2=1⟧；在类 3 上平均，得到 ⟦(1-1)/2=0⟧。这就只保留了类 1。",
+        "Summing this character over the unit classes gives ⟦1+(-1)=0⟧. Conversely, average the two characters at class 1 to get ⟦(1+1)/2=1⟧, and at class 3 to get ⟦(1-1)/2=0⟧. This keeps only class 1."
+      ]
+    ],
+    "figure": [
+      "左、中卡片是两个可逆类 ⟦1,3⟧ 上的实际值 ⟦+1,-1⟧，右卡片给合计为零。这里画的是一个角色在所有可逆类上的和，不是对两个不同角色求平均。",
+      "The left and middle cards give actual values ⟦+1,-1⟧ on the two unit classes ⟦1,3⟧, followed by their zero sum. The figure sums one character over unit classes; it does not average two different characters."
+    ],
+    "why": [
+      "惰性素数余项只保留指定同余类。对角色取平均起筛选作用，把计数问题转成很多 Dirichlet L 函数的对数导数。",
+      "The inert-prime remainder keeps only a specified congruence class. Character averaging provides the filter, turning the count into a family of Dirichlet L-function logarithmic derivatives."
+    ],
+    "check": {
+      "q": [
+        "模 4 中为什么不要求 ⟦\\chi(2)=-1⟧？2 能在群中出现吗？",
+        "Why don’t we require ⟦\\chi(2)=-1⟧ modulo 4? Does class 2 lie in the unit group?"
+      ],
+      "a": [
+        "2 与 4 不互素，任何偶数乘积仍偶数，不可能模 4 等于 1。类 2 不在群里；若把角色延拓到所有整数作 Dirichlet 角色，则不可逆类取 ⟦0⟧。",
+        "2 is not coprime to 4. Any multiple of 2 is even, so cannot equal 1 modulo 4. Class 2 is outside the unit group. The extension to a Dirichlet character on all integers uses ⟦0⟧ on nonunits."
+      ]
+    }
+  }
+}

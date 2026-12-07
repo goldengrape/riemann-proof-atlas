@@ -1,0 +1,352 @@
+{
+  "A": {
+    "terms": [
+      [
+        [
+          "形式、源空间 ⟦S⟧",
+          "Form and source space ⟦S⟧"
+        ],
+        [
+          "这里的形式是一类有对称要求的函数。可以先用「满足一组线性约束的函数」理解。满足同样约束的函数可加、可乘常数，因此组成向量空间，不是平面上的图形。",
+          "A form here is a function subject to symmetry constraints. Think of functions obeying the same linear conditions. They can be added and scaled, so they form a vector space, not a geometric shape."
+        ]
+      ],
+      [
+        [
+          "整、平移、提升",
+          "Integral, translate, lift"
+        ],
+        [
+          "「整」指按构造选定的格与局部坐标没有不允许的分母。「平移」是一个群元素对形式的线性作用，不是图像沿坐标轴挪动。提升是两个形式空间之间按核定义的线性映射。",
+          "Integral means the chosen lattice and local coordinates permit no unwanted denominators. A translation is the linear action of a group element, not a shift of a plotted curve. A lift is a linear map defined using a kernel between spaces of forms."
+        ]
+      ],
+      [
+        [
+          "⟦m,a,b,f,E⟧",
+          "Parameters ⟦m,a,b,f,E⟧"
+        ],
+        [
+          "⟦m⟧ 是提升次数，⟦a=xb⟧ 是主要导数阶，⟦b⟧ 是辅助权重，⟦x⟧ 是素数和的观察尺度，⟦f=\\varphi(q)⟧ 数出模数 ⟦q⟧ 的可逆剩余类，也等于成对复嵌入的对数目（一对选一个），⟦E=fa(\\log b)^4⟧ 汇总允许的上界误差。⟦\\log⟧ 为自然对数。",
+          "⟦m⟧ counts lifts; ⟦a=xb⟧ is the main derivative order; ⟦b⟧ is an auxiliary weight; ⟦x⟧ is the scale of the prime sum; ⟦f=\\varphi(q)⟧ counts units modulo the construction modulus ⟦q⟧, or one embedding from each complex conjugate pair; ⟦E=fa(\\log b)^4⟧ collects the allowed upper-bound error. ⟦\\log⟧ is the natural logarithm."
+        ]
+      ],
+      [
+        [
+          "⟦h,\\mathrm{rem},\\sigma⟧",
+          "Shared baseline, excess and embedding"
+        ],
+        [
+          "⟦h⟧ 是剩余方向的共同主项。⟦\\mathrm{rem}⟧ 是特殊剩余类中实际保证的对数整除量减去主项账的总差，不等于最终的 ⟦R_d(x)⟧。⟦\\sigma⟧ 表示将数域系数送入复数后取相应的共轭版本。",
+          "⟦h⟧ is the common baseline from the other directions. ⟦\\mathrm{rem}⟧ sums guaranteed minus baseline log divisibility over special residues; it is not the prime remainder ⟦R_d(x)⟧ itself. ⟦\\sigma⟧ labels the conjugate obtained by embedding the coefficients into the complex numbers."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "第一，不能说「所有整源形式都短」。如果某个向量非零，把它乘 1000，仍然是整向量，但范数变成原来的 1000 倍。因此结论是能选出一批短形式，其线性组合可得到源空间中的每个元素。",
+        "First, “integral” does not imply “short.” Multiply a nonzero integral vector by 1,000; it is still integral but its norm is 1,000 times as large. The theorem instead finds short forms whose linear combinations give the entire source space."
+      ],
+      [
+        "第二，把不定群上的提升换成可以计算的对象。「跷跷板」课解释：对于符合条件的源形式，提升链在一个非零常数之外，可以算为正定格点的有限类和，条目由 CM theta 导数构成。这里是引用恒等式，不是因为任何积分都能换序。",
+        "Second, convert the indefinite-group lift into a calculable object. For admissible source forms the seesaw identity replaces the chain, up to a fixed nonzero factor, by finite class sums with CM theta derivatives. This uses the stated identity, not a blanket right to swap any integrals."
+      ],
+      [
+        "第三，用高斯范数估计每个导数贡献：单项式 ⟦z^j⟧ 的平方范数是 ⟦j!⟧。于是权重若另带周期因子，其对数与 ⟦\\log(j!)⟧ 加在同一张账。多个因子的长度相乘，取对数后贡献相加；和式里的项数则需另外估计。",
+        "Third, estimate each derivative in the Gaussian norm: the squared norm of the monomial ⟦z^j⟧ is ⟦j!⟧. A period factor contributes its log alongside ⟦\\log(j!)⟧. Products become sums in a logarithmic ledger; the number of terms within a sum requires a separate bound."
+      ],
+      [
+        "第四，局部整除告诉你可约掉由素点提供的共同因子。若某个向量能除以正数 ⟦M⟧，则 ⟦\\|v/M\\|^2=\\|v\\|^2/M^2⟧。两边取对数：⟦\\log\\|v/M\\|^2=\\log\\|v\\|^2-2\\log M⟧。所以减的是两倍，不是因为多了一次提升，而是因为量的是长度平方。",
+        "Fourth, local divisibility gives common factors. If you divide a vector by a positive ⟦M⟧, then ⟦\\|v/M\\|^2=\\|v\\|^2/M^2⟧. Taking logs gives ⟦\\log\\|v/M\\|^2=\\log\\|v\\|^2-2\\log M⟧. The two is from squaring the norm, not from performing another lift."
+      ],
+      [
+        "第五，把「实际可约量」记为 ⟦s_{\\rm fin}(a,\\tau)⟧，把每个特殊剩余类 ⟦\\tau⟧ 的对照量记为 ⟦s_{\\rm main}⟧。集合 ⟦\\Phi_a⟧ 包含这些被选中的剩余类。于是 ⟦\\mathrm{rem}=\\sum_{\\tau\\in\\Phi_a}(s_{\\rm fin}(a,\\tau)-s_{\\rm main})⟧。在长度上界里扣掉实际可约量，顺序变成对照减实际，所以出现的是 ⟦-m\\,\\mathrm{rem}⟧。",
+        "Fifth, call the actual guaranteed divisibility budget ⟦s_{\\rm fin}(a,\\tau)⟧ and the reference budget per residue ⟦s_{\\rm main}⟧. The selected residues form ⟦\\Phi_a⟧. Then ⟦\\mathrm{rem}=\\sum_{\\tau\\in\\Phi_a}(s_{\\rm fin}(a,\\tau)-s_{\\rm main})⟧. Subtracting actual divisibility in a length bound reverses the sign. Repeating the gain ⟦m⟧ times yields ⟦-m\\,\\mathrm{rem}⟧."
+      ],
+      [
+        "第六，其他方向贡献 ⟦h⟧。辅助素数 ⟦N⟧ 用来调节一项归一化成本，不是用它直接估计素数余项。§12 还要逐个控制取整损失、该素数处的分母及所有共轭的估计；这些不是上面的整向量例子能推出的。合计后，选中的提升满足 ⟦\\log\\|v\\|_\\sigma^2\\le h-m\\,\\mathrm{rem}+E⟧。",
+        "Sixth, other directions contribute ⟦h⟧. The auxiliary prime ⟦N⟧ tunes a normalization cost; it does not estimate the prime remainder directly. Section 12 must also control rounding, denominators at that prime and every conjugate. These are not consequences of the elementary vector example. The assembled bound is ⟦\\log\\|v\\|_\\sigma^2\\le h-m\\,\\mathrm{rem}+E⟧."
+      ],
+      [
+        "第七，长度估计以外，还给出平移若干次后的局部指数预算：对平移集合 ⟦T⟧，预算至多 ⟦|T|\\,\\dim(S)\\,2fa(\\log b)^3⟧。这里 ⟦|T|⟧ 数有多少种平移，⟦\\dim S⟧ 数一组基有多少独立方向。C 需要这份分母账，A 不能只交长度账。",
+        "Seventh, in addition to length the theorem bounds the local index after using a set ⟦T⟧ of translations by ⟦|T|\\,\\dim(S)\\,2fa(\\log b)^3⟧. ⟦|T|⟧ counts translations, and ⟦\\dim S⟧ counts the independent directions in a basis. C needs this denominator budget as well as length."
+      ],
+      [
+        "这里的「指数」是下一课 C 定义的局部换基代价，并不是指数函数。尤其对每个有限素点，必须有同一局部换基矩阵对所有导子互素的允许扭转同时工作。",
+        "Index here is the local change-of-basis budget defined in C, not exponentiation. At a given finite place, one local matrix must work simultaneously for all allowed twists with conductor prime to that place."
+      ]
+    ],
+    "example": [
+      [
+        "以 ⟦v=(12,16)⟧ 为例，两坐标都能除以 4，得到 ⟦(3,4)⟧。原平方长度为 ⟦12^2+16^2=144+256=400⟧；约去以后为 ⟦3^2+4^2=9+16=25⟧。",
+        "Try ⟦v=(12,16)⟧. Divide both coordinates by 4 to get ⟦(3,4)⟧. Before division the squared length is ⟦12^2+16^2=144+256=400⟧; after division it is ⟦3^2+4^2=9+16=25⟧."
+      ],
+      [
+        "因为 ⟦400/25=16=4^2⟧，所以 ⟦\\log400-\\log25=\\log16=2\\log4⟧。这个算例解释日志账上的系数 2；没证明 CM 向量一定有因子 4，也没证明 A。",
+        "Since ⟦400/25=16=4^2⟧, we get ⟦\\log400-\\log25=\\log16=2\\log4⟧. This explains the coefficient 2 in the ledger. It does not say the CM vectors always have factor 4, and it is not a proof of A."
+      ]
+    ],
+    "check": {
+      "q": [
+        "除以因子 ⟦M=3⟧ 后，该向量的对数平方长度减少多少？",
+        "If you divide by ⟦M=3⟧, how much does the log squared length drop?"
+      ],
+      "a": [
+        "平方长度除以 9，所以减少 ⟦\\log9=2\\log3⟧。",
+        "It is divided by 9, so the log drops by ⟦\\log9=2\\log3⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "Rubinstein §12：A 的陈述与出处",
+          "Rubinstein §12: Theorem A and its inputs"
+        ],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=36"
+      },
+      {
+        "title": [
+          "固定版本 Lean：短整形式与指数",
+          "Pinned Lean: short integral forms and index"
+        ],
+        "url": "https://github.com/lsernau/grh-lean/blob/72fead10/grh/src/New/Reduction/ShortAndEnough.lean"
+      }
+    ],
+    "lead": [
+      "先别盯着群和 theta 函数。想成一个记账问题：原来的向量很长，但它的坐标同时含有许多共同的素因子。把这些因子约掉，再量长度。真正需要证明的是：能找到一批这样短的向量，并且它们在源空间里足够多。",
+      "Start with bookkeeping, not with the group names. A vector may be large but have many common prime factors in its coordinates. Divide those factors out before measuring. The hard assertion is that there are enough such short vectors to span the source space."
+    ],
+    "figure": [
+      "横轴 ⟦m⟧ 是次数；每次假设赚 2 个对数单位，1 到 5 层的柱高依次 2、4、6、8、10。第五根着色只是强调五层之和。图不画真实参数，也不假设整个误差线性增长。",
+      "The horizontal axis counts steps ⟦m⟧. If one earns two log units per step, the bar heights are 2, 4, 6, 8, 10. The accent highlights the fifth bar. These are toy parameters and the diagram does not assume the total error grows linearly."
+    ],
+    "why": [
+      "A 给短向量与分母预算；它不保证目标空间有足够的独立向量，这由 B 补上。A 是 Lean 结果，这里推导的是上界的记账结构；完整局部整性估计需查 §12 与源码。",
+      "A supplies short vectors and a denominator budget. It does not ensure enough independent target directions; B does that. A is a Lean result. This lesson walks through the size ledger, not the full local integrality proof in §12 and the source."
+    ]
+  },
+  "B": {
+    "terms": [
+      [
+        [
+          "⟦S,D,T,n⟧",
+          "Source, dimension, translation set and rank"
+        ],
+        [
+          "⟦S⟧ 是源空间；⟦D⟧ 是目标空间的维数，⟦T⟧ 是选出的平移集合，⟦n⟧ 是最终选到的独立方向数。⟦D-n⟧ 是还没覆盖的方向数，即余维。",
+          "⟦S⟧ is the source space; ⟦D⟧ is target dimension; ⟦T⟧ is the set of chosen translations; ⟦n⟧ is the number of independent directions selected. ⟦D-n⟧ is what remains uncovered, or the codimension."
+        ]
+      ],
+      [
+        [
+          "Poincaré 映射",
+          "Poincaré map"
+        ],
+        [
+          "把一个比较简单的函数沿群的作用作合适的和，使它变成目标空间里有对称性的函数。它是把短源形式送入目标空间的线性映射。真正的定义包含对称、收敛和投影条件。",
+          "It forms a suitable sum of group-translates of a simpler function so the result has the required target symmetries. As a linear map it sends source forms into the target. Its actual definition includes symmetry, convergence, and projection conditions."
+        ]
+      ],
+      [
+        [
+          "二阶矩、投影、⟦b⟧",
+          "Second moment, projection, and ⟦b⟧"
+        ],
+        [
+          "二阶矩是对能量或大小的平方作平均、求和；它能反映能量是否集中到少数方向。投影把向量分解为覆盖区的部分与余下的垂直部分。辅助权重 ⟦b⟧ 规定允许漏掉的比例 ⟦4/b^2⟧。",
+          "A second moment averages squared quantities, detecting whether a signal is concentrated in a few directions. Projection separates a vector into a covered component and one orthogonal to it. The auxiliary weight ⟦b⟧ sets the allowed uncovered fraction ⟦4/b^2⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "先看为什么用维数而不是数量。若 ⟦y_2=2y_1⟧，任意组合 ⟦a y_1+b y_2=(a+2b)y_1⟧ 仍只指向 ⟦y_1⟧，因此向量有两根而维数是 1。",
+        "Why count dimension rather than vectors? If ⟦y_2=2y_1⟧, every combination ⟦a y_1+b y_2=(a+2b)y_1⟧ is still along ⟦y_1⟧. There are two listed vectors but dimension one."
+      ],
+      [
+        "把源空间经 Poincaré 映射送入目标空间。选一个允许的平移作用在像上，就得到另一组方向。多次平移的作用不是把维数逐项相加，而是每次看新方向相对于旧张成空间有哪些独立分量。",
+        "Map the source space into the target. An allowed translate gives another family of directions. You cannot just add the dimensions; each time count the new independent components relative to the span already covered."
+      ],
+      [
+        "正式的二阶矩估计检查像的投影是否利用了许多方向。它不是只求某个特征值，而是通过 Poincaré 级数的展开、谱上的投影和误差控制，得到对平移平均的下界。若平均能补足未覆盖空间的一部分，必有一个平移至少做到这个平均水平：否则每项都小于平均，不可能得到这个平均。",
+        "The second-moment estimate measures how well projections use many directions. Unfolding, spectral projection and error bounds together control an average over translates. If the average fills a fraction of the missing space, at least one translate does at least as well as the average; otherwise the average would be smaller than itself."
+      ],
+      [
+        "一个具体量是 ⟦K=\\sum_{g\\in G}gPP^*g^{-1}⟧。⟦P\\,⟧ 是所用映射，星号表示伴随，是让 ⟦\\langle Pu,v\\rangle=\\langle u,P^*v\\rangle\\,⟧ 成立的反向映射。对任一试探子空间 ⟦W\\,⟧ 作正交投影 ⟦\\operatorname{pr}_W\\,⟧。把 ⟦\\operatorname{tr}(\\operatorname{pr}_W K)\\,⟧ 按基展开，就是逐个 ⟦g\\,⟧ 加上 ⟦\\operatorname{pr}_WgP\\,⟧ 的 Hilbert–Schmidt 范数平方（各矩阵元模平方之和）。这是把「覆盖 W 的量」写进矩阵的方式。",
+        "A specific operator is ⟦K=\\sum_{g\\in G}gPP^*g^{-1}⟧. Here ⟦P\\,⟧ is the map, and its adjoint is the reverse map satisfying ⟦\\langle Pu,v\\rangle=\\langle u,P^*v\\rangle\\,⟧. For a test subspace ⟦W\\,⟧, let ⟦\\operatorname{pr}_W\\,⟧ project orthogonally onto it. Expanding ⟦\\operatorname{tr}(\\operatorname{pr}_W K)\\,⟧ in a basis gives the sum over ⟦g\\,⟧ of squared Hilbert–Schmidt norms of ⟦\\operatorname{pr}_WgP\\,⟧, that is, the sum of squared moduli of its entries. This is how the overlap with ⟦W\\,⟧ is encoded."
+      ],
+      [
+        "为什么反复做会有效？用玩具比例 ⟦\\alpha=1/4⟧。开始漏 80 个方向，一次后至多 ⟦80(1-1/4)=60⟧，再一次后至多 ⟦60(1-1/4)=45⟧。做 ⟦k⟧ 次后不超过 ⟦80(3/4)^k⟧。如果某一步漏得更少，后续上界也随之更小。",
+        "Why does iteration work? With toy fraction ⟦\\alpha=1/4⟧, 80 missing directions become at most ⟦80(1-1/4)=60⟧, then at most ⟦60(1-1/4)=45⟧. After ⟦k⟧ steps the bound is ⟦80(3/4)^k⟧. Doing better at one step only improves the subsequent bound."
+      ],
+      [
+        "在实际证明中，这个比例取决于 ⟦\\dim S/D⟧。§13 先用较大的源空间做张成估计，再换回 A 所需的有局部约束的源空间，这会损失少量维数；最终余维不超过 ⟦4D/b^2⟧。两边从 ⟦D⟧ 减去，得到 ⟦n\\ge D-4D/b^2=(1-4/b^2)D⟧。",
+        "In the proof the fraction depends on ⟦\\dim S/D⟧. Section 13 first estimates spanning for a larger source, then restricts to the space with the local condition required by A. Allowing for the dimension loss gives codimension at most ⟦4D/b^2⟧. Subtract from ⟦D⟧ to obtain ⟦n\\ge D-4D/b^2=(1-4/b^2)D⟧."
+      ],
+      [
+        "还必须控制平移的总数。这个版本给出 ⟦|T|\\dim S\\le 5D\\log(1+2b^2)⟧。若为了满秩付出了任意大的平移数，A 的局部指数预算也会随之变大，后面的消去就不够强。",
+        "It also bounds the number of translations: ⟦|T|\\dim S\\le 5D\\log(1+2b^2)⟧. If full rank came at the cost of arbitrarily many translations, A’s index budget would grow and the final cancellation would not give a strong enough result."
+      ]
+    ],
+    "example": [
+      [
+        "令 ⟦b=10⟧，得到 ⟦b^2=100⟧，于是 ⟦4/b^2=4/100=0.04⟧。若目标维数 ⟦D=100⟧，最多漏 ⟦100\\times0.04=4⟧ 个方向。",
+        "Let ⟦b=10⟧. Then ⟦b^2=100⟧ and ⟦4/b^2=4/100=0.04⟧. If ⟦D=100⟧, at most ⟦100\\times0.04=4⟧ directions may be missing."
+      ],
+      [
+        "因此至少 ⟦100-4=96⟧ 个方向，但「至少 96」不等于「正好 96」，也不等于「96 个平移」。一次平移可以带来多个方向，也可能和之前重合。",
+        "So at least ⟦100-4=96⟧ directions are covered. “At least 96” means neither “exactly 96” nor “96 translations.” One translation can give several directions or overlap earlier ones."
+      ]
+    ],
+    "check": {
+      "q": [
+        "100 根都沿同一条线的向量，覆盖了多少个独立方向？",
+        "How many independent directions do 100 nonzero vectors lying on the same line cover?"
+      ],
+      "a": [
+        "只有 1 个。其余 99 根都可用第一根的标量倍数表示。",
+        "Only one. The remaining 99 are scalar multiples of the first."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "Rubinstein §13：从二阶矩到张成",
+          "Rubinstein §13: from a second moment to spanning"
+        ],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=39"
+      },
+      {
+        "title": [
+          "固定版本 Lean：张成定理",
+          "Pinned Lean: spanning theorem"
+        ],
+        "url": "https://github.com/lsernau/grh-lean/blob/72fead10/grh/src/New/Reduction/ShortAndEnough.lean"
+      }
+    ],
+    "lead": [
+      "短向量不一定有用。假如它们全朝同一个方向，拿一百根也只能张成一条线。B 回答的是另一个问题：把源空间按规定的方式变换几次，能覆盖目标空间的多少个独立方向？",
+      "Short vectors may not be useful: a hundred copies of one direction still span only a line. B asks a different question: after allowed translations of the source image, how many independent target directions are covered?"
+    ],
+    "figure": [
+      "图中 100 个格子是 100 个想象中的独立方向；96 格着色反映门槛，四个暗格表示容许未覆盖的位置。格子的几何位置没有算术意义。",
+      "The 100 cells are hypothetical independent directions. The 96 shaded cells show the threshold; four dark cells represent permitted gaps. Cell placement has no arithmetic meaning."
+    ],
+    "why": [
+      "B 不给形状长度，它把 A 的上界带进接近满维的目标空间，使 C 的假设成立。这里说明的是从估计到张成的逻辑，自守二阶矩在 §13 和 Lean 中另证。",
+      "B does not supply lengths. It moves A’s bound into a nearly full target space so C applies. This teaches the path from estimates to spanning; the automorphic second-moment calculation is in §13 and Lean."
+    ]
+  },
+  "C": {
+    "terms": [
+      [
+        [
+          "⟦D,n,h,E,c⟧",
+          "Dimensions and archimedean budget"
+        ],
+        [
+          "⟦D⟧ 是目标空间维数，⟦n⟧ 是独立族大小，⟦h⟧ 是与 A 相同的非负主项，⟦E⟧ 是误差单位，⟦c⟧ 是每个复嵌入处对数 Gram 行列式的共同上限。Gram 行列式是长度所张体积的平方。",
+          "⟦D⟧ is target dimension; ⟦n⟧ is the independent family’s size; ⟦h⟧ is the same nonnegative baseline as in A; ⟦E⟧ is the error unit; ⟦c⟧ caps log Gram determinants at every complex embedding. A Gram determinant is a squared volume."
+        ]
+      ],
+      [
+        [
+          "局部指数 ⟦\\delta⟧",
+          "Local index ⟦\\delta⟧"
+        ],
+        [
+          "对于每个素数 ⟦\\ell\\,⟧ 和每个对应的局部嵌入 ⟦\\iota\\,⟧，选一个局部整系数的换基矩阵 ⟦U_\\iota\\,⟧，使换基后的提升对所有导子与该素数互素的链式扭转同时为整。导子可先理解为角色所需的最小模数。若每个这样的矩阵的行列式赋值都能控制在该素数预算 ⟦\\delta_\\ell\\,⟧ 内，把各预算乘 ⟦\\log\\ell\\,⟧ 求和就得 ⟦\\delta=\\sum_\\ell\\delta_\\ell\\log\\ell\\,⟧。矩阵可以随嵌入改变，预算要统一。",
+          "For every prime ⟦\\ell\\,⟧ and corresponding local embedding ⟦\\iota\\,⟧, choose a locally integral matrix ⟦U_\\iota\\,⟧ making the transformed lifts integral simultaneously for all chain twists with conductor prime to that prime. Think of a conductor as the smallest modulus needed to describe a character. With determinant valuation capped by one budget ⟦\\delta_\\ell\\,⟧ per prime, the total is ⟦\\delta=\\sum_\\ell\\delta_\\ell\\log\\ell\\,⟧. The matrix can depend on the embedding; the bound must be uniform."
+        ]
+      ],
+      [
+        [
+          "共轭、扭转",
+          "Conjugate and twist"
+        ],
+        [
+          "共轭来自同一代数数在不同嵌入下的值。扭转是用乘法角色重新加权，改变局部计算的表现；它不是随便把原向量改成一个更方便的人造向量。",
+          "A conjugate is a value of the same algebraic number in a different embedding. A twist reweights by a multiplicative character; it changes the local calculation but is not license to replace the vector arbitrarily."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "从最小例子出发：如果一个整数行列式非零，它的绝对值至少是 1。若允许有分母，这句话就不成立，例如 ⟦1/100⟧ 非零却小于 1。要对代数系数使用这种直觉，必须同时跟踪分母与所有复共轭。",
+        "Start from a toy fact: a nonzero integer determinant has absolute value at least 1. With denominators this fails; ⟦1/100⟧ is nonzero and smaller than 1. With algebraic coefficients we must track denominators and all complex embeddings."
+      ],
+      [
+        "为什么先把独立族补成一个基？原来只有 ⟦n⟧ 个方向，用另外 ⟦D-n⟧ 个方向补齐，才能把全空间上的算子的行列式和基的体积联系起来。B 给 ⟦D-n\\le 4D/b^2⟧，因此加进来的方向少；但仍须用一个定量估计支付补齐成本。",
+        "Why complete the family to a basis? It starts with ⟦n⟧ directions. Adding ⟦D-n⟧ lets us compare the determinant of an operator on the whole space with the basis volume. B makes ⟦D-n\\le 4D/b^2⟧ small, but the completion still has a cost that must be bounded."
+      ],
+      [
+        "对正定 Hermitian 度量，换基后得到 ⟦G'=U^*GU⟧。这里星号表示先转置、再取共轭。对三因子分别取行列式，再用 ⟦\\det(U^*)=\\overline{\\det U}⟧，所以 ⟦\\det G'=\\overline{\\det U}\\det G\\det U=|\\det U|^2\\det G⟧。",
+        "Congruence sends the Gram matrix to ⟦G'=U^*GU⟧. The star means conjugate transpose. Taking determinants of the three factors and using ⟦\\det(U^*)=\\overline{\\det U}⟧ gives ⟦\\det G'=\\overline{\\det U}\\det G\\det U=|\\det U|^2\\det G⟧."
+      ],
+      [
+        "因此分母预算以 ⟦2\\delta⟧ 进入对数体积比较。乘积公式说明：同一非零代数数在所有归一化绝对值上的乘积为 1。对数一加是 0。有限点记录整除和分母，无穷端记录实或复嵌入的大小，两边可以转账。",
+        "That is why the denominator budget enters the log-volume comparison as ⟦2\\delta⟧. The product formula says that the normalized absolute values of one nonzero algebraic number multiply to 1. Taking logs yields a sum of zero, linking finite divisibility and denominators with archimedean size."
+      ],
+      [
+        "比较时只有一个固定的未扭转 Gram 行列式要走乘积公式。每个有限处另选的扭转是用来估计这个固定对象的工具，不是把每个地方不同的行列式拼成一个乘积。应用 C 前，要有 ⟦n\\ge(1-4/b^2)D\\,⟧，仅仅占一半不够。",
+        "There is one fixed untwisted Gram determinant to which the product formula is applied. The twists selected at each finite place are comparison tools for that same object; we do not multiply unrelated determinants from different places. C requires ⟦n\\ge(1-4/b^2)D\\,⟧: covering merely half the space does not suffice."
+      ],
+      [
+        "但这一步还没有 ⟦Dh⟧。真正的证明在每个有限处挑选合适的扭转，比较提升链的局部行列式，另控制投影的分母。特殊的一阶提升可以用 Hecke ⟦L⟧ 值来读；这些值的局部估计进入「剩余方向」的预算。按 §14，相关深层输入包括自守 Galois 表示和 Euler 系统。",
+        "But this step has not produced ⟦Dh⟧. The proof chooses suitable twists at each finite place, compares local determinants of the lift chain, and controls projection denominators. Certain one-step lifts can be read through Hecke ⟦L⟧ values. Their local estimates enter the budget for the remaining directions; §14 traces deep inputs including automorphic Galois representations and Euler systems."
+      ],
+      [
+        "把这些局部界加起来，并把补基、分母和误差计入，就得 ⟦D(h-3E)\\le c+2\\delta⟧。这条结论不是说任意非零整数都很大；它说特定构造中任何满足假设的近满维整族，光在无穷端做得很短而有限端又不付大分母，二者不能同时成立。",
+        "Sum those local bounds and account for basis completion, denominators and error to obtain ⟦D(h-3E)\\le c+2\\delta⟧. This does not mean every nonzero integer is large. It says a nearly full integral family in this construction cannot be both very short at infinity and cheap in finite-place denominators."
+      ]
+    ],
+    "example": [
+      [
+        "在平面的标准基上，把第一根向量从 ⟦(1,0)⟧ 换成 ⟦(3,0)⟧，第二根还是 ⟦(0,1)⟧。几何面积从 ⟦1\\times1=1⟧ 变到 ⟦3\\times1=3⟧。",
+        "In the standard basis of the plane, replace ⟦(1,0)⟧ by ⟦(3,0)⟧ and keep ⟦(0,1)⟧. The geometric area goes from ⟦1\\times1=1⟧ to ⟦3\\times1=3⟧."
+      ],
+      [
+        "此时 ⟦U=\\operatorname{diag}(3,1)⟧，Gram 矩阵变成 ⟦\\operatorname{diag}(9,1)⟧，行列式由 1 变为 9，对数增量为 ⟦\\log9=2\\log3⟧。这解释因子 2，不制造正式的主项。",
+        "Here ⟦U=\\operatorname{diag}(3,1)⟧ and the Gram matrix is ⟦\\operatorname{diag}(9,1)⟧. Its determinant moves from 1 to 9, a log increase ⟦\\log9=2\\log3⟧. This explains the factor 2, not the formal baseline."
+      ]
+    ],
+    "check": {
+      "q": [
+        "若知道乘积公式，但不知道各有限处的赋值，能直接推出右侧必须大于 ⟦D(h-3E)⟧ 吗？",
+        "Does the product formula by itself prove the ⟦D(h-3E)⟧ threshold if you do not know the finite valuations?"
+      ],
+      "a": [
+        "不能。乘积公式只把两端联系起来；真正的大小界来自这个构造的局部行列式、扭转、特殊值及分母估计。",
+        "No. The product formula links the two sides; the actual bound needs this construction’s local determinants, twists, special values, and denominator estimates."
+      ]
+    },
+    "refs": [
+      {
+        "title": [
+          "Rubinstein §14：C 的证明导读",
+          "Rubinstein §14: proof guide for C"
+        ],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=40"
+      },
+      {
+        "title": [
+          "固定版本 Lean：整形式下界",
+          "Pinned Lean: lower bound for integral forms"
+        ],
+        "url": "https://github.com/lsernau/grh-lean/blob/72fead10/grh/src/New/Determinant/Twist/LongForms.lean"
+      }
+    ],
+    "lead": [
+      "上界容易理解：每根向量都短，撑起来的体积不会太大。难的是下界：为什么快张满整个空间的一组「整」向量撑出的体积，不能比某个共同基准小太多？",
+      "The upper bound is intuitive: short vectors cannot enclose a huge volume. The hard direction is a lower bound: why can’t a nearly full family of integral vectors enclose far less than a shared baseline?"
+    ],
+    "figure": [
+      "左框表示把近满维向量补成基，中框表示不同有限素点可用不同的扭转控制分母，右框是最终汇总不等式。三框是逻辑顺序，不是数据或比例图。",
+      "The left box completes a nearly full family to a basis. The middle box chooses twists at finite places to control denominators. The right box displays the combined inequality. The boxes show logical order, not data or scale."
+    ],
+    "why": [
+      "这是证明中最深的输入。本站从整性到不等式解释角色和组装，却不把 §14 只概述的局部估计冒充已手工展开的证明。要复查该部分的全部假设，顺着 Lean 源码地图读下界相关声明。",
+      "This is among the deepest inputs. The lesson explains the role and assembly of integrality estimates; it does not pretend that §14’s sketched local bounds have all been proved here. Follow the lower-bound declarations in the source map to check their full hypotheses."
+    ]
+  }
+}

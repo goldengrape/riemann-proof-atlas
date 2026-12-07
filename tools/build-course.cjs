@@ -1,0 +1,61 @@
+"use strict";
+const fs = require("node:fs");
+const path = require("node:path");
+const katex = require("../docs/vendor/katex/katex.min.js");
+global.window = {};
+require("../docs/data.js");
+require("../docs/manim-captions.js");
+const ids=window.COURSE.map(n=>n[0]), base=new Set(ids);
+const read=dir=>{
+ const result={};
+ for(const file of fs.readdirSync(dir).filter(x=>x.endsWith(".json")).sort()){
+  const obj=JSON.parse(fs.readFileSync(path.join(dir,file),"utf8"));
+  for(const [id,entry] of Object.entries(obj)){
+    if (!base.has(id)||Object.hasOwn(result,id)) throw Error("Unknown/duplicate "+dir+" ID: "+id);
+    result[id]=entry;
+  }
+ }
+ return result;
+};
+const lessons=read("lessons"),labs=read("labs");
+const partial=process.argv.includes("--partial");
+let formulaCount=0;
+const pair=(x,where)=>{
+ if(!Array.isArray(x)||x.length!==2||x.some(y=>typeof y!=="string"||y.trim().length===0)) throw Error("Bad bilingual pair "+where);
+ for(const s of x){
+  if(/展开即可|显然(得|有)|trivially|obvious(ly)?/.test(s)) throw Error("Unexplained shortcut "+where+": "+s.slice(0,120));
+  const clean=s.replace(/⟦([^⟧]+)⟧|⟪([^⟫]+)⟫/g,(m,a,b)=>{
+   try{katex.renderToString(a??b,{displayMode:!!b,strict:"error",throwOnError:true});formulaCount++}
+   catch(e){throw Error("Formula error "+where+" "+(a??b)+": "+e.message)}
+   return "";
+  });
+  if(/[⟦⟧⟪⟫]/.test(clean))throw Error("Unpaired LaTeX delimiter "+where);
+ }
+};
+for(const id of ids){
+ const n=lessons[id],lab=labs[id];
+ if(!partial&&(!n||!lab))throw Error("Missing "+id+" lesson/lab: "+[!!n,!!lab]);
+ if(n){
+   for(const key of ["lead","figure","why"])pair(n[key],id+'.'+key);
+   if(n.terms.length<2||n.steps.length<5||n.example.length<1)throw Error("Insufficient detail "+id);
+   n.terms.forEach(([name,def],i)=>{pair(name,id+" glossary name "+i);pair(def,id+" glossary detail "+i)});
+   for(const k of ["steps","example"])n[k].forEach((p,i)=>pair(p,id+" "+k+" "+i));
+   pair(n.check.q,id+" question");pair(n.check.a,id+" answer");
+   for(const ref of n.refs||[]){pair(ref.title,id+" reference"); if(!/^https:\/\/[^\s]+$/.test(ref.url))throw Error("Bad URL "+id+" "+ref.url)}
+ }
+ if(lab){
+   for(const k of ["goal","expected","task","solution"])pair(lab[k],id+" lab "+k);
+   if(typeof lab.code!=="string"||lab.code.trim().length<30)throw Error("Missing Wolfram input "+id);
+   if(lab.code.trim().endsWith(";"))throw Error("Wolfram output suppressed "+id);
+   if(/\b(?:Run|StartProcess|URLRead|Import|Put|ExternalEvaluate)\s*\[/.test(lab.code))throw Error("Unwanted Wolfram side effect "+id);
+ }
+ if(!fs.existsSync("docs/manim/"+id+".webp"))throw Error("Missing figure "+id);
+ pair(window.MANIM_CAPTIONS[id],id+" figure caption");
+}
+fs.writeFileSync("docs/lessons.js","window.SLOW_LESSONS = "+JSON.stringify(lessons)+";\n");
+fs.writeFileSync("docs/wolfram-labs.js","window.WOLFRAM_LABS = "+JSON.stringify(labs)+";\n");
+fs.mkdirSync("docs/wolfram",{recursive:true});
+for(const [id,lab] of Object.entries(labs)){
+ fs.writeFileSync("docs/wolfram/"+id+".wl","(* Riemann Proof Atlas: "+id+" *)\n\n"+lab.code.trim()+"\n");
+}
+console.log(Object.keys(lessons).length+" bilingual lessons; "+Object.keys(labs).length+" bilingual Wolfram labs; "+formulaCount+" strict KaTeX checks.");

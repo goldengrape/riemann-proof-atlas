@@ -1,0 +1,17 @@
+# Riemann Proof Atlas · 黎曼猜想证明知识树
+
+[Read the atlas / 打开知识树](https://goldengrape.github.io/riemann-proof-atlas/)
+
+A bilingual, interactive guide from first-year mathematics to the architecture of the formally verified Riemann hypothesis proof. The 43 lessons include worked examples, Manim figures, and Wolfram Language labs. The atlas distinguishes direct derivations, advanced proof guides, and illustrative experiments. It is not a replacement for the formal proof or a complete human proof. See **Sources and scope** in the atlas for references.
+
+这是一个从大一数学通向黎曼猜想形式证明架构的双语学习网站。43 个节点包含逐步推导、Manim 图解和 Wolfram Language 实验。高级节点讲解证明架构与关键输入，不冒充完整的人类可读证明；数值实验也不是证明。
+
+## Run locally / 本地查看
+
+```sh
+python3 -m http.server 8000 --directory docs
+```
+
+Open `http://localhost:8000/`. To regenerate the lesson and lab assets with Node.js 18 or later, run `node tools/build-course.cjs` from the repo root. Edit the bilingual lesson text in `lessons/` and lab definitions in `labs/`. Manim figure generation is documented in `manim/README.md`.
+
+GitHub Pages serves the static files in `docs/`. The KaTeX distribution carries its own license in `docs/vendor/katex/`.
