@@ -1,7 +1,7 @@
 (* Riemann Proof Atlas: cm *)
 
 Module[{orders = {5, 9}, p = 3, c, z, k, j, poly, derivative, v, orderMax},
- orderMax = Max[orders];
+ orderMax = Max[Append[orders, 2]];
  c = ConstantArray[0, orderMax + 1];
  c[[2]] = 1;
  Do[

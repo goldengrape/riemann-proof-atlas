@@ -31,8 +31,8 @@
           "⟦c,\\delta⟧"
         ],
         [
-          "⟦c⟧ 是所有相关共轭的对数 Gram 大小上界，不是未取对数的体积；⟦\\delta⟧ 汇总有限素点的对数指数预算，非负。换基有两个行列式因子 ⟦U^*HU⟧，这解释 ⟦2\\delta⟧。",
-          "⟦c⟧ bounds logarithmic Gram size at the relevant conjugates; it is not an unlogged volume. Nonnegative ⟦\\delta⟧ sums logarithmic index budgets at finite primes. Changing basis gives two determinant factors in ⟦U^*HU⟧, explaining ⟦2\\delta⟧."
+          "⟦c⟧ 是所有相关共轭的对数 Gram 大小上界，不是未取对数的体积；⟦\\delta⟧ 汇总有限素点的对数指数预算，非负。换基有两个行列式因子 ⟦U^*GU⟧，这解释 ⟦2\\delta⟧。",
+          "⟦c⟧ bounds logarithmic Gram size at the relevant conjugates; it is not an unlogged volume. Nonnegative ⟦\\delta⟧ sums logarithmic index budgets at finite primes. Changing basis gives two determinant factors in ⟦U^*GU⟧, explaining ⟦2\\delta⟧."
         ]
       ]
     ],
@@ -42,8 +42,8 @@
         "A supplies short integral source vectors spanning ⟦S⟧, with translated lifts whose log squared norms are at most ⟦h-m\\,\\mathrm{rem}+E⟧. B says the images under ⟦T⟧ cover at least ⟦(1-4/b^2)D⟧ dimensions. Extract an independent family, so ⟦(1-4/b^2)D\\le n\\le D⟧. These are inputs from A and B, not consequences of finite dimension alone."
       ],
       [
-        "⟦|T|\\dim S\\le5D\\log(1+2b^2)⟧；每次计入的有限点预算不超过 ⟦2fa(\\log b)^3⟧。因此 ⟦\\delta\\le|T|\\dim S\\cdot2fa(\\log b)^3\\le10D\\log(1+2b^2)fa(\\log b)^3⟧。",
-        "The count entering the index bound satisfies ⟦|T|\\dim S\\le5D\\log(1+2b^2)⟧. Charging at most ⟦2fa(\\log b)^3⟧ per counted dimension gives ⟦\\delta\\le|T|\\dim S\\cdot2fa(\\log b)^3\\le10D\\log(1+2b^2)fa(\\log b)^3⟧."
+        "⟦|T|\\dim S\\le5D\\log(1+2b^2)⟧；每次计入的有限点预算不超过 ⟦2fa(\\log b)^3⟧。因此 ⟪\\delta\\le|T|\\dim S\\cdot2fa(\\log b)^3\\le10D\\log(1+2b^2)fa(\\log b)^3.⟫",
+        "The count entering the index bound satisfies ⟦|T|\\dim S\\le5D\\log(1+2b^2)⟧. Charging at most ⟦2fa(\\log b)^3⟧ per counted dimension gives ⟪\\delta\\le|T|\\dim S\\cdot2fa(\\log b)^3\\le10D\\log(1+2b^2)fa(\\log b)^3.⟫"
       ],
       [
         "Hadamard 用长度平方乘积控制 Gram 行列式；取对数就是相加。对每个共轭可选择 ⟦c=n(h-m\\,\\mathrm{rem}+E)⟧ 为统一上界，这不是说实际大小恰好等于该上界。",
@@ -90,7 +90,7 @@
         "Why doesn't dropping ⟦(n-D)h⟧ give a bound on ⟦|m\\,\\mathrm{rem}|⟧?"
       ],
       "a": [
-        "只证明了 ⟦m\\,\\mathrm{rem}\\le\\text{某上界}⟧；没有对负方向用任何估计。",
+        "只证明了 ⟦m\\,\\mathrm{rem}⟧ 的上界；没有对负方向用任何估计。",
         "Only an upper bound on ⟦m\\,\\mathrm{rem}⟧ was proved. There was no bound in the negative direction."
       ]
     },
@@ -116,7 +116,7 @@
           "⟦R,R_1,\\lambda⟧"
         ],
         [
-          "固定 ⟦Q,d⟧（⟦d⟧ 是许可剩余类中的素数）；⟦\\lambda(n)=\\Lambda(n)(1-\\chi_d(n))⟧。⟦R(y)⟧ 是 ⟦n\\equiv1\\bmod Q⟧ 的平滑素数和减去 ⟦\\log y/\\varphi(Q)+c_d⟧；⟦R_1(y)⟧ 去掉同余限制并减 ⟦\\log y+c_1⟧。两者均依赖固定的二次角色 ⟦\\chi_d⟧。",
+          "固定 ⟦Q,d⟧（⟦d⟧ 是许可剩余类中的素数）；⟦\\lambda(n)=\\Lambda(n)(1-\\chi_d(n))⟧。⟦R(y)⟧ 是 ⟦n\\equiv1\\bmod Q⟧ 的平滑素数和减去 ⟦\\log y/\\varphi(Q)+c_d⟧；⟦R_1(y)⟧ 去掉同余限制并减 ⟦\\log y+c_1⟧。两者均依赖固定的二次特征 ⟦\\chi_d⟧。",
           "Fix ⟦Q,d⟧, with ⟦d⟧ prime in the permitted class. Let ⟦\\lambda(n)=\\Lambda(n)(1-\\chi_d(n))⟧. The smoothed sum for ⟦n\\equiv1\\bmod Q⟧ minus ⟦\\log y/\\varphi(Q)+c_d⟧ is ⟦R(y)⟧; dropping the class restriction and subtracting ⟦\\log y+c_1⟧ gives ⟦R_1(y)⟧. Both use the same fixed quadratic character ⟦\\chi_d⟧."
         ]
       ],
@@ -167,8 +167,8 @@
         "The classical fixed-modulus PNT bounds each far remainder by ⟦(\\log y)^{-B}⟧ for any fixed ⟦B>0⟧ (§10.2; the threshold depends on the fixed ⟦Q,d,B⟧). Integrating the counting error against the kernel from ⟦1/n-1/y=\\int_n^y t^{-2}\\mathrm dt⟧ preserves decay faster than any fixed inverse log power. Since ⟦\\log x_1\\ge x^{\\varepsilon/6}/2⟧, choose ⟦B\\ge24/\\varepsilon⟧ to make each far remainder at most ⟦x^{-2}⟧ eventually. This does not require RH."
       ],
       [
-        "用 ⟦\\log b\\le2x^\\varepsilon⟧、⟦m\\ge\\sqrt x⟧，整数界变成 ⟦R(x)\\le64\\varphi(Q)x^{-1/2+6\\varepsilon}+x^{-2}+2x^{\\varepsilon-2}\\le(64\\varphi(Q)+3)x^{-1/2+6\\varepsilon}⟧。",
-        "Using ⟦\\log b\\le2x^\\varepsilon⟧ and ⟦m\\ge\\sqrt x⟧ gives the integer bound ⟦R(x)\\le64\\varphi(Q)x^{-1/2+6\\varepsilon}+x^{-2}+2x^{\\varepsilon-2}\\le(64\\varphi(Q)+3)x^{-1/2+6\\varepsilon}⟧."
+        "用 ⟦\\log b\\le2x^\\varepsilon⟧、⟦m\\ge\\sqrt x⟧，整数界变成 ⟪R(x)\\le 64\\varphi(Q)x^{-1/2+6\\varepsilon}+x^{-2}+2x^{\\varepsilon-2}\\le(64\\varphi(Q)+3)x^{-1/2+6\\varepsilon}.⟫",
+        "Using ⟦\\log b\\le2x^\\varepsilon⟧ and ⟦m\\ge\\sqrt x⟧ gives the integer bound ⟪R(x)\\le 64\\varphi(Q)x^{-1/2+6\\varepsilon}+x^{-2}+2x^{\\varepsilon-2}\\le(64\\varphi(Q)+3)x^{-1/2+6\\varepsilon}.⟫"
       ],
       [
         "实数 ⟦y\\ge2⟧ 令 ⟦n_0=\\lfloor y\\rfloor⟧，没有新整数落在两截点间。已有项的权重增加最多 ⟦1/n_0-1/y\\le1/(yn_0)⟧；由 ⟦0\\le\\lambda(n)\\le2\\Lambda(n)⟧ 和 Chebyshev 界 ⟦\\sum_{n\\le n_0}\\Lambda(n)\\le6n_0⟧，总增量不超过 ⟦12/y⟧。扣的对数主项不减少，所以 ⟦R(y)\\le R(n_0)+12/y⟧。",
@@ -246,7 +246,7 @@
           "⟦Q,d,\\psi,\\chi_d⟧"
         ],
         [
-          "基准 ⟦Q=18480⟧，许可素数 ⟦d\\equiv Q/2-1\\bmod Q⟧；⟦\\psi⟧ 遍历模 ⟦Q⟧ 的 Dirichlet 角色，⟦\\chi_d⟧ 是模 ⟦d⟧ 的二次角色。乘积角色 ⟦\\psi\\chi_d⟧ 所对应的 L 函数称扭转。",
+          "基准 ⟦Q=18480⟧，许可素数 ⟦d\\equiv Q/2-1\\bmod Q⟧；⟦\\psi⟧ 遍历模 ⟦Q⟧ 的 Dirichlet 特征，⟦\\chi_d⟧ 是模 ⟦d⟧ 的二次特征。乘积特征 ⟦\\psi\\chi_d⟧ 所对应的 L 函数称扭转。",
           "The base modulus is ⟦Q=18480⟧, and permitted primes satisfy ⟦d\\equiv Q/2-1\\bmod Q⟧. The symbols ⟦\\psi⟧ range over Dirichlet characters modulo ⟦Q⟧; ⟦\\chi_d⟧ is the quadratic character modulo ⟦d⟧. The product-character L-functions ⟦L(s,\\psi\\chi_d)⟧ are twists."
         ]
       ],
@@ -275,7 +275,7 @@
         "Hold that ⟦d⟧ fixed as ⟦y⟧ grows and apply the first step with ⟦\\eta=\\beta-1/2>0⟧ to get ⟦R(y)\\le y^{\\beta-1}⟧. Thus ⟦y^{\\beta-1}-R(y)\\ge0⟧ for large enough ⟦y⟧, allowing Landau's positivity argument."
       ],
       [
-        "§3 的变换 ⟦\\Phi_d(s)⟧ 在带内点 ⟦u⟧ 的可能简单极点留数为 ⟦[N(u)-N_d(u)]/[\\varphi(Q)u(1-u)]⟧。在同余类 1，每个角色权都是 1，所以同族的重数相加；不能假设在任意同余类也如此。",
+        "§3 的变换 ⟦\\Phi_d(s)⟧ 在带内点 ⟦u⟧ 的可能简单极点留数为 ⟦[N(u)-N_d(u)]/[\\varphi(Q)u(1-u)]⟧。在同余类 1，每个特征权都是 1，所以同族的重数相加；不能假设在任意同余类也如此。",
         "The §3 transform ⟦\\Phi_d(s)⟧ has possible simple-pole residue ⟦[N(u)-N_d(u)]/[\\varphi(Q)u(1-u)]⟧ at strip points ⟦u⟧. In congruence class 1 every character weight is 1, so multiplicities within a family add. This need not hold for another residue class."
       ],
       [
@@ -287,15 +287,15 @@
         "But on the real line for ⟦\\beta<u<1⟧, no twist vanishes and ⟦u(1-u)>0⟧, so residues of ⟦\\Phi_d⟧ are nonnegative; on the real line at ⟦u\\ge1⟧ there is no such pole. An untwisted real zero has the helpful sign and need not be excluded. Avoiding twist zeros only near the complex point ⟦\\rho⟧ would not suffice; the real axis matters too."
       ],
       [
-        "于是 ⟦\\Phi_d⟧ 在 ⟦\\Re s>\\beta⟧ 全纯。假设的 ⟦\\rho⟧ 在禁零区内，⟦N_d(\\rho)=0⟧。模 ⟦Q⟧ 的主角色给 ⟦L(s,\\psi_0)=\\zeta(s)\\prod_{p\\mid Q}(1-p^{-s})⟧；因 ⟦|p^{-\\rho}|<1⟧，有限因子非零，故 ⟦N(\\rho)>0⟧。这本应给非零留数，矛盾。",
+        "于是 ⟦\\Phi_d⟧ 在 ⟦\\Re s>\\beta⟧ 全纯。假设的 ⟦\\rho⟧ 在禁零区内，⟦N_d(\\rho)=0⟧。模 ⟦Q⟧ 的主特征给 ⟦L(s,\\psi_0)=\\zeta(s)\\prod_{p\\mid Q}(1-p^{-s})⟧；因 ⟦|p^{-\\rho}|<1⟧，有限因子非零，故 ⟦N(\\rho)>0⟧。这本应给非零留数，矛盾。",
         "Hence ⟦\\Phi_d⟧ is holomorphic on ⟦\\Re s>\\beta⟧. The hypothetical ⟦\\rho⟧ is in the avoidance region, so ⟦N_d(\\rho)=0⟧. The principal character modulo ⟦Q⟧ gives ⟦L(s,\\psi_0)=\\zeta(s)\\prod_{p\\mid Q}(1-p^{-s})⟧. Since ⟦|p^{-\\rho}|<1⟧, the finite factors do not vanish, so ⟦N(\\rho)>0⟧. That would give a nonzero residue, a contradiction."
       ],
       [
-        "最后，用完成函数的 ⟦s\\mapsto1-s⟧ 对称性排除左半带：如果 ⟦\\Re s<1/2⟧ 的带内零点存在，反射便到已排除的右半带。这里完成的是给定 A、B、C 等输入的逻辑闭环，不是由网页、数值图或本节自行核证了全部深层输入。",
+        "最后，用补全 ζ 函数的 ⟦s\\mapsto1-s⟧ 对称性排除左半带：如果 ⟦\\Re s<1/2⟧ 的带内零点存在，反射便到已排除的右半带。这里完成的是给定 A、B、C 等输入的逻辑闭环，不是由网页、数值图或本节自行核证了全部深层输入。",
         "Finally use the completion's ⟦s\\mapsto1-s⟧ symmetry: a strip zero with ⟦\\Re s<1/2⟧ would reflect into the excluded right half. This closes the deduction given A, B, C and the other inputs; the website, numerical plot, and this lesson do not independently verify all the deep inputs."
       ],
       [
-        "§15 的 Dirichlet 版本：若角色模为 ⟦q_\\chi⟧，用 ⟦Q'=Qq_\\chi⟧ 和新同余类 ⟦Q'/2-1⟧，不是仅改变图上的标签。和式纳入诱导角色 ⟦\\chi_{\\mathrm{ind}}⟧，差异由有限因子 ⟦1-\\chi(p)p^{-s}⟧ 记录，在 ⟦\\Re s>0⟧ 不产生零点。左半临界带归约使用本原角色完成式与共轭角色的函数方程。",
+        "§15 的 Dirichlet 版本：若特征模为 ⟦q_\\chi⟧，用 ⟦Q'=Qq_\\chi⟧ 和新同余类 ⟦Q'/2-1⟧，不是仅改变图上的标签。和式纳入诱导特征 ⟦\\chi_{\\mathrm{ind}}⟧，差异由有限因子 ⟦1-\\chi(p)p^{-s}⟧ 记录，在 ⟦\\Re s>0⟧ 不产生零点。左半临界带归约使用本原特征补全式与共轭特征的函数方程。",
         "In §15's Dirichlet version, a character of modulus ⟦q_\\chi⟧ uses ⟦Q'=Qq_\\chi⟧ and the new residue class ⟦Q'/2-1⟧, not just relabeling a plot. The family includes the induced ⟦\\chi_{\\mathrm{ind}}⟧; the finite factors ⟦1-\\chi(p)p^{-s}⟧ account for the difference and introduce no zeros in ⟦\\Re s>0⟧. Reflect the left half of the critical strip by the functional equation of the completed primitive character and its conjugate."
       ]
     ],
@@ -333,7 +333,7 @@
           "Rubinstein 大纲 v1.5.7，§3–4 归约和零密度",
           "Rubinstein outline v1.5.7, §§3–4 reduction and zero-density choice"
         ],
-        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=10"
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=6"
       },
       {
         "title": [

@@ -4,7 +4,7 @@
       "看有限和离极限还有多远，并逐行核对恰好等于几何余项。",
       "Measure the gap from each finite sum to its limit and check the exact geometric remainder."
     ],
-    "code": "Module[{r = 1/2, limit, partial},\n limit = 1/(1 - r);\n Grid[Prepend[Table[\n   partial = Total[Table[r^k, {k, 0, n}]];\n   {n, partial, limit - partial, r^(n + 1)/(1 - r)},\n   {n, 0, 4}], {\"N\", \"partial sum\", \"gap\", \"formula for gap\"}], Frame -> All]\n]",
+    "code": "Module[{r = 1/2, limit, partial},\n If[!NumericQ[r] || Abs[r] >= 1, \"Requires |r| < 1 for convergence.\",\n  limit = 1/(1 - r);\n  Grid[Prepend[Table[\n    partial = Total[Table[r^k, {k, 0, n}]];\n    {n, partial, limit - partial, r^(n + 1)/(1 - r)},\n    {n, 0, 4}], {\"N\", \"partial sum\", \"gap\", \"formula for gap\"}], Frame -> All]\n ]\n]",
     "expected": [
       "最后一行 ⟦N=4⟧ 的和为 ⟦31/16⟧，后两列都为 ⟦1/16⟧。",
       "In the last row, ⟦N=4⟧, the sum is ⟦31/16⟧ and the last two columns both equal ⟦1/16⟧."
@@ -61,7 +61,7 @@
       "把一个整数写成素数指数账本，再从账本乘回原数。",
       "Turn an integer into a prime-exponent ledger and multiply the entries to reconstruct it."
     ],
-    "code": "Module[{number = 84, ledger, reconstruction},\n ledger = FactorInteger[number];\n reconstruction = Times @@ (#[[1]]^#[[2]] & /@ ledger);\n <|\"Prime-exponent pairs\" -> ledger, \"Reconstruction\" -> reconstruction,\n   \"Reconstructs exactly\" -> (reconstruction === number)|>\n]",
+    "code": "Module[{number = 84, ledger, reconstruction},\n If[!IntegerQ[number] || number <= 1, \"Use an integer greater than 1.\",\n  ledger = FactorInteger[number];\n  reconstruction = Times @@ (#[[1]]^#[[2]] & /@ ledger);\n  <|\"Prime-exponent pairs\" -> ledger, \"Reconstruction\" -> reconstruction,\n    \"Reconstructs exactly\" -> (reconstruction === number)|>\n ]\n]",
     "expected": [
       "素数—指数对依次为 ⟦(2,2),(3,1),(7,1)⟧；乘回 ⟦84⟧，结果为 True。",
       "The pairs are ⟦(2,2),(3,1),(7,1)⟧; reconstruction gives ⟦84⟧ and True."
@@ -77,20 +77,20 @@
   },
   "cs": {
     "goal": [
-      "求真实投影和余差，并用点积核对垂直及不等式。",
+      "求真实投影和残差，并用点积核对垂直及不等式。",
       "Compute the actual projection and residual, then verify perpendicularity and the inequality by dot products."
     ],
-    "code": "Module[{u = {1, 2}, v = {2, 1}, projection, residual},\n projection = ((u.v)/(v.v)) v;\n residual = u - projection;\n <|\"Projection\" -> projection, \"Residual\" -> residual, \"Residual dot v\" -> residual.v,\n   \"Squared sides\" -> {(u.v)^2, (u.u) (v.v)},\n   \"Squared lengths\" -> {u.u, projection.projection + residual.residual}|>\n]",
+    "code": "Module[{u = {1, 2}, v = {2, 1}, projection, residual},\n If[v.v == 0, \"Choose a nonzero vector v.\",\n  projection = ((u.v)/(v.v)) v;\n  residual = u - projection;\n  <|\"Projection\" -> projection, \"Residual\" -> residual, \"Residual dot v\" -> residual.v,\n    \"Squared sides\" -> {(u.v)^2, (u.u) (v.v)},\n    \"Squared lengths\" -> {u.u, projection.projection + residual.residual}|>\n ]\n]",
     "expected": [
-      "投影 ⟦(8/5,4/5)⟧，余差 ⟦(-3/5,6/5)⟧，余差内积 ⟦0⟧；不等式的两边是 ⟦16,25⟧。",
+      "投影 ⟦(8/5,4/5)⟧，残差 ⟦(-3/5,6/5)⟧，残差内积 ⟦0⟧；不等式的两边是 ⟦16,25⟧。",
       "Projection ⟦(8/5,4/5)⟧, residual ⟦(-3/5,6/5)⟧, residual dot product ⟦0⟧; squared sides ⟦16,25⟧."
     ],
     "task": [
-      "只把 u 改为 {4, 2}。余差和不等式的两边有什么变化？",
+      "只把 u 改为 {4, 2}。残差和不等式的两边有什么变化？",
       "Change only u to {4, 2}. What happens to the residual and the two sides?"
     ],
     "solution": [
-      "因为 ⟦u=2v⟧，余差变为 ⟦(0,0)⟧；两边都是 ⟦100⟧，达到等号。",
+      "因为 ⟦u=2v⟧，残差变为 ⟦(0,0)⟧；两边都是 ⟦100⟧，达到等号。",
       "Because ⟦u=2v⟧, the residual is ⟦(0,0)⟧. Both sides are ⟦100⟧, so equality holds."
     ]
   },
@@ -99,7 +99,7 @@
       "精确找出整数最优值，包括并列，再与正实数最优值比较。",
       "Find exact integer minimizers, including ties, and compare with the positive real optimum."
     ],
-    "code": "Module[{budget = 100, candidates, lowest},\n candidates = Table[{m, m + budget/m}, {m, 1, 30}];\n lowest = Min[candidates[[All, 2]]];\n <|\"Best integer rows {m, cost}\" -> Select[candidates, Last[#] == lowest &],\n   \"Best real {m, cost}\" -> {Sqrt[budget], 2 Sqrt[budget]}|>\n]",
+    "code": "Module[{budget = 100, candidates, lowest, maxM},\n If[!NumericQ[budget] || budget <= 0, \"Requires budget > 0.\",\n  maxM = Max[30, Ceiling[2 Sqrt[budget]]];\n  candidates = Table[{m, m + budget/m}, {m, 1, maxM}];\n  lowest = Min[candidates[[All, 2]]];\n  <|\"Best integer rows {m, cost}\" -> Select[candidates, Last[#] == lowest &],\n    \"Best real {m, cost}\" -> {Sqrt[budget], 2 Sqrt[budget]}|>\n ]\n]",
     "expected": [
       "整数和实数最优值均为 ⟦(10,20)⟧。",
       "Both the best integer row and the best real pair are ⟦(10,20)⟧."
@@ -134,7 +134,7 @@
   },
   "mod": {
     "goal": [
-      "计算模 4 的角色表，并把对角色的平均当作余数类筛选器。",
+      "计算模 4 的特征表，并把对特征的平均当作余数类筛选器。",
       "Compute the character table modulo 4 and use its average as a residue-class filter."
     ],
     "code": "Module[{target = 1, units = {1, 3}, chi0, chi1, twisted},\n chi0[n_] := Boole[OddQ[n]];\n chi1[n_] := Switch[Mod[n, 4], 1, 1, 3, -1, _, 0];\n twisted[n_] := (chi0[n] chi0[target] + chi1[n] chi1[target])/2;\n <|\"Character rows\" -> {chi0 /@ units, chi1 /@ units},\n   \"Sum of nontrivial row\" -> Total[chi1 /@ units],\n   \"Filter at 1,2,3,4\" -> Table[twisted[n], {n, 1, 4}]|>\n]",
@@ -143,11 +143,11 @@
       "The rows are ⟦(1,1)⟧ and ⟦(1,-1)⟧. The nontrivial row sums to ⟦0⟧, and the filter yields ⟦(1,0,0,0)⟧."
     ],
     "task": [
-      "只把 target 改为 3。筛选输出和角色表分别怎样变？",
+      "只把 target 改为 3。筛选输出和特征表分别怎样变？",
       "Change only target to 3. What happens to the filter output and the character table?"
     ],
     "solution": [
-      "筛选输出变为 ⟦(0,0,1,0)⟧，只保留类 ⟦3⟧。角色表本身不变。",
+      "筛选输出变为 ⟦(0,0,1,0)⟧，只保留类 ⟦3⟧。特征表本身不变。",
       "The filter becomes ⟦(0,0,1,0)⟧, keeping class ⟦3⟧ only. The character rows are unchanged."
     ]
   },
@@ -156,7 +156,7 @@
       "比较 Gram 行列式、原向量长度积与正交残差长度积。",
       "Compare the Gram determinant, the product of original squared lengths, and the product after orthogonalization."
     ],
-    "code": "Module[{u = {1, 0}, v = {1, 1}, gram, residual},\n gram = {{u.u, u.v}, {v.u, v.v}};\n residual = v - (v.u)/(u.u) u;\n <|\"Gram matrix\" -> gram, \"Gram determinant\" -> Det[gram],\n   \"Hadamard upper bound\" -> (u.u) (v.v),\n   \"Orthogonal squared lengths product\" -> (u.u) (residual.residual)|>\n]",
+    "code": "Module[{u = {1, 0}, v = {1, 1}, gram, residual},\n If[u.u == 0, \"Choose a nonzero vector u.\",\n  gram = {{u.u, u.v}, {v.u, v.v}};\n  residual = v - (v.u)/(u.u) u;\n  <|\"Gram matrix\" -> gram, \"Gram determinant\" -> Det[gram],\n    \"Hadamard upper bound\" -> (u.u) (v.v),\n    \"Orthogonal squared lengths product\" -> (u.u) (residual.residual)|>\n ]\n]",
     "expected": [
       "行列式为 ⟦1⟧，原长度平方之积为 ⟦2⟧，正交残差版本为 ⟦1⟧。",
       "Determinant ⟦1⟧, original squared-length product ⟦2⟧, orthogonal product ⟦1⟧."

@@ -7,16 +7,16 @@ const copy={
  badge:["交互式图谱","INTERACTIVE ATLAS"],
  title:["证明结构脑图","The shape of the proof"],
  instruction:["拖动浏览图谱，点 + 展开依赖，点卡片学习。","Drag to explore. Use + for dependencies, or open a lesson by selecting its card."],
- count:["已显示","Visible"],
+ count:["证明图已显示","Proof graph"],
  focus:["沿当前节点","Focus selected"],
  all:["展开全部","Expand all"], overview:["收回主干","Main branches"],
  fit:["适配视图","Fit diagram"], plus:["放大","Zoom in"], minus:["缩小","Zoom out"], reset:["复位","Reset"],
  svg:["交互式依赖图。方向键平移，+／− 缩放，0 复位。","Interactive dependency map. Arrow keys pan, +/− zoom, 0 resets."],
  active:["正在学习","Current lesson"],
  expand:["展开依赖：","Expand dependencies for "], collapse:["收起依赖：","Collapse dependencies for "],
- leaf:["打开课程：","Open lesson: "], more:["另见：","Also required: "],
+ leaf:["打开课程：","Open lesson: "], more:["选读类比（非证明依赖）：","Optional analogy (not a proof dependency): "],
  legendF:["大一基础","Foundations"],legendL:["桥梁定理","Bridge theorems"],legendD:["研究级","Research level"],legendS:["证明主线","Proof spine"],
- cross:["虚线：当前节点的交叉依赖","Dashed: cross-dependencies of the active node"]
+ cross:["虚线箭头：指向交叉前置依赖","Dashed arrow: points to cross-prerequisite"]
 };
 function S(tag,attrs={},content){
  const e=document.createElementNS(ns,tag);
@@ -44,16 +44,21 @@ function initialize(host){
   children.set(id,kids);
  }
  const aside=[...meta.keys()].filter(id=>!parents.has(id));
+ const graphSize=meta.size-aside.length;
  const initial=()=>new Set(["rh"]);
- const st={meta,parents,children,aside,expanded:initial(),lang:0,selected:null,onSelect:null,w:900,h:470,z:1,tx:0,ty:0,poses:new Map(),visible:[],pointers:new Map(),manual:false};
+ const st={meta,parents,children,aside,graphSize,expanded:initial(),lang:0,selected:null,done:new Set(),onSelect:null,w:900,h:470,z:1,tx:0,ty:0,poses:new Map(),visible:[],pointers:new Map(),manual:false};
  states.set(host,st);
  host.classList.add("rh-mindmap");
  const top=H("div","mm-header"), intro=H("div","mm-intro"), eyebrow=H("div","mm-kicker"), heading=H("h3","mm-title"), hint=H("p","mm-hint");
  intro.append(eyebrow,heading,hint);top.append(intro);
  const main=H("div","mm-main");
  const canvas=S("svg",{class:"mm-canvas",tabindex:"0",role:"group",preserveAspectRatio:"xMidYMid meet"});
+ const defs=S("defs");
+ const marker=S("marker",{id:"mm-cross-arrow",viewBox:"0 0 10 8",refX:"8",refY:"4",markerWidth:"6.5",markerHeight:"5.5",orient:"auto-start-reverse"});
+ marker.append(S("path",{d:"M0 0 L10 4 L0 8 z",fill:"#ffc588"}));
+ defs.append(marker);
  const graph=S("g"), edges=S("g",{class:"mm-edges","aria-hidden":"true"}), items=S("g",{class:"mm-items"});
- graph.append(edges,items);canvas.append(graph);
+ graph.append(edges,items);canvas.append(defs,graph);
  const hud=H("div","mm-hud"), count=H("span","mm-count"), zoom=H("div","mm-zoom");
  function makeButton(box,label,symbol,act){
   const b=H("button","mm-button",symbol);
@@ -78,25 +83,48 @@ function initialize(host){
  key.append(cross);foot.append(key,extra);host.replaceChildren(top,tools,main,foot);
  const tr=k=>copy[k][st.lang];
  const title=id=>meta.get(id).title[st.lang];
+ const glyphW=str=>Array.from(str).reduce((a,c)=>a+(/[^\x00-\xff]/.test(c)?1:/[MWm@]/.test(c)?.8:/[ ilIt.,]/.test(c)?.35:.58),0);
+ const trimTo=(s,cap)=>{
+  let out=s.trimEnd();
+  if(glyphW(out)<=cap)return out;
+  const chars=Array.from(out);
+  while(chars.length>2&&glyphW(chars.join("")+"…")>cap)chars.pop();
+  return chars.join("").trimEnd()+"…";
+ };
  const showTitle=(id,w)=>{
   const full=id==="rh"?(st.lang?"Riemann hypothesis":"黎曼猜想（RH）"):title(id);
-  const width=str=>Array.from(str).reduce((a,c)=>a+(/[^\x00-\xff]/.test(c)?1:/[MWm@]/.test(c)?.8:/[ ilIt.,]/.test(c)?.35:.60),0);
-  const cap=(w-30)/13;
-  if(width(full)<=cap)return [full];
-  const parts=st.lang?full.split(/(?<=\s)/):Array.from(full);
-  const out=[""];
-  for(const part of parts){
-   const k=out.length-1;
-   if(out[k]&&width(out[k]+part)>cap){
-    if(out.length<2)out.push(part.trimStart());
-    else{
-     while(out[k]&&width(out[k]+"…")>cap)out[k]=out[k].slice(0,-1);
-     out[k]=out[k].trimEnd()+"…";
-     break;
+  const cap=(w-34)/13;
+  if(glyphW(full)<=cap)return [full];
+  if(st.lang){
+   const words=full.split(/\s+/);
+   if(words.length>=2){
+    let best=null, bestScore=Infinity;
+    for(let i=1;i<words.length;i++){
+     const l=words.slice(0,i).join(" "), r=words.slice(i).join(" ");
+     const lw=glyphW(l), rw=glyphW(r);
+     const over=(lw>cap?(lw-cap)*6:0)+(rw>cap?(rw-cap)*4:0);
+     const score=Math.abs(lw-rw)+over;
+     if(score<bestScore){bestScore=score;best=[l,r];}
     }
-   }else out[k]+=part;
+    if(best)return [trimTo(best[0],cap),trimTo(best[1],cap)];
+   }
+  }else{
+   const chars=Array.from(full);
+   if(chars.length>=4){
+    let best=null, bestScore=Infinity;
+    for(let i=2;i<=chars.length-2;i++){
+     const l=chars.slice(0,i).join(""), r=chars.slice(i).join("");
+     const lw=glyphW(l), rw=glyphW(r);
+     const over=(lw>cap?(lw-cap)*6:0)+(rw>cap?(rw-cap)*4:0);
+     const prev=chars[i-1], next=chars[i];
+     const boundary=(prev==="："||prev==="、"||prev==="，"||prev==="与"||prev==="和"||prev==="及")?-1.2:(next==="的"?1.5:0);
+     const score=Math.abs(lw-rw)+over+boundary;
+     if(score<bestScore){bestScore=score;best=[l,r];}
+    }
+    if(best)return [trimTo(best[0],cap),trimTo(best[1],cap)];
+   }
   }
-  return out.map(line=>line.trimEnd());
+  return [trimTo(full,cap)];
  };
  function updateText(){
   host.setAttribute("aria-label",tr("label"));
@@ -130,10 +158,10 @@ function initialize(host){
   const ps=st.visible.map(id=>st.poses.get(id));
   if(!ps.length)return;
   const left=Math.min(...ps.map(p=>p.x-st.nodeW/2)),right=Math.max(...ps.map(p=>p.x+st.nodeW/2));
-  const min=Math.min(...ps.map(p=>p.y-26)),max=Math.max(...ps.map(p=>p.y+26));
+  const min=Math.min(...ps.map(p=>p.y-28)),max=Math.max(...ps.map(p=>p.y+28));
   const margin=st.w<500?18:54;
-  const fitZ=Math.min((st.w-margin*2)/(right-left),(st.h-112)/(max-min),1.19);
-  st.z=clamp(fitZ,all?.13:.62,1.19);
+  const fitZ=Math.min((st.w-margin*2)/Math.max(1,right-left),(st.h-112)/Math.max(1,max-min),1.16);
+  st.z=clamp(fitZ,all?.13:.58,1.16);
   st.tx=st.w/2-st.z*(left+right)/2;
   st.ty=st.h*.46-st.z*(min+max)/2;transform();
  }
@@ -143,12 +171,34 @@ function initialize(host){
   const old=st.poses.get(id);
   layout(id);
   const now=st.poses.get(id);
-  if(old&&now){st.tx+=(old.x-now.x)*st.z;st.ty+=(old.y-now.y)*st.z;transform();}
+  if(old&&now){st.tx+=(old.x-now.x)*st.z;st.ty+=(old.y-now.y)*st.z;}
+  if(st.expanded.has(id)&&now){
+   const group=[id,...children.get(id)].filter(k=>st.poses.has(k)).map(k=>st.poses.get(k));
+   const minX=Math.min(...group.map(p=>p.x-st.nodeW/2)), maxX=Math.max(...group.map(p=>p.x+st.nodeW/2));
+   const minY=Math.min(...group.map(p=>p.y-28)), maxY=Math.max(...group.map(p=>p.y+34));
+   const availW=Math.max(120,st.w-32), availH=Math.max(120,st.h-84);
+   if((maxX-minX)*st.z>availW||(maxY-minY)*st.z>availH){
+    const subZ=clamp(Math.min(availW/Math.max(1,maxX-minX),availH/Math.max(1,maxY-minY)),.38,st.z);
+    if(subZ<st.z){
+     const sx=now.x*st.z+st.tx, sy=now.y*st.z+st.ty;
+     st.z=subZ;st.tx=sx-now.x*st.z;st.ty=sy-now.y*st.z;
+    }
+   }
+   const sLeft=minX*st.z+st.tx, sRight=maxX*st.z+st.tx;
+   const sTop=minY*st.z+st.ty, sBot=maxY*st.z+st.ty;
+   if(sRight-sLeft<=availW){
+    if(sLeft<16)st.tx+=16-sLeft;
+    else if(sRight>st.w-16)st.tx+=st.w-16-sRight;
+   }else st.tx=st.w/2-st.z*(minX+maxX)/2;
+   if(sBot>st.h-68)st.ty+=st.h-68-sBot;
+   if(minY*st.z+st.ty<16)st.ty+=16-(minY*st.z+st.ty);
+  }
+  transform();
   if(oldPoint)items.querySelector('[data-toggle="'+id+'"]')?.focus({preventScroll:true});
  }
  function layout(keepFocus=null){
-  st.nodeW=st.w<610?124:182;
-  const step=st.nodeW+(st.w<610?20:32), row=st.w<610?94:102;
+  st.nodeW=st.w<610?152:204;
+  const step=st.nodeW+(st.w<610?22:34), row=st.w<610?104:112;
   const poses=new Map(), visible=[];let leaf=0;
   function put(id,d){
    visible.push(id);
@@ -167,14 +217,20 @@ function initialize(host){
   items.replaceChildren();
   for(const id of visible){
    const m=meta.get(id),p=poses.get(id),has=children.get(id).length>0;
-   const n=S("g",{transform:"translate("+p.x+" "+p.y+")",class:"mm-node mm-level-"+m.level+(id==="rh"?" mm-root":"")+(id===st.selected?" mm-selected":"")});
+   const studied=st.done.has(id);
+   const n=S("g",{transform:"translate("+p.x+" "+p.y+")",class:"mm-node mm-level-"+m.level+(id==="rh"?" mm-root":"")+(id===st.selected?" mm-selected":"")+(studied?" mm-studied":"")});
    const a=S("a",{href:"#node-"+id,tabindex:"0",class:"mm-node-link","data-id":id,"aria-label":tr("leaf")+title(id)});
    if(id===st.selected)a.setAttribute("aria-current","true");
    a.append(S("title",{},title(id)));
-   a.append(S("rect",{x:-st.nodeW/2,y:-23,width:st.nodeW,height:46,rx:10,class:"mm-card"}));
-   a.append(S("circle",{cx:-st.nodeW/2+12,cy:0,r:3.5,class:"mm-status"}));
+   a.append(S("rect",{x:-st.nodeW/2,y:-25,width:st.nodeW,height:50,rx:11,class:"mm-card"}));
+   if(studied){
+    a.append(S("circle",{cx:-st.nodeW/2+13,cy:0,r:7,class:"mm-studied-badge"}));
+    a.append(S("text",{x:-st.nodeW/2+13,y:3.5,"text-anchor":"middle",class:"mm-studied-mark","aria-hidden":"true"},"✓"));
+   }else{
+    a.append(S("circle",{cx:-st.nodeW/2+13,cy:0,r:3.5,class:"mm-status"}));
+   }
    const caption=showTitle(id,st.nodeW), text=S("text",{class:"mm-text"});
-   caption.forEach((line,i)=>text.append(S("tspan",{x:-st.nodeW/2+23,y:caption.length===1?4:-2+13*i},line)));
+   caption.forEach((line,i)=>text.append(S("tspan",{x:-st.nodeW/2+24,y:caption.length===1?4.5:-4+17*i},line)));
    a.append(text);
    a.addEventListener("click",e=>{e.preventDefault();if(performance.now()-(st.draggedAt||0)>220)st.onSelect?.(id)});
    a.addEventListener("pointerenter",()=>drawEdges(id));a.addEventListener("pointerleave",()=>drawEdges());
@@ -182,8 +238,8 @@ function initialize(host){
    n.append(a);
    if(has){
     const enabled=st.expanded.has(id), label=tr(enabled?"collapse":"expand")+title(id);
-    const toggle=S("g",{role:"button",tabindex:"0","aria-label":label,"aria-expanded":String(enabled),"data-toggle":id,class:"mm-toggle",transform:"translate("+(st.nodeW/2-12)+" 20)"});
-    toggle.append(S("circle",{r:19,fill:"transparent"}),S("circle",{r:10,class:"mm-toggle-bg"}),S("text",{"text-anchor":"middle",y:4,class:"mm-toggle-text"},enabled?"−":"+"));
+    const toggle=S("g",{role:"button",tabindex:"0","aria-label":label,"aria-expanded":String(enabled),"data-toggle":id,class:"mm-toggle",transform:"translate("+(st.nodeW/2-13)+" 22)"});
+    toggle.append(S("circle",{r:20,fill:"transparent"}),S("circle",{r:10.5,class:"mm-toggle-bg"}),S("text",{"text-anchor":"middle",y:4.5,class:"mm-toggle-text"},enabled?"−":"+"));
     toggle.addEventListener("click",e=>{e.preventDefault();revealToggle(id,e.detail===0)});
     toggle.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();revealToggle(id,true);}});
     toggle.addEventListener("focus",()=>ensureInView(id));
@@ -191,8 +247,8 @@ function initialize(host){
    }
    items.append(n);
   }
-  count.textContent=tr("count")+" "+visible.length+" / "+meta.size;
-  exp.setAttribute("aria-pressed",String(visible.length===meta.size-aside.length));
+  count.textContent=tr("count")+" "+visible.length+" / "+graphSize;
+  exp.setAttribute("aria-pressed",String(visible.length===graphSize));
   if(keepFocus)items.querySelector('[data-toggle="'+keepFocus+'"]')?.classList.add("mm-recent");
  }
  function ensureInView(id){
@@ -211,15 +267,33 @@ function initialize(host){
    for(const a of st.visible){
     for(const b of meta.get(a).deps){
      if((a===fs||b===fs)&&parents.get(b)!==a&&st.poses.has(b))
-      list.push(lines(st.poses.get(a),st.poses.get(b),"mm-edge mm-edge-cross"));
+      list.push(crossLine(st.poses.get(a),st.poses.get(b),"mm-edge mm-edge-cross"));
     }
    }
   }
   edges.replaceChildren(...list);
  }
  function lines(f,t,c){
-  const y1=f.y+23,y2=t.y-23,m=(y1+y2)/2;
+  const y1=f.y+25,y2=t.y-25,m=(y1+y2)/2;
   return S("path",{class:c,d:"M "+f.x+","+y1+" C "+f.x+","+m+" "+t.x+","+m+" "+t.x+","+y2});
+ }
+ function crossLine(f,t,c){
+  const hh=25;
+  let d;
+  if(t.y>f.y+1){
+   const y1=f.y+hh, y2=t.y-hh-3, m=(y1+y2)/2;
+   d="M "+f.x+","+y1+" C "+f.x+","+m+" "+t.x+","+m+" "+t.x+","+y2;
+  }else if(Math.abs(t.y-f.y)<=1){
+   const y1=f.y-hh, y2=t.y-hh-3;
+   const lift=clamp(36+Math.abs(t.x-f.x)*0.045,36,68);
+   const cx1=f.x+(t.x-f.x)*0.12, cx2=t.x-(t.x-f.x)*0.12;
+   d="M "+f.x+","+y1+" C "+cx1+","+(y1-lift)+" "+cx2+","+(y1-lift)+" "+t.x+","+y2;
+  }else{
+   const y1=f.y-hh, y2=t.y+hh+3, m=(y1+y2)/2;
+   const bow=Math.abs(f.x-t.x)<1?34:0;
+   d="M "+f.x+","+y1+" C "+(f.x+bow)+","+m+" "+(t.x+bow)+","+m+" "+t.x+","+y2;
+  }
+  return S("path",{class:c,d,"marker-end":"url(#mm-cross-arrow)"});
  }
  function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight;
@@ -267,7 +341,7 @@ function initialize(host){
  });
  st.update=opts=>{
   const prev=st.selected;
-  st.lang=opts.lang?1:0;st.selected=opts.selected;st.onSelect=opts.onSelect;
+  st.lang=opts.lang?1:0;st.selected=opts.selected;st.done=opts.done instanceof Set?opts.done:new Set();st.onSelect=opts.onSelect;
   updateText();layout();
   if(prev&&prev!==st.selected&&st.poses.has(st.selected))ensureInView(st.selected);
  };

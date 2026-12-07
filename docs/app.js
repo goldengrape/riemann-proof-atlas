@@ -1,9 +1,9 @@
 "use strict";
 const nodes=COURSE.map(([id,phase,zh,en,need,sz,se,pz,pe,ez,ee,fig,src])=>({id,phase,title:[zh,en],need,statement:[sz,se],proof:[pz,pe],example:[ez,ee],fig,src}));
 const by=Object.fromEntries(nodes.map(n=>[n.id,n]));
-const order=[], placed=new Set();
-function orderFrom(n){if(placed.has(n.id))return;placed.add(n.id);n.need.forEach(id=>orderFrom(by[id]));order.push(n);}
-nodes.forEach(orderFrom);
+const depth=new Map();
+function level(n){if(!depth.has(n.id))depth.set(n.id,n.need.length?1+Math.max(...n.need.map(id=>level(by[id]))):0);return depth.get(n.id);}
+const order=nodes.filter(n=>n.id!=="balance").sort((a,b)=>level(a)-level(b));
 const $=s=>document.querySelector(s);
 const ui={
  globalTitle:["展开总依赖树","Explore the complete dependency tree"],globalNote:["从 RH 往下追。点名称打开课程；点三角展开子分支。再次遇到同一节点时标为交叉引用。","Trace dependencies down from RH. Click a name to open its lesson and a triangle to expand its branch. Repeated nodes are marked as cross-references."],reused:["交叉引用","Cross-reference"],
@@ -27,6 +27,7 @@ const ui={
  direct:["逐步证明","Step-by-step proof"],guide:["逐步还原证明路线","Proof route, step by step"],
  moreReading:["下一层：直接看原文或源码","Go deeper: original text or formal proof"],
  navTree:["知识树","Knowledge tree"],navSources:["原始资料","Sources"],
+ brandTitle:["黎曼证明图谱","Riemann Proof Atlas"],brandSub:["RIEMANN PROOF ATLAS","黎曼猜想证明图谱"],
  eyebrow:["双语学习图谱 · 2026 年路径","Bilingual study atlas · the 2026 proof"],title:["从大一数学到<br>黎曼猜想的证明","From first-year math<br>to the Riemann proof"],
  lead:["从几何级数、模算术与内积出发，一路追到素数余项、theta 提升和决定性的行列式不等式。","Start with series, modular arithmetic and inner products. Follow the route to a prime-sum remainder, theta lifts and the decisive determinant inequality."],
  start:["从基础开始","Start with the foundations"],end:["先看证明终点","See the destination"],heroNote:["独立 Lean 核验与人类可读阐释是两件事。本站逐节点标注证明层级。","Independent Lean verification and human-readable exposition are distinct. Each lesson marks its proof depth."],
@@ -34,7 +35,7 @@ const ui={
  statusHead:["已独立核验的 Lean 证明","Independently checked in Lean"],statusText:["Alpöge 与 Claude 于 2026 年 11 月公布形式证明。Rubinstein 独立核验了 Sernau 等人的精简版；Clay 研究所已发表声明，广泛的人工阐释与奖项评议并不因此自动完成。","Alpöge and Claude announced the formal proof in November 2026. Rubinstein independently checked the compact edition by Sernau and collaborators. Clay issued a statement; human exposition and prize review are separate matters."],statusLink:["Clay 声明","Clay statement"],
  routeLabel:["先有工具，再有结论","THE PROOF IN FIVE STATIONS"],routeTitle:["先看五站主线","Five stations, one route"],routeNote:["按证明正向阅读。每站可以点开看它依赖哪些节点。","Read in proof order. Open any station to see its prerequisites."],
  treeLabel:["从熟悉的定理出发","THE LEARNING MAP"],treeTitle:["最简学习知识树","The lean learning tree"],treeNote:["这是可交叉引用的学习图，不是 Lean 的全量依赖导出。节点下方列出前置知识。","This is a cross-linked learning graph, not Lean’s full dependency graph. Each lesson lists its prerequisites."],
- searchLabel:["查找节点","Find a lesson"],clearQuery:["清除搜索","Clear search"],searchPh:["定理、英文名或关键词","Theorem, Chinese name or keyword"],sourceTitle:["资料与阅读边界","Sources and scope"],
+ searchLabel:["查找节点","Find a lesson"],clearQuery:["清除搜索","Clear search"],searchPh:["定理、英文名或关键词","Search theorem or keyword"],sourceLabel:["资料与边界","SOURCES & SCOPE"],sourceTitle:["资料与阅读边界","Sources and scope"],
  scope:["基础节点尽量给出推导；高阶节点给出准确用途、关键输入和源文入口，不以玩具例子冒充证明。","Foundational lessons show derivations. Advanced lessons explain the role and essential inputs, with source links. Toy models are never substitutes for proofs."],
  edTitle:["对原提纲的三处校正","Three corrections to the draft outline"],footer:["双语研读路线 · 资料核对：2026-12-07","Bilingual study route · sources checked 7 Dec 2026"],
  meaning:["含义与表述","Meaning and statement"],derivation:["证明与推导","Proof and derivation"],sketch:["证明导读","Proof guide"],example:["算例或直觉例子","Worked or illustrative example"],need:["先学这些","Prerequisites"],use:["学完可读","Used by"],first:["此节点从大一常用知识起步，无需先读本站其他课程。","This is an entry lesson; no prior course node is required."],
@@ -102,7 +103,7 @@ const external=(key,desc=false)=>{const [url,title,sub]=sources[key];return '<a 
 function figure(n){
   const cap=A(window.MANIM_CAPTIONS[n.id]);
   const label=lang?"Manim example":"Manim 示例图";
-  const showSlider=n.id==="balance"||n.id==="square-root";
+  const showSlider=n.id==="balance";
   const toy=lang?"Separate AM–GM example, x = 100":"另算 AM–GM 玩具例，x = 100";
   return '<figure class="diagram manim-figure"><img width="1056" height="500" loading="lazy" decoding="async" src="./manim/'+n.id+'.webp" alt="'+esc(label)+': '+esc(A(n.title))+'"><figcaption><span class="manim-label">MANIM</span>'+prose(cap)+'</figcaption>'+
     (showSlider?'<div class="manim-playground"><p>'+esc(toy)+'</p><div class="slider"><label for="mSlider">m</label><input id="mSlider" type="range" min="1" max="30" value="10" aria-label="m"><output id="mValue"></output></div></div>':'')+'</figure>';
@@ -150,12 +151,16 @@ function renderLesson(){
  const section=(id,title,body)=>'<section class="reading" id="'+id+'"><h3 tabindex="-1">'+esc(T(title))+'</h3>'+body+'</section>';
  const jump=[["lesson-terms","terms"],["lesson-claim","statementJump"],["lesson-proof","proofJump"],["lesson-example","exampleJump"],["lesson-figure","graphJump"],["lesson-lab","labNav"]].filter(([id])=>id!=="lesson-lab"||window.WOLFRAM_LABS?.[n.id]);
  const nav='<nav class="lesson-toc" aria-label="'+esc(T("toc"))+'"><span>'+esc(T("toc"))+'</span>'+jump.map(([id,name])=>'<button type="button" data-read-jump="'+id+'">'+esc(T(name))+'</button>').join("")+'</nav>';
- const foot='<div class="lesson-bottom"><button type="button" id="studied" aria-pressed="'+done.has(n.id)+'">'+esc(T(done.has(n.id)?"unseen":"seen"))+'</button><a href="#atlas">'+esc(T("back"))+'</a>'+(pos<order.length-1?link(order[pos+1].id,esc(T("next"))):'')+'</div>';
+ const foot='<div class="lesson-bottom"><button type="button" id="studied" aria-pressed="'+done.has(n.id)+'">'+esc(T(done.has(n.id)?"unseen":"seen"))+'</button><a href="#atlas">'+esc(T("back"))+'</a>'+(pos>=0&&pos<order.length-1?link(order[pos+1].id,esc(T("next"))):'')+'</div>';
  const intro='<span class="badge '+n.phase+'">'+esc(T("depth"+n.phase))+'</span><h2>'+esc(A(n.title))+'</h2><p class="translation" lang="'+(lang?'zh-CN':'en')+'">'+esc(n.title[1-lang])+'</p>';
  const claim=section("lesson-claim","meaning",'<div class="statement">'+prose(A(n.statement))+(window.COURSE_MATH?.[n.id]?mathBlock(window.COURSE_MATH[n.id]):'')+'</div>');
- const need='<h3>'+esc(T("need"))+'</h3>'+(n.need.length?chips(n.need):'<p class="lesson-meta">'+esc(T("first"))+'</p>')+(used.length?'<h3>'+esc(T("use"))+'</h3>'+chips(used):'');
- const ownRefs=(detailed?.refs??[]).filter(r=>/^https:\/\//.test(r.url)).map(r=>'<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(A(r.title))+'</a>');
- const more=refs.map(k=>external(k)).concat(ownRefs);
+ const companion=n.id==="square-root"?'<p class="lesson-meta">'+link("balance",esc(lang?"Optional intuition: AM–GM (not a proof dependency)":"选读直觉：AM–GM（不是证明依赖）"))+'</p>':n.id==="balance"?'<p class="lesson-meta">'+link("square-root",esc(lang?"Return to the actual square-root step":"返回正式证明中的平方根步骤"))+'</p>':"";
+ const need=companion+'<h3>'+esc(T("need"))+'</h3>'+(n.need.length?chips(n.need):'<p class="lesson-meta">'+esc(T("first"))+'</p>')+(used.length?'<h3>'+esc(T("use"))+'</h3>'+chips(used):'');
+ const ownList=(detailed?.refs??[]).filter(r=>/^https:\/\//.test(r.url));
+ const ownBases=new Set(ownList.map(r=>r.url.split("#")[0]));
+ const ownRefs=ownList.map(r=>'<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(A(r.title))+'</a>');
+ const extraRefs=refs.filter(k=>sources[k]&&!ownBases.has(sources[k][0].split("#")[0])).map(k=>external(k));
+ const more=ownRefs.concat(extraRefs);
  const sourceLinks=more.length?'<h3>'+esc(T("moreReading"))+'</h3><div class="lesson-refs">'+more.join("")+'</div>':'';
  if(detailed){
    const glossary='<dl class="glossary">'+detailed.terms.map(([term,definition])=>'<dt>'+prose(A(term))+'</dt><dd>'+prose(A(definition))+'</dd>').join("")+'</dl>';
@@ -174,7 +179,7 @@ function renderLesson(){
    const el=document.getElementById(b.dataset.readJump);el.querySelector("h3").focus({preventScroll:true});el.scrollIntoView({block:"start"});
  });
  if($("#mSlider")){const slider=$("#mSlider");const update=()=>{const m=Number(slider.value);$("#mValue").textContent="m="+m+" · "+(m+100/m).toFixed(2);};slider.addEventListener("input",update);update();}
- $("#studied").addEventListener("click",()=>{done.has(current)?done.delete(current):done.add(current);write("rh-studied",[...done]);catalog();const b=$("#studied");b.setAttribute("aria-pressed",String(done.has(current)));b.textContent=T(done.has(current)?"unseen":"seen")});
+ $("#studied").addEventListener("click",()=>{done.has(current)?done.delete(current):done.add(current);write("rh-studied",[...done]);catalog();renderMap();const b=$("#studied");b.setAttribute("aria-pressed",String(done.has(current)));b.textContent=T(done.has(current)?"unseen":"seen")});
 }
 function route(){ $("#route").innerHTML=routes.map(([num,id,title,sub])=>link(id,'<b>'+num+'</b><strong>'+esc(A(title))+'</strong><small>'+esc(A(sub))+'</small>',id===current?'aria-current="true"':'')).join(""); }
 function showGraph(){
@@ -193,7 +198,7 @@ function showGraph(){
 }
 function renderMap(){
  const mount=$("#mindmap");
- if(mount&&window.renderProofMindmap)window.renderProofMindmap(mount,{lang,selected:current,onSelect:id=>{const h="#node-"+id;if(location.hash===h)select(id,true);else location.hash=h;}});
+ if(mount&&window.renderProofMindmap)window.renderProofMindmap(mount,{lang,selected:current,done,onSelect:id=>{const h="#node-"+id;if(location.hash===h)select(id,true);else location.hash=h;}});
 }
 function updateLanguage(){
  document.documentElement.lang=lang?"en":"zh-CN";

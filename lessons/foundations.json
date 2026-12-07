@@ -156,8 +156,8 @@
         "For the discrete version, set ⟦N=\\lfloor x\\rfloor⟧ and ⟦A(0)=0⟧. The jump at ⟦n⟧ is ⟦a_n=A(n)-A(n-1)⟧, downward when ⟦a_n⟧ is negative."
       ],
       [
-        "代入，并把减号后的和改用下标 ⟦k=n-1⟧：⟦\\sum_{n=1}^N a_n f(n)=\\sum_{n=1}^N A(n)f(n)-\\sum_{k=0}^{N-1}A(k)f(k+1)⟧。",
-        "Substitute, then reindex the subtracted sum with ⟦k=n-1⟧: ⟦\\sum_{n=1}^N a_n f(n)=\\sum_{n=1}^N A(n)f(n)-\\sum_{k=0}^{N-1}A(k)f(k+1)⟧."
+        "代入，并把减号后的和改用下标 ⟦k=n-1⟧：⟪\\sum_{n=1}^N a_n f(n)=\\sum_{n=1}^N A(n)f(n)-\\sum_{k=0}^{N-1}A(k)f(k+1).⟫",
+        "Substitute, then reindex the subtracted sum with ⟦k=n-1⟧: ⟪\\sum_{n=1}^N a_n f(n)=\\sum_{n=1}^N A(n)f(n)-\\sum_{k=0}^{N-1}A(k)f(k+1).⟫"
       ],
       [
         "下端的 ⟦A(0)f(1)⟧ 为零；首和的末项 ⟦A(N)f(N)⟧ 无配对。其余项合并为 ⟦-\\sum_{n=1}^{N-1}A(n)[f(n+1)-f(n)]⟧。",
@@ -183,8 +183,8 @@
       ]
     ],
     "figure": [
-      "横轴是实数 ⟦t⟧，纵轴是已计入的整数数目。蓝线在 ⟦[n,n+1)⟧ 平着走，图上的蓝点标出在整数处取跳高后的值。⟦f(t)=1/t⟧ 只是标注，并没有另画一条权重曲线。",
-      "The horizontal axis is real ⟦t⟧, and the vertical axis counts integers included so far. The blue staircase is flat on ⟦[n,n+1)⟧, with dots marking the values after the jumps. The weight ⟦f(t)=1/t⟧ is annotated, not separately plotted."
+      "横轴是实数 ⟦t⟧，纵轴是已计入的整数数目。蓝线在 ⟦[n,n+1)⟧ 平着走，图上的金点标出在整数处取跳高后的值。⟦f(t)=1/t⟧ 只是标注，并没有另画一条权重曲线。",
+      "The horizontal axis is real ⟦t⟧, and the vertical axis counts integers included so far. The blue staircase is flat on ⟦[n,n+1)⟧, with gold dots marking the values after the jumps. The weight ⟦f(t)=1/t⟧ is annotated, not separately plotted."
     ],
     "why": [
       "惰性素数余项用的是平滑权重，不是简单数素数。这条等式把一个按整数加权的和改写成计数误差的积分。",
@@ -244,8 +244,8 @@
         "Let ⟦I=\\int_{\\mathbb R}e^{-\\pi u^2}\\,\\mathrm du⟧. It is positive and finite: for ⟦|u|\\ge1⟧, ⟦u^2\\ge|u|⟧ and the integrand is bounded by the integrable ⟦e^{-\\pi|u|}⟧."
       ],
       [
-        "把两个积分用不同变量命名。乘积成为 ⟦I^2=\\iint_{\\mathbb R^2}e^{-\\pi u^2}e^{-\\pi v^2}\\,\\mathrm du\\,\\mathrm dv⟧；可先在正方形上乘，再让边长增长。被积函数为正，极限没有互相抵消的问题。",
-        "Give the two copies different variables. Their product is ⟦I^2=\\iint_{\\mathbb R^2}e^{-\\pi u^2}e^{-\\pi v^2}\\,\\mathrm du\\,\\mathrm dv⟧. Multiply first on squares, then increase their size. Nonnegative integrands eliminate cancellation in the limit."
+        "把两个积分用不同变量命名。乘积成为 ⟪I^2=\\iint_{\\mathbb R^2}e^{-\\pi u^2}e^{-\\pi v^2}\\,\\mathrm du\\,\\mathrm dv.⟫ 可先在正方形上乘，再让边长增长；被积函数为正，极限没有互相抵消的问题。",
+        "Give the two copies different variables. Their product is ⟪I^2=\\iint_{\\mathbb R^2}e^{-\\pi u^2}e^{-\\pi v^2}\\,\\mathrm du\\,\\mathrm dv.⟫ Multiply first on squares, then increase their size; nonnegative integrands eliminate cancellation in the limit."
       ],
       [
         "指数相加得 ⟦e^{-\\pi(u^2+v^2)}=e^{-\\pi r^2}⟧。同一个圆环上的高度相同，因此只要知道每层圆环的面积。",
@@ -393,8 +393,8 @@
           "Inner product ⟦\\langle u,v\\rangle⟧"
         ],
         [
-          "这里采用对第一槽线性的约定：在 ⟦\\mathbb C^n⟧ 上是 ⟦\\sum_i u_i\\overline{v_i}⟧。实坐标时省去共轭。",
-          "We use linearity in the first slot: on ⟦\\mathbb C^n⟧ the inner product is ⟦\\sum_i u_i\\overline{v_i}⟧. Omit the conjugation for real coordinates."
+          "本图谱统一约定内积对第一个变量共轭线性、对第二个变量线性：在 ⟦\\mathbb C^n⟧ 上是 ⟦\\sum_i \\overline{u_i}v_i⟧（以便后续写成 ⟦G=V^*V⟧）。实坐标时省去共轭。",
+          "Throughout this atlas, the inner product is conjugate-linear in the first slot and linear in the second: on ⟦\\mathbb C^n⟧ it is ⟦\\sum_i \\overline{u_i}v_i⟧ (matching ⟦G=V^*V⟧ later). Omit the conjugation for real coordinates."
         ]
       ],
       [
@@ -424,19 +424,19 @@
         "Handle ⟦v=0⟧ first: both sides are zero, so do not divide by its length. Now suppose ⟦v\\ne0⟧."
       ],
       [
-        "在沿 ⟦v⟧ 的直线上找投影 ⟦P=cv⟧。要求余差 ⟦u-P⟧ 与 ⟦v⟧ 正交，故 ⟦0=\\langle u-cv,v\\rangle=\\langle u,v\\rangle-c\\|v\\|^2⟧。",
-        "Find a projection ⟦P=cv⟧ on the line through ⟦v⟧. The residual ⟦u-P⟧ should be orthogonal to ⟦v⟧, so ⟦0=\\langle u-cv,v\\rangle=\\langle u,v\\rangle-c\\|v\\|^2⟧."
+        "在沿 ⟦v⟧ 的直线上找投影 ⟦P=cv⟧。要求残差 ⟦u-P⟧ 与 ⟦v⟧ 正交，故 ⟦0=\\langle v,u-cv\\rangle=\\langle v,u\\rangle-c\\|v\\|^2⟧。",
+        "Find a projection ⟦P=cv⟧ on the line through ⟦v⟧. The residual ⟦u-P⟧ should be orthogonal to ⟦v⟧, so ⟦0=\\langle v,u-cv\\rangle=\\langle v,u\\rangle-c\\|v\\|^2⟧."
       ],
       [
-        "解一元方程得 ⟦c=\\langle u,v\\rangle/\\|v\\|^2⟧。所以 ⟦\\|P\\|^2=|c|^2\\|v\\|^2=|\\langle u,v\\rangle|^2/\\|v\\|^2⟧。",
-        "Solving gives ⟦c=\\langle u,v\\rangle/\\|v\\|^2⟧. Thus ⟦\\|P\\|^2=|c|^2\\|v\\|^2=|\\langle u,v\\rangle|^2/\\|v\\|^2⟧."
+        "解一元方程得 ⟦c=\\langle v,u\\rangle/\\|v\\|^2⟧。所以 ⟦\\|P\\|^2=|c|^2\\|v\\|^2=|\\langle v,u\\rangle|^2/\\|v\\|^2=|\\langle u,v\\rangle|^2/\\|v\\|^2⟧。",
+        "Solving gives ⟦c=\\langle v,u\\rangle/\\|v\\|^2⟧. Thus ⟦\\|P\\|^2=|c|^2\\|v\\|^2=|\\langle v,u\\rangle|^2/\\|v\\|^2=|\\langle u,v\\rangle|^2/\\|v\\|^2⟧."
       ],
       [
-        "写 ⟦u=P+(u-P)⟧。对平方长度展开内积时，两个交叉项都为零，因为余差与 ⟦v⟧ 正交，也就与 ⟦P⟧ 正交。于是 ⟦\\|u\\|^2=\\|P\\|^2+\\|u-P\\|^2\\ge\\|P\\|^2⟧。",
+        "写 ⟦u=P+(u-P)⟧。对平方长度展开内积时，两个交叉项都为零，因为残差与 ⟦v⟧ 正交，也就与 ⟦P⟧ 正交。于是 ⟦\\|u\\|^2=\\|P\\|^2+\\|u-P\\|^2\\ge\\|P\\|^2⟧。",
         "Write ⟦u=P+(u-P)⟧. Expanding the squared norm gives two cross terms, both zero since the residual is orthogonal to ⟦v⟧ and hence to ⟦P⟧. Therefore ⟦\\|u\\|^2=\\|P\\|^2+\\|u-P\\|^2\\ge\\|P\\|^2⟧."
       ],
       [
-        "代入投影长度并乘上正数 ⟦\\|v\\|^2⟧，得 ⟦|\\langle u,v\\rangle|^2\\le\\|u\\|^2\\|v\\|^2⟧。等号要求余差长度为零，即 ⟦u=cv⟧；连同零向量的情形，这正是线性相关。",
+        "代入投影长度并乘上正数 ⟦\\|v\\|^2⟧，得 ⟦|\\langle u,v\\rangle|^2\\le\\|u\\|^2\\|v\\|^2⟧。等号要求残差长度为零，即 ⟦u=cv⟧；连同零向量的情形，这正是线性相关。",
         "Substitute the projection length and multiply by positive ⟦\\|v\\|^2⟧ to get ⟦|\\langle u,v\\rangle|^2\\le\\|u\\|^2\\|v\\|^2⟧. Equality requires a zero residual, or ⟦u=cv⟧; including the zero cases, this is linear dependence."
       ]
     ],
@@ -446,12 +446,12 @@
         "Take ⟦u=(1,2),\\ v=(2,1)⟧. Their inner product is ⟦1\\cdot2+2\\cdot1=4⟧. Squared lengths are ⟦1^2+2^2=5⟧ and ⟦2^2+1^2=5⟧, so ⟦4^2=16\\le25=5\\cdot5⟧."
       ],
       [
-        "投影为 ⟦P=(4/5)(2,1)=(8/5,4/5)⟧，余差为 ⟦(-3/5,6/5)⟧。核对垂直：⟦(-3/5)\\cdot2+(6/5)\\cdot1=0⟧。",
+        "投影为 ⟦P=(4/5)(2,1)=(8/5,4/5)⟧，残差为 ⟦(-3/5,6/5)⟧。核对垂直：⟦(-3/5)\\cdot2+(6/5)\\cdot1=0⟧。",
         "The projection is ⟦P=(4/5)(2,1)=(8/5,4/5)⟧, leaving residual ⟦(-3/5,6/5)⟧. Check orthogonality: ⟦(-3/5)\\cdot2+(6/5)\\cdot1=0⟧."
       ]
     ],
     "figure": [
-      "蓝箭头是 ⟦u=(1,2)⟧，金箭头是 ⟦v=(2,1)⟧。绿点是上面算得的投影 ⟦P⟧；从蓝箭头尖端到绿点的绿虚线是余差线段，和金箭头所在直线垂直。",
+      "蓝箭头是 ⟦u=(1,2)⟧，金箭头是 ⟦v=(2,1)⟧。绿点是上面算得的投影 ⟦P⟧；从蓝箭头尖端到绿点的绿虚线是残差线段，和金箭头所在直线垂直。",
       "Blue is ⟦u=(1,2)⟧ and gold is ⟦v=(2,1)⟧. The green point is the computed projection ⟦P⟧. The dashed green residual segment joins the tip of ⟦u⟧ to ⟦P⟧, perpendicular to the line of ⟦v⟧."
     ],
     "why": [
@@ -464,7 +464,7 @@
         "If ⟦u=(2,2),v=(1,1)⟧, how long is the residual, and where does equality occur?"
       ],
       "a": [
-        "⟦u=2v⟧，故投影就是 ⟦u⟧，余差为零。舍去平方余差项时没有损失，所以取等号；数值上 ⟦4^2=8\\cdot2⟧。",
+        "⟦u=2v⟧，故投影就是 ⟦u⟧，残差为零。舍去平方残差项时没有损失，所以取等号；数值上 ⟦4^2=8\\cdot2⟧。",
         "Since ⟦u=2v⟧, the projection is already ⟦u⟧ and the residual is zero. Dropping its squared norm loses nothing; numerically ⟦4^2=8\\cdot2⟧."
       ]
     }
@@ -612,8 +612,8 @@
         "Expand the reciprocal as ⟦(w-z)^{-1}=\\sum_{n=0}^\\infty (z-a)^n/(w-a)^{n+1}⟧. A single geometric tail bound controls all ⟦w⟧, so one may integrate term by term."
       ],
       [
-        "由 Cauchy 公式对 ⟦z⟧ 求导可知，⟦(2\\pi i)^{-1}\\oint_\\gamma f(w)/(w-a)^{n+1}\\,\\mathrm dw=f^{(n)}(a)/n!⟧：每次求导使分母幂加一，并乘上旧的幂次，连乘就是 ⟦n!⟧。",
-        "Differentiating the Cauchy kernel in ⟦z⟧ shows that ⟦(2\\pi i)^{-1}\\oint_\\gamma f(w)/(w-a)^{n+1}\\,\\mathrm dw=f^{(n)}(a)/n!⟧. Each differentiation increases the denominator exponent by one and contributes the previous exponent; their product is ⟦n!⟧."
+        "由 Cauchy 公式对 ⟦z⟧ 求导可知：⟪\\frac{1}{2\\pi i}\\oint_\\gamma \\frac{f(w)}{(w-a)^{n+1}}\\,\\mathrm dw=\\frac{f^{(n)}(a)}{n!}.⟫ 每次求导使分母幂加一，并乘上旧的幂次，连乘就是 ⟦n!⟧。",
+        "Differentiating the Cauchy kernel in ⟦z⟧ gives ⟪\\frac{1}{2\\pi i}\\oint_\\gamma \\frac{f(w)}{(w-a)^{n+1}}\\,\\mathrm dw=\\frac{f^{(n)}(a)}{n!}.⟫ Each differentiation increases the denominator exponent by one and contributes the previous exponent; their product is ⟦n!⟧."
       ],
       [
         "故每一项系数都已确定，Taylor 级数等于原函数。另一个将用到的事实：非负双重和不依赖求和次序，因为任何有限项集合都被某个足够大的有限矩形覆盖，所有有限矩形和的上确界给出同一个总和（可以是无穷）。",
@@ -651,7 +651,7 @@
   },
   "mod": {
     "lead": [
-      "模算术只关心除法剩下多少。角色则给这些余数贴上可相乘的复数标签：在正确的余数类上保留信号，在其余地方用相反的标签互相抵消。",
+      "模算术只关心除法剩下多少。特征则给这些余数贴上可相乘的复数标签：在正确的余数类上保留信号，在其余地方用相反的标签互相抵消。",
       "Modular arithmetic keeps only remainders. Characters label those remainders with multiplicative complex numbers, giving a filter that preserves the wanted class and cancels the others."
     ],
     "terms": [
@@ -677,18 +677,18 @@
       ],
       [
         [
-          "角色 ⟦\\chi⟧",
+          "特征 ⟦\\chi⟧",
           "Character ⟦\\chi⟧"
         ],
         [
-          "角色 ⟦\\chi⟧ 把每个 ⟦g\\in G⟧ 送到单位圆上的数，并满足 ⟦\\chi(gh)=\\chi(g)\\chi(h)⟧。平凡角色恒为 ⟦1⟧。",
-          "A character, written ⟦\\chi⟧, maps each ⟦g\\in G⟧ to a unit-circle value and satisfies ⟦\\chi(gh)=\\chi(g)\\chi(h)⟧. The trivial character is constantly ⟦1⟧."
+          "群特征（英文 character；这是群上的乘法函数，区别于矩阵的「特征值」eigenvalue）把每个 ⟦g\\in G⟧ 送到单位圆上的复数，并满足 ⟦\\chi(gh)=\\chi(g)\\chi(h)⟧。平凡特征恒为 ⟦1⟧。",
+          "A group character ⟦\\chi⟧ (a multiplicative function on a group, distinct from a matrix eigenvalue) maps each ⟦g\\in G⟧ to a unit-circle complex number with ⟦\\chi(gh)=\\chi(g)\\chi(h)⟧. The trivial character is constantly ⟦1⟧."
         ]
       ]
     ],
     "steps": [
       [
-        "把非平凡角色的所有值加起来：⟦S=\\sum_{g\\in G}\\chi(g)⟧。非平凡保证存在 ⟦h\\in G⟧ 使 ⟦\\chi(h)\\ne1⟧。",
+        "把非平凡特征的所有值加起来：⟦S=\\sum_{g\\in G}\\chi(g)⟧。非平凡保证存在 ⟦h\\in G⟧ 使 ⟦\\chi(h)\\ne1⟧。",
         "Add all values of a nontrivial character: ⟦S=\\sum_{g\\in G}\\chi(g)⟧. Nontriviality supplies some ⟦h\\in G⟧ with ⟦\\chi(h)\\ne1⟧."
       ],
       [
@@ -696,11 +696,11 @@
         "Multiply every index ⟦g⟧ by the fixed element ⟦h⟧. This only permutes the group, since its inverse is multiplication by ⟦h^{-1}⟧. Thus ⟦S=\\sum_{g\\in G}\\chi(hg)⟧."
       ],
       [
-        "使用角色相乘规律，右边等于 ⟦\\chi(h)\\sum_{g\\in G}\\chi(g)=\\chi(h)S⟧。所以 ⟦[1-\\chi(h)]S=0⟧；括号不为零，迫使 ⟦S=0⟧。",
+        "使用特征相乘规律，右边等于 ⟦\\chi(h)\\sum_{g\\in G}\\chi(g)=\\chi(h)S⟧。所以 ⟦[1-\\chi(h)]S=0⟧；括号不为零，迫使 ⟦S=0⟧。",
         "Multiplicativity makes the right side ⟦\\chi(h)\\sum_{g\\in G}\\chi(g)=\\chi(h)S⟧. So ⟦[1-\\chi(h)]S=0⟧. The bracket is nonzero, hence ⟦S=0⟧."
       ],
       [
-        "比较两个角色 ⟦\\chi,\\psi⟧ 时，用 ⟦\\chi(g)\\overline{\\psi(g)}⟧。在单位圆上共轭是倒数，所以这仍是角色，也就是二者的商。",
+        "比较两个特征 ⟦\\chi,\\psi⟧ 时，用 ⟦\\chi(g)\\overline{\\psi(g)}⟧。在单位圆上共轭是倒数，所以这仍是特征，也就是二者的商。",
         "To compare two characters ⟦\\chi,\\psi⟧, use ⟦\\chi(g)\\overline{\\psi(g)}⟧. On the unit circle, the conjugate is the reciprocal, so this is the quotient character."
       ],
       [
@@ -708,26 +708,26 @@
         "If ⟦\\chi=\\psi⟧, the quotient is the constant 1 and its sum is ⟦|G|⟧, the number of group elements. If they differ, the sum vanishes. In one formula, ⟦|G|^{-1}\\sum_g\\chi(g)\\overline{\\psi(g)}=\\delta_{\\chi,\\psi}⟧, with the right side 1 for equal characters and 0 otherwise."
       ],
       [
-        "本网站还用“倒过来的”平均：固定 ⟦g⟧ 而对角色求和。在有限交换群里，若 ⟦g\\ne1_G⟧，就有角色 ⟦\\eta⟧ 满足 ⟦\\eta(g)\\ne1⟧；可把群拆成循环群，在 ⟦g⟧ 的一个非平凡坐标上取根单位角色。再用同样的重排法（将每个角色乘 ⟦\\eta⟧）得平均值为 0；若 ⟦g=1_G⟧，平均值为 1。",
+        "本网站还用“倒过来的”平均：固定 ⟦g⟧ 而对特征求和。在有限交换群里，若 ⟦g\\ne1_G⟧，就有特征 ⟦\\eta⟧ 满足 ⟦\\eta(g)\\ne1⟧；可把群拆成循环群，在 ⟦g⟧ 的一个非平凡坐标上取单位根特征。再用同样的重排法（将每个特征乘 ⟦\\eta⟧）得平均值为 0；若 ⟦g=1_G⟧，平均值为 1。",
         "This site also uses the reversed average: fix ⟦g⟧ and sum over characters. In a finite abelian group, if ⟦g\\ne1_G⟧, some character ⟦\\eta⟧ has ⟦\\eta(g)\\ne1⟧: decompose the group into cyclic factors and use a root-of-unity character on a nontrivial coordinate of ⟦g⟧. Permute characters by multiplying by ⟦\\eta⟧. Their average is then 0 off the identity and 1 at the identity."
       ]
     ],
     "example": [
       [
-        "模 4 的类是 ⟦0,1,2,3⟧，只有 ⟦1,3⟧ 与 4 互素，且 ⟦3\\cdot3=9\\equiv1\\pmod4⟧。令非平凡角色 ⟦\\chi(1)=1,\\ \\chi(3)=-1⟧，角色乘法正好符合 ⟦(-1)(-1)=1⟧。",
+        "模 4 的类是 ⟦0,1,2,3⟧，只有 ⟦1,3⟧ 与 4 互素，且 ⟦3\\cdot3=9\\equiv1\\pmod4⟧。令非平凡特征 ⟦\\chi(1)=1,\\ \\chi(3)=-1⟧，特征乘法正好符合 ⟦(-1)(-1)=1⟧。",
         "Modulo 4 the classes are ⟦0,1,2,3⟧. Only ⟦1,3⟧ are coprime to 4, and ⟦3\\cdot3=9\\equiv1\\pmod4⟧. Assign ⟦\\chi(1)=1,\\ \\chi(3)=-1⟧: multiplicativity matches ⟦(-1)(-1)=1⟧."
       ],
       [
-        "角色值按类相加是 ⟦1+(-1)=0⟧。反过来，在类 1 上平均两个角色，得到 ⟦(1+1)/2=1⟧；在类 3 上平均，得到 ⟦(1-1)/2=0⟧。这就只保留了类 1。",
+        "特征值按类相加是 ⟦1+(-1)=0⟧。反过来，在类 1 上平均两个特征，得到 ⟦(1+1)/2=1⟧；在类 3 上平均，得到 ⟦(1-1)/2=0⟧。这就只保留了类 1。",
         "Summing this character over the unit classes gives ⟦1+(-1)=0⟧. Conversely, average the two characters at class 1 to get ⟦(1+1)/2=1⟧, and at class 3 to get ⟦(1-1)/2=0⟧. This keeps only class 1."
       ]
     ],
     "figure": [
-      "左、中卡片是两个可逆类 ⟦1,3⟧ 上的实际值 ⟦+1,-1⟧，右卡片给合计为零。这里画的是一个角色在所有可逆类上的和，不是对两个不同角色求平均。",
+      "左、中卡片是两个可逆类 ⟦1,3⟧ 上的实际值 ⟦+1,-1⟧，右卡片给合计为零。这里画的是一个特征在所有可逆类上的和，不是对两个不同特征求平均。",
       "The left and middle cards give actual values ⟦+1,-1⟧ on the two unit classes ⟦1,3⟧, followed by their zero sum. The figure sums one character over unit classes; it does not average two different characters."
     ],
     "why": [
-      "惰性素数余项只保留指定同余类。对角色取平均起筛选作用，把计数问题转成很多 Dirichlet L 函数的对数导数。",
+      "惰性素数余项只保留指定同余类。对特征取平均起筛选作用，把计数问题转成很多 Dirichlet L 函数的对数导数。",
       "The inert-prime remainder keeps only a specified congruence class. Character averaging provides the filter, turning the count into a family of Dirichlet L-function logarithmic derivatives."
     ],
     "check": {
@@ -736,7 +736,7 @@
         "Why don’t we require ⟦\\chi(2)=-1⟧ modulo 4? Does class 2 lie in the unit group?"
       ],
       "a": [
-        "2 与 4 不互素，任何偶数乘积仍偶数，不可能模 4 等于 1。类 2 不在群里；若把角色延拓到所有整数作 Dirichlet 角色，则不可逆类取 ⟦0⟧。",
+        "2 与 4 不互素，任何偶数乘积仍偶数，不可能模 4 等于 1。类 2 不在群里；若把特征延拓到所有整数作 Dirichlet 特征，则不可逆类取 ⟦0⟧。",
         "2 is not coprime to 4. Any multiple of 2 is even, so cannot equal 1 modulo 4. Class 2 is outside the unit group. The extension to a Dirichlet character on all integers uses ⟦0⟧ on nonunits."
       ]
     }

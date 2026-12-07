@@ -134,7 +134,7 @@
   },
   "gauss": {
     "goal": [
-      "对模 4 的本原角色做离散 Fourier 求和，对比频率 1 和频率 2。",
+      "对模 4 的本原特征做离散 Fourier 求和，对比频率 1 和频率 2。",
       "Compute a discrete Fourier sum for the primitive character mod 4. Compare frequencies 1 and 2."
     ],
     "code": "Module[{frequency = 1, q = 4, chi, terms},\n chi[n_] := If[EvenQ[n], 0, If[Mod[n, q] == 1, 1, -1]];\n terms = Table[FullSimplify[chi[n] Exp[2 Pi I frequency n/q]], {n, 0, q - 1}];\n {terms, Total[terms], Abs[Total[terms]]}\n]",
@@ -166,7 +166,7 @@
       "Change only scale to 10^8. Predict the upper bound on bad candidates and the guaranteed number of survivors."
     ],
     "solution": [
-      "输出 {10000000,500000,9500000,True}。真实定理需证明坏候选界，且一个真实候选必须同时避开所有相关角色的零点，含盒内实轴。",
+      "输出 {10000000,500000,9500000,True}。真实定理需证明坏候选界，且一个真实候选必须同时避开所有相关特征的零点，含盒内实轴。",
       "Expect {10000000,500000,9500000,True}. The real theorem must prove the bad-candidate bound, and a real survivor must avoid zeros from every relevant character, including on the box’s real segment."
     ]
   },
@@ -177,7 +177,7 @@
     ],
     "code": "Module[{cutoff = 30, modulus = 3, disc = -4, rows, n, pp},\n rows = Reap[\n    Do[\n     If[Mod[n, modulus] == 1 && n < cutoff,\n      pp = FactorInteger[n];\n      If[Length[pp] == 1 && KroneckerSymbol[disc, n] != 1,\n       Sow[{n, pp[[1, 1]], 1 - KroneckerSymbol[disc, n], 1/n - 1/cutoff}]]\n      ], {n, 2, cutoff}]][[2]];\n rows = If[rows == {}, {}, First[rows]];\n {rows, Total[(#[[3]] #[[4]] Log[#[[2]]] &) /@ rows]}\n]",
     "expected": [
-      "行的四列是 {素数幂, 底数, 角色权, 平滑权}。n 为 4、7、16、19，对应角色权 1、2、1、2。4 与 16 是分歧项，保留的不是只有惰性项。",
+      "行的四列是 {素数幂, 底数, 特征权, 平滑权}。n 为 4、7、16、19，对应特征权 1、2、1、2。4 与 16 是分歧项，保留的不是只有惰性项。",
       "Rows give {prime power, base prime, character weight, smoothing weight}. Values of n are 4, 7, 16, 19, with character weights 1, 2, 1, 2. The rows 4 and 16 are ramified contributions, not inert ones."
     ],
     "task": [
@@ -251,7 +251,7 @@
       "计算单变量 lemniscatic sine 的两个导数，用已知精确下界检查惰性素数 3。它只是教学模型，不是主证明中多变量 theta 的局部估计。",
       "Compute two derivatives of the one-variable lemniscatic sine and compare with the known sharp lower bound at inert prime 3. This is a teaching model, not the multivariable theta estimate in the proof."
     ],
-    "code": "Module[{orders = {5, 9}, p = 3, c, z, k, j, poly, derivative, v, orderMax},\n orderMax = Max[orders];\n c = ConstantArray[0, orderMax + 1];\n c[[2]] = 1;\n Do[\n  poly = Sum[c[[j + 1]] z^j, {j, 0, k + 1}];\n  c[[k + 3]] = -2 Coefficient[Expand[poly^3], z, k]/((k + 1) (k + 2)),\n  {k, 0, orderMax - 2}];\n Table[\n  derivative = k! c[[k + 1]];\n  v = If[derivative == 0, Infinity, IntegerExponent[Abs[derivative], p]];\n  {k, derivative, v, Floor[k p/(p^2 - 1)]}, {k, orders}]\n]",
+    "code": "Module[{orders = {5, 9}, p = 3, c, z, k, j, poly, derivative, v, orderMax},\n orderMax = Max[Append[orders, 2]];\n c = ConstantArray[0, orderMax + 1];\n c[[2]] = 1;\n Do[\n  poly = Sum[c[[j + 1]] z^j, {j, 0, k + 1}];\n  c[[k + 3]] = -2 Coefficient[Expand[poly^3], z, k]/((k + 1) (k + 2)),\n  {k, 0, orderMax - 2}];\n Table[\n  derivative = k! c[[k + 1]];\n  v = If[derivative == 0, Infinity, IntegerExponent[Abs[derivative], p]];\n  {k, derivative, v, Floor[k p/(p^2 - 1)]}, {k, orders}]\n]",
     "expected": [
       "输出 {{5,-12,1,1},{9,3024,3,3}}。列为 {阶数, 导数, 3 的指数, 理论下界}。递推来自 f″=−2 f³、f(0)=0、f′(0)=1。",
       "Expect {{5,-12,1,1},{9,3024,3,3}}. Columns give {order, derivative, exponent of 3, theoretical lower bound}. The recurrence uses f″=−2 f³, f(0)=0 and f′(0)=1."
