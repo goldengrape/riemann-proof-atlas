@@ -273,7 +273,7 @@
           "⟦P_\\xi(t)⟧"
         ],
         [
-          "角色加权和 ⟦\\sum_{n\\le t}\\xi(n)\\Lambda(n)⟧。",
+          "特征加权和 ⟦\\sum_{n\\le t}\\xi(n)\\Lambda(n)⟧。",
           "The character-weighted sum ⟦\\sum_{n\\le t}\\xi(n)\\Lambda(n)⟧."
         ]
       ],
@@ -283,34 +283,34 @@
           "⟦\\delta_\\xi⟧"
         ],
         [
-          "主角色取 1，其余取 0。",
+          "主特征取 1，其余取 0。",
           "Equal to 1 for the principal character and 0 otherwise."
         ]
       ]
     ],
     "steps": [
       [
-        "把余数限制拆开：⟦\\mathbf1_{n\\equiv a\\bmod q}=\\varphi(q)^{-1}\\sum_{\\xi\\bmod q}\\overline{\\xi(a)}\\xi(n)⟧，这里 ⟦(a,q)=1⟧，角色在非单位上取零。因此只需估计每个 ⟦P_\\xi(t)⟧。",
-        "Use ⟦\\mathbf1_{n\\equiv a\\bmod q}=\\varphi(q)^{-1}\\sum_{\\xi\\bmod q}\\overline{\\xi(a)}\\xi(n)⟧ with ⟦(a,q)=1⟧ and characters extended by zero on nonunits. It suffices to estimate each ⟦P_\\xi(t)⟧."
+        "把余数限制拆开：⟪\\mathbf1_{n\\equiv a\\bmod q}=\\frac{1}{\\varphi(q)}\\sum_{\\xi\\bmod q}\\overline{\\xi(a)}\\xi(n),⟫ 这里 ⟦(a,q)=1⟧，特征在非单位上取零。因此只需估计每个 ⟦P_\\xi(t)⟧。",
+        "Decompose the residue condition as ⟪\\mathbf1_{n\\equiv a\\bmod q}=\\frac{1}{\\varphi(q)}\\sum_{\\xi\\bmod q}\\overline{\\xi(a)}\\xi(n),⟫ with ⟦(a,q)=1⟧ and characters extended by zero on nonunits. It suffices to estimate each ⟦P_\\xi(t)⟧."
       ],
       [
-        "在 ⟦\\Re s>1⟧，Euler 乘积给出 ⟦-L'/L(s,\\xi)=\\sum_n\\xi(n)\\Lambda(n)n^{-s}⟧。非主角色的周期和为零，分部求和把 ⟦L⟧ 延到 ⟦\\Re s>0⟧；主角色则是 ⟦\\zeta(s)\\prod_{p\\mid q}(1-p^{-s})⟧，在 ⟦s=1⟧ 有单极点。",
+        "在 ⟦\\Re s>1⟧，Euler 乘积给出 ⟦-L'/L(s,\\xi)=\\sum_n\\xi(n)\\Lambda(n)n^{-s}⟧。非主特征的周期和为零，分部求和把 ⟦L⟧ 延到 ⟦\\Re s>0⟧；主特征则是 ⟦\\zeta(s)\\prod_{p\\mid q}(1-p^{-s})⟧，在 ⟦s=1⟧ 有单极点。",
         "For ⟦\\Re s>1⟧, the Euler product yields ⟦-L'/L(s,\\xi)=\\sum_n\\xi(n)\\Lambda(n)n^{-s}⟧. Nonprincipal characters sum to zero over a period, so partial summation continues ⟦L⟧ to ⟦\\Re s>0⟧. The principal function is ⟦\\zeta(s)\\prod_{p\\mid q}(1-p^{-s})⟧ with a simple pole at ⟦s=1⟧."
       ],
       [
-        "为什么边线无非实零点？设 ⟦Z_q=L(\\cdot,\\xi_0)⟧。对 ⟦\\sigma>1⟧ 展开 Euler 对数：由 ⟦3+4\\cos u+\\cos 2u=2(1+\\cos u)^2\\ge0⟧ 得 ⟦Z_q(\\sigma)^3|L(\\sigma+it,\\xi)|^4|L(\\sigma+2it,\\xi^2)|\\ge1⟧。若 ⟦t\\ne0⟧ 且中间有零点，趋近 1 时四重零因子压过三阶极点，乘积趋零，矛盾。⟦t=0⟧ 且 ⟦\\xi^2\\ne\\xi_0⟧ 时同理。",
-        "For nonreal boundary zeros, let ⟦Z_q=L(\\cdot,\\xi_0)⟧. Expand Euler logarithms at ⟦\\sigma>1⟧: ⟦3+4\\cos u+\\cos 2u=2(1+\\cos u)^2\\ge0⟧ gives ⟦Z_q(\\sigma)^3|L(\\sigma+it,\\xi)|^4|L(\\sigma+2it,\\xi^2)|\\ge1⟧. For ⟦t\\ne0⟧ a zero in the middle gives at least order four, beating the order-three pole as ⟦\\sigma\\downarrow1⟧, a contradiction. The same works for ⟦t=0⟧ when ⟦\\xi^2\\ne\\xi_0⟧."
+        "为什么边线无非实零点？设 ⟦Z_q=L(\\cdot,\\xi_0)⟧。对 ⟦\\sigma>1⟧ 展开 Euler 对数：由 ⟦3+4\\cos u+\\cos 2u=2(1+\\cos u)^2\\ge0⟧ 得 ⟪Z_q(\\sigma)^3|L(\\sigma+it,\\xi)|^4|L(\\sigma+2it,\\xi^2)|\\ge1.⟫ 若 ⟦t\\ne0⟧ 且中间有零点，趋近 1 时四重零因子压过三阶极点，乘积趋零，矛盾。⟦t=0⟧ 且 ⟦\\xi^2\\ne\\xi_0⟧ 时同理。",
+        "For nonreal boundary zeros, let ⟦Z_q=L(\\cdot,\\xi_0)⟧. Expand Euler logarithms at ⟦\\sigma>1⟧: ⟦3+4\\cos u+\\cos 2u=2(1+\\cos u)^2\\ge0⟧ gives ⟪Z_q(\\sigma)^3|L(\\sigma+it,\\xi)|^4|L(\\sigma+2it,\\xi^2)|\\ge1.⟫ For ⟦t\\ne0⟧ a zero in the middle gives at least order four, beating the order-three pole as ⟦\\sigma\\downarrow1⟧, a contradiction. The same works for ⟦t=0⟧ when ⟦\\xi^2\\ne\\xi_0⟧."
       ],
       [
-        "剩余的实非主角色在 ⟦s=1⟧ 用 Landau：⟦\\zeta L⟧ 的系数 ⟦a(n)=\\sum_{m\\mid n}\\xi(m)⟧ 非负，因为各素数幂对应 ⟦1+\\xi(p)+\\cdots+\\xi(p)^k⟧，对平方数系数至少为 1。故收敛轴至少为 ⟦1/2⟧。若 ⟦L(1,\\xi)=0⟧，主极点被消去，积在 ⟦\\Re s>0⟧ 解析，违反正系数 Dirichlet 级数版 Landau（将求和写成正阶梯函数的 Mellin 积分）。",
+        "剩余的实非主特征在 ⟦s=1⟧ 用 Landau：⟦\\zeta L⟧ 的系数 ⟦a(n)=\\sum_{m\\mid n}\\xi(m)⟧ 非负，因为各素数幂对应 ⟦1+\\xi(p)+\\cdots+\\xi(p)^k⟧，对平方数系数至少为 1。故收敛轴至少为 ⟦1/2⟧。若 ⟦L(1,\\xi)=0⟧，主极点被消去，积在 ⟦\\Re s>0⟧ 解析，违反正系数 Dirichlet 级数版 Landau（将求和写成正阶梯函数的 Mellin 积分）。",
         "For a real nonprincipal character at ⟦s=1⟧ use Landau. The coefficients ⟦a(n)=\\sum_{m\\mid n}\\xi(m)⟧ of ⟦\\zeta L⟧ are nonnegative: prime powers give ⟦1+\\xi(p)+\\cdots+\\xi(p)^k⟧, and squares have coefficient at least 1. So the abscissa is at least ⟦1/2⟧. If ⟦L(1,\\xi)=0⟧ cancels the pole, the product is holomorphic for ⟦\\Re s>0⟧, contradicting Landau (write the series as ⟦s⟧ times the Mellin transform of its nonnegative summatory function)."
       ],
       [
-        "要得到速度，额外调用经典固定模数 de la Vallée Poussin 零点自由区与对数导数估计；这不是从边线不消失就自动推出。Perron 反演从实部大于 1 出发，截到高度 ⟦T=\\exp(c\\sqrt{\\log t})⟧，移到距 1 约 ⟦1/\\log T⟧ 的左侧；穿过的主角色极点给 ⟦t⟧。新线的 ⟦t^{\\Re s}⟧ 损失与截断的 ⟦T^{-1}⟧ 都给指数型节省（乘上对数因子可缩小常数吸收）。",
+        "要得到速度，额外调用经典固定模数 de la Vallée Poussin 零点自由区与对数导数估计；这不是从边线不消失就自动推出。Perron 反演从实部大于 1 出发，截到高度 ⟦T=\\exp(c\\sqrt{\\log t})⟧，移到距 1 约 ⟦1/\\log T⟧ 的左侧；穿过的主特征极点给 ⟦t⟧。新线的 ⟦t^{\\Re s}⟧ 损失与截断的 ⟦T^{-1}⟧ 都给指数型节省（乘上对数因子可缩小常数吸收）。",
         "For a rate, invoke the classical fixed-modulus de la Vallée Poussin zero-free region and logarithmic derivative bounds; boundary nonvanishing by itself gives no such rate. Start Perron inversion right of 1, truncate at ⟦T=\\exp(c\\sqrt{\\log t})⟧, and move left by order ⟦1/\\log T⟧. The principal pole gives ⟦t⟧. The new line’s ⟦t^{\\Re s}⟧ saving and the truncation’s ⟦T^{-1}⟧ saving are exponential in ⟦\\sqrt{\\log t}⟧; logarithmic factors can be absorbed by reducing the constant."
       ],
       [
-        "这个经典定量输入给出 ⟦P_\\xi(t)=\\delta_\\xi t+O_q(t e^{-c_q\\sqrt{\\log t}})⟧。可能的实例外零点 ⟦b<1⟧ 在固定模数下只贡献 ⟦O_q(t^b)⟧，最终可吸收；不声称关于增长模数一致。代回角色平均，主项只有一份，故为 ⟦t/\\varphi(q)⟧。",
+        "这个经典定量输入给出 ⟦P_\\xi(t)=\\delta_\\xi t+O_q(t e^{-c_q\\sqrt{\\log t}})⟧。可能的实例外零点 ⟦b<1⟧ 在固定模数下只贡献 ⟦O_q(t^b)⟧，最终可吸收；不声称关于增长模数一致。代回特征平均，主项只有一份，故为 ⟦t/\\varphi(q)⟧。",
         "The classical quantitative input gives ⟦P_\\xi(t)=\\delta_\\xi t+O_q(t e^{-c_q\\sqrt{\\log t}})⟧. A possible exceptional real zero ⟦b<1⟧ contributes ⟦O_q(t^b)⟧ for the fixed modulus, eventually absorbable; no uniformity in growing moduli is asserted. Averaging leaves one main term, ⟦t/\\varphi(q)⟧."
       ],
       [
@@ -320,7 +320,7 @@
     ],
     "example": [
       [
-        "模 4 有两个可逆类。平均式中主角色给 ⟦x/2⟧；非主角色在类 1 和类 3 的系数分别为 ⟦+1/2⟧ 和 ⟦-1/2⟧，所以只影响误差和两条曲线的差。",
+        "模 4 有两个可逆类。平均式中主特征给 ⟦x/2⟧；非主特征在类 1 和类 3 的系数分别为 ⟦+1/2⟧ 和 ⟦-1/2⟧，所以只影响误差和两条曲线的差。",
         "There are two unit classes modulo 4. The principal character gives ⟦x/2⟧ to each. The nonprincipal character has weights ⟦+1/2⟧ and ⟦-1/2⟧ in classes 1 and 3, affecting only the errors and their difference."
       ]
     ],
@@ -380,7 +380,7 @@
       ],
       [
         [
-          "二次角色 ⟦\\chi_D(n)=(D/n)⟧",
+          "二次特征 ⟦\\chi_D(n)=(D/n)⟧",
           "Quadratic character ⟦\\chi_D(n)=(D/n)⟧"
         ],
         [
@@ -426,7 +426,7 @@
       "The three cards are exact Gaussian-integer examples, not the behavior of those primes in the proof’s ⟦K=\\mathbb Q(\\sqrt{-d})⟧."
     ],
     "why": [
-      "惰性使 Frobenius 在二次域上像复共轭；解析侧只需角色值，算术侧则通过它得到强制整除。",
+      "惰性使 Frobenius 在二次域上像复共轭；解析侧只需特征值，算术侧则通过它得到强制整除。",
       "At inert primes Frobenius acts as conjugation on the quadratic field. The analytic side needs only the character value; the arithmetic side uses this action for forced divisibility."
     ],
     "check": {
@@ -451,7 +451,7 @@
   },
   "gauss": {
     "lead": [
-      "把一个周期的角色值拆成旋转波。每个非零波的振幅只有平方根大小；这控制了任意一段连续整数上可能剩下多少角色和。",
+      "把一个周期的特征值拆成旋转波。每个非零波的振幅只有平方根大小；这控制了任意一段连续整数上可能剩下多少特征和。",
       "Split one period of a character into rotating waves. Every nonzero wave has square-root amplitude, limiting what can remain when the character is summed over a consecutive interval."
     ],
     "terms": [
@@ -467,11 +467,11 @@
       ],
       [
         [
-          "本原角色",
+          "本原特征",
           "Primitive character"
         ],
         [
-          "不由更小且整除 ⟦q⟧ 的模数诱导；非平凡本原角色的完整周期和为零。",
+          "不由更小且整除 ⟦q⟧ 的模数诱导；非平凡本原特征的完整周期和为零。",
           "Not induced from any proper divisor modulus of ⟦q⟧. A nonprincipal primitive character sums to zero over a period."
         ]
       ],
@@ -481,7 +481,7 @@
           "Gauss sum ⟦\\tau(\\chi)⟧"
         ],
         [
-          "角色的 1 号 Fourier 系数 ⟦\\sum_{a\\bmod q}\\chi(a)e_q(a)⟧。",
+          "特征的 1 号 Fourier 系数 ⟦\\sum_{a\\bmod q}\\chi(a)e_q(a)⟧。",
           "Its frequency-one Fourier coefficient ⟦\\sum_{a\\bmod q}\\chi(a)e_q(a)⟧."
         ]
       ]
@@ -492,7 +492,7 @@
         "Let ⟦G(k)=\\sum_{a\\bmod q}\\chi(a)e_q(ka)⟧. For ⟦(k,q)=1⟧, reindex by ⟦b=ka⟧ to get ⟦G(k)=\\overline{\\chi(k)}\\tau(\\chi)⟧."
       ],
       [
-        "若 ⟦g=(k,q)>1⟧，加法相位只依赖 ⟦a\\bmod q/g⟧。本原性保证存在单位 ⟦u\\equiv1\\pmod{q/g}⟧ 而 ⟦\\chi(u)\\ne1⟧；否则角色会经模 ⟦q/g⟧ 的单位群因子化。将 ⟦a⟧ 乘 ⟦u⟧，相位不变，迫使 ⟦G(k)=0⟧。",
+        "若 ⟦g=(k,q)>1⟧，加法相位只依赖 ⟦a\\bmod q/g⟧。本原性保证存在单位 ⟦u\\equiv1\\pmod{q/g}⟧ 而 ⟦\\chi(u)\\ne1⟧；否则特征会经模 ⟦q/g⟧ 的单位群因子化。将 ⟦a⟧ 乘 ⟦u⟧，相位不变，迫使 ⟦G(k)=0⟧。",
         "If ⟦g=(k,q)>1⟧, the additive phase depends only on ⟦a\\bmod q/g⟧. Primitivity gives a unit ⟦u\\equiv1\\pmod{q/g}⟧ with ⟦\\chi(u)\\ne1⟧; otherwise the character would factor through the unit group modulo ⟦q/g⟧. Multiplication by ⟦u⟧ preserves the phase and forces ⟦G(k)=0⟧."
       ],
       [
@@ -500,30 +500,30 @@
         "Parseval follows by expanding ⟦\\sum_k|G(k)|^2⟧: root-of-unity orthogonality kills the cross terms, leaving ⟦q\\sum_a|\\chi(a)|^2=q\\varphi(q)⟧. The left side is also ⟦\\varphi(q)|\\tau(\\chi)|^2⟧, giving magnitude ⟦\\sqrt q⟧."
       ],
       [
-        "反演公式为 ⟦\\chi(n)=q^{-1}\\sum_kG(k)e_q(-kn)⟧。非主角色可删掉区间中的完整周期，且零频率为零。几何级数给 ⟦|\\sum_{M<n\\le M+H}e_q(-kn)|\\le\\min(H,1/|\\sin(\\pi k/q)|)\\ll q/\\min(k,q-k)⟧。",
-        "Fourier inversion gives ⟦\\chi(n)=q^{-1}\\sum_kG(k)e_q(-kn)⟧. For a nonprincipal character complete periods contribute zero, as does frequency zero. A geometric series gives ⟦|\\sum_{M<n\\le M+H}e_q(-kn)|\\le\\min(H,1/|\\sin(\\pi k/q)|)\\ll q/\\min(k,q-k)⟧."
+        "反演公式为 ⟦\\chi(n)=q^{-1}\\sum_k G(k)e_q(-kn)⟧。非主特征可删掉区间中的完整周期，且零频率为零。几何级数给 ⟪\\left|\\sum_{M<n\\le M+H}e_q(-kn)\\right|\\le\\min\\!\\left(H,\\frac{1}{|\\sin(\\pi k/q)|}\\right)\\ll \\frac{q}{\\min(k,q-k)}.⟫",
+        "Fourier inversion gives ⟦\\chi(n)=q^{-1}\\sum_k G(k)e_q(-kn)⟧. For a nonprincipal character complete periods contribute zero, as does frequency zero. A geometric series gives ⟪\\left|\\sum_{M<n\\le M+H}e_q(-kn)\\right|\\le\\min\\!\\left(H,\\frac{1}{|\\sin(\\pi k/q)|}\\right)\\ll \\frac{q}{\\min(k,q-k)}.⟫"
       ],
       [
-        "相加留下谐波和 ⟦\\sum_{k\\le q/2}1/k=O(\\log q)⟧；再乘 Fourier 反演中的 ⟦q^{-1}\\sqrt q⟧ 和分子 ⟦q⟧，得 Pólya–Vinogradov 界 ⟦O(\\sqrt q\\log q)⟧。",
+        "相加留下调和和 ⟦\\sum_{k\\le q/2}1/k=O(\\log q)⟧；再乘 Fourier 反演中的 ⟦q^{-1}\\sqrt q⟧ 和分子 ⟦q⟧，得 Pólya–Vinogradov 界 ⟦O(\\sqrt q\\log q)⟧。",
         "Sum the harmonic bound ⟦\\sum_{k\\le q/2}1/k=O(\\log q)⟧; the remaining factors are ⟦q^{-1}\\sqrt q⟧ from inversion and ⟦q⟧ from the geometric series. This proves the Pólya–Vinogradov bound ⟦O(\\sqrt q\\log q)⟧."
       ],
       [
-        "后面会遇到非本原的非主 Jacobi 角色。设本原导子为 ⟦q_0⟧、原模数 ⟦m⟧。对额外素因子的互素条件做容斥，每项是较短区间上的本原角色和。项数至多 ⟦2^{\\omega(m/q_0)}\\ll\\sqrt{m/q_0}⟧（对素数 ⟦p\\ge5⟧ 有 ⟦2\\le\\sqrt p⟧，2、3 用固定常数吸收）。因此仍为 ⟦O(\\sqrt m\\log(2m))⟧。",
+        "后面会遇到非本原的非主 Jacobi 特征。设本原导子为 ⟦q_0⟧、原模数 ⟦m⟧。对额外素因子的互素条件做容斥，每项是较短区间上的本原特征和。项数至多 ⟦2^{\\omega(m/q_0)}\\ll\\sqrt{m/q_0}⟧（对素数 ⟦p\\ge5⟧ 有 ⟦2\\le\\sqrt p⟧，2、3 用固定常数吸收）。因此仍为 ⟦O(\\sqrt m\\log(2m))⟧。",
         "Later we need nonprincipal Jacobi characters that may be imprimitive. With conductor ⟦q_0⟧ and modulus ⟦m⟧, inclusion–exclusion imposes coprimality at the extra primes; each term is a primitive interval sum. There are at most ⟦2^{\\omega(m/q_0)}\\ll\\sqrt{m/q_0}⟧ terms (use ⟦2\\le\\sqrt p⟧ for ⟦p\\ge5⟧, absorbing 2 and 3 in a constant). The bound is still ⟦O(\\sqrt m\\log(2m))⟧."
       ]
     ],
     "example": [
       [
-        "模 4 的非主角色在 1、3 的值为 ⟦1,-1⟧。两项为 ⟦1\\cdot i=i⟧ 和 ⟦(-1)(-i)=i⟧；相加为 ⟦2i⟧，模长为 ⟦\\sqrt4⟧。",
+        "模 4 的非主特征在 1、3 的值为 ⟦1,-1⟧。两项为 ⟦1\\cdot i=i⟧ 和 ⟦(-1)(-i)=i⟧；相加为 ⟦2i⟧，模长为 ⟦\\sqrt4⟧。",
         "The nonprincipal character modulo 4 is ⟦1,-1⟧ at 1 and 3. The terms are ⟦1\\cdot i=i⟧ and ⟦(-1)(-i)=i⟧, giving ⟦2i⟧ of magnitude ⟦\\sqrt4⟧."
       ]
     ],
     "figure": [
-      "向量图显示两支向上箭头：负角色值把原本向下的第二个单位根翻成向上。",
+      "向量图显示两支向上箭头：负特征值把原本向下的第二个单位根翻成向上。",
       "The vector diagram has two upward arrows: the negative character value reverses the second root of unity, which originally points down."
     ],
     "why": [
-      "零密度证明对大量可能的扭转求平均。非平方配对给出非主角色和，以上界保证这些配对在平均中不会过大。",
+      "零密度证明对大量可能的扭转求平均。非平方配对给出非主特征和，以上界保证这些配对在平均中不会过大。",
       "The density proof averages over many candidate twists. Nonsquare pairs produce nonprincipal character sums, and this bound controls them in the average."
     ],
     "check": {
@@ -532,7 +532,7 @@
         "Which step supplies the square root, and which supplies the logarithm?"
       ],
       "a": [
-        "Parseval 给 ⟦|\\tau|=\\sqrt q⟧，而几何级数的频率界做谐波求和给 ⟦\\log q⟧。",
+        "Parseval 给 ⟦|\\tau|=\\sqrt q⟧，而几何级数的频率界做调和求和给 ⟦\\log q⟧。",
         "Parseval gives ⟦|\\tau|=\\sqrt q⟧. Summing the geometric-series frequency bounds gives the harmonic factor ⟦\\log q⟧."
       ]
     }
@@ -559,7 +559,7 @@
           "Twist and conductor"
         ],
         [
-          "逐点相乘 ⟦\\psi\\chi_d⟧；导子（conductor）指诱导该角色的最小模数，非微分。",
+          "逐点相乘 ⟦\\psi\\chi_d⟧；导子（conductor）指诱导该特征的最小模数，非微分。",
           "Multiply values to get ⟦\\psi\\chi_d⟧. The conductor is the smallest inducing modulus, not a derivative."
         ]
       ],
@@ -586,7 +586,7 @@
     ],
     "steps": [
       [
-        "先将每个 ⟦\\psi⟧ 换成本原诱导角色 ⟦\\psi^*⟧。与模 ⟦d⟧ 的本原 ⟦\\chi_d⟧ 相乘后仍本原，因为两导子互素。实际导子 ⟦q_\\psi d\\le QX=T^2⟧。被移除的有限 Euler 因子只有 ⟦\\Re s=0⟧ 才可能为零；它们不会影响盒子内的判定。",
+        "先将每个 ⟦\\psi⟧ 换成本原诱导特征 ⟦\\psi^*⟧。与模 ⟦d⟧ 的本原 ⟦\\chi_d⟧ 相乘后仍本原，因为两导子互素。实际导子 ⟦q_\\psi d\\le QX=T^2⟧。被移除的有限 Euler 因子只有 ⟦\\Re s=0⟧ 才可能为零；它们不会影响盒子内的判定。",
         "Replace each ⟦\\psi⟧ by its inducing primitive ⟦\\psi^*⟧. The product with the primitive character ⟦\\chi_d⟧ is primitive by coprimality, with conductor ⟦q_\\psi d\\le QX=T^2⟧. The omitted finite Euler factors can only vanish on ⟦\\Re s=0⟧, so they do not affect the box."
       ],
       [
@@ -598,7 +598,7 @@
         "In each term set ⟦v=nu⟧. Mellin integration gives ⟦G_j(z)=\\tfrac12\\pi^{-(z+j)/2}\\Gamma((z+j)/2)⟧ and ⟦\\int_0^\\infty\\theta_\\chi(u)u^{z-1/2}\\,du/u=G_j(z)L(z,\\chi)⟧. Take ⟦M(z)=\\int_{1/T}^\\infty\\theta_{\\mu\\chi}(u)u^{z-1/2}\\,du/u⟧ and ⟦E(z)=G_j(z)L(z,\\chi)M(z)-G_j(z)^2⟧. At a zero ⟦\\rho⟧ in the box, ⟦E(\\rho)=-G_j(\\rho)^2⟧, bounded away from zero there."
       ],
       [
-        "在 ⟦\\Re z=2⟧，未截断的 ⟦M⟧ 恰为 ⟦G_j/L⟧。由于 ⟦|\\theta_{\\mu\\chi}(u)|\\ll u^{-1/2}⟧，漏掉的积分绝对值为 ⟦O(\\int_0^{1/T}u^{3/2}u^{-1/2}\\,du/u)=O(T^{-1})⟧，从而 ⟦|E|\\ll T^{-1}⟧。在 ⟦\\Re z=1/2⟧，用 Poisson 加上本原 Gauss 和得到 theta 变换：绝对值把 ⟦u⟧ 映到 ⟦1/(qu)⟧（取共轭角色）。所以可将 ⟦u<q^{-1/2}⟧ 的积分折到 ⟦u>q^{-1/2}\\ge1/T⟧，得到 ⟦|E|\\ll1+J(\\chi,T)^2⟧。",
+        "在 ⟦\\Re z=2⟧，未截断的 ⟦M⟧ 恰为 ⟦G_j/L⟧。由于 ⟦|\\theta_{\\mu\\chi}(u)|\\ll u^{-1/2}⟧，漏掉的积分绝对值为 ⟦O(\\int_0^{1/T}u^{3/2}u^{-1/2}\\,du/u)=O(T^{-1})⟧，从而 ⟦|E|\\ll T^{-1}⟧。在 ⟦\\Re z=1/2⟧，用 Poisson 加上本原 Gauss 和得到 theta 变换：绝对值把 ⟦u⟧ 映到 ⟦1/(qu)⟧（取共轭特征）。所以可将 ⟦u<q^{-1/2}⟧ 的积分折到 ⟦u>q^{-1/2}\\ge1/T⟧，得到 ⟦|E|\\ll1+J(\\chi,T)^2⟧。",
         "On ⟦\\Re z=2⟧ the uncut ⟦M⟧ is ⟦G_j/L⟧. Since ⟦|\\theta_{\\mu\\chi}(u)|\\ll u^{-1/2}⟧, the deleted integral is ⟦O(\\int_0^{1/T}u^{3/2}u^{-1/2}\\,du/u)=O(T^{-1})⟧, hence ⟦|E|\\ll T^{-1}⟧. On ⟦\\Re z=1/2⟧, Poisson summation and the primitive Gauss sum give the theta transformation: in absolute value it exchanges ⟦u⟧ and ⟦1/(qu)⟧ with the conjugate character. Fold ⟦u<q^{-1/2}⟧ onto ⟦u>q^{-1/2}\\ge1/T⟧ to get ⟦|E|\\ll1+J(\\chi,T)^2⟧."
       ],
       [
@@ -610,19 +610,19 @@
         "Average over a larger integer family. With ⟦n^\\circ⟧ the odd part, let ⟦c_v(n)=\\psi^*(n)(-v/n^\\circ)⟧, where the parenthesis is the Jacobi symbol. Since ⟦d\\equiv7\\pmod8⟧, reciprocity and ⟦(2/d)=1⟧ give ⟦c_d=\\psi^*\\chi_d⟧. Extending to ⟦v\\le T^2⟧ can only increase the nonnegative sum."
       ],
       [
-        "展开 ⟦\\sum_v|\\theta_{c_v}(u)|^2⟧。配对 ⟦n,n\\prime⟧ 在 ⟦v⟧ 上给 Jacobi 角色，模数为 ⟦(nn\\prime)^\\circ⟧。平方模数的角色不提供抵消，只能用 ⟦T^2⟧；数到 ⟦n,n\\prime\\le Y⟧ 时，同一平方自由奇数部分 ⟦b⟧ 的整数形如 ⟦2^k b m^2⟧，至多 ⟦O(\\sqrt{Y/b})⟧ 个（对 ⟦k⟧ 求几何级数），所以平方配对至多 ⟦O(Y\\log(2Y))⟧。",
+        "展开 ⟦\\sum_v|\\theta_{c_v}(u)|^2⟧。配对 ⟦n,n\\prime⟧ 在 ⟦v⟧ 上给 Jacobi 特征，模数为 ⟦(nn\\prime)^\\circ⟧。平方模数的特征不提供抵消，只能用 ⟦T^2⟧；数到 ⟦n,n\\prime\\le Y⟧ 时，同一无平方因子奇数部分 ⟦b⟧ 的整数形如 ⟦2^k b m^2⟧，至多 ⟦O(\\sqrt{Y/b})⟧ 个（对 ⟦k⟧ 求几何级数），所以平方配对至多 ⟦O(Y\\log(2Y))⟧。",
         "Expand ⟦\\sum_v|\\theta_{c_v}(u)|^2⟧. The pair ⟦n,n\\prime⟧ produces a Jacobi character in ⟦v⟧ with modulus ⟦(nn\\prime)^\\circ⟧. For a square modulus use the trivial bound ⟦T^2⟧. Up to ⟦n,n\\prime\\le Y⟧ the common squarefree odd part ⟦b⟧ gives integers ⟦2^k b m^2⟧, at most ⟦O(\\sqrt{Y/b})⟧ after summing geometrically over ⟦k⟧. Thus there are ⟦O(Y\\log(2Y))⟧ square pairs."
       ],
       [
-        "非平方时角色非主，Pólya–Vinogradov 给每对 ⟦O(\\sqrt{nn\\prime}\\log(2nn\\prime))⟧。在高斯有效范围 ⟦Y\\asymp 1/u⟧ 内，两项前因子合成 ⟦u⟧，故平方配对约贡献 ⟦uT^2Y\\log(2Y)⟧，非平方约 ⟦uY^3\\log(2Y)⟧。可用范围 ⟦Y\\asymp1/u⟧ 与高斯快速下降的倍增区间严格相加；因 ⟦u\\ge1/T⟧，两者均为 ⟦O(T^2\\log(2T))⟧。插入 ⟦\\mu(n)⟧ 不增界。",
+        "非平方时特征非主，Pólya–Vinogradov 给每对 ⟦O(\\sqrt{nn\\prime}\\log(2nn\\prime))⟧。在高斯有效范围 ⟦Y\\asymp 1/u⟧ 内，两项前因子合成 ⟦u⟧，故平方配对约贡献 ⟦uT^2Y\\log(2Y)⟧，非平方约 ⟦uY^3\\log(2Y)⟧。可用范围 ⟦Y\\asymp1/u⟧ 与高斯快速下降的倍增区间严格相加；因 ⟦u\\ge1/T⟧，两者均为 ⟦O(T^2\\log(2T))⟧。插入 ⟦\\mu(n)⟧ 不增界。",
         "For nonsquares the character is nonprincipal. Pólya–Vinogradov gives ⟦O(\\sqrt{nn\\prime}\\log(2nn\\prime))⟧ per pair. At effective range ⟦Y\\asymp1/u⟧ the paired prefactor is ⟦u⟧, giving sizes ⟦uT^2Y\\log(2Y)⟧ for squares and ⟦uY^3\\log(2Y)⟧ for nonsquares. Sum over that range and Gaussian-decaying dyadic shells to make this rigorous. Since ⟦u\\ge1/T⟧ both are ⟦O(T^2\\log(2T))⟧. Inserting ⟦\\mu(n)⟧ does not increase the bounds."
       ],
       [
-        "对 ⟦v⟧ 用 Cauchy–Schwarz，将二阶矩转成一阶和；在 ⟦1/T\\le u\\le1⟧ 对 ⟦du/u⟧ 积分只多出 ⟦\\log T⟧，在 ⟦u\\ge1⟧ 用高斯尾。于是 ⟦\\sum_{v\\le T^2}J(c_v,T)\\ll T^2(\\log(2T))^{3/2}\\ll_\\delta T^{2+\\delta}⟧。每个坏 ⟦d⟧ 花掉至少 ⟦T^{2\\delta}⟧，故坏数有 ⟦O(T^{2-\\delta})=O(X^{1-\\delta/2})⟧ 个。",
-        "Apply Cauchy–Schwarz over ⟦v⟧ to pass from second to first moments. Integration over ⟦1/T\\le u\\le1⟧ against ⟦du/u⟧ costs ⟦\\log T⟧; above 1 use the Gaussian tail. Thus ⟦\\sum_{v\\le T^2}J(c_v,T)\\ll T^2(\\log(2T))^{3/2}\\ll_\\delta T^{2+\\delta}⟧. Each bad ⟦d⟧ costs at least ⟦T^{2\\delta}⟧, so at most ⟦O(T^{2-\\delta})=O(X^{1-\\delta/2})⟧ are bad."
+        "对 ⟦v⟧ 用 Cauchy–Schwarz，将二阶矩转成一阶和；在 ⟦1/T\\le u\\le1⟧ 对 ⟦du/u⟧ 积分只多出 ⟦\\log T⟧，在 ⟦u\\ge1⟧ 用高斯尾。于是 ⟪\\sum_{v\\le T^2}J(c_v,T)\\ll T^2(\\log(2T))^{3/2}\\ll_\\delta T^{2+\\delta}.⟫ 每个坏 ⟦d⟧ 花掉至少 ⟦T^{2\\delta}⟧，故坏数有 ⟦O(T^{2-\\delta})=O(X^{1-\\delta/2})⟧ 个。",
+        "Apply Cauchy–Schwarz over ⟦v⟧ to pass from second to first moments. Integration over ⟦1/T\\le u\\le1⟧ against ⟦du/u⟧ costs ⟦\\log T⟧; above 1 use the Gaussian tail. Thus ⟪\\sum_{v\\le T^2}J(c_v,T)\\ll T^2(\\log(2T))^{3/2}\\ll_\\delta T^{2+\\delta}.⟫ Each bad ⟦d⟧ costs at least ⟦T^{2\\delta}⟧, so at most ⟦O(T^{2-\\delta})=O(X^{1-\\delta/2})⟧ are bad."
       ],
       [
-        "对固定的 ⟦\\varphi(Q)=3840⟧ 个角色取坏集合的并，次数不变；经典固定模 PNT 给约 ⟦X/[\\varphi(Q)\\log X]⟧ 个允许素数。两者之比 ⟦O(X^{-\\delta/2}\\log X)\\to0⟧。先给定假想零点，再定盒子，再选这个 ⟦d⟧，其后让 ⟦y\\to\\infty⟧ 时 ⟦d⟧ 固定。不需要假定任何扭转的 GRH。",
+        "对固定的 ⟦\\varphi(Q)=3840⟧ 个特征取坏集合的并，次数不变；经典固定模 PNT 给约 ⟦X/[\\varphi(Q)\\log X]⟧ 个允许素数。两者之比 ⟦O(X^{-\\delta/2}\\log X)\\to0⟧。先给定假想零点，再定盒子，再选这个 ⟦d⟧，其后让 ⟦y\\to\\infty⟧ 时 ⟦d⟧ 固定。不需要假定任何扭转的 GRH。",
         "Take the union of bad sets over the fixed ⟦\\varphi(Q)=3840⟧ characters; the exponent does not change. Classical fixed-modulus PNT counts about ⟦X/[\\varphi(Q)\\log X]⟧ eligible primes. The bad fraction is ⟦O(X^{-\\delta/2}\\log X)\\to0⟧. Start with the hypothetical zero, fix the box, then choose ⟦d⟧ and keep it fixed as ⟦y\\to\\infty⟧. No GRH for the twists is assumed."
       ]
     ],
@@ -707,7 +707,7 @@
         "Write ⟦P_d(t)=\\sum_{n\\le t}a_n⟧. Since ⟦1/n-1/y=\\int_n^y t^{-2}\\,dt⟧, interchange the finite sum and integral to get ⟦S_d(y)=\\int_1^y P_d(t)t^{-2}\\,dt⟧. A linear main term for ⟦P_d(t)⟧ thus becomes logarithmic after smoothing."
       ],
       [
-        "用角色正交拆成 ⟦\\varphi(Q)^{-1}\\sum_{\\psi\\bmod Q}(P_\\psi-P_{\\psi\\chi_d})⟧。因 ⟦(d,Q)=1⟧ 且 ⟦\\chi_d⟧ 非主，每个扭转都非主。经典固定模 PNT 给 ⟦P_d(t)=t/\\varphi(Q)+E_d(t)⟧，其中误差 ⟦E_d(t)t^{-2}⟧ 绝对可积。",
+        "用特征正交拆成 ⟦\\varphi(Q)^{-1}\\sum_{\\psi\\bmod Q}(P_\\psi-P_{\\psi\\chi_d})⟧。因 ⟦(d,Q)=1⟧ 且 ⟦\\chi_d⟧ 非主，每个扭转都非主。经典固定模 PNT 给 ⟦P_d(t)=t/\\varphi(Q)+E_d(t)⟧，其中误差 ⟦E_d(t)t^{-2}⟧ 绝对可积。",
         "Character orthogonality decomposes it into ⟦\\varphi(Q)^{-1}\\sum_{\\psi\\bmod Q}(P_\\psi-P_{\\psi\\chi_d})⟧. Since ⟦(d,Q)=1⟧ and ⟦\\chi_d⟧ is nonprincipal, no twist is principal. Classical fixed-modulus PNT gives ⟦P_d(t)=t/\\varphi(Q)+E_d(t)⟧ with absolutely integrable ⟦E_d(t)t^{-2}⟧."
       ],
       [
@@ -719,8 +719,8 @@
         "One can also identify the constant explicitly. Let ⟦A_d(s)=\\sum a_n n^{-s}⟧, which is ⟦\\varphi(Q)^{-1}\\sum_\\psi[(L'/L)(s,\\psi\\chi_d)-(L'/L)(s,\\psi)]⟧. Partial summation gives ⟦A_d(s)/s=\\int_1^\\infty P_d(t)t^{-s-1}\\,dt⟧, so ⟦A_d(s)=1/[\\varphi(Q)(s-1)]+c_d+1/\\varphi(Q)+O(|s-1|)⟧. The extra ⟦1/\\varphi(Q)⟧ comes from multiplying back by ⟦s⟧."
       ],
       [
-        "主角色对有 ⟦-\\zeta'/\\zeta=1/(s-1)-\\gamma+O(s-1)⟧。由于 ⟦\\chi_d(p)=1⟧ 对所有 ⟦p\\mid Q⟧，主角色与主角色扭转的有限 Euler 修正相同，作差抵消。因此 ⟦\\varphi(Q)c_d=(L'/L)(1,\\chi_d)-\\gamma-1+\\sum_{\\psi\\ne\\psi_0}[(L'/L)(1,\\psi\\chi_d)-(L'/L)(1,\\psi)]⟧，常数为实数（各角色与共轭配对）。",
-        "The principal term uses ⟦-\\zeta'/\\zeta=1/(s-1)-\\gamma+O(s-1)⟧. Since ⟦\\chi_d(p)=1⟧ for every ⟦p\\mid Q⟧, the principal character and its twist have identical finite Euler corrections, which cancel in their difference. Hence ⟦\\varphi(Q)c_d=(L'/L)(1,\\chi_d)-\\gamma-1+\\sum_{\\psi\\ne\\psi_0}[(L'/L)(1,\\psi\\chi_d)-(L'/L)(1,\\psi)]⟧, real by conjugate pairing."
+        "主特征对有 ⟦-\\zeta'/\\zeta=1/(s-1)-\\gamma+O(s-1)⟧。由于 ⟦\\chi_d(p)=1⟧ 对所有 ⟦p\\mid Q⟧，主特征与主特征扭转的有限 Euler 修正相同，作差抵消。因此 ⟪\\varphi(Q)c_d=\\frac{L'}{L}(1,\\chi_d)-\\gamma-1+\\sum_{\\psi\\ne\\psi_0}\\left[\\frac{L'}{L}(1,\\psi\\chi_d)-\\frac{L'}{L}(1,\\psi)\\right],⟫ 常数为实数（各特征与共轭配对）。",
+        "The principal term uses ⟦-\\zeta'/\\zeta=1/(s-1)-\\gamma+O(s-1)⟧. Since ⟦\\chi_d(p)=1⟧ for every ⟦p\\mid Q⟧, the principal character and its twist have identical finite Euler corrections, which cancel in their difference. Hence ⟪\\varphi(Q)c_d=\\frac{L'}{L}(1,\\chi_d)-\\gamma-1+\\sum_{\\psi\\ne\\psi_0}\\left[\\frac{L'}{L}(1,\\psi\\chi_d)-\\frac{L'}{L}(1,\\psi)\\right],⟫ real by conjugate pairing."
       ],
       [
         "由 Mellin 恒等式，⟦\\Phi_d(s)=\\int_1^\\infty R_d(y)y^{-s}\\,dy⟧ 等于 ⟦A_d(s)/[s(s-1)]-1/[\\varphi(Q)(s-1)^2]-c_d/(s-1)⟧（先在 ⟦\\Re s>1⟧）。用前面的展开核对：⟦s=1⟧ 的双极项和单极项都被扣掉。",

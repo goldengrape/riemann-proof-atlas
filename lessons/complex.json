@@ -138,8 +138,8 @@
         "From ⟦Au=\\lambda u⟧, ⟦\\langle u,Au\\rangle=\\lambda\\|u\\|^2⟧. Hermitian symmetry also gives ⟦\\langle u,Au\\rangle=\\langle Au,u\\rangle=\\bar\\lambda\\|u\\|^2⟧. Cancel the nonzero factor to get ⟦\\lambda=\\bar\\lambda⟧."
       ],
       [
-        "若 ⟦x\\in u^\\perp⟧，则 ⟦\\langle u,Ax\\rangle=\\langle Au,x\\rangle=\\bar\\lambda\\langle u,x\\rangle=0⟧。所以 ⟦A⟧ 不会把剩余空间里的向量带出这个空间。",
-        "If ⟦x\\in u^\\perp⟧, then ⟦\\langle u,Ax\\rangle=\\langle Au,x\\rangle=\\bar\\lambda\\langle u,x\\rangle=0⟧. Thus ⟦A⟧ keeps the remaining space invariant."
+        "若 ⟦x\\in u^\\perp⟧，则 ⟪\\langle u,Ax\\rangle=\\langle Au,x\\rangle=\\bar\\lambda\\langle u,x\\rangle=0.⟫ 所以 ⟦A⟧ 不会把剩余空间里的向量带出这个空间。",
+        "If ⟦x\\in u^\\perp⟧, then ⟪\\langle u,Ax\\rangle=\\langle Au,x\\rangle=\\bar\\lambda\\langle u,x\\rangle=0.⟫ Thus ⟦A⟧ keeps the remaining space invariant."
       ],
       [
         "限制在 ⟦u^\\perp⟧ 的算子仍厄米，维数小一。重复该论证，在零维停止；所得的单位特征向量作为 ⟦U⟧ 的列。由列等式 ⟦AU=U\\operatorname{diag}(\\lambda_i)⟧ 右乘 ⟦U^*⟧ 即得分解。",
@@ -256,8 +256,8 @@
         "Now find ⟦L'(s)⟧. Start with one term of the logarithm series. Rewrite ⟦p^{-ks}/k⟧ as ⟦e^{-ks\\log p}/k⟧. The derivative of the exponent ⟦-ks\\log p⟧ with respect to ⟦s⟧ is ⟦-k\\log p⟧, so the chain rule gives ⟪\\frac{\\mathrm d}{\\mathrm ds}\\frac{p^{-ks}}{k}=\\frac{1}{k}e^{-ks\\log p}(-k\\log p)=-(\\log p)(p^k)^{-s}.⟫ The two factors of ⟦k⟧ cancel, which explains why the coefficient uses ⟦\\log p⟧, not ⟦\\log(p^k)⟧."
       ],
       [
-        "为什么可以对无限级数逐项求导？固定任意 ⟦\\delta>0⟧，在 ⟦\\Re s\\ge1+\\delta⟧ 上，令 ⟦n=p^k⟧。每项导数的模不超过 ⟦(\\log n)n^{-1-\\delta}⟧，因为 ⟦\\log p\\le\\log n⟧。不同的素数幂对应不同的 ⟦n⟧，所以上界可对所有 ⟦n\\ge2⟧ 求和。由 ⟦\\log n=\\int_1^n \\mathrm dt/t\\le\\int_1^n t^{\\delta/2-1}\\,\\mathrm dt\\le (2/\\delta)n^{\\delta/2}⟧，这又被一个常数倍的收敛级数 ⟦\\sum_{n\\ge2}n^{-1-\\delta/2}⟧ 控制。因此导数级数在每个这样的区域一致收敛，允许逐项求导。",
-        "Why can we differentiate the infinite series term by term? Fix any ⟦\\delta>0⟧. On ⟦\\Re s\\ge1+\\delta⟧ put ⟦n=p^k⟧. Each derivative has magnitude at most ⟦(\\log n)n^{-1-\\delta}⟧, since ⟦\\log p\\le\\log n⟧. Distinct prime powers give distinct ⟦n⟧, so we may bound the sum by summing over all ⟦n\\ge2⟧. Since ⟦\\log n=\\int_1^n \\mathrm dt/t\\le\\int_1^n t^{\\delta/2-1}\\,\\mathrm dt\\le (2/\\delta)n^{\\delta/2}⟧, the resulting bound is at most a constant times the convergent series ⟦\\sum_{n\\ge2}n^{-1-\\delta/2}⟧. The derivative series thus converges uniformly on each such region, justifying term-by-term differentiation."
+        "为什么可以对无限级数逐项求导？固定任意 ⟦\\delta>0⟧，在 ⟦\\Re s\\ge1+\\delta⟧ 上，令 ⟦n=p^k⟧。每项导数的模不超过 ⟦(\\log n)n^{-1-\\delta}⟧，因为 ⟦\\log p\\le\\log n⟧。不同的素数幂对应不同的 ⟦n⟧，所以上界可对所有 ⟦n\\ge2⟧ 求和。由 ⟪\\log n=\\int_1^n \\frac{\\mathrm dt}{t}\\le\\int_1^n t^{\\delta/2-1}\\,\\mathrm dt\\le \\frac{2}{\\delta}n^{\\delta/2},⟫ 这又被一个常数倍的收敛级数 ⟦\\sum_{n\\ge2}n^{-1-\\delta/2}⟧ 控制。因此导数级数在每个这样的区域一致收敛，允许逐项求导。",
+        "Why can we differentiate the infinite series term by term? Fix any ⟦\\delta>0⟧. On ⟦\\Re s\\ge1+\\delta⟧ put ⟦n=p^k⟧. Each derivative has magnitude at most ⟦(\\log n)n^{-1-\\delta}⟧, since ⟦\\log p\\le\\log n⟧. Distinct prime powers give distinct ⟦n⟧, so we may bound the sum by summing over all ⟦n\\ge2⟧. Since ⟪\\log n=\\int_1^n \\frac{\\mathrm dt}{t}\\le\\int_1^n t^{\\delta/2-1}\\,\\mathrm dt\\le \\frac{2}{\\delta}n^{\\delta/2},⟫ the resulting bound is at most a constant times the convergent series ⟦\\sum_{n\\ge2}n^{-1-\\delta/2}⟧. The derivative series thus converges uniformly on each such region, justifying term-by-term differentiation."
       ],
       [
         "最后，把 ⟦-L'(s)⟧ 改写成按整数 ⟦n⟧ 排列的级数。若 ⟦n=p^k⟧，刚算出的那一项给 ⟦n^{-s}⟧ 配上系数 ⟦\\log p⟧；若 ⟦n⟧ 不是素数幂，级数里没有对应项，补一个系数 0 不改变总和。这一整套系数正是 ⟦\\Lambda(n)⟧。用 ⟦\\zeta=e^L⟧ 的对数导数把两边接起来：⟪-\\frac{\\zeta'(s)}{\\zeta(s)}=-L'(s)=\\sum_{p\\ \\mathrm{prime}}\\sum_{k=1}^{\\infty}(\\log p)(p^k)^{-s}=\\sum_{n=1}^{\\infty}\\Lambda(n)n^{-s},\\qquad \\Re s>1.⟫",
@@ -367,7 +367,7 @@
         "If ⟦f⟧ is holomorphic on and inside the contour, fix an interior point ⟦z⟧. Then ⟦f(w)/(w-z)⟧ is holomorphic away from ⟦z⟧, so the outer integral equals the counterclockwise integral on a small circle ⟦|w-z|=r⟧."
       ],
       [
-        "设 ⟦w=z+re^{it}⟧，⟦0\\le t\\le2\\pi⟧。此时 ⟦\\mathrm dw=i re^{it}\\mathrm dt⟧，所以 ⟦f(w)\\mathrm dw/(w-z)=i f(z+re^{it})\\mathrm dt⟧。让 ⟦r\\to0⟧，连续性使 integrand 一致趋于 ⟦if(z)⟧，得到 ⟦2\\pi i f(z)⟧。",
+        "设 ⟦w=z+re^{it}⟧，⟦0\\le t\\le2\\pi⟧。此时 ⟦\\mathrm dw=i re^{it}\\mathrm dt⟧，所以 ⟦f(w)\\mathrm dw/(w-z)=i f(z+re^{it})\\mathrm dt⟧。让 ⟦r\\to0⟧，连续性使被积函数一致趋于 ⟦if(z)⟧，得到 ⟦2\\pi i f(z)⟧。",
         "Set ⟦w=z+re^{it}⟧ for ⟦0\\le t\\le2\\pi⟧. Then ⟦\\mathrm dw=i re^{it}\\mathrm dt⟧, so ⟦f(w)\\mathrm dw/(w-z)=i f(z+re^{it})\\mathrm dt⟧. As ⟦r\\to0⟧, continuity gives uniform convergence to ⟦if(z)⟧, whose integral is ⟦2\\pi i f(z)⟧."
       ],
       [
@@ -451,8 +451,8 @@
         "For ⟦0\\le x\\le1⟧ and ⟦|n|\\ge2⟧, ⟦|x+n|\\ge|n|-1⟧. Schwartz decay bounds shifted terms of any fixed derivative order uniformly by ⟦C(1+|n|)^{-2}⟧. This justifies termwise integration and differentiation and makes ⟦P⟧ a smooth periodic function."
       ],
       [
-        "算第 ⟦k⟧ 个 Fourier 系数：⟦c_k=\\int_0^1P(x)e^{-2\\pi i kx}\\mathrm dx=\\sum_n\\int_0^1 f(x+n)e^{-2\\pi i kx}\\mathrm dx⟧。",
-        "Compute coefficient ⟦k⟧: ⟦c_k=\\int_0^1P(x)e^{-2\\pi i kx}\\mathrm dx=\\sum_n\\int_0^1 f(x+n)e^{-2\\pi i kx}\\mathrm dx⟧."
+        "算第 ⟦k⟧ 个 Fourier 系数：⟪c_k=\\int_0^1 P(x)e^{-2\\pi i kx}\\,\\mathrm dx=\\sum_n\\int_0^1 f(x+n)e^{-2\\pi i kx}\\,\\mathrm dx.⟫",
+        "Compute coefficient ⟦k⟧: ⟪c_k=\\int_0^1 P(x)e^{-2\\pi i kx}\\,\\mathrm dx=\\sum_n\\int_0^1 f(x+n)e^{-2\\pi i kx}\\,\\mathrm dx.⟫"
       ],
       [
         "令 ⟦u=x+n⟧，区间变成 ⟦[n,n+1]⟧，指数得到额外因子 ⟦e^{2\\pi i kn}=1⟧，因为 ⟦k,n⟧ 是整数。各区间拼成实线，故 ⟦c_k=\\widehat f(k)⟧。",
@@ -597,7 +597,7 @@
   },
   "gamma": {
     "lead": [
-      "阶乘“只对整数做乘法”。Gamma 用带指数衰减的积分定义一个复函数，保留阶乘的递推，并说明在 zeta 完成式里为什么能安全地乘或除以它。",
+      "阶乘“只对整数做乘法”。Gamma 用带指数衰减的积分定义一个复函数，保留阶乘的递推，并说明在 zeta 补全式里为什么能安全地乘或除以它。",
       "Factorials multiply integers. Gamma uses an exponentially decaying integral to make a complex function that keeps their recurrence. Its nonvanishing is what lets us safely multiply or divide by it in the completed zeta function."
     ],
     "terms": [
@@ -668,7 +668,7 @@
         "⟦\\Gamma(4)=3\\Gamma(3)=3\\cdot2\\Gamma(2)=3\\cdot2\\cdot1\\Gamma(1)=6⟧."
       ],
       [
-        "令 ⟦t=x^2⟧，则 ⟦\\Gamma(1/2)=2\\int_0^\\infty e^{-x^2}\\mathrm dx=\\sqrt\\pi⟧，最后一步用本册高斯积分和比例换元。取 ⟦a=4,z=1/2⟧ 时，缩放积分等于 ⟦4^{-1/2}\\sqrt\\pi=\\sqrt\\pi/2⟧。",
+        "令 ⟦t=x^2⟧，则 ⟦\\Gamma(1/2)=2\\int_0^\\infty e^{-x^2}\\mathrm dx=\\sqrt\\pi⟧，最后一步用本站高斯积分课和比例换元。取 ⟦a=4,z=1/2⟧ 时，缩放积分等于 ⟦4^{-1/2}\\sqrt\\pi=\\sqrt\\pi/2⟧。",
         "Substitute ⟦t=x^2⟧ to find ⟦\\Gamma(1/2)=2\\int_0^\\infty e^{-x^2}\\mathrm dx=\\sqrt\\pi⟧, using the Gaussian integral and scaling. For ⟦a=4,z=1/2⟧, the scaled integral is ⟦4^{-1/2}\\sqrt\\pi=\\sqrt\\pi/2⟧."
       ]
     ],
@@ -715,7 +715,7 @@
     "terms": [
       [
         [
-          "完成函数 ⟦\\Lambda_\\zeta⟧",
+          "补全 ζ 函数 ⟦\\Lambda_\\zeta⟧",
           "Completed function ⟦\\Lambda_\\zeta⟧"
         ],
         [

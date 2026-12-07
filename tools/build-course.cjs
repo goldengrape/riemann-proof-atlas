@@ -40,7 +40,7 @@ const pair=(x,where)=>{
 };
 for(const id of ids){
  const courseRow=window.COURSE.find(n=>n[0]===id);
- for(const i of [6,8,10]) pair(courseRow.slice(i,i+2),id+" base text "+i);
+ for(const i of [2,5,7,9]) pair(courseRow.slice(i,i+2),id+" base text "+i);
  if(window.COURSE_MATH?.[id]) { try {katex.renderToString(window.COURSE_MATH[id],{displayMode:true,strict:"error",throwOnError:true});formulaCount++;}catch(e){throw Error("Invalid display formula "+id+": "+e.message)} }
  const n=lessons[id],lab=labs[id];
  if(!partial&&(!n||!lab))throw Error("Missing "+id+" lesson/lab: "+[!!n,!!lab]);
@@ -54,10 +54,14 @@ for(const id of ids){
  }
  if(lab){
    for(const k of ["goal","expected","task","solution"])pair(lab[k],id+" lab "+k);
-   if(typeof lab.code!=="string"||lab.code.trim().length<30)throw Error("Missing Wolfram input "+id);
-   validateWolframDelimiters(lab.code,id);
-   if(lab.code.trim().endsWith(";"))throw Error("Wolfram output suppressed "+id);
-   if(/\b(?:Run|StartProcess|URLRead|Import|Put|ExternalEvaluate)\s*\[/.test(lab.code))throw Error("Unwanted Wolfram side effect "+id);
+   const checkWolfram=(code,label)=>{
+    if(typeof code!=="string"||code.trim().length<30)throw Error("Missing Wolfram input "+label);
+    validateWolframDelimiters(code,label);
+    if(code.trim().endsWith(";"))throw Error("Wolfram output suppressed "+label);
+    if(/\b(?:Run|StartProcess|URLRead|Import|Put|ExternalEvaluate)\s*\[/.test(code))throw Error("Unwanted Wolfram side effect "+label);
+   };
+   checkWolfram(lab.code,id);
+   if(lab.solutionCode!==undefined) checkWolfram(lab.solutionCode,id+" solutionCode");
  }
  if(!fs.existsSync("docs/manim/"+id+".webp"))throw Error("Missing figure "+id);
  pair(window.MANIM_CAPTIONS[id],id+" figure caption");

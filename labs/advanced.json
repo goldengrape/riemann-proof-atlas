@@ -4,7 +4,7 @@
       "在极坐标下计算复高斯范数。角度积分给出 2π；乘上归一化因子 1/π 后，径向积分前剩下 2。这只演示高斯积分，不计算 Chowla–Selberg 周期。",
       "Compute complex Gaussian norms in polar coordinates. The angle gives 2π; normalization by 1/π leaves a factor 2 before the radial integral. This illustrates the Gaussian calculation, not the Chowla–Selberg period."
     ],
-    "code": "Module[{r}, Table[Integrate[2 r^(2 k + 1) Exp[-r^2], {r, 0, Infinity}], {k, 0, 4}]]",
+    "code": "Module[{r},\n Table[Integrate[2 r^(2 k + 1) Exp[-r^2], {r, 0, Infinity}], {k, 0, 4}]\n]",
     "expected": [
       "{1, 1, 2, 6, 24}，从 0! 到 4!。",
       "{1, 1, 2, 6, 24}, from 0! through 4!."
@@ -17,14 +17,14 @@
       "第四项是 k=3。令 u=2r²，则 2r dr=du/2，r⁶=u³/8。积分变成 3!/16=3/8。",
       "The fourth entry is k=3. With u=2r², 2r dr=du/2 and r⁶=u³/8. The integral becomes 3!/16=3/8."
     ],
-    "solutionCode": "Module[{r}, Integrate[2 r^7 Exp[-2 r^2], {r, 0, Infinity}]]"
+    "solutionCode": "Module[{r},\n Integrate[2 r^7 Exp[-2 r^2], {r, 0, Infinity}]\n]"
   },
   "seesaw": {
     "goal": [
       "用有限矩阵检验改变求和次序：分别先算 K.v、先算 u.K。这是跷跷板恒等式的类比，不建立 theta 核对应或正规化常数。",
       "Check a change of summation order with a finite matrix: compute K.v first or u.K first. This only models seesaw bookkeeping; it does not establish matching theta kernels or normalization."
     ],
-    "code": "Module[{u={1,2}, k={{1,2,0},{3,1,4}}, v={2,1,3}}, {k.v, u.k, u.(k.v), (u.k).v}]",
+    "code": "Module[{u = {1, 2}, k = {{1, 2, 0}, {3, 1, 4}}, v = {2, 1, 3}},\n {k.v, u.k, u.(k.v), (u.k).v}\n]",
     "expected": [
       "{{4,19},{7,4,8},42,42}。",
       "{{4,19},{7,4,8},42,42}."
@@ -37,7 +37,7 @@
       "两者都是 18：42 中消失的项是 8×3=24；直接计算也得到 1×4+2×7=18。",
       "Both are 18. The removed term is 8×3=24, leaving 18; directly the other order gives 1×4+2×7=18."
     ],
-    "solutionCode": "Module[{u={1,2}, k={{1,2,0},{3,1,4}}, v={2,1,0}}, {u.(k.v), (u.k).v}]"
+    "solutionCode": "Module[{u = {1, 2}, k = {{1, 2, 0}, {3, 1, 4}}, v = {2, 1, 0}},\n {u.(k.v), (u.k).v}\n]"
   },
   "product": {
     "goal": [
@@ -63,7 +63,7 @@
       "比较正半定对角矩阵的实际秩与二阶矩给出的下界。矩是对角特征值的和及平方和。这不计算定理 B 所用的自守形式矩。",
       "Compare the actual rank of a positive semidefinite diagonal matrix with its second-moment lower bound. The moments sum the diagonal eigenvalues and their squares. This does not compute Theorem B’s automorphic moments."
     ],
-    "code": "Module[{t=DiagonalMatrix[{2,1,0}], bound}, bound=Tr[t]^2/Tr[t.t]; {bound, Ceiling[bound], MatrixRank[t]}]",
+    "code": "Module[{t = DiagonalMatrix[{2, 1, 0}], bound},\n If[Tr[t.t] == 0, \"Requires a nonzero positive semidefinite matrix.\",\n  bound = Tr[t]^2/Tr[t.t];\n  {bound, Ceiling[bound], MatrixRank[t]}\n ]\n]",
     "expected": [
       "{9/5, 2, 2}：秩是整数，所以下界可以向上取整。",
       "{9/5, 2, 2}: the rank is an integer, so round its lower bound up."
@@ -82,7 +82,7 @@
       "用二维格检验基变换前后 Gram 行列式和体积的关系。矩阵列是基向量，Gram 矩阵记录两两内积。",
       "Check how a two-dimensional lattice’s Gram determinant and volume change when the basis columns are transformed. A Gram matrix records their pairwise inner products."
     ],
-    "code": "Module[{v={{1,1},{0,2}}, u=DiagonalMatrix[{3,1}], g, gp}, g=ConjugateTranspose[v].v; gp=ConjugateTranspose[u].g.u; {Det[g], Det[gp], Sqrt[Det[gp]/Det[g]]}]",
+    "code": "Module[{v = {{1, 1}, {0, 2}}, u = DiagonalMatrix[{3, 1}], g, gp},\n g = ConjugateTranspose[v].v;\n gp = ConjugateTranspose[u].g.u;\n {Det[g], Det[gp], Sqrt[Det[gp]/Det[g]]}\n]",
     "expected": [
       "{4, 36, 3}：平方体积乘 9，体积乘 3。",
       "{4, 36, 3}: squared area is multiplied by 9, area by 3."
@@ -101,7 +101,7 @@
       "对同一个数 72 用两种分解分别读取质数 2 和 3 的赋值。这个玩具只演示如何对固定对象选不同的局部尺子，不给出任何 Hecke L 值或欧拉系统结论。",
       "Read the valuations at 2 and 3 of the same integer 72 using different decompositions. The toy only models using different local probes on one fixed object; it says nothing about Hecke L-values or Euler systems."
     ],
-    "code": "Module[{a=72, p2=2, p3=3, u2=9, u3=8}, {a == p2^3 u2, a == p3^2 u3, {Mod[u2,p2],Mod[u3,p3]}, {IntegerExponent[a,p2],IntegerExponent[a,p3]}}]",
+    "code": "Module[{a = 72, p2 = 2, p3 = 3, u2 = 9, u3 = 8},\n {\n  a == p2^3 u2, a == p3^2 u3,\n  {Mod[u2, p2], Mod[u3, p3]},\n  {IntegerExponent[a, p2], IntegerExponent[a, p3]}\n }\n]",
     "expected": [
       "{True, True, {1,2}, {3,2}}。余数非零确认商不再含对应的质因数。",
       "{True, True, {1,2}, {3,2}}. The nonzero remainders confirm that the quotients contain no more of the corresponding primes."
@@ -114,14 +114,14 @@
       "216=2³×27=3³×8。27 模 2 余 1、8 模 3 余 2，所以赋值都是 3。",
       "216=2³×27=3³×8. The remainders are 1 mod 2 and 2 mod 3, so both valuations are 3."
     ],
-    "solutionCode": "Module[{a=216}, Table[{p, IntegerExponent[a,p], a/p^IntegerExponent[a,p]}, {p,{2,3}}]]"
+    "solutionCode": "Module[{a = 216},\n Table[{p, IntegerExponent[a, p], a/p^IntegerExponent[a, p]}, {p, {2, 3}}]\n]"
   },
   "A": {
     "goal": [
       "用整数除法模拟每步相同的局部贡献：每步移除因子 4，在以 2 为底的对数里相当于减 2。这里假设整除，不能证明定理 A 的整除性和范数估计。",
       "Model an identical local contribution at each step: removing a factor of 4 subtracts 2 in a base-2 log. The toy assumes divisibility; it does not prove Theorem A’s divisibility or norm bounds."
     ],
-    "code": "Module[{a=2^13, m=5, factor=4}, {a/factor^m, IntegerExponent[a,2], IntegerExponent[a/factor^m,2], m IntegerExponent[factor,2]}]",
+    "code": "Module[{a = 2^13, m = 5, factor = 4},\n {\n  a/factor^m,\n  IntegerExponent[a, 2],\n  IntegerExponent[a/factor^m, 2],\n  m IntegerExponent[factor, 2]\n }\n]",
     "expected": [
       "{8,13,3,10}：13−5×2=3。",
       "{8,13,3,10}: 13−5×2=3."
@@ -140,7 +140,7 @@
       "用循环平移逐次增加线性张成的维数。列向量的坐标只是玩具参数；循环移位不等于自守群平移，实验不建立定理 B 的定量覆盖。",
       "Grow a linear span by cyclic shifts. The vector’s coordinates are just toy parameters; these shifts are not automorphic translations and do not establish Theorem B’s quantitative coverage."
     ],
-    "code": "Module[{v={1,1,0,0}, orbit}, orbit=Table[RotateRight[v,k],{k,0,3}]; Table[MatrixRank[Take[orbit,k]],{k,1,4}]]",
+    "code": "Module[{v = {1, 1, 0, 0}, orbit},\n orbit = Table[RotateRight[v, k], {k, 0, 3}];\n Table[MatrixRank[Take[orbit, k]], {k, 1, 4}]\n]",
     "expected": [
       "{1,2,3,3}：第四次没有增加维数。",
       "{1,2,3,3}: the fourth vector adds no dimension."
@@ -159,7 +159,7 @@
       "把一列补成整矩阵，分别看被张成的面积、Gram 行列式和 2 处赋值。数值只说明整性账本的原型，不产生定理 C 的共同基准。",
       "Complete a column to a square integer matrix. Read the enclosed area, Gram determinant, and valuation at 2. This is a prototype of the integrality ledger, not the shared baseline in Theorem C."
     ],
-    "code": "Module[{u={{2,1},{0,3}}, d}, d=Det[u]; {d, Det[Transpose[u].u], IntegerExponent[d,2], Abs[d] 2^(-IntegerExponent[d,2])}]",
+    "code": "Module[{u = {{2, 1}, {0, 3}}, d},\n d = Det[u];\n {\n  d,\n  Det[Transpose[u].u],\n  IntegerExponent[d, 2],\n  Abs[d] 2^(-IntegerExponent[d, 2])\n }\n]",
     "expected": [
       "{6,36,1,3}：局部扣掉一个 2 后，还剩因子 3。",
       "{6,36,1,3}: removing one factor of 2 locally leaves a factor of 3."
@@ -178,7 +178,7 @@
       "从相同的假设基准 h 中消去中间量 c。我们直接给不等式的部件赋数值，只检验代数，不证明 A、B、C 的前提。",
       "Eliminate the intermediate c between bounds with a shared baseline h. We assign toy values to the components; the experiment verifies the algebra, not the hypotheses of A, B, or C."
     ],
-    "code": "Module[{n=9,d=10,h=4,err=2,delta=1,m=3,exact,relaxed}, exact=((n-d) h+(3 d+n) err+2 delta)/(n m); relaxed=((3 d+n) err+2 delta)/(n m); {exact,relaxed,relaxed-exact}]",
+    "code": "Module[{n = 9, d = 10, h = 4, err = 2, delta = 1, m = 3, exact, relaxed},\n exact = ((n - d) h + (3 d + n) err + 2 delta)/(n m);\n relaxed = ((3 d + n) err + 2 delta)/(n m);\n {exact, relaxed, relaxed - exact}\n]",
     "expected": [
       "{76/27,80/27,4/27}：最后一项是丢掉非正项所放宽的量。",
       "{76/27,80/27,4/27}: the last entry is the slack introduced by dropping the nonpositive term."
@@ -197,7 +197,7 @@
       "隔离双截断误差里与 1/m 成比例的项，固定乘数为 32，取平方数 x 以避开取整。完整论证还要处理第二截断处的误差及参数限制。",
       "Isolate a term proportional to 1/m in the two-cutoff error. Fix its multiplier at 32 and use square inputs x to avoid rounding. The full argument also bounds second-cutoff errors and checks parameter constraints."
     ],
-    "code": "Table[{x, Sqrt[x], 32/Sqrt[x]}, {x,{16,64,256}}]",
+    "code": "Table[\n {x, Sqrt[x], 32/Sqrt[x]},\n {x, {16, 64, 256}}\n]",
     "expected": [
       "{{16,4,8},{64,8,4},{256,16,2}}：x 每乘 4 时这个单项减半。",
       "{{16,4,8},{64,8,4},{256,16,2}}: multiplying x by 4 halves this term."
@@ -210,14 +210,14 @@
       "7²=49<50<64=8²，所以 m=8，项值为 4。因为 8>√50，4<32/√50。",
       "Since 7²=49<50<64=8², m=8 and the term is 4. Because 8>√50, 4<32/√50."
     ],
-    "solutionCode": "With[{x=50}, {Ceiling[Sqrt[x]], 32/Ceiling[Sqrt[x]], 32/Ceiling[Sqrt[x]] < 32/Sqrt[x]}]"
+    "solutionCode": "With[{x = 50},\n {Ceiling[Sqrt[x]], 32/Ceiling[Sqrt[x]], 32/Ceiling[Sqrt[x]] < 32/Sqrt[x]}\n]"
   },
   "rh": {
     "goal": [
       "把 Wolfram 的第一个 ZetaZero 数值化，再查看该点的 |ζ|。若运行器没有此内置，代码改用公开已知的舍入候选值（并标记）。这不验证所有零点，也不独立证明第一个零点的位置。",
       "Evaluate Wolfram’s first ZetaZero numerically and inspect |ζ| there. If the built-in is unavailable, the code uses a known rounded candidate and labels the fallback. This checks neither all zeros nor the first zero independently."
     ],
-    "code": "Module[{z,source=\"ZetaZero\"}, z=Quiet[Check[N[ZetaZero[1],30],$Failed]]; If[! NumberQ[z],z=N[1/2+I (141347251417347/10^13),25];source=\"rounded candidate\"]; {source,N[z,15],N[Abs[Zeta[z]],6]}]",
+    "code": "Module[{z, source = \"ZetaZero\"},\n z = Quiet[Check[N[ZetaZero[1], 30], $Failed]];\n If[!NumberQ[z],\n  z = N[1/2 + I (141347251417347/10^13), 25];\n  source = \"rounded candidate\"\n ];\n {source, N[z, 15], N[Abs[Zeta[z]], 6]}\n]",
     "expected": [
       "复数约为 0.5+14.1347251417347 i，|ζ| 很小。内置报告的残差受精度影响；使用舍入候选时通常约为 5×10⁻¹⁵。",
       "The complex number is about 0.5+14.1347251417347 i, and |ζ| is small. The built-in’s residual depends on precision; the rounded candidate gives about 5×10⁻¹⁵."
@@ -230,14 +230,14 @@
       "舍入候选处的残差约为 5×10⁻¹⁵；平移后的残差约为 0.08。不能排除这条线上的其他点有零点，也不能把浮点近似当严格证明。",
       "The rounded candidate’s residual is about 5×10⁻¹⁵; shifting the real part gives about 0.08. This cannot exclude zeros elsewhere on the line or turn floating-point checks into proofs."
     ],
-    "solutionCode": "Module[{t=141347251417347/10^13}, Table[N[Abs[Zeta[N[s+I t,30]]],6],{s,{1/2,3/5}}]]"
+    "solutionCode": "Module[{t = 141347251417347/10^13},\n Table[N[Abs[Zeta[N[s + I t, 30]]], 6], {s, {1/2, 3/5}}]\n]"
   },
   "mobius": {
     "goal": [
       "先正向求约数和，再用 Möbius 函数把输入恢复。这里用 f(n)=n，三个输出依次是约数、正向结果和恢复值。",
       "Take a divisor sum and then recover the input using the Möbius function. Use f(n)=n; the three outputs are divisors, forward result, and recovered value."
     ],
-    "code": "Module[{n=12,f,s}, f[k_]:=k; s[k_]:=Total[f /@ Divisors[k]]; {Divisors[n],s[n],Total[(MoebiusMu[#] s[n/#])& /@ Divisors[n]]}]",
+    "code": "Module[{n = 12, f, s},\n f[k_] := k;\n s[k_] := Total[f /@ Divisors[k]];\n {Divisors[n], s[n], Total[(MoebiusMu[#] s[n/#]) & /@ Divisors[n]]}\n]",
     "expected": [
       "{{1,2,3,4,6,12},28,12}。",
       "{{1,2,3,4,6,12},28,12}."
@@ -256,7 +256,7 @@
       "枚举平方余数并核对二次互反律。对于不同奇质数 p、q，KroneckerSymbol[p,q] 就是勒让德符号。",
       "Enumerate square residues and check quadratic reciprocity. For distinct odd primes p,q, KroneckerSymbol[p,q] is the Legendre symbol."
     ],
-    "code": "Module[{p=3,q=7, squares}, squares[r_]:=Union[Table[Mod[k^2,r],{k,1,r-1}]]; {squares[q],squares[p],KroneckerSymbol[p,q],KroneckerSymbol[q,p],(-1)^((p-1)(q-1)/4)}]",
+    "code": "Module[{p = 3, q = 7, squares},\n squares[r_] := Union[Table[Mod[k^2, r], {k, 1, r - 1}]];\n {squares[q], squares[p], KroneckerSymbol[p, q], KroneckerSymbol[q, p], (-1)^((p - 1) (q - 1)/4)}\n]",
     "expected": [
       "{{1,2,4},{1},-1,1,-1}：两个符号异号。",
       "{{1,2,4},{1},-1,1,-1}: the symbols have opposite signs."
@@ -275,7 +275,7 @@
       "选 f(z)=Exp[Log[9] z]。由 e 的复指数公式，其模长只依赖实部 x，是 9^x。实验用精确实数幂计算模长，不需要对整条虚轴采样。",
       "Take f(z)=Exp[Log[9] z]. The complex exponential identity makes its modulus depend only on the real part x: it equals 9^x. We evaluate that exact real power rather than sampling the imaginary axis."
     ],
-    "code": "Module[{t=1/2, m0=1, m1=9}, {9^0,9^1,9^t,m0^(1-t) m1^t}]",
+    "code": "Module[{t = 1/2, m0 = 1, m1 = 9},\n {9^0, 9^1, 9^t, m0^(1 - t) m1^t}\n]",
     "expected": [
       "{1,9,3,3}：第三项是实际模长，第四项是定理上界，恰好取等。",
       "{1,9,3,3}: the actual modulus and the theorem’s upper bound coincide."

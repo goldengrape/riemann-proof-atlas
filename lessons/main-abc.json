@@ -33,8 +33,8 @@
       ],
       [
         [
-          "⟦h,\\mathrm{rem},\\sigma⟧",
-          "Shared baseline, excess and embedding"
+          "共同主项、余量与嵌入 ⟦h,\\mathrm{rem},\\sigma⟧",
+          "Shared baseline ⟦h⟧, excess ⟦\\mathrm{rem}⟧, embedding ⟦\\sigma⟧"
         ],
         [
           "⟦h⟧ 是剩余方向的共同主项。⟦\\mathrm{rem}⟧ 是特殊剩余类中实际保证的对数整除量减去主项账的总差，不等于最终的 ⟦R_d(x)⟧。⟦\\sigma⟧ 表示将数域系数送入复数后取相应的共轭版本。",
@@ -60,8 +60,8 @@
         "Fourth, local divisibility gives common factors. If you divide a vector by a positive ⟦M⟧, then ⟦\\|v/M\\|^2=\\|v\\|^2/M^2⟧. Taking logs gives ⟦\\log\\|v/M\\|^2=\\log\\|v\\|^2-2\\log M⟧. The two is from squaring the norm, not from performing another lift."
       ],
       [
-        "第五，把「实际可约量」记为 ⟦s_{\\rm fin}(a,\\tau)⟧，把每个特殊剩余类 ⟦\\tau⟧ 的对照量记为 ⟦s_{\\rm main}⟧。集合 ⟦\\Phi_a⟧ 包含这些被选中的剩余类。于是 ⟦\\mathrm{rem}=\\sum_{\\tau\\in\\Phi_a}(s_{\\rm fin}(a,\\tau)-s_{\\rm main})⟧。在长度上界里扣掉实际可约量，顺序变成对照减实际，所以出现的是 ⟦-m\\,\\mathrm{rem}⟧。",
-        "Fifth, call the actual guaranteed divisibility budget ⟦s_{\\rm fin}(a,\\tau)⟧ and the reference budget per residue ⟦s_{\\rm main}⟧. The selected residues form ⟦\\Phi_a⟧. Then ⟦\\mathrm{rem}=\\sum_{\\tau\\in\\Phi_a}(s_{\\rm fin}(a,\\tau)-s_{\\rm main})⟧. Subtracting actual divisibility in a length bound reverses the sign. Repeating the gain ⟦m⟧ times yields ⟦-m\\,\\mathrm{rem}⟧."
+        "第五，把「实际可约量」记为 ⟦s_{\\rm fin}(a,\\tau)⟧，把每个特殊剩余类 ⟦\\tau⟧ 的对照量记为 ⟦s_{\\rm main}⟧。集合 ⟦\\Phi_a⟧ 包含这些被选中的剩余类。于是 ⟪\\mathrm{rem}=\\sum_{\\tau\\in\\Phi_a}\\bigl(s_{\\rm fin}(a,\\tau)-s_{\\rm main}\\bigr).⟫ 在长度上界里扣掉实际可约量，顺序变成对照减实际，重复 ⟦m⟧ 次便出现 ⟦-m\\,\\mathrm{rem}⟧。",
+        "Fifth, call the actual guaranteed divisibility budget ⟦s_{\\rm fin}(a,\\tau)⟧ and the reference budget per residue ⟦s_{\\rm main}⟧. The selected residues form ⟦\\Phi_a⟧. Then ⟪\\mathrm{rem}=\\sum_{\\tau\\in\\Phi_a}\\bigl(s_{\\rm fin}(a,\\tau)-s_{\\rm main}\\bigr).⟫ Subtracting actual divisibility in a length bound reverses the sign. Repeating the gain ⟦m⟧ times yields ⟦-m\\,\\mathrm{rem}⟧."
       ],
       [
         "第六，其他方向贡献 ⟦h⟧。辅助素数 ⟦N⟧ 用来调节一项归一化成本，不是用它直接估计素数余项。§12 还要逐个控制取整损失、该素数处的分母及所有共轭的估计；这些不是上面的整向量例子能推出的。合计后，选中的提升满足 ⟦\\log\\|v\\|_\\sigma^2\\le h-m\\,\\mathrm{rem}+E⟧。",
@@ -82,7 +82,7 @@
         "Try ⟦v=(12,16)⟧. Divide both coordinates by 4 to get ⟦(3,4)⟧. Before division the squared length is ⟦12^2+16^2=144+256=400⟧; after division it is ⟦3^2+4^2=9+16=25⟧."
       ],
       [
-        "因为 ⟦400/25=16=4^2⟧，所以 ⟦\\log400-\\log25=\\log16=2\\log4⟧。这个算例解释日志账上的系数 2；没证明 CM 向量一定有因子 4，也没证明 A。",
+        "因为 ⟦400/25=16=4^2⟧，所以 ⟦\\log400-\\log25=\\log16=2\\log4⟧。这个算例解释对数账上的系数 2；没证明 CM 向量一定有因子 4，也没证明 A。",
         "Since ⟦400/25=16=4^2⟧, we get ⟦\\log400-\\log25=\\log16=2\\log4⟧. This explains the coefficient 2 in the ledger. It does not say the CM vectors always have factor 4, and it is not a proof of A."
       ]
     ],
@@ -129,8 +129,8 @@
     "terms": [
       [
         [
-          "⟦S,D,T,n⟧",
-          "Source, dimension, translation set and rank"
+          "源空间、维数、平移与秩 ⟦S,D,T,n⟧",
+          "Source ⟦S⟧, dimension ⟦D⟧, translations ⟦T⟧, rank ⟦n⟧"
         ],
         [
           "⟦S⟧ 是源空间；⟦D⟧ 是目标空间的维数，⟦T⟧ 是选出的平移集合，⟦n⟧ 是最终选到的独立方向数。⟦D-n⟧ 是还没覆盖的方向数，即余维。",
@@ -233,7 +233,7 @@
       "The 100 cells are hypothetical independent directions. The 96 shaded cells show the threshold; four dark cells represent permitted gaps. Cell placement has no arithmetic meaning."
     ],
     "why": [
-      "B 不给形状长度，它把 A 的上界带进接近满维的目标空间，使 C 的假设成立。这里说明的是从估计到张成的逻辑，自守二阶矩在 §13 和 Lean 中另证。",
+      "B 不提供向量长度上界，它把 A 的上界带进接近满维的目标空间，使 C 的假设成立。这里说明的是从估计到张成的逻辑，自守二阶矩在 §13 和 Lean 中另证。",
       "B does not supply lengths. It moves A’s bound into a nearly full target space so C applies. This teaches the path from estimates to spanning; the automorphic second-moment calculation is in §13 and Lean."
     ]
   },
@@ -241,8 +241,8 @@
     "terms": [
       [
         [
-          "⟦D,n,h,E,c⟧",
-          "Dimensions and archimedean budget"
+          "维数、主项、误差与上界 ⟦D,n,h,E,c⟧",
+          "Dimensions ⟦D,n⟧, baseline ⟦h⟧, error ⟦E⟧, bound ⟦c⟧"
         ],
         [
           "⟦D⟧ 是目标空间维数，⟦n⟧ 是独立族大小，⟦h⟧ 是与 A 相同的非负主项，⟦E⟧ 是误差单位，⟦c⟧ 是每个复嵌入处对数 Gram 行列式的共同上限。Gram 行列式是长度所张体积的平方。",
@@ -255,7 +255,7 @@
           "Local index ⟦\\delta⟧"
         ],
         [
-          "对于每个素数 ⟦\\ell\\,⟧ 和每个对应的局部嵌入 ⟦\\iota\\,⟧，选一个局部整系数的换基矩阵 ⟦U_\\iota\\,⟧，使换基后的提升对所有导子与该素数互素的链式扭转同时为整。导子可先理解为角色所需的最小模数。若每个这样的矩阵的行列式赋值都能控制在该素数预算 ⟦\\delta_\\ell\\,⟧ 内，把各预算乘 ⟦\\log\\ell\\,⟧ 求和就得 ⟦\\delta=\\sum_\\ell\\delta_\\ell\\log\\ell\\,⟧。矩阵可以随嵌入改变，预算要统一。",
+          "对于每个素数 ⟦\\ell\\,⟧ 和每个对应的局部嵌入 ⟦\\iota\\,⟧，选一个局部整系数的换基矩阵 ⟦U_\\iota\\,⟧，使换基后的提升对所有导子与该素数互素的链式扭转同时为整。导子可先理解为特征所需的最小模数。若每个这样的矩阵的行列式赋值都能控制在该素数预算 ⟦\\delta_\\ell\\,⟧ 内，把各预算乘 ⟦\\log\\ell\\,⟧ 求和就得 ⟦\\delta=\\sum_\\ell\\delta_\\ell\\log\\ell\\,⟧。矩阵可以随嵌入改变，预算要统一。",
           "For every prime ⟦\\ell\\,⟧ and corresponding local embedding ⟦\\iota\\,⟧, choose a locally integral matrix ⟦U_\\iota\\,⟧ making the transformed lifts integral simultaneously for all chain twists with conductor prime to that prime. Think of a conductor as the smallest modulus needed to describe a character. With determinant valuation capped by one budget ⟦\\delta_\\ell\\,⟧ per prime, the total is ⟦\\delta=\\sum_\\ell\\delta_\\ell\\log\\ell\\,⟧. The matrix can depend on the embedding; the bound must be uniform."
         ]
       ],
@@ -265,7 +265,7 @@
           "Conjugate and twist"
         ],
         [
-          "共轭来自同一代数数在不同嵌入下的值。扭转是用乘法角色重新加权，改变局部计算的表现；它不是随便把原向量改成一个更方便的人造向量。",
+          "共轭来自同一代数数在不同嵌入下的值。扭转是用乘法特征重新加权，改变局部计算的表现；它不是随便把原向量改成一个更方便的人造向量。",
           "A conjugate is a value of the same algebraic number in a different embedding. A twist reweights by a multiplicative character; it changes the local calculation but is not license to replace the vector arbitrarily."
         ]
       ]
@@ -345,7 +345,7 @@
       "The left box completes a nearly full family to a basis. The middle box chooses twists at finite places to control denominators. The right box displays the combined inequality. The boxes show logical order, not data or scale."
     ],
     "why": [
-      "这是证明中最深的输入。本站从整性到不等式解释角色和组装，却不把 §14 只概述的局部估计冒充已手工展开的证明。要复查该部分的全部假设，顺着 Lean 源码地图读下界相关声明。",
+      "这是证明中最深的输入。本站从整性到不等式解释作用和组装，却不把 §14 只概述的局部估计冒充已手工展开的证明。要复查该部分的全部假设，顺着 Lean 源码地图读下界相关声明。",
       "This is among the deepest inputs. The lesson explains the role and assembly of integrality estimates; it does not pretend that §14’s sketched local bounds have all been proved here. Follow the lower-bound declarations in the source map to check their full hypotheses."
     ]
   }

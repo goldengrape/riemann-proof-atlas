@@ -73,7 +73,7 @@
       "The lower labels give the positive divisors 1, 2, 3 and 6; the upper labels give weights +1, −1, −1 and +1. Choosing both primes for divisor 6 multiplies two minus signs. The card values are not the reported totals."
     ],
     "why": [
-      "证明里的“倒过来”也是卷积。若 ⟦\\chi⟧ 是 Dirichlet 角色，满足 ⟦\\chi(d)\\chi(n/d)=\\chi(n)⟧，则 ⟦L(s,\\chi)⟧ 与系数为 ⟦\\mu(n)\\chi(n)⟧ 的 Dirichlet 级数相乘时，第 ⟦n⟧ 项的系数是 ⟦\\chi(n)\\sum_{d\\mid n}\\mu(d)⟧，只留下 ⟦n=1⟧。这个计算在绝对收敛区域合法；零密度课中的截断近似并不是临界带处处成立的倒数等式。",
+      "证明里的“倒过来”也是卷积。若 ⟦\\chi⟧ 是 Dirichlet 特征，满足 ⟦\\chi(d)\\chi(n/d)=\\chi(n)⟧，则 ⟦L(s,\\chi)⟧ 与系数为 ⟦\\mu(n)\\chi(n)⟧ 的 Dirichlet 级数相乘时，第 ⟦n⟧ 项的系数是 ⟦\\chi(n)\\sum_{d\\mid n}\\mu(d)⟧，只留下 ⟦n=1⟧。这个计算在绝对收敛区域合法；零密度课中的截断近似并不是临界带处处成立的倒数等式。",
       "In the proof the reciprocal uses the same convolution. For a Dirichlet character ⟦\\chi⟧, complete multiplicativity gives ⟦\\chi(d)\\chi(n/d)=\\chi(n)⟧. Multiplying ⟦L(s,\\chi)⟧ by the series with coefficients ⟦\\mu(n)\\chi(n)⟧ yields coefficient ⟦\\chi(n)\\sum_{d\\mid n}\\mu(d)⟧, so only ⟦n=1⟧ survives. The series calculation is justified in the region of absolute convergence; the truncated approximation in zero density is not a reciprocal identity throughout the critical strip."
     ],
     "check": {
@@ -109,13 +109,13 @@
           "rank and trace"
         ],
         [
-          "秩是像空间的维数；对角化后是非零特征值的个数。迹 ⟦\\operatorname{tr}T⟧ 是对角线元素之和，在正交换基下不变。",
+          "秩是像空间的维数；对角化后是非零特征值的个数。迹 ⟦\\operatorname{tr}T⟧ 是对角线元素之和，在酉换基下不变。",
           "Rank is the dimension of the image, or the number of nonzero eigenvalues after diagonalizing. Trace ⟦\\operatorname{tr}T⟧ is the sum of diagonal entries and is unchanged by a unitary change of basis."
         ]
       ],
       [
         [
-          "第二矩",
+          "二阶矩",
           "second moment"
         ],
         [
@@ -270,7 +270,7 @@
       "The horizontal axis is column ⟦i⟧ and the vertical coordinate is row ⟦j⟧. The gold line is ⟦j=3i/7⟧. All three dots have height 1. The blue points are above and the mint point ⟦(3,1)⟧ below."
     ],
     "why": [
-      "惰性素数课需要把随素数 ⟦p⟧ 变化的“判别式是不是平方”改写成固定模数下的角色。这里给出两个不同奇素数间交换的符号；分母含 2、分子含 −1 或分歧的情形需额外公式或直接处理，不能无条件套本式。",
+      "惰性素数课需要把随素数 ⟦p⟧ 变化的“判别式是不是平方”改写成固定模数下的特征。这里给出两个不同奇素数间交换的符号；分母含 2、分子含 −1 或分歧的情形需额外公式或直接处理，不能无条件套本式。",
       "The inert-prime lesson needs to turn a square test varying with prime ⟦p⟧ into a character modulo a fixed modulus. This lesson gives the interchange sign for distinct odd primes; factors of 2, −1, and ramified primes require supplementary laws or separate treatment."
     ],
     "check": {
@@ -362,7 +362,7 @@
       "Horizontal t is the real coordinate of the vertical line, not the imaginary part. The vertical axis gives the modulus, equal at every point on each vertical line in this example. The mint curve is 9 to the power t; amber dots mark the two boundary values and the exact midpoint."
     ],
     "why": [
-      "零密度论证需要把两条边界线上不同来源的估计移到内部。一边的界主要来自绝对收敛，另一边的界来自平滑角色和；本定理给出怎样插值。条带换成其他有限宽度时，把实坐标平移、除以宽度即可归一化。",
+      "零密度论证需要把两条边界线上不同来源的估计移到内部。一边的界主要来自绝对收敛，另一边的界来自平滑特征和；本定理给出怎样插值。条带换成其他有限宽度时，把实坐标平移、除以宽度即可归一化。",
       "Zero density uses estimates from two different vertical boundaries to control the intervening points. Absolute convergence supplies one type of bound, smoothed character sums another; this theorem describes how to interpolate. For a different finite strip, translate the real coordinate and divide by its width."
     ],
     "check": {
@@ -516,27 +516,27 @@
           "twist and conductor"
         ],
         [
-          "扭转以角色 ⟦\\xi⟧ 调整提升。角色是取复数值、与群乘法兼容的函数；导子记录它在哪些有限素点有局部复杂性及其程度。此处允许的辅助扭转导子不能被正在检查的素数 ⟦\\ell⟧ 整除。",
+          "扭转以特征 ⟦\\xi⟧ 调整提升。特征是取复数值、与群乘法兼容的函数；导子记录它在哪些有限素点有局部复杂性及其程度。此处允许的辅助扭转导子不能被正在检查的素数 ⟦\\ell⟧ 整除。",
           "A twist adjusts the lift by a character ⟦\\xi⟧, a complex-valued function compatible with the group multiplication. Its conductor records where and how strongly it is ramified, meaning locally nontrivial in the relevant sense. Here auxiliary twists have conductor prime to the prime ⟦\\ell⟧ being tested."
         ]
       ],
       [
         [
-          "Hecke 角色、L 值",
+          "Hecke 特征、L 值",
           "Hecke characters and L-values"
         ],
         [
-          "Hecke 角色可将 Dirichlet 角色推广到数域。其 L 函数可在收敛区写成局部因子的乘积，再延到其他合适的点；在指定点求值称 L 值。“部分”指去掉若干局部因子。此处用某些辅助角色的值，并没有逐个计算任意 Hecke 特征形式自己的 L 函数。",
+          "Hecke 特征可将 Dirichlet 特征推广到数域。其 L 函数可在收敛区写成局部因子的乘积，再延到其他合适的点；在指定点求值称 L 值。“部分”指去掉若干局部因子。此处用某些辅助特征的值，并没有逐个计算任意 Hecke 特征形式自己的 L 函数。",
           "A Hecke character generalizes the character idea to number fields. Its L-function is a product of local factors where convergent and is continued to other suitable arguments; evaluating it gives an L-value. A partial L-function omits some local factors. The proof uses values of certain auxiliary characters, not an evaluation of the L-function of each arbitrary Hecke eigenform."
         ]
       ],
       [
         [
-          "相合、Selmer 群与 Euler 系统",
+          "同余、Selmer 群与 Euler 系统",
           "congruences, Selmer groups and Euler systems"
         ],
         [
-          "相合是两个对象的数值在给定素数或其幂下无法区分。Galois 表示让域的对称变换在线性空间上作用。Selmer 群用这些表示记录满足局部条件的相容数据；Euler 系统是一族在数域上下层有范数相容性的算术类，可用来界某些这类数据。这里引用的是有限层的具体控制，不是名词本身给出大小。",
+          "同余是两个对象的数值在给定素数或其幂下无法区分。Galois 表示让域的对称变换在线性空间上作用。Selmer 群用这些表示记录满足局部条件的相容数据；Euler 系统是一族在数域上下层有范数相容性的算术类，可用来界某些这类数据。这里引用的是有限层的具体控制，不是名词本身给出大小。",
           "A congruence means quantities agree modulo a prime or prime power. A Galois representation makes field symmetries act linearly. Selmer groups package compatible data with prescribed local conditions. An Euler system is a family of arithmetic classes with norm compatibilities between fields that can bound certain such groups. A specific finite-level bound is used here, not a conclusion obtained from the name."
         ]
       ]
@@ -559,7 +559,7 @@
         "At one step an operator identity splits the Gram ratio into comparison-determinant ratios and ratios of partial Hecke L-values. The first require both size and denominator bounds; the second need quantitative control, beyond nonvanishing. Rubinstein §14 distinguishes norm formulas for auxiliary lifts from a one-dimensional unitary group from formulas for arbitrary eigenforms."
       ],
       [
-        "分母为何和相合有关？投影到提升像时，另一个形式即使在复数度量中正交，也可能在模 ⟦\\ell⟧ 的数据上和这个像太相近，不能用整系数干净分开。Galois 表示把这种相合变成相应 Selmer 群的大小问题。Rubinstein §14 把奇类的界归于有限层 Euler 系统，并另外处理偶类及未扭转情形；这是本课引用而不证明的算术输入。",
+        "分母为何和同余有关？投影到提升像时，另一个形式即使在复数度量中正交，也可能在模 ⟦\\ell⟧ 的数据上和这个像太相近，不能用整系数干净分开。Galois 表示把这种同余变成相应 Selmer 群的大小问题。Rubinstein §14 把奇类的界归于有限层 Euler 系统，并另外处理偶类及未扭转情形；这是本课引用而不证明的算术输入。",
         "Why congruences? A form orthogonal to the lift over the complex numbers can still look almost identical to it modulo powers of ⟦\\ell⟧, making projection difficult over integral coordinates. Galois representations connect these congruences to lengths of Selmer groups. Rubinstein §14 uses a finite-level Euler-system bound for odd classes, with different arguments for even classes and the untwisted case. These are imported arithmetic results, not proved here."
       ],
       [
@@ -578,7 +578,7 @@
       ]
     ],
     "figure": [
-      "图的三格从左到右读：为一个地方选合规扭转；用特殊值与分母比较两个格；最后用乘积公式合并。它没有横纵数值坐标，也没有算出特殊值、相合数或误差。",
+      "图的三格从左到右读：为一个地方选合规扭转；用特殊值与分母比较两个格；最后用乘积公式合并。它没有横纵数值坐标，也没有算出特殊值、同余数或误差。",
       "Read the three boxes left to right: choose an admissible local twist; compare lattices using special values and denominators; combine through the product formula. There are no numerical axes and no plotted L-values, congruence numbers, or error estimates."
     ],
     "why": [
