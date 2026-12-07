@@ -44,18 +44,18 @@
       "精确分解有理数分子、分母。把分母中的质因数指数记成负值；质数 p 的局部因子是 p 的负指数次幂。",
       "Factor the numerator and denominator exactly. Give denominator exponents a negative sign; each prime factor contributes p raised to the negative of its signed exponent."
     ],
-    "code": "Module[{a=12/5, factors, local}, factors=Join[FactorInteger[Numerator[a]], ({#[[1]],-#[[2]]}& /@ FactorInteger[Denominator[a]])]; local=(#[[1]]^(-#[[2]])& /@ factors); {factors, local, Abs[a] (Times @@ local)}]",
+    "code": "Module[{a=12/5, q, num, den, factors, local},\n If[!MatchQ[a, _Integer | _Rational] || a == 0, \"Use a nonzero exact rational number.\",\n q = Abs[a];\n num = Select[FactorInteger[Numerator[q]], First[#] > 1 &];\n den = Select[FactorInteger[Denominator[q]], First[#] > 1 &];\n factors = SortBy[Join[num, ({#[[1]], -#[[2]]} & /@ den)], First];\n local = (#[[1]]^(-#[[2]]) & /@ factors);\n {factors, local, q (Times @@ local)}\n ]\n]",
     "expected": [
       "{{{2,2},{3,1},{5,-1}},{1/4,1/3,5},1}。",
       "{{{2,2},{3,1},{5,-1}},{1/4,1/3,5},1}."
     ],
     "task": [
-      "把 a 改成 18/25。写下每个局部因子以及总乘积。",
-      "Change a to 18/25. Write down each local factor and the total product."
+      "先把 a 改成 18/25，再试 -12、1 和 0。哪些产生素因子？什么时候没有局部因子，什么时候不适用公式？",
+      "First set a to 18/25. Then try -12, 1, and 0. Which inputs produce prime factors? When are there no local factors, and when does the formula not apply?"
     ],
     "solution": [
-      "18/25=2×3²×5⁻²，所以局部因子是 1/2、1/9、25，乘积为 25/18；再乘 18/25 得 1。",
-      "18/25=2×3²×5⁻², so the local factors are 1/2, 1/9, and 25. Their product is 25/18; multiply by 18/25 to get 1."
+      "18/25 的局部因子依次为 1/2、1/9、25；乘以 18/25 得 1。-12 只分解绝对值 12，局部因子为 1/4、1/3。1 没有素因子，空乘积等于 1。0 不是非零有理数，程序给出提示。",
+      "The local factors for 18/25 are 1/2, 1/9, and 25; their product times 18/25 is 1. For -12, factor only its absolute value 12, giving 1/4 and 1/3. For 1 there are no prime factors and the empty product equals 1. Zero is outside the nonzero-rational domain and produces a message."
     ]
   },
   "moment": {

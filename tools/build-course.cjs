@@ -5,6 +5,10 @@ const katex = require("../docs/vendor/katex/katex.min.js");
 global.window = {};
 require("../docs/data.js");
 require("../docs/manim-captions.js");
+
+const {validateGraph}=require("./course-graph.cjs");
+validateGraph(window.COURSE);
+
 const ids=window.COURSE.map(n=>n[0]), base=new Set(ids);
 const read=dir=>{
  const result={};
@@ -23,7 +27,7 @@ let formulaCount=0;
 const pair=(x,where)=>{
  if(!Array.isArray(x)||x.length!==2||x.some(y=>typeof y!=="string"||y.trim().length===0)) throw Error("Bad bilingual pair "+where);
  for(const s of x){
-  if(/展开即可|显然(得|有)|trivially|obvious(ly)?/.test(s)) throw Error("Unexplained shortcut "+where+": "+s.slice(0,120));
+  if(/展开即可|显然(得|有)|\btrivially\b|\bobvious(ly)?\b/.test(s)) throw Error("Unexplained shortcut "+where+": "+s.slice(0,120));
   const clean=s.replace(/⟦([^⟧]+)⟧|⟪([^⟫]+)⟫/g,(m,a,b)=>{
    try{katex.renderToString(a??b,{displayMode:!!b,strict:"error",throwOnError:true});formulaCount++}
    catch(e){throw Error("Formula error "+where+" "+(a??b)+": "+e.message)}
@@ -33,6 +37,9 @@ const pair=(x,where)=>{
  }
 };
 for(const id of ids){
+ const courseRow=window.COURSE.find(n=>n[0]===id);
+ for(const i of [6,8,10]) pair(courseRow.slice(i,i+2),id+" base text "+i);
+ if(window.COURSE_MATH?.[id]) { try {katex.renderToString(window.COURSE_MATH[id],{displayMode:true,strict:"error",throwOnError:true});formulaCount++;}catch(e){throw Error("Invalid display formula "+id+": "+e.message)} }
  const n=lessons[id],lab=labs[id];
  if(!partial&&(!n||!lab))throw Error("Missing "+id+" lesson/lab: "+[!!n,!!lab]);
  if(n){

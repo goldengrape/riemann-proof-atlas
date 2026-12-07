@@ -1,9 +1,9 @@
 "use strict";
 const nodes=COURSE.map(([id,phase,zh,en,need,sz,se,pz,pe,ez,ee,fig,src])=>({id,phase,title:[zh,en],need,statement:[sz,se],proof:[pz,pe],example:[ez,ee],fig,src}));
 const by=Object.fromEntries(nodes.map(n=>[n.id,n]));
-const order=[], placed=new Set();
-function orderFrom(n){if(placed.has(n.id))return;placed.add(n.id);n.need.forEach(id=>orderFrom(by[id]));order.push(n);}
-nodes.forEach(orderFrom);
+const depth=new Map();
+function level(n){if(!depth.has(n.id))depth.set(n.id,n.need.length?1+Math.max(...n.need.map(id=>level(by[id]))):0);return depth.get(n.id);}
+const order=nodes.filter(n=>n.id!=="balance").sort((a,b)=>level(a)-level(b));
 const $=s=>document.querySelector(s);
 const ui={
  globalTitle:["展开总依赖树","Explore the complete dependency tree"],globalNote:["从 RH 往下追。点名称打开课程；点三角展开子分支。再次遇到同一节点时标为交叉引用。","Trace dependencies down from RH. Click a name to open its lesson and a triangle to expand its branch. Repeated nodes are marked as cross-references."],reused:["交叉引用","Cross-reference"],
@@ -102,7 +102,7 @@ const external=(key,desc=false)=>{const [url,title,sub]=sources[key];return '<a 
 function figure(n){
   const cap=A(window.MANIM_CAPTIONS[n.id]);
   const label=lang?"Manim example":"Manim 示例图";
-  const showSlider=n.id==="balance"||n.id==="square-root";
+  const showSlider=n.id==="balance";
   const toy=lang?"Separate AM–GM example, x = 100":"另算 AM–GM 玩具例，x = 100";
   return '<figure class="diagram manim-figure"><img width="1056" height="500" loading="lazy" decoding="async" src="./manim/'+n.id+'.webp" alt="'+esc(label)+': '+esc(A(n.title))+'"><figcaption><span class="manim-label">MANIM</span>'+prose(cap)+'</figcaption>'+
     (showSlider?'<div class="manim-playground"><p>'+esc(toy)+'</p><div class="slider"><label for="mSlider">m</label><input id="mSlider" type="range" min="1" max="30" value="10" aria-label="m"><output id="mValue"></output></div></div>':'')+'</figure>';
@@ -153,7 +153,8 @@ function renderLesson(){
  const foot='<div class="lesson-bottom"><button type="button" id="studied" aria-pressed="'+done.has(n.id)+'">'+esc(T(done.has(n.id)?"unseen":"seen"))+'</button><a href="#atlas">'+esc(T("back"))+'</a>'+(pos<order.length-1?link(order[pos+1].id,esc(T("next"))):'')+'</div>';
  const intro='<span class="badge '+n.phase+'">'+esc(T("depth"+n.phase))+'</span><h2>'+esc(A(n.title))+'</h2><p class="translation" lang="'+(lang?'zh-CN':'en')+'">'+esc(n.title[1-lang])+'</p>';
  const claim=section("lesson-claim","meaning",'<div class="statement">'+prose(A(n.statement))+(window.COURSE_MATH?.[n.id]?mathBlock(window.COURSE_MATH[n.id]):'')+'</div>');
- const need='<h3>'+esc(T("need"))+'</h3>'+(n.need.length?chips(n.need):'<p class="lesson-meta">'+esc(T("first"))+'</p>')+(used.length?'<h3>'+esc(T("use"))+'</h3>'+chips(used):'');
+ const companion=n.id==="square-root"?'<p class="lesson-meta">'+link("balance",esc(lang?"Optional intuition: AM–GM (not a proof dependency)":"选读直觉：AM–GM（不是证明依赖）"))+'</p>':n.id==="balance"?'<p class="lesson-meta">'+link("square-root",esc(lang?"Return to the actual square-root step":"返回正式证明中的平方根步骤"))+'</p>':"";
+ const need=companion+'<h3>'+esc(T("need"))+'</h3>'+(n.need.length?chips(n.need):'<p class="lesson-meta">'+esc(T("first"))+'</p>')+(used.length?'<h3>'+esc(T("use"))+'</h3>'+chips(used):'');
  const ownRefs=(detailed?.refs??[]).filter(r=>/^https:\/\//.test(r.url)).map(r=>'<a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+esc(A(r.title))+'</a>');
  const more=refs.map(k=>external(k)).concat(ownRefs);
  const sourceLinks=more.length?'<h3>'+esc(T("moreReading"))+'</h3><div class="lesson-refs">'+more.join("")+'</div>':'';

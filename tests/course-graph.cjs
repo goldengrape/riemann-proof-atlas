@@ -1,0 +1,13 @@
+"use strict";
+const assert=require("node:assert/strict");
+const {validateGraph}=require("../tools/course-graph.cjs");
+global.window={};require("../docs/data.js");
+const base=window.COURSE;
+const tweak=(id,f)=>base.map(r=>r[0]===id?[...r.slice(0,4),f(r[4]),...r.slice(5)]:r);
+assert.doesNotThrow(()=>validateGraph(base));
+assert.throws(()=>validateGraph([...base,base[0]]),/Duplicate node/);
+assert.throws(()=>validateGraph(tweak("rh",d=>[...d,"ghost"])),/Unknown dependency/);
+assert.throws(()=>validateGraph(tweak("rh",d=>[...d,"rh"])),/Cycle/);
+assert.throws(()=>validateGraph([...base,["unused",null,null,null,[]]]),/Missing from RH dependencies/);
+assert.throws(()=>validateGraph(tweak("rh",d=>[...d,"balance"])),/separate/);
+console.log("Graph baseline and 5 negative fixture cases passed.");
