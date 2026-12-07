@@ -72,8 +72,8 @@
         "Seventh, in addition to length the theorem bounds the local index after using a set ⟦T⟧ of translations by ⟦|T|\\,\\dim(S)\\,2fa(\\log b)^3⟧. ⟦|T|⟧ counts translations, and ⟦\\dim S⟧ counts the independent directions in a basis. C needs this denominator budget as well as length."
       ],
       [
-        "这里的「指数」是下一课 C 定义的局部换基代价，并不是指数函数。尤其对每个有限素点，必须有同一局部换基矩阵对所有导子互素的允许扭转同时工作。",
-        "Index here is the local change-of-basis budget defined in C, not exponentiation. At a given finite place, one local matrix must work simultaneously for all allowed twists with conductor prime to that place."
+        "这里的「局部指数」记的是换基时，某个素数带来的分母代价。先看一个只有一个方向的小例子：若选到的向量是 ⟦3v⟧，为了写回原来的基向量 ⟦v⟧，就要乘上 ⟦1/3⟧；分母用了一个因子 3。真实情形有许多方向，用换基矩阵的行列式来记总量。每个有限素点上，还要求同一局部矩阵适用于所有导子与该素点互素的允许扭转。",
+        "The local index records a denominator cost at a prime when changing basis. In a one-dimensional example, if the chosen vector is ⟦3v⟧, recovering the original basis vector ⟦v⟧ requires multiplying by ⟦1/3⟧: one factor of 3 in the denominator. With many directions, the change-of-basis determinant records the combined cost. At each finite place a single local matrix must work for all admissible twists whose conductors are prime to that place."
       ]
     ],
     "example": [

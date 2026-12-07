@@ -8,6 +8,7 @@ require("../docs/data.js");
 require("../docs/manim-captions.js");
 
 const {validateGraph}=require("./course-graph.cjs");
+const {validateWolframDelimiters}=require("./wolfram-delimiters.cjs");
 validateGraph(window.COURSE);
 
 const ids=window.COURSE.map(n=>n[0]), base=new Set(ids);
@@ -54,6 +55,7 @@ for(const id of ids){
  if(lab){
    for(const k of ["goal","expected","task","solution"])pair(lab[k],id+" lab "+k);
    if(typeof lab.code!=="string"||lab.code.trim().length<30)throw Error("Missing Wolfram input "+id);
+   validateWolframDelimiters(lab.code,id);
    if(lab.code.trim().endsWith(";"))throw Error("Wolfram output suppressed "+id);
    if(/\b(?:Run|StartProcess|URLRead|Import|Put|ExternalEvaluate)\s*\[/.test(lab.code))throw Error("Unwanted Wolfram side effect "+id);
  }
