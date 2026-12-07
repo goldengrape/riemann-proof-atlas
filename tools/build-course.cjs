@@ -1,5 +1,6 @@
 "use strict";
 const fs = require("node:fs");
+const writeIfChanged=(file,data)=>{ if(!fs.existsSync(file)||fs.readFileSync(file,"utf8").replace(/\r\n/g,"\n")!==data)fs.writeFileSync(file,data); };
 const path = require("node:path");
 const katex = require("../docs/vendor/katex/katex.min.js");
 global.window = {};
@@ -59,10 +60,10 @@ for(const id of ids){
  if(!fs.existsSync("docs/manim/"+id+".webp"))throw Error("Missing figure "+id);
  pair(window.MANIM_CAPTIONS[id],id+" figure caption");
 }
-fs.writeFileSync("docs/lessons.js","window.SLOW_LESSONS = "+JSON.stringify(lessons)+";\n");
-fs.writeFileSync("docs/wolfram-labs.js","window.WOLFRAM_LABS = "+JSON.stringify(labs)+";\n");
+writeIfChanged("docs/lessons.js","window.SLOW_LESSONS = "+JSON.stringify(lessons)+";\n");
+writeIfChanged("docs/wolfram-labs.js","window.WOLFRAM_LABS = "+JSON.stringify(labs)+";\n");
 fs.mkdirSync("docs/wolfram",{recursive:true});
 for(const [id,lab] of Object.entries(labs)){
- fs.writeFileSync("docs/wolfram/"+id+".wl","(* Riemann Proof Atlas: "+id+" *)\n\n"+lab.code.trim()+"\n");
+ writeIfChanged("docs/wolfram/"+id+".wl","(* Riemann Proof Atlas: "+id+" *)\n\n"+lab.code.trim()+"\n");
 }
 console.log(Object.keys(lessons).length+" bilingual lessons; "+Object.keys(labs).length+" bilingual Wolfram labs; "+formulaCount+" strict KaTeX checks.");
