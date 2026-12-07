@@ -1,0 +1,728 @@
+#!/usr/bin/env python3
+"""Playwright UI, accessibility, responsive overflow, and visual regression audit."""
+
+from __future__ import annotations
+
+import argparse
+import functools
+import http.server
+import json
+import math
+import os
+import re
+import socketserver
+import sys
+import threading
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parent.parent
+DOCS_DIR = ROOT / "docs"
+
+
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, format: str, *args: object) -> None:
+        pass
+
+
+class ThreadedHTTPServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
+    daemon_threads = True
+
+
+def start_server() -> tuple[ThreadedHTTPServer, str]:
+    handler = functools.partial(QuietHandler, directory=str(DOCS_DIR))
+    server = ThreadedHTTPServer(("127.0.0.1", 0), handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+    return server, f"http://127.0.0.1:{port}"
+
+
+def parse_bezier(d: str) -> dict[str, float] | None:
+    m = re.match(
+        r"M\s*([-\d.]+),([-\d.]+)\s+C\s*([-\d.]+),([-\d.]+)\s+([-\d.]+),([-\d.]+)\s+([-\d.]+),([-\d.]+)",
+        d.strip(),
+    )
+    if not m:
+        return None
+    vals = [float(x) for x in m.groups()]
+    return {
+        "x1": vals[0],
+        "y1": vals[1],
+        "cx1": vals[2],
+        "cy1": vals[3],
+        "cx2": vals[4],
+        "cy2": vals[5],
+        "x2": vals[6],
+        "y2": vals[7],
+    }
+
+
+def check_wcag_contrast(page) -> list[dict]:
+    js = r"""() => {
+      function parseColor(str) {
+        if (!str || str === 'transparent') return [0, 0, 0, 0];
+        const m = str.match(/rgba?\(([^)]+)\)/);
+        if (!m) return null;
+        const parts = m[1].split(/[\s,/]+/).filter(Boolean).map(Number);
+        return [parts[0], parts[1], parts[2], parts.length > 3 ? parts[3] : 1];
+      }
+      function blend(fg, bg) {
+        const a = fg[3] + bg[3] * (1 - fg[3]);
+        if (a === 0) return [255, 255, 255, 1];
+        return [
+          (fg[0] * fg[3] + bg[0] * bg[3] * (1 - fg[3])) / a,
+          (fg[1] * fg[3] + bg[1] * bg[3] * (1 - fg[3])) / a,
+          (fg[2] * fg[3] + bg[2] * bg[3] * (1 - fg[3])) / a,
+          a
+        ];
+      }
+      function relLum(rgb) {
+        const lin = rgb.slice(0, 3).map(v => {
+          const s = v / 255;
+          return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+        });
+        return 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+      }
+      function contrastRatio(c1, c2) {
+        const l1 = relLum(c1), l2 = relLum(c2);
+        return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+      }
+      function effectiveBg(el) {
+        const chain = [];
+        let cur = el;
+        while (cur && cur.nodeType === 1) {
+          const cs = getComputedStyle(cur);
+          if (cur instanceof SVGElement) {
+            if (cur.classList.contains('mm-text')) {
+              const card = cur.closest('a')?.querySelector('.mm-card');
+              if (card) chain.push(parseColor(getComputedStyle(card).fill));
+            } else if (cur.classList.contains('mm-toggle-text')) {
+              const bg = cur.closest('.mm-toggle')?.querySelector('.mm-toggle-bg');
+              if (bg) chain.push(parseColor(getComputedStyle(bg).fill));
+            } else if (cur.classList.contains('mm-studied-mark')) {
+              const badge = cur.closest('a')?.querySelector('.mm-studied-badge');
+              const card = cur.closest('a')?.querySelector('.mm-card');
+              if (badge) chain.push(parseColor(getComputedStyle(badge).fill));
+              else if (card) chain.push(parseColor(getComputedStyle(card).fill));
+            }
+          } else {
+            const bg = parseColor(cs.backgroundColor);
+            if (bg && bg[3] > 0) chain.push(bg);
+          }
+          cur = cur.parentElement;
+        }
+        let res = [255, 255, 255, 1];
+        for (let i = chain.length - 1; i >= 0; i--) {
+          if (chain[i]) res = blend(chain[i], res);
+        }
+        return res;
+      }
+      function selectorOf(el) {
+        if (el.id) return '#' + el.id;
+        const cls = typeof el.className === 'string' ? el.className.trim().split(/\s+/).filter(Boolean).slice(0, 2).join('.') : '';
+        return el.tagName.toLowerCase() + (cls ? '.' + cls : '');
+      }
+      const failures = [];
+      const seen = new Set();
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (!node.textContent || !node.textContent.trim()) continue;
+        const el = node.parentElement;
+        if (!el || seen.has(el)) continue;
+        if (el.closest('script, style, noscript, .katex, [hidden], [aria-hidden="true"]')) continue;
+        const cs = getComputedStyle(el);
+        if (cs.display === 'none' || cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+        if (el.matches(':disabled') || el.closest(':disabled')) continue;
+        const rect = el.getBoundingClientRect();
+        if (rect.width === 0 || rect.height === 0) continue;
+        if (el.tagName.toLowerCase() === 'title') continue;
+        seen.add(el);
+        let fg = parseColor(el instanceof SVGElement ? cs.fill : cs.color);
+        if (!fg || fg[3] === 0) continue;
+        const bg = effectiveBg(el);
+        if (fg[3] < 1) fg = blend(fg, bg);
+        const ratio = contrastRatio(fg, bg);
+        const fs = parseFloat(cs.fontSize) || 16;
+        const fw = parseInt(cs.fontWeight, 10) || 400;
+        const isLarge = fs >= 24 || (fs >= 18.66 && fw >= 700);
+        const req = isLarge ? 3.0 : 4.5;
+        if (ratio < req) {
+          failures.push({
+            selector: selectorOf(el),
+            text: el.textContent.trim().slice(0, 50),
+            ratio: Number(ratio.toFixed(2)),
+            required: req,
+            fg: fg.map(v => Math.round(v)),
+            bg: bg.map(v => Math.round(v)),
+            fontSize: fs,
+            fontWeight: fw,
+          });
+        }
+      }
+      return failures;
+    }"""
+    return page.evaluate(js)
+
+
+def check_page_health(page, context_label: str) -> None:
+    katex_errs = page.locator(".katex-error").count()
+    assert katex_errs == 0, f"[{context_label}] Found {katex_errs} .katex-error elements"
+    overflow = page.evaluate(
+        "() => ({sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth})"
+    )
+    assert overflow["sw"] <= overflow["cw"], (
+        f"[{context_label}] Horizontal overflow: scrollWidth={overflow['sw']} > clientWidth={overflow['cw']}"
+    )
+
+
+def save_shot(page, shots_dir: Path | None, name: str, **kwargs) -> None:
+    if shots_dir is None:
+        return
+    shots_dir.mkdir(parents=True, exist_ok=True)
+    page.screenshot(path=str(shots_dir / name), **kwargs)
+
+
+def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
+    summary = {}
+    page.set_viewport_size({"width": 1440, "height": 900})
+    page.goto(base_url + "/", wait_until="networkidle")
+    page.evaluate("() => { localStorage.clear(); }")
+    page.reload(wait_until="networkidle")
+
+    lang_attr = page.get_attribute("html", "lang")
+    assert lang_attr == "zh-CN", f"Expected html[lang='zh-CN'], got {lang_attr}"
+    check_page_health(page, "desktop-zh-top")
+
+    hero_img_w = page.evaluate("() => document.querySelector('.hero-art img')?.naturalWidth || 0")
+    assert hero_img_w > 0, f"Hero image failed to load (naturalWidth={hero_img_w})"
+    save_shot(page, shots_dir, "desktop_zh_top.png")
+
+    # Source grid symmetry: 7 links, row 1 has 3 cards, row 2 has 4 cards
+    src_boxes = page.evaluate(
+        """() => [...document.querySelectorAll('#sourceGrid a')].map(a => {
+            const r = a.getBoundingClientRect();
+            return {top: Math.round(r.top), left: Math.round(r.left), width: Math.round(r.width), bottom: Math.round(r.bottom)};
+        })"""
+    )
+    assert len(src_boxes) == 7, f"Expected 7 source cards, got {len(src_boxes)}"
+    top_row = [b for b in src_boxes if abs(b["top"] - src_boxes[0]["top"]) <= 6]
+    bot_row = [b for b in src_boxes if abs(b["top"] - src_boxes[0]["top"]) > 6]
+    assert len(top_row) == 3 and len(bot_row) == 4, f"Unexpected sourceGrid rows: {len(top_row)} + {len(bot_row)}"
+    assert len({b["top"] for b in bot_row}) == 1 or max(b["top"] for b in bot_row) - min(b["top"] for b in bot_row) <= 4
+    page.locator("#sources").scroll_into_view_if_needed()
+    save_shot(page, shots_dir, "desktop_zh_sources.png")
+
+    # Mindmap (ZH)
+    page.locator("#mindmap").scroll_into_view_if_needed()
+    page.wait_for_timeout(150)
+    save_shot(page, shots_dir, "desktop_zh_mindmap.png")
+
+    extra_txt = page.locator("#mindmap .mm-extra").inner_text()
+    assert "选读类比（非证明依赖）" in extra_txt, f"Unexpected .mm-extra ZH text: {extra_txt}"
+    assert page.locator("#mindmap defs marker#mm-cross-arrow").count() == 1, "Missing #mm-cross-arrow marker"
+
+    # Expand all
+    page.click('#mindmap button[data-label="all"]')
+    page.wait_for_timeout(120)
+    count_txt = page.locator("#mindmap .mm-count").inner_text().strip()
+    assert count_txt == "证明图已显示 42 / 42", f"Unexpected ZH mindmap count: {count_txt}"
+
+    # Zero 1-char widows across all 42 visible nodes in ZH
+    widows = page.evaluate(
+        """() => {
+            const bad = [];
+            for (const txt of document.querySelectorAll('#mindmap text.mm-text')) {
+                const tspans = [...txt.querySelectorAll('tspan')];
+                if (tspans.length === 2) {
+                    for (const t of tspans) {
+                        if (t.textContent.trim().length < 2) {
+                            bad.push(tspans.map(x => x.textContent));
+                        }
+                    }
+                }
+            }
+            return bad;
+        }"""
+    )
+    assert not widows, f"1-char widows found in ZH mindmap: {widows}"
+    save_shot(page, shots_dir, "desktop_zh_mindmap_all.png")
+
+    # Inspect cross-edges across all expanded nodes (hovering several nodes to verify marker-end and same-row arcs)
+    node_ids_with_cross = page.evaluate(
+        """() => {
+            const out = [];
+            for (const [id] of COURSE.map(n => [n[0]])) {
+                if (id === 'balance') continue;
+                const el = document.querySelector(`#mindmap .mm-node-link[data-id="${id}"]`);
+                if (el) out.push(id);
+            }
+            return out;
+        }"""
+    )
+    cross_checked = 0
+    for nid in node_ids_with_cross:
+        page.dispatch_event(f'#mindmap .mm-node-link[data-id="{nid}"]', "pointerenter")
+        edges = page.evaluate(
+            """() => [...document.querySelectorAll('#mindmap path.mm-edge-cross')].map(p => ({
+                d: p.getAttribute('d') || '',
+                markerEnd: p.getAttribute('marker-end') || ''
+            }))"""
+        )
+        for e in edges:
+            cross_checked += 1
+            assert e["markerEnd"] == "url(#mm-cross-arrow)", f"Missing marker-end on cross edge: {e}"
+            pts = parse_bezier(e["d"])
+            assert pts is not None, f"Could not parse bezier: {e['d']}"
+            if abs(pts["y1"] - pts["y2"]) <= 4:
+                assert pts["cy1"] < pts["y1"] - 20 and pts["cy2"] < pts["y1"] - 20, (
+                    f"Same-row cross edge does not arc above cards: {pts}"
+                )
+                peak_y = pts["y1"] - 0.75 * (pts["y1"] - pts["cy1"])
+                assert peak_y > pts["y1"] - 112 + 50, (
+                    f"Same-row cross edge intrudes into row above: peak_y={peak_y}, y1={pts['y1']}"
+                )
+        page.dispatch_event(f'#mindmap .mm-node-link[data-id="{nid}"]', "pointerleave")
+    assert cross_checked > 0, "Expected at least one cross-edge during hover sweep"
+    summary["cross_edges_checked"] = cross_checked
+
+    # Auto-pan/zoom check on expanding a collapsed depth-1 node
+    page.click('#mindmap button[data-label="overview"]')
+    page.wait_for_timeout(80)
+    collapsed_id = page.evaluate(
+        """() => {
+            const btn = document.querySelector('#mindmap [data-toggle][aria-expanded="false"]');
+            return btn ? btn.getAttribute('data-toggle') : null;
+        }"""
+    )
+    assert collapsed_id is not None, "Expected a collapsed depth-1 node on overview"
+    page.click(f'#mindmap [data-toggle="{collapsed_id}"]')
+    page.wait_for_timeout(120)
+    in_view = page.evaluate(
+        """(tid) => {
+            const svgRect = document.querySelector('#mindmap svg.mm-canvas').getBoundingClientRect();
+            const rhKids = COURSE.find(r => r[0] === 'rh')[4];
+            // Collect toggled node + direct visible kids in BFS spanning tree
+            const row = COURSE.find(r => r[0] === tid);
+            const checkIds = [tid, ...(row ? row[4] : [])];
+            const out = [];
+            for (const id of checkIds) {
+                const card = document.querySelector(`#mindmap .mm-node-link[data-id="${id}"] .mm-card`);
+                if (!card) continue;
+                const r = card.getBoundingClientRect();
+                out.push({
+                    id,
+                    left: r.left - svgRect.left,
+                    right: r.right - svgRect.left,
+                    top: r.top - svgRect.top,
+                    bottom: r.bottom - svgRect.top,
+                    w: svgRect.width,
+                    h: svgRect.height
+                });
+            }
+            return out;
+        }""",
+        collapsed_id,
+    )
+    assert len(in_view) >= 2, f"Expected toggled node + visible children for {collapsed_id}"
+    for box in in_view:
+        assert box["left"] >= -4 and box["right"] <= box["w"] + 4, f"Child {box['id']} clipped horizontally: {box}"
+        assert box["top"] >= -4 and box["bottom"] <= box["h"] + 4, f"Child {box['id']} clipped vertically: {box}"
+
+    # Studied toggle + mindmap cross-edge screenshot on #node-sandwich
+    page.goto(base_url + "/#node-sandwich", wait_until="networkidle")
+    page.wait_for_timeout(120)
+    page.click("#studied")
+    assert page.get_attribute("#studied", "aria-pressed") == "true"
+    assert "1 / 43" in page.locator("#progress").inner_text()
+    page.click('#mindmap button[data-label="all"]')
+    page.wait_for_timeout(150)
+    studied_node = page.locator('#mindmap .mm-node:has(.mm-node-link[data-id="sandwich"])')
+    assert "mm-studied" in (studied_node.get_attribute("class") or ""), "sandwich node missing .mm-studied"
+    assert studied_node.locator(".mm-studied-mark").count() == 1, "sandwich node missing checkmark"
+    page.locator("#mindmap").scroll_into_view_if_needed()
+    save_shot(page, shots_dir, "desktop_zh_mindmap_cross.png")
+    # Undo studied to keep clean state
+    page.click("#studied")
+    assert page.get_attribute("#studied", "aria-pressed") == "false"
+    assert "mm-studied" not in (studied_node.get_attribute("class") or "")
+
+    # Lesson sandwich checks: sticky catalog, .math-inline baseline, duplicate refs, screenshots
+    page.locator("#lesson").scroll_into_view_if_needed()
+    page.wait_for_timeout(150)
+    check_page_health(page, "desktop-zh-sandwich")
+
+    sticky_pos = page.evaluate("() => getComputedStyle(document.querySelector('.catalog')).position")
+    assert sticky_pos == "sticky", f"Expected sticky catalog on desktop, got {sticky_pos}"
+
+    math_checks = page.evaluate(
+        """() => {
+            const items = [...document.querySelectorAll('#lesson .math-inline')];
+            const stylesOk = items.every(el => {
+                const cs = getComputedStyle(el);
+                return cs.display === 'inline' && cs.verticalAlign === 'baseline';
+            });
+            const shifts = [];
+            for (const el of items) {
+                const parent = el.closest('p, div, dd, dt, figcaption, li');
+                if (!parent) continue;
+                const katexHtml = el.querySelector('.katex-html') || el;
+                const rects = [...katexHtml.getClientRects()].filter(r => r.width > 1 && r.height > 1 && r.height <= 32);
+                const walker = document.createTreeWalker(parent, NodeFilter.SHOW_TEXT);
+                const sibRects = [];
+                let tn;
+                while ((tn = walker.nextNode())) {
+                    if (el.contains(tn) || !tn.textContent.trim()) continue;
+                    const range = document.createRange();
+                    range.selectNodeContents(tn);
+                    for (const cr of range.getClientRects()) {
+                        if (cr.width > 1 && cr.height > 1) sibRects.push(cr);
+                    }
+                }
+                if (!sibRects.length) continue;
+                for (const mr of rects) {
+                    let bestDy = Infinity;
+                    for (const cr of sibRects) {
+                        const dy = ((mr.top + mr.bottom) / 2) - ((cr.top + cr.bottom) / 2);
+                        if (Math.abs(dy) < Math.abs(bestDy)) bestDy = dy;
+                    }
+                    if (Number.isFinite(bestDy)) shifts.push(Number(bestDy.toFixed(2)));
+                }
+            }
+            const refLinks = [...document.querySelectorAll('#lesson .lesson-refs a')].map(a => a.href);
+            const refBases = refLinks.map(u => u.split('#')[0]);
+            return {count: items.length, stylesOk, maxAbsShift: shifts.length ? Math.max(...shifts.map(Math.abs)) : 0, refLinks, refBases};
+        }"""
+    )
+    assert math_checks["count"] > 0 and math_checks["stylesOk"], f"Inline math style issue: {math_checks}"
+    assert math_checks["maxAbsShift"] <= 8.0, f"Inline math vertically misaligned: {math_checks['maxAbsShift']}px"
+    assert len(set(math_checks["refLinks"])) == len(math_checks["refLinks"]), f"Duplicate ref links: {math_checks['refLinks']}"
+    assert len(set(math_checks["refBases"])) == len(math_checks["refBases"]), f"Duplicate ref base URLs: {math_checks['refBases']}"
+    save_shot(page, shots_dir, "desktop_zh_lesson_sandwich.png")
+
+    # Lab copy & screenshot
+    page.locator("#lesson-lab").scroll_into_view_if_needed()
+    page.click("#copy-lab")
+    page.wait_for_function("() => document.querySelector('#lab-copy-status')?.textContent.trim().length > 0")
+    copy_status = page.locator("#lab-copy-status").inner_text().strip()
+    assert copy_status in ("已复制", "已选中，请手动复制"), f"Unexpected copy status: {copy_status}"
+    save_shot(page, shots_dir, "desktop_zh_lab.png")
+
+    # Search & clearQuery
+    page.fill("#search", "主不等式")
+    assert not page.locator("#clearQuery").is_hidden(), "#clearQuery should be visible when filtering"
+    assert page.locator("#groups .node").count() >= 1
+    page.click("#clearQuery")
+    assert page.locator("#clearQuery").is_hidden(), "#clearQuery should hide after clearing"
+    assert page.locator("#groups .node").count() == 43
+
+    # Slider isolation check: square-root has NO slider and links to balance; balance HAS slider
+    page.goto(base_url + "/#node-square-root", wait_until="networkidle")
+    assert page.locator("#mSlider").count() == 0, "square-root should NOT render #mSlider"
+    assert page.locator('#lesson a[href="#node-balance"]').count() >= 1, "square-root should link to #node-balance"
+
+    page.goto(base_url + "/#node-balance", wait_until="networkidle")
+    assert page.locator("#mSlider").count() == 1, "balance must render #mSlider"
+    page.locator("#mSlider").fill("5")
+    page.locator("#mSlider").dispatch_event("input")
+    m_val = page.locator("#mValue").inner_text().strip()
+    assert m_val == "m=5 · 25.00", f"Unexpected slider output: {m_val}"
+    assert page.locator('#lesson a[href="#node-square-root"]').count() >= 1, "balance should link to #node-square-root"
+
+    # WCAG AA contrast check in ZH
+    zh_contrast = check_wcag_contrast(page)
+    assert not zh_contrast, f"WCAG AA contrast failures (ZH): {json.dumps(zh_contrast, ensure_ascii=False)}"
+
+    # English mode checks
+    page.evaluate("() => window.scrollTo(0, 0)")
+    page.click("#language")
+    page.wait_for_timeout(120)
+    assert page.get_attribute("html", "lang") == "en"
+    brand_txt = page.locator("#brand").inner_text()
+    assert "Riemann Proof Atlas" in brand_txt, f"Unexpected EN #brand text: {brand_txt}"
+    en_font = page.evaluate("() => getComputedStyle(document.body).fontFamily")
+    assert "Noto Sans CJK SC" not in en_font.split(",")[0], f"EN body font starts with CJK: {en_font}"
+    check_page_health(page, "desktop-en-top")
+    page.evaluate("() => window.scrollTo(0, 0)")
+    save_shot(page, shots_dir, "desktop_en_top.png")
+
+    page.click('#mindmap button[data-label="all"]')
+    page.wait_for_timeout(100)
+    en_count = page.locator("#mindmap .mm-count").inner_text().strip()
+    assert en_count == "Proof graph 42 / 42", f"Unexpected EN mindmap count: {en_count}"
+    en_extra = page.locator("#mindmap .mm-extra").inner_text()
+    assert "not a proof dependency" in en_extra and "Also required" not in en_extra, f"Unexpected EN .mm-extra: {en_extra}"
+
+    page.locator("#sources").scroll_into_view_if_needed()
+    save_shot(page, shots_dir, "desktop_en_sources.png")
+
+    page.goto(base_url + "/#node-cs", wait_until="networkidle")
+    page.locator("#lesson").scroll_into_view_if_needed()
+    check_page_health(page, "desktop-en-cs")
+    save_shot(page, shots_dir, "desktop_en_lesson_cs.png")
+
+    en_contrast = check_wcag_contrast(page)
+    assert not en_contrast, f"WCAG AA contrast failures (EN): {json.dumps(en_contrast, ensure_ascii=False)}"
+
+    # Reduced motion check
+    page.emulate_media(reduced_motion="reduce")
+    rm = page.evaluate(
+        """() => ({
+            scrollBehavior: getComputedStyle(document.documentElement).scrollBehavior,
+            mmAnim: getComputedStyle(document.querySelector('#mindmap .mm-items')).animationName
+        })"""
+    )
+    assert rm["scrollBehavior"] == "auto", f"Expected scrollBehavior auto under reduced-motion, got {rm}"
+    assert rm["mmAnim"] == "none", f"Expected mindmap animationName none under reduced-motion, got {rm}"
+    page.emulate_media(reduced_motion="no-preference")
+
+    # Reset back to Chinese for tablet/mobile passes
+    page.click("#language")
+    return summary
+
+
+def audit_tablet(page, base_url: str, shots_dir: Path | None) -> None:
+    page.set_viewport_size({"width": 820, "height": 1180})
+    page.goto(base_url + "/#node-sandwich", wait_until="networkidle")
+    page.evaluate("() => window.scrollTo(0, 0)")
+    check_page_health(page, "tablet-zh")
+    assert page.evaluate("() => getComputedStyle(document.querySelector('.catalog')).position") == "sticky", "Expected sticky catalog on 820px tablet"
+    save_shot(page, shots_dir, "tablet_zh_top.png")
+
+    # Verify #route has 3+2 balanced rows and zero orphan slot
+    route_boxes = page.evaluate(
+        """() => [...document.querySelectorAll('#route a')].map(a => {
+            const r = a.getBoundingClientRect();
+            return {top: Math.round(r.top), width: Math.round(r.width)};
+        })"""
+    )
+    assert len(route_boxes) == 5
+    r1 = [b for b in route_boxes if abs(b["top"] - route_boxes[0]["top"]) <= 6]
+    r2 = [b for b in route_boxes if abs(b["top"] - route_boxes[0]["top"]) > 6]
+    assert len(r1) == 3 and len(r2) == 2, f"Expected 3+2 #route rows on tablet, got {len(r1)}+{len(r2)}"
+    page.locator("#route").scroll_into_view_if_needed()
+    save_shot(page, shots_dir, "tablet_zh_route.png")
+
+    # Verify #sourceGrid 2-col layout with 7th spanning full width
+    src_boxes = page.evaluate(
+        """() => [...document.querySelectorAll('#sourceGrid a')].map(a => {
+            const r = a.getBoundingClientRect();
+            return {width: Math.round(r.width)};
+        })"""
+    )
+    assert len(src_boxes) == 7
+    assert src_boxes[6]["width"] > src_boxes[0]["width"] * 1.6, f"7th source card should span full 2-col row on tablet: {src_boxes}"
+
+    page.locator("#mindmap").scroll_into_view_if_needed()
+    save_shot(page, shots_dir, "tablet_zh_mindmap.png")
+
+    page.locator("#lesson").scroll_into_view_if_needed()
+    save_shot(page, shots_dir, "tablet_zh_lesson_sandwich.png")
+
+
+def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(base_url + "/#node-sandwich", wait_until="networkidle")
+    page.evaluate("() => window.scrollTo(0, 0)")
+    check_page_health(page, "mobile-390-zh-top")
+    save_shot(page, shots_dir, "mobile_zh_top.png")
+
+    # Tap target height checks on 390px mobile
+    tap_issues = page.evaluate(
+        """() => {
+            const sels = ['#language', '.primary', '.secondary', '.lesson-toc button', '#studied', '.mm-button'];
+            const bad = [];
+            for (const s of sels) {
+                for (const el of document.querySelectorAll(s)) {
+                    const cs = getComputedStyle(el);
+                    if (cs.display === 'none' || el.disabled) continue;
+                    const r = el.getBoundingClientRect();
+                    if (r.height < 36) bad.push({sel: s, h: Math.round(r.height), text: el.textContent.trim()});
+                }
+            }
+            return bad;
+        }"""
+    )
+    assert not tap_issues, f"Tap target height < 36px: {tap_issues}"
+
+    page.locator("#route").scroll_into_view_if_needed()
+    save_shot(page, shots_dir, "mobile_zh_route.png")
+
+    page.locator("#mindmap").scroll_into_view_if_needed()
+    save_shot(page, shots_dir, "mobile_zh_mindmap.png")
+
+    page.locator("#lesson").scroll_into_view_if_needed()
+    save_shot(page, shots_dir, "mobile_zh_lesson_sandwich.png")
+
+    page.locator("#lesson-lab").scroll_into_view_if_needed()
+    save_shot(page, shots_dir, "mobile_zh_lab.png")
+
+    # EN mobile top screenshot + single-line nav control checks
+    page.click("#language")
+    page.evaluate("() => window.scrollTo(0, 0)")
+    check_page_health(page, "mobile-390-en-top")
+    nav_wrap = page.evaluate(
+        """() => {
+            const bad = [];
+            for (const el of document.querySelectorAll('.nav nav a, #language')) {
+                const r = el.getBoundingClientRect();
+                if (r.height > 46) bad.push({text: el.textContent.trim(), height: Math.round(r.height)});
+            }
+            return bad;
+        }"""
+    )
+    assert not nav_wrap, f"Mobile EN header controls wrapped vertically: {nav_wrap}"
+    save_shot(page, shots_dir, "mobile_en_top.png")
+    page.click("#language")
+
+    # Exhaustive 43 x 2 x 2 width sweep (390px & 360px, ZH & EN) + verify all 43 Manim .webp images
+    node_ids = page.evaluate("() => COURSE.map(r => r[0])")
+    assert len(node_ids) == 43, f"Expected 43 COURSE nodes, got {len(node_ids)}"
+    imgs_verified = 0
+    sweep_failures = []
+
+    for width, height in [(390, 844), (360, 780)]:
+        page.set_viewport_size({"width": width, "height": height})
+        for target_lang in (0, 1):
+            cur_lang = 1 if page.get_attribute("html", "lang") == "en" else 0
+            if cur_lang != target_lang:
+                page.click("#language")
+            lang_name = "en" if target_lang else "zh"
+            for nid in node_ids:
+                page.evaluate(
+                    """(id) => {
+                        location.hash = '#node-' + id;
+                    }""",
+                    nid,
+                )
+                # Open all <details> inside #lesson so answers & solutions are rendered & measured
+                info = page.evaluate(
+                    """async (wantImg) => {
+                        for (const d of document.querySelectorAll('#lesson details')) d.open = true;
+                        let imgOk = true;
+                        let imgChecked = false;
+                        if (wantImg) {
+                            const img = document.querySelector('#lesson .manim-figure img');
+                            if (img) {
+                                img.loading = 'eager';
+                                if (!img.complete) {
+                                    await new Promise(res => {
+                                        img.addEventListener('load', res, {once: true});
+                                        img.addEventListener('error', res, {once: true});
+                                        setTimeout(res, 4000);
+                                    });
+                                }
+                                imgOk = img.naturalWidth > 0;
+                                imgChecked = true;
+                            }
+                        }
+                        const sw = document.documentElement.scrollWidth;
+                        const cw = document.documentElement.clientWidth;
+                        const katexErr = document.querySelectorAll('.katex-error').length;
+                        let offender = null;
+                        if (sw > cw) {
+                            for (const el of document.querySelectorAll('body *')) {
+                                if (el.closest('.math-scroll, pre, svg')) continue;
+                                const r = el.getBoundingClientRect();
+                                if (r.right > cw + 1) {
+                                    offender = {
+                                        tag: el.tagName.toLowerCase(),
+                                        cls: typeof el.className === 'string' ? el.className : '',
+                                        right: Math.round(r.right),
+                                        text: (el.textContent || '').trim().slice(0, 60)
+                                    };
+                                    break;
+                                }
+                            }
+                        }
+                        return {sw, cw, katexErr, imgOk, imgChecked, offender};
+                    }""",
+                    (width == 390 and target_lang == 0),
+                )
+                if info["imgChecked"]:
+                    assert info["imgOk"], f"Manim figure failed to load for {nid}"
+                    imgs_verified += 1
+                if info["katexErr"] > 0 or info["sw"] > info["cw"]:
+                    sweep_failures.append(
+                        {"id": nid, "lang": lang_name, "width": width, **info}
+                    )
+
+    assert not sweep_failures, "Mobile 43x2 sweep failures:\n" + json.dumps(
+        sweep_failures, ensure_ascii=False, indent=2
+    )
+    assert imgs_verified == 43, f"Expected 43 Manim figures verified, got {imgs_verified}"
+    return imgs_verified
+
+
+def run_audit(screenshots_dir: str | None) -> int:
+    shots_path = Path(screenshots_dir).resolve() if screenshots_dir else None
+    server, base_url = start_server()
+    page_errors: list[str] = []
+    console_errors: list[str] = []
+    failed_requests: list[str] = []
+    bad_responses: list[str] = []
+
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.launch()
+            context = browser.new_context()
+            try:
+                page = context.new_page()
+                try:
+                    context.grant_permissions(["clipboard-read", "clipboard-write"], origin=base_url)
+                except Exception:
+                    pass
+
+                page.on("pageerror", lambda err: page_errors.append(str(err)))
+                page.on(
+                    "console",
+                    lambda msg: console_errors.append(msg.text)
+                    if msg.type == "error"
+                    else None,
+                )
+                page.on(
+                    "requestfailed",
+                    lambda req: failed_requests.append(f"{req.url}: {req.failure}"),
+                )
+                page.on(
+                    "response",
+                    lambda resp: bad_responses.append(f"{resp.status} {resp.url}")
+                    if resp.url.startswith(base_url) and resp.status >= 400
+                    else None,
+                )
+
+                summary = audit_desktop(page, base_url, shots_path)
+                audit_tablet(page, base_url, shots_path)
+                imgs_verified = audit_mobile_and_sweep(page, base_url, shots_path)
+
+                assert not page_errors, f"pageerror events: {page_errors}"
+                assert not console_errors, f"console.error events: {console_errors}"
+                assert not failed_requests, f"Failed requests: {failed_requests}"
+                assert not bad_responses, f"HTTP >= 400 responses: {bad_responses}"
+
+                print(
+                    f"UI audit passed: 43x2 lessons x 2 mobile widths (390px, 360px) clean, "
+                    f"{imgs_verified}/43 Manim figures loaded, {summary['cross_edges_checked']} cross-edge checks passed, "
+                    f"WCAG AA contrast & reduced-motion verified, 0 console/page/HTTP errors."
+                )
+                return 0
+            finally:
+                browser.close()
+    finally:
+        server.shutdown()
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Playwright UI audit for Riemann Proof Atlas")
+    parser.add_argument(
+        "--screenshots",
+        help="Optional directory to save screenshots (never inside docs/ or git repo)",
+        default=None,
+    )
+    args = parser.parse_args()
+    return run_audit(args.screenshots)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

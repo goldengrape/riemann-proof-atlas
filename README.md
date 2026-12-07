@@ -15,3 +15,17 @@ python3 -m http.server 8000 --directory docs
 Open `http://localhost:8000/`. To regenerate the lesson and lab assets with Node.js 18 or later, run `node tools/build-course.cjs` from the repo root. Edit the bilingual lesson text in `lessons/` and lab definitions in `labs/`. Manim figure generation is documented in `manim/README.md`.
 
 GitHub Pages serves the static files in `docs/`. The KaTeX distribution carries its own license in `docs/vendor/katex/`.
+
+## Verification / 校验与测试
+
+Run the build idempotency, dependency graph, Wolfram delimiter, content integrity, and headless Chromium UI/responsive/accessibility checks from the repository root (Python Playwright required for `tests/ui-audit.py`):
+
+在仓库根目录运行构建幂等性、依赖图、Wolfram 定界符、内容一致性与无头浏览器界面/响应式/无障碍回归检查（`tests/ui-audit.py` 需安装 Python Playwright）：
+
+```sh
+node tools/build-course.cjs
+node tests/course-graph.cjs
+node tests/wolfram-delimiters.cjs
+node tests/content-integrity.cjs
+python3 tests/ui-audit.py
+```
