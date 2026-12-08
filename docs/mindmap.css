@@ -17,10 +17,11 @@
 .mm-foot{padding:11px 20px}
 .mm-key{display:flex;flex-wrap:wrap;gap:7px 12px}
 .mm-key span{font-size:.79rem;color:#d6e1f7;white-space:nowrap}
-.mm-level-F{--mm-accent:#9de5c8}
-.mm-level-L{--mm-accent:#a8c1fd}
+.mm-level-F{--mm-accent:#8de4c3}
+.mm-level-B1{--mm-accent:#96b8ff}
+.mm-level-B2{--mm-accent:#c2b5ff}
 .mm-level-D{--mm-accent:#fcc383}
-.mm-level-S{--mm-accent:#debbff}
+.mm-level-S{--mm-accent:#f4a8d0}
 .mm-level-key::before{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--mm-accent);margin-inline-end:5px}
 .mm-cross::before{content:"";display:inline-block;width:1.15em;border-top:2px dashed #ffc588;vertical-align:middle;margin-inline-end:5px}
 .mm-extra{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 7px;color:#bccbec;font-size:.8rem}
@@ -37,13 +38,13 @@
 .mm-root .mm-card{fill:#304d86;stroke:#b6c8f7;stroke-opacity:1;stroke-width:1.9}
 .mm-selected .mm-card,.mm-node-link:hover .mm-card,.mm-node-link:focus-visible .mm-card{fill:#354f85;stroke:#ffcf8f;stroke-opacity:1;stroke-width:2.5}
 .mm-status{fill:var(--mm-accent)}
-.mm-text{font:650 13px system-ui,sans-serif;fill:#f3f6ff;pointer-events:none}
+.mm-text{font:650 12.2px system-ui,sans-serif;fill:#f3f6ff;pointer-events:none}
 .mm-root .mm-text{font-weight:790}
 .mm-toggle-bg{fill:#13233f;stroke:#abc0eb;stroke-width:1.1;transition:fill .15s}
 .mm-toggle:hover .mm-toggle-bg,.mm-toggle:focus-visible .mm-toggle-bg,.mm-toggle.mm-recent .mm-toggle-bg{fill:#3f5e97;stroke:#ffcf8f;stroke-width:1.8}
 .mm-toggle-text{fill:#f4f7ff;font:750 14px system-ui,sans-serif;pointer-events:none}
 .mm-items{animation:mm-reveal .22s ease-out}
 @keyframes mm-reveal{from{opacity:.55}to{opacity:1}}
-@media(max-width:540px){.mm-header{padding:15px 12px 9px}.mm-controls{padding:0 12px 10px;gap:6px}.mm-foot{padding:9px 12px}.mm-button{font-size:.8rem;padding-inline:7px;min-height:42px!important}.mm-zoom .mm-button{min-width:42px}.mm-canvas{height:412px}}
+@media(max-width:540px){.mm-header{padding:15px 12px 9px}.mm-controls{padding:0 12px 10px;gap:6px}.mm-foot{padding:9px 12px}.mm-button{font-size:.8rem;padding-inline:7px;min-height:42px!important}.mm-zoom .mm-button{min-width:42px}.mm-canvas{height:412px}.mm-text{font-size:11.5px}}
 @media(prefers-reduced-motion:reduce){.rh-mindmap *{animation:none!important;transition:none!important}}
 .mm-edge-path{stroke:#e9ab78;filter:drop-shadow(0 0 3px #f2be7c44)}.mm-root .mm-status{filter:drop-shadow(0 0 5px #d7c1ff)}

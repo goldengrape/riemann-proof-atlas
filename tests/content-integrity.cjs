@@ -3,7 +3,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs");
 const path = require("node:path");
 const { execFileSync } = require("node:child_process");
-const { validateGraph } = require("../tools/course-graph.cjs");
+const { PHASE_RANK, validateGraph, computePhaseOrder } = require("../tools/course-graph.cjs");
 const { validateWolframDelimiters } = require("../tools/wolfram-delimiters.cjs");
 
 global.window = {};
@@ -14,8 +14,21 @@ require("../docs/wolfram-labs.js");
 
 const course = window.COURSE;
 assert.equal(course.length, 43, "Expected 43 course nodes");
+for (const row of course) {
+  assert.ok(row.length === 8 || row.length === 9, `Dead columns in data.js for ${row[0]}: len=${row.length}`);
+}
 validateGraph(course);
 assert.equal(window.COURSE_PROOF_MATH, undefined, "Dead COURSE_PROOF_MATH should be removed");
+
+const buildSrc = fs.readFileSync("tools/build-course.cjs", "utf8");
+assert.ok(!buildSrc.includes("\x08"), "build-course.cjs must not contain literal backspace \\x08");
+const sm = buildSrc.match(/const SHORTCUT_RE\s*=\s*(\/[^;]+\/[a-z]*);/);
+assert.ok(sm, "SHORTCUT_RE must exist in build-course.cjs");
+const sre = eval(sm[1]);
+assert.equal(sre.test("Trivially follows."), true);
+assert.equal(sre.test("Obviously holds."), true);
+assert.equal(sre.test("展开即可。"), true);
+assert.equal(sre.test("nontrivial zeros"), false);
 
 const lessons = {};
 for (const file of fs.readdirSync("lessons").filter(f => f.endsWith(".json")).sort()) {
@@ -130,7 +143,7 @@ for (const m of sourcesMatch[1].matchAll(/^\s*(\w+):\["([^"]+)"/gm)) {
   sourceUrls[m[1]] = m[2];
 }
 for (const row of course) {
-  const [id, phase, , , , , , , , , , , src] = row;
+  const [id, phase, , , , , , , src] = row;
   const refs = [src, id === "functional" ? "dlmf" : null, id === "rh" ? "audit" : null, ...((phase === "S" || phase === "D") ? ["lean"] : [])]
     .filter((v, i, a) => v && a.indexOf(v) === i);
   const ownList = (lessons[id]?.refs || []).filter(r => /^https:\/\//.test(r.url));
@@ -138,11 +151,15 @@ for (const row of course) {
   const extraUrls = refs.filter(k => sourceUrls[k] && !ownBases.has(sourceUrls[k].split("#")[0])).map(k => sourceUrls[k]);
   const allUrls = ownList.map(r => r.url).concat(extraUrls);
   assert.equal(new Set(allUrls).size, allUrls.length, `Duplicate reference URLs in ${id}: ${allUrls.join(", ")}`);
-  const allBases = ownList.map(r => r.url.split("#")[0]).concat(extraUrls.map(u => u.split("#")[0]));
-  // Ensure generic source isn't duplicated alongside deep-linked version
   for (const base of extraUrls.map(u => u.split("#")[0])) {
     assert.ok(!ownBases.has(base), `Duplicate base PDF in ${id}: ${base}`);
   }
+}
+
+// Verify 0 phase regressions in computePhaseOrder
+const phaseOrder = computePhaseOrder(course);
+for (let i = 0; i < phaseOrder.length - 1; i++) {
+  assert.ok(PHASE_RANK[phaseOrder[i + 1][1]] >= PHASE_RANK[phaseOrder[i][1]], "Phase regression detected");
 }
 
 // Check build-course.cjs idempotency
@@ -152,4 +169,4 @@ execFileSync(process.execPath, ["tools/build-course.cjs"], { stdio: "pipe" });
 assert.equal(fs.readFileSync("docs/lessons.js", "utf8"), beforeLessons, "build-course.cjs not idempotent for lessons.js");
 assert.equal(fs.readFileSync("docs/wolfram-labs.js", "utf8"), beforeLabs, "build-course.cjs not idempotent for wolfram-labs.js");
 
-console.log("Content integrity, terminology, math/Wolfram safety, ref dedup, and build idempotency checks passed (43 nodes).");
+console.log(`Content integrity, terminology, math/Wolfram safety, ref dedup, and build idempotency checks passed (${course.length} nodes).`);

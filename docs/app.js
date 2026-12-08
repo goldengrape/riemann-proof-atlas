@@ -1,12 +1,28 @@
 "use strict";
-const nodes=COURSE.map(([id,phase,zh,en,need,sz,se,pz,pe,ez,ee,fig,src])=>({id,phase,title:[zh,en],need,statement:[sz,se],proof:[pz,pe],example:[ez,ee],fig,src}));
+const nodes=COURSE.map(([id,phase,zh,en,need,sz,se,fig,src])=>({id,phase,title:[zh,en],need,statement:[sz,se],fig,src}));
 const by=Object.fromEntries(nodes.map(n=>[n.id,n]));
+const phaseRank={F:0,B1:1,B2:2,D:3,S:4};
 const depth=new Map();
 function level(n){if(!depth.has(n.id))depth.set(n.id,n.need.length?1+Math.max(...n.need.map(id=>level(by[id]))):0);return depth.get(n.id);}
-const order=nodes.filter(n=>n.id!=="balance").sort((a,b)=>level(a)-level(b));
+const order=(()=>{
+ const proof=nodes.filter(n=>n.id!=="balance"), idx=new Map(proof.map((n,i)=>[n.id,i]));
+ const indeg=new Map(), out=new Map(proof.map(n=>[n.id,[]]));
+ for(const n of proof){
+  const reqs=n.need.filter(id=>id!=="balance");
+  indeg.set(n.id,reqs.length);
+  for(const d of reqs)out.get(d).push(n.id);
+ }
+ const cmp=(a,b)=>(phaseRank[by[a].phase]??9)-(phaseRank[by[b].phase]??9)||level(by[a])-level(by[b])||idx.get(a)-idx.get(b);
+ const ready=proof.map(n=>n.id).filter(id=>indeg.get(id)===0).sort(cmp), res=[];
+ while(ready.length){
+  const u=ready.shift();res.push(by[u]);
+  for(const v of out.get(u)){indeg.set(v,indeg.get(v)-1);if(indeg.get(v)===0){ready.push(v);ready.sort(cmp);}}
+ }
+ return res;
+})();
 const $=s=>document.querySelector(s);
 const ui={
- globalTitle:["展开总依赖树","Explore the complete dependency tree"],globalNote:["从 RH 往下追。点名称打开课程；点三角展开子分支。再次遇到同一节点时标为交叉引用。","Trace dependencies down from RH. Click a name to open its lesson and a triangle to expand its branch. Repeated nodes are marked as cross-references."],reused:["交叉引用","Cross-reference"],
+ globalTitle:["展开总依赖树","Explore the complete dependency tree"],globalNote:["从 RH 往下追。点名称打开课程；点三角展开子分支。再次遇到同一节点时标为交叉引用。","Trace dependencies down from RH. Click a name to open its lesson and a triangle to expand its branch. Repeated nodes are marked as cross-references."],reused:["交叉引用","Cross-reference"],intuitionBranch:["选读直觉支线（非正式证明依赖）","Optional intuition branch (not a formal proof dependency)"],
  labLabel:["Wolfram 语言实验与作业","Wolfram Language lab & homework"],
  labNav:["动手实验","Hands-on lab"],labGoal:["要观察什么","What to look for"],
  labHow:["把完整代码复制到 Mathematica 或 Wolfram Cloud 的 Notebook 的一个输入单元格，按 Shift + Enter。本站不要求你授权账号，也不代你运行。","Paste the whole block into one Mathematica or Wolfram Cloud notebook input cell. Press Shift + Enter. This site does not sign you in or run the code."],
@@ -42,14 +58,19 @@ const ui={
  seen:["标记已读","Mark as studied"],unseen:["已读（可取消）","Studied (undo)"],next:["下一个节点","Next lesson"],notFound:["没有匹配课程。","No matching lessons."],back:["回到节点目录","Back to the directory"],
  sourcesLink:["来源与核验","Sources and verification"],
  depthF:["大一入口 · 直接推导","First-year entry · direct derivation"],
- depthL:["进阶桥梁 · 证明或证明思路","Bridge · proof or proof sketch"],
+ depthB1:["分析与代数桥梁 · 证明或导读","Analytic & algebraic bridge · proof or guide"],
+ depthB2:["算术与自守桥梁 · 核心接口与推导","Arithmetic & automorphic bridge · key interface and derivation"],
  depthD:["研究级节点 · 证明导读与原文","Research level · proof guide and source"],
  depthS:["主线节点 · 用已列输入推导","Main route · derivation from listed inputs"],
  deepNote:["这里是证明路线，不是高阶定理的完整形式化证明。","This is a proof guide, not a full formal proof of the advanced theorem."],
  lessons:["个节点","lessons"],progress:["已读","studied"]
 };
 const group={
- F:["大一数学","First-year foundations"],L:["桥梁定理","Bridge theorems"],D:["深层算术","Research-level arithmetic"],S:["证明主线","Proof spine"]
+ F:["大一数学","First-year foundations"],
+ B1:["分析与代数桥梁","Analytic & algebraic bridges"],
+ B2:["算术与自守桥梁","Arithmetic & automorphic bridges"],
+ D:["深层算术","Research-level arithmetic"],
+ S:["证明主线","Proof spine"]
 };
 const routes=[
  ["01","sandwich",["同一主项消去","Cancel the baseline"],["A、B、C 与 Hadamard","A, B, C and Hadamard"]],
@@ -162,18 +183,14 @@ function renderLesson(){
  const extraRefs=refs.filter(k=>sources[k]&&!ownBases.has(sources[k][0].split("#")[0])).map(k=>external(k));
  const more=ownRefs.concat(extraRefs);
  const sourceLinks=more.length?'<h3>'+esc(T("moreReading"))+'</h3><div class="lesson-refs">'+more.join("")+'</div>':'';
- if(detailed){
-   const glossary='<dl class="glossary">'+detailed.terms.map(([term,definition])=>'<dt>'+prose(A(term))+'</dt><dd>'+prose(A(definition))+'</dd>').join("")+'</dl>';
-   $("#lesson").innerHTML=intro+'<div class="lesson-lead">'+p(detailed.lead)+'</div>'+nav+section("lesson-terms","terms",glossary)+claim+
-    section("lesson-proof",n.phase==="D"?"guide":"direct",sequence(detailed.steps,"proof"))+
-    section("lesson-example","worked",sequence(detailed.example,"example"))+
-    section("lesson-figure","figread",p(detailed.figure)+figure(n))+
-    section("lesson-role","payoff",p(detailed.why))+
-    '<aside class="knowledge-check"><h3>'+esc(T("checkHead"))+'</h3>'+p(detailed.check.q)+'<details><summary>'+esc(T("reveal"))+'</summary>'+p(detailed.check.a)+'</details></aside>'+
-    labSection(n)+need+sourceLinks+foot;
- }else{
-   $("#lesson").innerHTML=intro+claim+figure(n)+section("lesson-proof",n.phase==="D"?"sketch":"derivation",p(n.proof))+section("lesson-example","example",p(n.example))+labSection(n)+need+sourceLinks+foot;
- }
+ const glossary='<dl class="glossary">'+detailed.terms.map(([term,definition])=>'<dt>'+prose(A(term))+'</dt><dd>'+prose(A(definition))+'</dd>').join("")+'</dl>';
+ $("#lesson").innerHTML=intro+'<div class="lesson-lead">'+p(detailed.lead)+'</div>'+nav+section("lesson-terms","terms",glossary)+claim+
+  section("lesson-proof",n.phase==="D"?"guide":"direct",sequence(detailed.steps,"proof"))+
+  section("lesson-example","worked",sequence(detailed.example,"example"))+
+  section("lesson-figure","figread",p(detailed.figure)+figure(n))+
+  section("lesson-role","payoff",p(detailed.why))+
+  '<aside class="knowledge-check"><h3>'+esc(T("checkHead"))+'</h3>'+p(detailed.check.q)+'<details><summary>'+esc(T("reveal"))+'</summary>'+p(detailed.check.a)+'</details></aside>'+
+  labSection(n)+need+sourceLinks+foot;
  bindLab(n);
  for(const b of $("#lesson").querySelectorAll("[data-read-jump]"))b.addEventListener("click",()=>{
    const el=document.getElementById(b.dataset.readJump);el.querySelector("h3").focus({preventScroll:true});el.scrollIntoView({block:"start"});
@@ -193,7 +210,8 @@ function showGraph(){
   const open=depth===0||oldOpen.has(id);
   return '<li><details data-node="'+id+'" '+(open?'open':'')+'><summary>'+anchor+'</summary><ul>'+n.need.map(k=>draw(k,depth+1)).join("")+'</ul></details></li>';
  };
- const crown=draw("rh",0); const extras=nodes.filter(n=>!used.has(n.id)).map(n=>'<li>'+link(n.id,esc(A(n.title)))+'</li>').join("");
+ const crown=draw("rh",0); const extraNodes=nodes.filter(n=>!used.has(n.id));
+ const extras=extraNodes.length?'<li><details open><summary>'+esc(T("intuitionBranch"))+'</summary><ul>'+extraNodes.map(n=>'<li>'+link(n.id,esc(A(n.title)))+'</li>').join("")+'</ul></details></li>':"";
  $("#dependencyGraph").innerHTML='<ul>'+crown+extras+'</ul>';
 }
 function renderMap(){

@@ -15,7 +15,7 @@ const copy={
  active:["正在学习","Current lesson"],
  expand:["展开依赖：","Expand dependencies for "], collapse:["收起依赖：","Collapse dependencies for "],
  leaf:["打开课程：","Open lesson: "], more:["选读类比（非证明依赖）：","Optional analogy (not a proof dependency): "],
- legendF:["大一基础","Foundations"],legendL:["桥梁定理","Bridge theorems"],legendD:["研究级","Research level"],legendS:["证明主线","Proof spine"],
+ legendF:["大一基础","Foundations"],legendB1:["分析桥梁","Analytic bridges"],legendB2:["算术自守","Arithmetic & automorphic"],legendD:["研究级","Research level"],legendS:["证明主线","Proof spine"],
  cross:["虚线箭头：指向交叉前置依赖","Dashed arrow: points to cross-prerequisite"]
 };
 function S(tag,attrs={},content){
@@ -79,52 +79,73 @@ function initialize(host){
  makeButton(zoom,"fit","⊙",()=>fit(true));
  hud.append(count,zoom);main.append(canvas,hud);
  const foot=H("div","mm-foot"), key=H("div","mm-key"), cross=H("span","mm-cross"), extra=H("div","mm-extra");
- for(const level of "FLDS"){const l=H("span","mm-level-key mm-level-"+level);l.dataset.label="legend"+level;key.append(l);}
+ for(const level of ["F","B1","B2","D","S"]){const l=H("span","mm-level-key mm-level-"+level);l.dataset.label="legend"+level;key.append(l);}
  key.append(cross);foot.append(key,extra);host.replaceChildren(top,tools,main,foot);
  const tr=k=>copy[k][st.lang];
  const title=id=>meta.get(id).title[st.lang];
- const glyphW=str=>Array.from(str).reduce((a,c)=>a+(/[^\x00-\xff]/.test(c)?1:/[MWm@]/.test(c)?.8:/[ ilIt.,]/.test(c)?.35:.58),0);
+ const glyphW=str=>Array.from(str).reduce((a,c)=>a+(/[^\x00-\xff]/.test(c)?1:/[MWm@]/.test(c)?.78:/[ ilItj.,’'()]/.test(c)?.34:.56),0);
  const trimTo=(s,cap)=>{
-  let out=s.trimEnd();
+  let out=s.trim();
   if(glyphW(out)<=cap)return out;
   const chars=Array.from(out);
   while(chars.length>2&&glyphW(chars.join("")+"…")>cap)chars.pop();
   return chars.join("").trimEnd()+"…";
  };
+ const tokZh=s=>Array.from(s.matchAll(/[A-Za-z0-9_]+(?:[’'\-–—./][A-Za-z0-9_]+)*|\s+|[^\s]/gu),m=>m[0]);
+ const splitTwo=(units,joiner,cap,isZh)=>{
+  let best=null, bestScore=Infinity;
+  for(let i=1;i<units.length;i++){
+   const l=units.slice(0,i).join(joiner).trim(), r=units.slice(i).join(joiner).trim();
+   if(!l||!r)continue;
+   if(isZh&&(Array.from(l).length<2||Array.from(r).length<2))continue;
+   const lw=glyphW(l), rw=glyphW(r);
+   const over=(lw>cap?(lw-cap)*8:0)+(rw>cap?(rw-cap)*6:0);
+   let pen=0;
+   if(isZh){
+    if(/[：、，）)]$/.test(r[0]))pen+=10;
+    if(/[：、，与和及]$/.test(l))pen-=1.4;
+    if(/^的/.test(r))pen+=1.6;
+   }
+   const score=Math.abs(lw-rw)+over+pen;
+   if(score<bestScore){bestScore=score;best=[l,r];}
+  }
+  return best;
+ };
  const showTitle=(id,w)=>{
   const full=id==="rh"?(st.lang?"Riemann hypothesis":"黎曼猜想（RH）"):title(id);
-  const cap=(w-34)/13;
+  const isMob=st.w<610, fontPx=isMob?11.5:12.2, cap=(w-34)/fontPx;
   if(glyphW(full)<=cap)return [full];
   if(st.lang){
    const words=full.split(/\s+/);
-   if(words.length>=2){
-    let best=null, bestScore=Infinity;
-    for(let i=1;i<words.length;i++){
-     const l=words.slice(0,i).join(" "), r=words.slice(i).join(" ");
-     const lw=glyphW(l), rw=glyphW(r);
-     const over=(lw>cap?(lw-cap)*6:0)+(rw>cap?(rw-cap)*4:0);
-     const score=Math.abs(lw-rw)+over;
-     if(score<bestScore){bestScore=score;best=[l,r];}
+   const two=words.length>=2?splitTwo(words," ",cap,false):null;
+   if(two&&glyphW(two[0])<=cap&&glyphW(two[1])<=cap)return two;
+   if(isMob&&words.length>=3){
+    const lines=[];let cur="";
+    for(const wd of words){
+     const cand=cur?cur+" "+wd:wd;
+     if(cur&&glyphW(cand)>cap&&lines.length<2){lines.push(cur);cur=wd;}
+     else cur=cand;
     }
-    if(best)return [trimTo(best[0],cap),trimTo(best[1],cap)];
+    if(cur)lines.push(cur);
+    if(lines.length<=3)return lines.map(x=>trimTo(x,cap));
    }
-  }else{
-   const chars=Array.from(full);
-   if(chars.length>=4){
-    let best=null, bestScore=Infinity;
-    for(let i=2;i<=chars.length-2;i++){
-     const l=chars.slice(0,i).join(""), r=chars.slice(i).join("");
-     const lw=glyphW(l), rw=glyphW(r);
-     const over=(lw>cap?(lw-cap)*6:0)+(rw>cap?(rw-cap)*4:0);
-     const prev=chars[i-1], next=chars[i];
-     const boundary=(prev==="："||prev==="、"||prev==="，"||prev==="与"||prev==="和"||prev==="及")?-1.2:(next==="的"?1.5:0);
-     const score=Math.abs(lw-rw)+over+boundary;
-     if(score<bestScore){bestScore=score;best=[l,r];}
-    }
-    if(best)return [trimTo(best[0],cap),trimTo(best[1],cap)];
-   }
+   return two?[trimTo(two[0],cap),trimTo(two[1],cap)]:[trimTo(full,cap)];
   }
-  return [trimTo(full,cap)];
+  const toks=tokZh(full);
+  const two=toks.length>=3?splitTwo(toks,"",cap,true):null;
+  if(two&&glyphW(two[0])<=cap&&glyphW(two[1])<=cap)return two;
+  if(isMob&&toks.length>=5){
+   const lines=[];let cur="";
+   for(const tk of toks){
+    const cand=cur+tk;
+    if(cur.trim()&&glyphW(cand.trim())>cap&&lines.length<2&&Array.from(cur.trim()).length>=2){
+     lines.push(cur.trim());cur=tk.trimStart();
+    }else cur=cand;
+   }
+   if(cur.trim())lines.push(cur.trim());
+   if(lines.length<=3&&lines.every(l=>Array.from(l).length>=2))return lines.map(x=>trimTo(x,cap));
+  }
+  return two?[trimTo(two[0],cap),trimTo(two[1],cap)]:[trimTo(full,cap)];
  };
  function updateText(){
   host.setAttribute("aria-label",tr("label"));
@@ -147,21 +168,22 @@ function initialize(host){
  }
  function transform(){graph.setAttribute("transform","translate("+st.tx+" "+st.ty+") scale("+st.z+")");}
  function zoomFrom(z,x,y){
-  const old=st.z;z=clamp(z,.13,2.75);
+  const old=st.z;z=clamp(z,.08,2.75);
   st.tx=x-(x-st.tx)*z/old;st.ty=y-(y-st.ty)*z/old;st.z=z;transform();
  }
  function center(id,z=st.z){
   const p=st.poses.get(id);if(!p)return;
-  st.z=clamp(z,.13,2.75);st.tx=st.w/2-p.x*st.z;st.ty=st.h/2-p.y*st.z;transform();
+  st.z=clamp(z,.08,2.75);st.tx=st.w/2-p.x*st.z;st.ty=st.h/2-p.y*st.z;transform();
  }
  function fit(all){
   const ps=st.visible.map(id=>st.poses.get(id));
   if(!ps.length)return;
+  const hh=(st.nodeH||54)/2+3;
   const left=Math.min(...ps.map(p=>p.x-st.nodeW/2)),right=Math.max(...ps.map(p=>p.x+st.nodeW/2));
-  const min=Math.min(...ps.map(p=>p.y-28)),max=Math.max(...ps.map(p=>p.y+28));
+  const min=Math.min(...ps.map(p=>p.y-hh)),max=Math.max(...ps.map(p=>p.y+hh));
   const margin=st.w<500?18:54;
   const fitZ=Math.min((st.w-margin*2)/Math.max(1,right-left),(st.h-112)/Math.max(1,max-min),1.16);
-  st.z=clamp(fitZ,all?.13:.58,1.16);
+  st.z=clamp(fitZ,all?.08:.54,1.16);
   st.tx=st.w/2-st.z*(left+right)/2;
   st.ty=st.h*.46-st.z*(min+max)/2;transform();
  }
@@ -173,12 +195,13 @@ function initialize(host){
   const now=st.poses.get(id);
   if(old&&now){st.tx+=(old.x-now.x)*st.z;st.ty+=(old.y-now.y)*st.z;}
   if(st.expanded.has(id)&&now){
+   const hh=(st.nodeH||54)/2;
    const group=[id,...children.get(id)].filter(k=>st.poses.has(k)).map(k=>st.poses.get(k));
    const minX=Math.min(...group.map(p=>p.x-st.nodeW/2)), maxX=Math.max(...group.map(p=>p.x+st.nodeW/2));
-   const minY=Math.min(...group.map(p=>p.y-28)), maxY=Math.max(...group.map(p=>p.y+34));
+   const minY=Math.min(...group.map(p=>p.y-hh-4)), maxY=Math.max(...group.map(p=>p.y+hh+10));
    const availW=Math.max(120,st.w-32), availH=Math.max(120,st.h-84);
    if((maxX-minX)*st.z>availW||(maxY-minY)*st.z>availH){
-    const subZ=clamp(Math.min(availW/Math.max(1,maxX-minX),availH/Math.max(1,maxY-minY)),.38,st.z);
+    const subZ=clamp(Math.min(availW/Math.max(1,maxX-minX),availH/Math.max(1,maxY-minY)),.34,st.z);
     if(subZ<st.z){
      const sx=now.x*st.z+st.tx, sy=now.y*st.z+st.ty;
      st.z=subZ;st.tx=sx-now.x*st.z;st.ty=sy-now.y*st.z;
@@ -197,8 +220,10 @@ function initialize(host){
   if(oldPoint)items.querySelector('[data-toggle="'+id+'"]')?.focus({preventScroll:true});
  }
  function layout(keepFocus=null){
-  st.nodeW=st.w<610?152:204;
-  const step=st.nodeW+(st.w<610?22:34), row=st.w<610?104:112;
+  st.nodeW=st.w<610?186:228;
+  st.nodeH=st.w<610?58:54;
+  const hh=st.nodeH/2;
+  const step=st.nodeW+(st.w<610?22:32), row=st.w<610?108:116;
   const poses=new Map(), visible=[];let leaf=0;
   function put(id,d){
    visible.push(id);
@@ -222,7 +247,7 @@ function initialize(host){
    const a=S("a",{href:"#node-"+id,tabindex:"0",class:"mm-node-link","data-id":id,"aria-label":tr("leaf")+title(id)});
    if(id===st.selected)a.setAttribute("aria-current","true");
    a.append(S("title",{},title(id)));
-   a.append(S("rect",{x:-st.nodeW/2,y:-25,width:st.nodeW,height:50,rx:11,class:"mm-card"}));
+   a.append(S("rect",{x:-st.nodeW/2,y:-hh,width:st.nodeW,height:st.nodeH,rx:11,class:"mm-card"}));
    if(studied){
     a.append(S("circle",{cx:-st.nodeW/2+13,cy:0,r:7,class:"mm-studied-badge"}));
     a.append(S("text",{x:-st.nodeW/2+13,y:3.5,"text-anchor":"middle",class:"mm-studied-mark","aria-hidden":"true"},"✓"));
@@ -230,7 +255,8 @@ function initialize(host){
     a.append(S("circle",{cx:-st.nodeW/2+13,cy:0,r:3.5,class:"mm-status"}));
    }
    const caption=showTitle(id,st.nodeW), text=S("text",{class:"mm-text"});
-   caption.forEach((line,i)=>text.append(S("tspan",{x:-st.nodeW/2+24,y:caption.length===1?4.5:-4+17*i},line)));
+   const yOff=i=>caption.length===1?4.2:caption.length===2?-4+16*i:-11+14.5*i;
+   caption.forEach((line,i)=>text.append(S("tspan",{x:-st.nodeW/2+24,y:yOff(i)},line)));
    a.append(text);
    a.addEventListener("click",e=>{e.preventDefault();if(performance.now()-(st.draggedAt||0)>220)st.onSelect?.(id)});
    a.addEventListener("pointerenter",()=>drawEdges(id));a.addEventListener("pointerleave",()=>drawEdges());
@@ -238,7 +264,7 @@ function initialize(host){
    n.append(a);
    if(has){
     const enabled=st.expanded.has(id), label=tr(enabled?"collapse":"expand")+title(id);
-    const toggle=S("g",{role:"button",tabindex:"0","aria-label":label,"aria-expanded":String(enabled),"data-toggle":id,class:"mm-toggle",transform:"translate("+(st.nodeW/2-13)+" 22)"});
+    const toggle=S("g",{role:"button",tabindex:"0","aria-label":label,"aria-expanded":String(enabled),"data-toggle":id,class:"mm-toggle",transform:"translate("+(st.nodeW/2-13)+" "+(hh-3)+")"});
     toggle.append(S("circle",{r:20,fill:"transparent"}),S("circle",{r:10.5,class:"mm-toggle-bg"}),S("text",{"text-anchor":"middle",y:4.5,class:"mm-toggle-text"},enabled?"−":"+"));
     toggle.addEventListener("click",e=>{e.preventDefault();revealToggle(id,e.detail===0)});
     toggle.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();revealToggle(id,true);}});
@@ -274,11 +300,11 @@ function initialize(host){
   edges.replaceChildren(...list);
  }
  function lines(f,t,c){
-  const y1=f.y+25,y2=t.y-25,m=(y1+y2)/2;
+  const hh=(st.nodeH||54)/2,y1=f.y+hh,y2=t.y-hh,m=(y1+y2)/2;
   return S("path",{class:c,d:"M "+f.x+","+y1+" C "+f.x+","+m+" "+t.x+","+m+" "+t.x+","+y2});
  }
  function crossLine(f,t,c){
-  const hh=25;
+  const hh=(st.nodeH||54)/2;
   let d;
   if(t.y>f.y+1){
    const y1=f.y+hh, y2=t.y-hh-3, m=(y1+y2)/2;
