@@ -1,11 +1,14 @@
 # Riemann Proof Atlas figure sources
 
-Reproducible Cairo figures for the 43 lessons, rendered by Manim CE 0.20.1.
-Run from the project root in a Manim environment with Pillow and mpmath:
+Reproducible mathematical figures for all 64 lessons under `docs/manim/*.webp`:
 
-    python manim/render.py
+- **Primary pure-notation renderer (36 figures: 21 bridge scenes + 15 refactored core figures)**:
+  Run offline using Playwright Chromium, local KaTeX fonts under `docs/vendor/katex`, and Pillow:
 
-The script computes marked numerical data locally, including the example zeta
-zeros. Some advanced lessons use explicitly labelled schematic or toy scenes.
-WebP stills are emitted to docs/manim. Pass one or more lesson IDs to render
-only those figures. Bilingual captions are maintained in docs/manim-captions.js.
+      python3 manim/render_figures.py
+
+- **Legacy Manim CE renderer** (used for the remaining 28 classical plots; requires Manim CE 0.20.1, Cairo, and `mpmath`):
+
+      python3 manim/render.py
+
+Both pipelines compute numerical data and run assertions locally in Python before writing `1056x500` `.webp` assets to `docs/manim/`. Bilingual figure captions are maintained in `docs/manim-captions.js` and synchronized with the `figure` fields in `lessons/*.json`.

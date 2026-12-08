@@ -422,8 +422,8 @@
       ]
     ],
     "figure": [
-      "三张卡片来自高斯整数的精确计算，它们并不是正式论证里 ⟦K=\\mathbb Q(\\sqrt{-d})⟧ 的三个素数。",
-      "The three cards are exact Gaussian-integer examples, not the behavior of those primes in the proof’s ⟦K=\\mathbb Q(\\sqrt{-d})⟧."
+      "左图以 ⟦1:1⟧ 等距像素绘出 ⟦\\mathbb{Z}[i]⟧ 范数圆周：分歧 ⟦1+i\\,(N=2)⟧、不含整格点的惰性蓝圆 ⟦r=\\sqrt{3}⟧ 与分裂 ⟦2\\pm i\\,(N=5)⟧；右图列出高斯整数分解样例（非正式证明中的一般虚二次域）。",
+      "Left: true-aspect ⟦\\mathbb{Z}[i]⟧ norm circles highlighting ramified ⟦1+i\\,(N=2)⟧, empty inert circle ⟦r=\\sqrt{3}⟧, and split ⟦2\\pm i\\,(N=5)⟧; right: classification table over ⟦\\mathbb{Z}[i]⟧."
     ],
     "why": [
       "惰性使 Frobenius 在二次域上像复共轭；解析侧只需特征值，算术侧则通过它得到强制整除。",

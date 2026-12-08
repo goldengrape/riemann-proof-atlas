@@ -43,3 +43,17 @@
   2. EN sidebar search placeholder clipped trailing character (`keyworc`) → shortened to `"Search theorem or keyword"` in `docs/app.js`.
   3. Tablet (`820px`) 2-column `.workspace` missed sticky catalog (`min-width: 881px`) → lowered sticky breakpoint to `@media(min-width:651px)` in `docs/style.css`.
   4. Top-right mindmap `✓` marker risked touching long line-1 titles → moved studied indicator to a high-contrast left-gutter circular badge `.mm-studied-badge` + `✓` in `docs/mindmap.js` / `docs/mindmap.css`, and refined async clipboard wait + EN hero framing in `tests/ui-audit.py`.
+
+## Post-PR #1 Expansion & Pure-Notation Overhaul (`feat/smooth-learning-curve-64`)
+
+- **Stage 1 (`c9062ea`) — Close `RMD-TASK-001/002` Gaps**: Slimmed `docs/data.js` node schema, migrated to the 5-phase DAG (`F / B1 / B2 / D / S`), added phase-priority Kahn topological sort, HTML `[data-i]` build parity checks, `showGraph()` intuition branch grouping, and ZH Latin-preserving mindmap word wrap.
+- **Stage 2 (`4c37031`) — Offline Renderer & Batch P0 (43 → 47)**: Added offline KaTeX/SVG+PIL figure renderer (`manim/render_figures.py`) and 4 core blueprint/main-route bridges (`abc-blueprint`, `index-budget`, `mollifier`, `grh-extension`).
+- **Stage 3 (`fde29ec`) — Batch P1 Analytic NT Bridges (47 → 52)**: Fixed P0 delimiter typos and added `analytic-cont`, `dirichlet-series`, `dirichlet-L`, `perron`, and `zero-free`.
+- **Stage 4 (`3732d96`) — Batch P2 Number-Field & $p$-Adic Bridges (52 → 58)**: Added `number-fields`, `p-adic`, `elliptic-cm`, `formal-groups`, `lattice-covolume`, and `kronecker-epstein`.
+- **Stage 5 (`a213715`) — Batch P3 Automorphic Bridges & Zero `F -> D` Gate (58 → 64)**: Added `unitary-groups`, `kernel-operators`, `automorphic-forms`, `poincare-series`, `hecke-L`, and `local-global-euler`, removed remaining `F -> D` cliff jumps (`F:10, B1:24, B2:16, D:10, S:4`), and enabled `strictNoCliffJumps: true` in `tests/course-graph.cjs` & `tests/content-integrity.cjs`.
+- **Stage 6 (Pure-Notation Overhaul & 64-Node Audit)**: Refactored all 15 legacy `cards()`/box/English-banner figures into pure-notation KaTeX/SVG+PIL WebPs in `manim/render_figures.py` (36 rendered + visually audited pure-notation WebPs alongside 28 legacy plots = 64 WebPs total), synced `docs/manim-captions.js`, lesson `figure` fields, and `manim/README.md`, and passed all 64-node verification suites:
+  - `node tools/build-course.cjs`: 64 bilingual lessons, 64 bilingual Wolfram labs, 63 topological proof nodes, 7297 strict KaTeX checks, 0 HTML/JS drifts, idempotent across consecutive runs.
+  - `node tests/course-graph.cjs`: 63 proof nodes, 0 phase regressions, 0 `F->D` cliff jumps, and 7 negative fixture cases passed.
+  - `node tests/wolfram-delimiters.cjs`: nested comment/string check and 5 negative fixtures passed.
+  - `node tests/content-integrity.cjs`: terminology, math/Wolfram safety, ref dedup, 64-node mindmap wrapping, and build idempotency passed.
+  - `python3 tests/ui-audit.py`: `64x2` lessons across `390px`/`360px` mobile widths clean, `64/64` Manim figures loaded, 270 cross-edge checks passed, 5-phase WCAG AA contrast, 0% EN truncation, 0 ZH wrap defects, reduced-motion verified, and 0 console/page/HTTP errors.

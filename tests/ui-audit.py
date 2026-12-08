@@ -223,22 +223,28 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     assert "选读类比（非证明依赖）" in extra_txt, f"Unexpected .mm-extra ZH text: {extra_txt}"
     assert page.locator("#mindmap defs marker#mm-cross-arrow").count() == 1, "Missing #mm-cross-arrow marker"
 
+    # Verify 5 phase legend items (F, B1, B2, D, S)
+    assert page.locator("#mindmap .mm-key .mm-level-key").count() == 5, "Expected 5 phase legend items"
+
     # Expand all
     page.click('#mindmap button[data-label="all"]')
     page.wait_for_timeout(120)
     count_txt = page.locator("#mindmap .mm-count").inner_text().strip()
-    assert count_txt == "证明图已显示 42 / 42", f"Unexpected ZH mindmap count: {count_txt}"
+    assert count_txt == "证明图已显示 63 / 63", f"Unexpected ZH mindmap count: {count_txt}"
 
-    # Zero 1-char widows across all 42 visible nodes in ZH
-    widows = page.evaluate(
+    # Zero 1-char widows and zero Latin-word splits across all 63 visible nodes in ZH
+    wrap_issues = page.evaluate(
         """() => {
             const bad = [];
             for (const txt of document.querySelectorAll('#mindmap text.mm-text')) {
-                const tspans = [...txt.querySelectorAll('tspan')];
-                if (tspans.length === 2) {
+                const tspans = [...txt.querySelectorAll('tspan')].map(t => t.textContent);
+                if (tspans.length >= 2) {
                     for (const t of tspans) {
-                        if (t.textContent.trim().length < 2) {
-                            bad.push(tspans.map(x => x.textContent));
+                        if (t.trim().length < 2) bad.push({kind: 'widow', lines: tspans});
+                    }
+                    for (let i = 0; i < tspans.length - 1; i++) {
+                        if (/[A-Za-z0-9_]$/.test(tspans[i]) && /^[A-Za-z0-9_]/.test(tspans[i + 1])) {
+                            bad.push({kind: 'latin-split', lines: tspans});
                         }
                     }
                 }
@@ -246,7 +252,7 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
             return bad;
         }"""
     )
-    assert not widows, f"1-char widows found in ZH mindmap: {widows}"
+    assert not wrap_issues, f"Wrapping issues found in ZH mindmap: {wrap_issues}"
     save_shot(page, shots_dir, "desktop_zh_mindmap_all.png")
 
     # Inspect cross-edges across all expanded nodes (hovering several nodes to verify marker-end and same-row arcs)
@@ -335,7 +341,7 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     page.wait_for_timeout(120)
     page.click("#studied")
     assert page.get_attribute("#studied", "aria-pressed") == "true"
-    assert "1 / 43" in page.locator("#progress").inner_text()
+    assert "1 / 64" in page.locator("#progress").inner_text()
     page.click('#mindmap button[data-label="all"]')
     page.wait_for_timeout(150)
     studied_node = page.locator('#mindmap .mm-node:has(.mm-node-link[data-id="sandwich"])')
@@ -415,7 +421,25 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     assert page.locator("#groups .node").count() >= 1
     page.click("#clearQuery")
     assert page.locator("#clearQuery").is_hidden(), "#clearQuery should hide after clearing"
-    assert page.locator("#groups .node").count() == 43
+    assert page.locator("#groups .node").count() == 64
+
+    # showGraph() independent intuition branch check (balance isolated from RH tree)
+    dep_branch = page.evaluate(
+        """() => {
+            const topLis = [...document.querySelectorAll('#dependencyGraph > ul > li')];
+            const crown = topLis[0];
+            const extra = topLis[1];
+            return {
+                topCount: topLis.length,
+                crownHasBalance: !!crown?.querySelector('a[href="#node-balance"]'),
+                extraSummary: extra?.querySelector('summary')?.textContent?.trim() || '',
+                extraHasBalance: !!extra?.querySelector('a[href="#node-balance"]'),
+            };
+        }"""
+    )
+    assert dep_branch["topCount"] == 2 and not dep_branch["crownHasBalance"] and dep_branch["extraHasBalance"], (
+        f"Unexpected showGraph intuition branch layout: {dep_branch}"
+    )
 
     # Slider isolation check: square-root has NO slider and links to balance; balance HAS slider
     page.goto(base_url + "/#node-square-root", wait_until="networkidle")
@@ -430,9 +454,13 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     assert m_val == "m=5 · 25.00", f"Unexpected slider output: {m_val}"
     assert page.locator('#lesson a[href="#node-square-root"]').count() >= 1, "balance should link to #node-square-root"
 
-    # WCAG AA contrast check in ZH
+    # WCAG AA contrast check in ZH across balance (F) and B1/B2 bridges
     zh_contrast = check_wcag_contrast(page)
     assert not zh_contrast, f"WCAG AA contrast failures (ZH): {json.dumps(zh_contrast, ensure_ascii=False)}"
+    for phase_id in ("analytic-cont", "abc-blueprint"):
+        page.goto(base_url + "/#node-" + phase_id, wait_until="networkidle")
+        pc = check_wcag_contrast(page)
+        assert not pc, f"WCAG AA contrast failure on ZH {phase_id}: {json.dumps(pc, ensure_ascii=False)}"
 
     # English mode checks
     page.evaluate("() => window.scrollTo(0, 0)")
@@ -448,11 +476,18 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     save_shot(page, shots_dir, "desktop_en_top.png")
 
     page.click('#mindmap button[data-label="all"]')
-    page.wait_for_timeout(100)
+    page.wait_for_timeout(120)
     en_count = page.locator("#mindmap .mm-count").inner_text().strip()
-    assert en_count == "Proof graph 42 / 42", f"Unexpected EN mindmap count: {en_count}"
+    assert en_count == "Proof graph 63 / 63", f"Unexpected EN mindmap count: {en_count}"
     en_extra = page.locator("#mindmap .mm-extra").inner_text()
     assert "not a proof dependency" in en_extra and "Also required" not in en_extra, f"Unexpected EN .mm-extra: {en_extra}"
+    en_trunc = page.evaluate(
+        """() => [...document.querySelectorAll('#mindmap text.mm-text tspan')]
+            .map(t => t.textContent).filter(s => s.includes('…'))"""
+    )
+    assert not en_trunc, f"EN desktop mindmap truncations found: {en_trunc}"
+    page.locator("#mindmap").scroll_into_view_if_needed()
+    save_shot(page, shots_dir, "desktop_en_mindmap.png")
 
     page.locator("#sources").scroll_into_view_if_needed()
     save_shot(page, shots_dir, "desktop_en_sources.png")
@@ -464,6 +499,10 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
 
     en_contrast = check_wcag_contrast(page)
     assert not en_contrast, f"WCAG AA contrast failures (EN): {json.dumps(en_contrast, ensure_ascii=False)}"
+    for phase_id in ("analytic-cont", "abc-blueprint"):
+        page.goto(base_url + "/#node-" + phase_id, wait_until="networkidle")
+        pc = check_wcag_contrast(page)
+        assert not pc, f"WCAG AA contrast failure on EN {phase_id}: {json.dumps(pc, ensure_ascii=False)}"
 
     # Reduced motion check
     page.emulate_media(reduced_motion="reduce")
@@ -576,9 +615,9 @@ def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
     save_shot(page, shots_dir, "mobile_en_top.png")
     page.click("#language")
 
-    # Exhaustive 43 x 2 x 2 width sweep (390px & 360px, ZH & EN) + verify all 43 Manim .webp images
+    # Exhaustive 64 x 2 x 2 width sweep (390px & 360px, ZH & EN) + verify all 64 Manim .webp images
     node_ids = page.evaluate("() => COURSE.map(r => r[0])")
-    assert len(node_ids) == 43, f"Expected 43 COURSE nodes, got {len(node_ids)}"
+    assert len(node_ids) == 64, f"Expected 64 COURSE nodes, got {len(node_ids)}"
     imgs_verified = 0
     sweep_failures = []
 
@@ -648,10 +687,10 @@ def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
                         {"id": nid, "lang": lang_name, "width": width, **info}
                     )
 
-    assert not sweep_failures, "Mobile 43x2 sweep failures:\n" + json.dumps(
+    assert not sweep_failures, "Mobile 64x2 sweep failures:\n" + json.dumps(
         sweep_failures, ensure_ascii=False, indent=2
     )
-    assert imgs_verified == 43, f"Expected 43 Manim figures verified, got {imgs_verified}"
+    assert imgs_verified == 64, f"Expected 64 Manim figures verified, got {imgs_verified}"
     return imgs_verified
 
 
@@ -702,9 +741,9 @@ def run_audit(screenshots_dir: str | None) -> int:
                 assert not bad_responses, f"HTTP >= 400 responses: {bad_responses}"
 
                 print(
-                    f"UI audit passed: 43x2 lessons x 2 mobile widths (390px, 360px) clean, "
-                    f"{imgs_verified}/43 Manim figures loaded, {summary['cross_edges_checked']} cross-edge checks passed, "
-                    f"WCAG AA contrast & reduced-motion verified, 0 console/page/HTTP errors."
+                    f"UI audit passed: 64x2 lessons x 2 mobile widths (390px, 360px) clean, "
+                    f"{imgs_verified}/64 Manim figures loaded, {summary['cross_edges_checked']} cross-edge checks passed, "
+                    f"5-phase WCAG AA contrast, 0% EN truncation, 0 ZH wrap defects & reduced-motion verified, 0 console/page/HTTP errors."
                 )
                 return 0
             finally:

@@ -341,8 +341,8 @@
       "The upper bound is intuitive: short vectors cannot enclose a huge volume. The hard direction is a lower bound: why can’t a nearly full family of integral vectors enclose far less than a shared baseline?"
     ],
     "figure": [
-      "左框表示把近满维向量补成基，中框表示不同有限素点可用不同的扭转控制分母，右框是最终汇总不等式。三框是逻辑顺序，不是数据或比例图。",
-      "The left box completes a nearly full family to a basis. The middle box chooses twists at finite places to control denominators. The right box displays the combined inequality. The boxes show logical order, not data or scale."
+      "左图以样例参数 ⟦D=10,h=12,E=2,c=62,\\delta=1⟧ 对比基线需求 ⟦D(h-3E)=60⟧（金）与无穷远余体积 ⟦c=62⟧（青）加有限素点指数 ⟦2\\delta=2⟧（粉）总和 ⟦64⟧；右图汇总有限与无穷端预算如何合围下界。",
+      "Left: compares baseline requirement ⟦D(h-3E)=60⟧ (gold) against archimedean covolume ⟦c=62⟧ (mint) plus finite-place index cost ⟦2\\delta=2⟧ (pink) summing to ⟦64\\ge 60⟧; right: place-by-place inequality ledger."
     ],
     "why": [
       "这是证明中最深的输入。本站从整性到不等式解释作用和组装，却不把 §14 只概述的局部估计冒充已手工展开的证明。要复查该部分的全部假设，顺着 Lean 源码地图读下界相关声明。",
