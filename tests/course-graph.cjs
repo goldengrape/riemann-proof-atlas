@@ -23,6 +23,13 @@ assert.equal(order.length, proofRows.length, "Phase order must include all non-b
 assert.ok(order.findIndex(r => r[0] === "rh") < order.findIndex(r => r[0] === "grh-extension"), "rh must precede corollary grh-extension");
 
 const pos = new Map(order.map((r, i) => [r[0], i]));
+assert.deepEqual(
+  ["divisor-sums", "mobius-weights", "mobius"].map(id => {
+    const row = order[pos.get(id)];
+    return [row[1], row[4]];
+  }),
+  [["F", ["fta"]], ["F", ["divisor-sums"]], ["B1", ["mobius-weights"]]]
+);
 for (let i = 0; i < order.length - 1; i++) {
   const rA = PHASE_RANK[order[i][1]], rB = PHASE_RANK[order[i + 1][1]];
   assert.ok(rB >= rA, `Phase regression in linear order: ${order[i][0]}(${order[i][1]}) -> ${order[i + 1][0]}(${order[i + 1][1]})`);
