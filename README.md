@@ -12,15 +12,15 @@ A bilingual, interactive guide from first-year mathematics to the architecture o
 python3 -m http.server 8000 --directory docs
 ```
 
-Open `http://localhost:8000/`. To regenerate the lesson and lab assets with Node.js 18 or later, run `node tools/build-course.cjs` from the repo root. Edit the bilingual lesson text in `lessons/` and lab definitions in `labs/`. Figure generation covers the 36 pure-notation KaTeX/PIL figures in `manim/render_figures.py` alongside the legacy plots in `manim/render.py` (64 figures total), documented in `manim/README.md`.
+Open `http://localhost:8000/`. To regenerate the lesson and lab assets with Node.js 18 or later, run `node tools/build-course.cjs` from the repo root. Edit the bilingual lesson text in `lessons/` and lab definitions in `labs/`. Figure generation covers all 64 pure-notation KaTeX/PIL figures unified inside `manim/render_figures.py` (documented in `manim/README.md`).
 
 GitHub Pages serves the static files in `docs/`. The KaTeX distribution carries its own license in `docs/vendor/katex/`.
 
 ## Verification / 校验与测试
 
-Run the 64-node build idempotency, dependency graph, Wolfram delimiter, content integrity, and headless Chromium UI/responsive/accessibility checks from the repository root (Python Playwright required for `tests/ui-audit.py`):
+Run the 64-node build idempotency, transitively reduced dependency graph (`max fan-in <= 5`), Wolfram delimiter, bilingual depth/parity + figure integrity, and headless Chromium L→R mindmap & responsive accessibility checks from the repository root (Python Playwright required for `tests/ui-audit.py`):
 
-在仓库根目录运行 64 节点构建幂等性、依赖图、Wolfram 定界符、内容一致性与无头浏览器界面/响应式/无障碍回归检查（`tests/ui-audit.py` 需安装 Python Playwright）：
+在仓库根目录运行 64 节点构建幂等性、传递约简依赖图（最大扇入 `<= 5`）、Wolfram 定界符、双语深度/对等与全图谱完整性，以及无头浏览器横排脑图/响应式/无障碍回归检查（`tests/ui-audit.py` 需安装 Python Playwright）：
 
 ```sh
 node tools/build-course.cjs

@@ -9,6 +9,7 @@ const copy={
  instruction:["拖动浏览图谱，点 + 展开依赖，点卡片学习。","Drag to explore. Use + for dependencies, or open a lesson by selecting its card."],
  count:["证明图已显示","Proof graph"],
  focus:["沿当前节点","Focus selected"],
+ two:["展开两层","2 tiers"],step:["+1 层","+1 tier"],
  all:["展开全部","Expand all"], overview:["收回主干","Main branches"],
  fit:["适配视图","Fit diagram"], plus:["放大","Zoom in"], minus:["缩小","Zoom out"], reset:["复位","Reset"],
  svg:["交互式依赖图。方向键平移，+／− 缩放，0 复位。","Interactive dependency map. Arrow keys pan, +/− zoom, 0 resets."],
@@ -36,17 +37,22 @@ function initialize(host){
  if(!meta.has("rh"))return;
  // A breadth-first spanning tree keeps each theorem in one place. Shared
  // prerequisites retain their true relationship as focus-sensitive dashed edges.
+ // Post-RH corollary (grh-extension) sits above RH rather than acting as its prerequisite.
  const parents=new Map([["rh",null]]), children=new Map();
  const queue=["rh"];
  for(let i=0;i<queue.length;i++){
   const id=queue[i], kids=[];
-  for(const k of meta.get(id).deps){if(meta.has(k)&&!parents.has(k)){parents.set(k,id);kids.push(k);queue.push(k);}}
+  for(const k of meta.get(id).deps){
+   if(meta.has(k)&&k!=="grh-extension"&&!parents.has(k)){parents.set(k,id);kids.push(k);queue.push(k);}
+  }
   children.set(id,kids);
  }
+ const isCorollary=id=>id==="grh-extension"&&meta.has("grh-extension");
+ if(isCorollary("grh-extension")){parents.set("grh-extension","rh");children.set("grh-extension",[]);}
  const aside=[...meta.keys()].filter(id=>!parents.has(id));
  const graphSize=meta.size-aside.length;
  const initial=()=>new Set(["rh"]);
- const st={meta,parents,children,aside,graphSize,expanded:initial(),lang:0,selected:null,done:new Set(),onSelect:null,w:900,h:470,z:1,tx:0,ty:0,poses:new Map(),visible:[],pointers:new Map(),manual:false};
+ const st={meta,parents,children,aside,graphSize,expanded:initial(),lang:0,selected:null,done:new Set(),onSelect:null,w:900,h:600,z:1,tx:0,ty:0,poses:new Map(),visible:[],pointers:new Map(),manual:false};
  states.set(host,st);
  host.classList.add("rh-mindmap");
  const top=H("div","mm-header"), intro=H("div","mm-intro"), eyebrow=H("div","mm-kicker"), heading=H("h3","mm-title"), hint=H("p","mm-hint");
@@ -56,7 +62,9 @@ function initialize(host){
  const defs=S("defs");
  const marker=S("marker",{id:"mm-cross-arrow",viewBox:"0 0 10 8",refX:"8",refY:"4",markerWidth:"6.5",markerHeight:"5.5",orient:"auto-start-reverse"});
  marker.append(S("path",{d:"M0 0 L10 4 L0 8 z",fill:"#ffc588"}));
- defs.append(marker);
+ const cMarker=S("marker",{id:"mm-cor-arrow",viewBox:"0 0 10 8",refX:"8",refY:"4",markerWidth:"6.5",markerHeight:"5.5",orient:"auto"});
+ cMarker.append(S("path",{d:"M0 0 L10 4 L0 8 z",fill:"#f4a8d0"}));
+ defs.append(marker,cMarker);
  const graph=S("g"), edges=S("g",{class:"mm-edges","aria-hidden":"true"}), items=S("g",{class:"mm-items"});
  graph.append(edges,items);canvas.append(defs,graph);
  const hud=H("div","mm-hud"), count=H("span","mm-count"), zoom=H("div","mm-zoom");
@@ -66,8 +74,18 @@ function initialize(host){
   b.addEventListener("click",act);box.append(b);return b;
  }
  const tools=H("div","mm-controls");
- const exp=makeButton(tools,"all","",()=>{st.expanded=new Set([...children].filter(([,a])=>a.length).map(([k])=>k));layout();fit(true)});
  const overview=makeButton(tools,"overview","",()=>{st.expanded=initial();layout();fit(false)});
+ const two=makeButton(tools,"two","",()=>{
+  st.expanded=new Set(["rh",...(children.get("rh")||[]).filter(k=>children.get(k)?.length)]);
+  layout();fit(false);
+ });
+ const stepBtn=makeButton(tools,"step","",()=>{
+  const frontier=st.visible.filter(k=>!isCorollary(k)&&children.get(k)?.length&&!st.expanded.has(k));
+  if(!frontier.length)return;
+  for(const k of frontier)st.expanded.add(k);
+  layout();fit(false);
+ });
+ const exp=makeButton(tools,"all","",()=>{st.expanded=new Set([...children].filter(([k,a])=>!isCorollary(k)&&a.length).map(([k])=>k));layout();fit(true)});
  const focus=makeButton(tools,"focus","",()=>{
   if(!st.selected)return;
   expose(st.selected);
@@ -83,7 +101,7 @@ function initialize(host){
  key.append(cross);foot.append(key,extra);host.replaceChildren(top,tools,main,foot);
  const tr=k=>copy[k][st.lang];
  const title=id=>meta.get(id).title[st.lang];
- const glyphW=str=>Array.from(str).reduce((a,c)=>a+(/[^\x00-\xff]/.test(c)?1:/[MWm@]/.test(c)?.78:/[ ilItj.,’'()]/.test(c)?.34:.56),0);
+ const glyphW=str=>Array.from(str).reduce((a,c)=>a+(/[\u3000-\u9fff\uff00-\uffef]/.test(c)?1.04:/[MW@mw]/.test(c)?.9:/[A-Z]/.test(c)?.74:/[ ilItj.,’'()1:]/.test(c)?.36:.65),0);
  const trimTo=(s,cap)=>{
   let out=s.trim();
   if(glyphW(out)<=cap)return out;
@@ -91,7 +109,7 @@ function initialize(host){
   while(chars.length>2&&glyphW(chars.join("")+"…")>cap)chars.pop();
   return chars.join("").trimEnd()+"…";
  };
- const tokZh=s=>Array.from(s.matchAll(/[A-Za-z0-9_]+(?:[’'\-–—./][A-Za-z0-9_]+)*|\s+|[^\s]/gu),m=>m[0]);
+ const tokZh=s=>Array.from(s.matchAll(/[\p{Script=Latin}0-9_]+(?:[’'\-–—./][\p{Script=Latin}0-9_]+)*|\s+|[^\s]/gu),m=>m[0]);
  const splitTwo=(units,joiner,cap,isZh)=>{
   let best=null, bestScore=Infinity;
   for(let i=1;i<units.length;i++){
@@ -111,9 +129,9 @@ function initialize(host){
   }
   return best;
  };
- const showTitle=(id,w)=>{
+ const showTitle=(id,w,has=false)=>{
   const full=id==="rh"?(st.lang?"Riemann hypothesis":"黎曼猜想（RH）"):title(id);
-  const isMob=st.w<610, fontPx=isMob?11.5:12.2, cap=(w-34)/fontPx;
+  const isMob=st.w<610, fontPx=isMob?11.5:12.2, rightPad=has?24:14, cap=(w-24-rightPad)/fontPx;
   if(glyphW(full)<=cap)return [full];
   if(st.lang){
    const words=full.split(/\s+/);
@@ -166,7 +184,10 @@ function initialize(host){
   }
   focus.disabled=!parents.has(st.selected);
  }
- function transform(){graph.setAttribute("transform","translate("+st.tx+" "+st.ty+") scale("+st.z+")");}
+ function transform(){
+  graph.setAttribute("transform","translate("+st.tx+" "+st.ty+") scale("+st.z+")");
+  canvas.dataset.zoom=st.z.toFixed(4);
+ }
  function zoomFrom(z,x,y){
   const old=st.z;z=clamp(z,.08,2.75);
   st.tx=x-(x-st.tx)*z/old;st.ty=y-(y-st.ty)*z/old;st.z=z;transform();
@@ -178,14 +199,16 @@ function initialize(host){
  function fit(all){
   const ps=st.visible.map(id=>st.poses.get(id));
   if(!ps.length)return;
-  const hh=(st.nodeH||54)/2+3;
-  const left=Math.min(...ps.map(p=>p.x-st.nodeW/2)),right=Math.max(...ps.map(p=>p.x+st.nodeW/2));
+  const hh=(st.nodeH||48)/2+4, nw=(st.nodeW||236)/2;
+  const left=Math.min(...ps.map(p=>p.x-nw)),right=Math.max(...ps.map(p=>p.x+nw));
   const min=Math.min(...ps.map(p=>p.y-hh)),max=Math.max(...ps.map(p=>p.y+hh));
-  const margin=st.w<500?18:54;
-  const fitZ=Math.min((st.w-margin*2)/Math.max(1,right-left),(st.h-112)/Math.max(1,max-min),1.16);
+  const margin=st.w<500?18:40;
+  const fitZ=Math.min((st.w-margin*2)/Math.max(1,right-left),(st.h-70)/Math.max(1,max-min),1.16);
   st.z=clamp(fitZ,all?.08:.54,1.16);
   st.tx=st.w/2-st.z*(left+right)/2;
-  st.ty=st.h*.46-st.z*(min+max)/2;transform();
+  st.ty=st.h*.47-st.z*(min+max)/2;
+  canvas.dataset.bboxAspect=((right-left)/Math.max(1,max-min)).toFixed(4);
+  transform();
  }
  function expose(id){for(let parent=parents.get(id);parent;parent=parents.get(parent))st.expanded.add(parent);}
  function revealToggle(id,oldPoint){
@@ -195,11 +218,12 @@ function initialize(host){
   const now=st.poses.get(id);
   if(old&&now){st.tx+=(old.x-now.x)*st.z;st.ty+=(old.y-now.y)*st.z;}
   if(st.expanded.has(id)&&now){
-   const hh=(st.nodeH||54)/2;
-   const group=[id,...children.get(id)].filter(k=>st.poses.has(k)).map(k=>st.poses.get(k));
+   const hh=(st.nodeH||48)/2;
+   const group=[id,...children.get(id),...(id==="rh"&&isCorollary("grh-extension")?["grh-extension"]:[])]
+    .filter(k=>st.poses.has(k)).map(k=>st.poses.get(k));
    const minX=Math.min(...group.map(p=>p.x-st.nodeW/2)), maxX=Math.max(...group.map(p=>p.x+st.nodeW/2));
-   const minY=Math.min(...group.map(p=>p.y-hh-4)), maxY=Math.max(...group.map(p=>p.y+hh+10));
-   const availW=Math.max(120,st.w-32), availH=Math.max(120,st.h-84);
+   const minY=Math.min(...group.map(p=>p.y-hh-6)), maxY=Math.max(...group.map(p=>p.y+hh+10));
+   const availW=Math.max(120,st.w-32), availH=Math.max(120,st.h-74);
    if((maxX-minX)*st.z>availW||(maxY-minY)*st.z>availH){
     const subZ=clamp(Math.min(availW/Math.max(1,maxX-minX),availH/Math.max(1,maxY-minY)),.34,st.z);
     if(subZ<st.z){
@@ -213,37 +237,84 @@ function initialize(host){
     if(sLeft<16)st.tx+=16-sLeft;
     else if(sRight>st.w-16)st.tx+=st.w-16-sRight;
    }else st.tx=st.w/2-st.z*(minX+maxX)/2;
-   if(sBot>st.h-68)st.ty+=st.h-68-sBot;
+   if(sBot>st.h-64)st.ty+=st.h-64-sBot;
    if(minY*st.z+st.ty<16)st.ty+=16-(minY*st.z+st.ty);
   }
   transform();
   if(oldPoint)items.querySelector('[data-toggle="'+id+'"]')?.focus({preventScroll:true});
  }
+ function permsUpTo5(n){
+  if(n<=1)return [[0]];
+  if(n>5)return [Array.from({length:n},(_,i)=>i)];
+  const out=[], cur=[], used=new Array(n).fill(false);
+  (function gen(){
+   if(cur.length===n){out.push(cur.slice());return;}
+   for(let i=0;i<n;i++){if(!used[i]){used[i]=true;cur.push(i);gen();cur.pop();used[i]=false;}}
+  })();
+  return out;
+ }
  function layout(keepFocus=null){
-  st.nodeW=st.w<610?186:228;
-  st.nodeH=st.w<610?58:54;
+  st.nodeW=st.w<610?186:236;
+  st.nodeH=st.w<610?54:48;
   const hh=st.nodeH/2;
-  const step=st.nodeW+(st.w<610?22:32), row=st.w<610?108:116;
-  const poses=new Map(), visible=[];let leaf=0;
-  function put(id,d){
+  const colStep=st.nodeW+(st.w<610?30:38), rowStep=st.nodeH+(st.w<610?10:10);
+  const poses=new Map(), visible=[];
+  function packSubtree(id,d){
    visible.push(id);
    const kids=st.expanded.has(id)?children.get(id):[];
-   let x;
-   if(!kids.length)x=leaf++*step;
-   else{const ordered=kids.map(k=>put(k,d+1));x=(ordered[0]+ordered[ordered.length-1])/2;}
-   poses.set(id,{x,y:d*row});
-   return x;
+   if(!kids.length){
+    poses.set(id,{x:d*colStep,y:0});
+    return {yRoot:0,minMap:new Map([[d,0]]),maxMap:new Map([[d,0]]),nodes:[id]};
+   }
+   const subs=kids.map(k=>packSubtree(k,d+1));
+   const perms=permsUpTo5(subs.length);
+   let bestPerm=perms[0], bestShifts=null, bestMin=null, bestMax=null, bestSpan=Infinity;
+   for(const perm of perms){
+    const cMin=new Map(subs[perm[0]].minMap), cMax=new Map(subs[perm[0]].maxMap);
+    let lastYr=subs[perm[0]].yRoot;
+    const shifts=[0];
+    for(let idx=1;idx<perm.length;idx++){
+     const s=subs[perm[idx]];
+     let sh=(lastYr+rowStep)-s.yRoot;
+     for(const [L,val] of s.minMap){
+      if(cMax.has(L))sh=Math.max(sh,cMax.get(L)+rowStep-val);
+     }
+     shifts.push(sh);
+     lastYr=s.yRoot+sh;
+     for(const [L,val] of s.minMap)cMin.set(L,Math.min(cMin.get(L)??Infinity,val+sh));
+     for(const [L,val] of s.maxMap)cMax.set(L,Math.max(cMax.get(L)??-Infinity,val+sh));
+    }
+    const span=Math.max(...cMax.values())-Math.min(...cMin.values());
+    if(span<bestSpan-1e-6){bestSpan=span;bestPerm=perm;bestShifts=shifts;bestMin=cMin;bestMax=cMax;}
+   }
+   const childYs=[], allNodes=[];
+   for(let j=0;j<bestPerm.length;j++){
+    const s=subs[bestPerm[j]], sh=bestShifts[j];
+    if(sh!==0)for(const nid of s.nodes)poses.get(nid).y+=sh;
+    childYs.push(s.yRoot+sh);
+    allNodes.push(...s.nodes);
+   }
+   const yU=0.5*(childYs[0]+childYs[childYs.length-1]);
+   poses.set(id,{x:d*colStep,y:yU});
+   bestMin.set(d,Math.min(bestMin.get(d)??Infinity,yU));
+   bestMax.set(d,Math.max(bestMax.get(d)??-Infinity,yU));
+   allNodes.push(id);
+   return {yRoot:yU,minMap:bestMin,maxMap:bestMax,nodes:allNodes};
   }
-  put("rh",0);
-  const zero=poses.get("rh").x;
-  for(const p of poses.values())p.x-=zero;
-  st.poses=poses;st.visible=visible;
+  packSubtree("rh",0);
+  const rhPos=poses.get("rh");
+  for(const p of poses.values()){p.x-=rhPos.x;p.y-=rhPos.y;}
+  if(isCorollary("grh-extension")){
+   visible.unshift("grh-extension");
+   poses.set("grh-extension",{x:0,y:-rowStep*1.28});
+  }
+  st.poses=poses;st.visible=visible;st.colStep=colStep;
   drawEdges();
   items.replaceChildren();
   for(const id of visible){
-   const m=meta.get(id),p=poses.get(id),has=children.get(id).length>0;
+   const m=meta.get(id),p=poses.get(id),has=!isCorollary(id)&&children.get(id).length>0;
    const studied=st.done.has(id);
-   const n=S("g",{transform:"translate("+p.x+" "+p.y+")",class:"mm-node mm-level-"+m.level+(id==="rh"?" mm-root":"")+(id===st.selected?" mm-selected":"")+(studied?" mm-studied":"")});
+   const n=S("g",{transform:"translate("+p.x+" "+p.y+")",class:"mm-node mm-level-"+m.level+(id==="rh"?" mm-root":"")+(isCorollary(id)?" mm-corollary":"")+(id===st.selected?" mm-selected":"")+(studied?" mm-studied":"")});
    const a=S("a",{href:"#node-"+id,tabindex:"0",class:"mm-node-link","data-id":id,"aria-label":tr("leaf")+title(id)});
    if(id===st.selected)a.setAttribute("aria-current","true");
    a.append(S("title",{},title(id)));
@@ -254,7 +325,7 @@ function initialize(host){
    }else{
     a.append(S("circle",{cx:-st.nodeW/2+13,cy:0,r:3.5,class:"mm-status"}));
    }
-   const caption=showTitle(id,st.nodeW), text=S("text",{class:"mm-text"});
+   const caption=showTitle(id,st.nodeW,has), text=S("text",{class:"mm-text"});
    const yOff=i=>caption.length===1?4.2:caption.length===2?-4+16*i:-11+14.5*i;
    caption.forEach((line,i)=>text.append(S("tspan",{x:-st.nodeW/2+24,y:yOff(i)},line)));
    a.append(text);
@@ -264,8 +335,8 @@ function initialize(host){
    n.append(a);
    if(has){
     const enabled=st.expanded.has(id), label=tr(enabled?"collapse":"expand")+title(id);
-    const toggle=S("g",{role:"button",tabindex:"0","aria-label":label,"aria-expanded":String(enabled),"data-toggle":id,class:"mm-toggle",transform:"translate("+(st.nodeW/2-13)+" "+(hh-3)+")"});
-    toggle.append(S("circle",{r:20,fill:"transparent"}),S("circle",{r:10.5,class:"mm-toggle-bg"}),S("text",{"text-anchor":"middle",y:4.5,class:"mm-toggle-text"},enabled?"−":"+"));
+    const toggle=S("g",{role:"button",tabindex:"0","aria-label":label,"aria-expanded":String(enabled),"data-toggle":id,class:"mm-toggle",transform:"translate("+(st.nodeW/2-1)+" 0)"});
+    toggle.append(S("circle",{r:19,fill:"transparent"}),S("circle",{r:10,class:"mm-toggle-bg"}),S("text",{"text-anchor":"middle",y:4.2,class:"mm-toggle-text"},enabled?"−":"+"));
     toggle.addEventListener("click",e=>{e.preventDefault();revealToggle(id,e.detail===0)});
     toggle.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();revealToggle(id,true);}});
     toggle.addEventListener("focus",()=>ensureInView(id));
@@ -275,49 +346,56 @@ function initialize(host){
   }
   count.textContent=tr("count")+" "+visible.length+" / "+graphSize;
   exp.setAttribute("aria-pressed",String(visible.length===graphSize));
+  const hasMore=visible.some(k=>!isCorollary(k)&&children.get(k)?.length&&!st.expanded.has(k));
+  stepBtn.disabled=!hasMore;
   if(keepFocus)items.querySelector('[data-toggle="'+keepFocus+'"]')?.classList.add("mm-recent");
  }
  function ensureInView(id){
   const p=st.poses.get(id);if(!p)return;
-  const x=p.x*st.z+st.tx,y=p.y*st.z+st.ty,w=st.nodeW*st.z/2;
-  if(x-w<12||x+w>st.w-12||y<34||y>st.h-62)center(id,Math.max(st.z,.77));
+  const x=p.x*st.z+st.tx,y=p.y*st.z+st.ty,w=st.nodeW*st.z/2,h=(st.nodeH||48)*st.z/2;
+  if(x-w<12||x+w>st.w-12||y-h<14||y+h>st.h-58)center(id,Math.max(st.z,.77));
  }
  function drawEdges(hov){
   const fs=hov||st.selected, list=[], path=new Set();
   for(let id=fs;id;id=parents.get(id))path.add(id);
   for(const id of st.visible){
    const p=st.poses.get(parents.get(id)),q=st.poses.get(id);
-   if(p&&q)list.push(lines(p,q,"mm-edge mm-level-"+meta.get(id).level+(path.has(id)||fs===parents.get(id)?" mm-edge-strong":"")+(path.has(id)?" mm-edge-path":"")));
+   if(p&&q)list.push(lines(id,p,q,"mm-edge mm-level-"+meta.get(id).level+(path.has(id)||fs===parents.get(id)?" mm-edge-strong":"")+(path.has(id)?" mm-edge-path":"")));
   }
   if(fs&&meta.has(fs)&&st.poses.has(fs)){
    for(const a of st.visible){
     for(const b of meta.get(a).deps){
-     if((a===fs||b===fs)&&parents.get(b)!==a&&st.poses.has(b))
+     if((a===fs||b===fs)&&parents.get(b)!==a&&parents.get(a)!==b&&st.poses.has(b))
       list.push(crossLine(st.poses.get(a),st.poses.get(b),"mm-edge mm-edge-cross"));
     }
    }
   }
   edges.replaceChildren(...list);
  }
- function lines(f,t,c){
-  const hh=(st.nodeH||54)/2,y1=f.y+hh,y2=t.y-hh,m=(y1+y2)/2;
-  return S("path",{class:c,d:"M "+f.x+","+y1+" C "+f.x+","+m+" "+t.x+","+m+" "+t.x+","+y2});
+ function lines(childId,f,t,c){
+  const nw=st.nodeW||236, hh=(st.nodeH||48)/2;
+  if(isCorollary(childId)){
+   const y1=f.y-hh, y2=t.y+hh+3;
+   return S("path",{class:c,"d":"M "+f.x+","+y1+" L "+t.x+","+y2,"marker-end":"url(#mm-cor-arrow)"});
+  }
+  const x1=f.x+nw/2, x2=t.x-nw/2, m=(x1+x2)/2;
+  return S("path",{class:c,d:"M "+x1+","+f.y+" C "+m+","+f.y+" "+m+","+t.y+" "+x2+","+t.y});
  }
  function crossLine(f,t,c){
-  const hh=(st.nodeH||54)/2;
+  const nw=st.nodeW||236, gutter=Math.max(24,(st.colStep||274)-nw);
   let d;
-  if(t.y>f.y+1){
-   const y1=f.y+hh, y2=t.y-hh-3, m=(y1+y2)/2;
-   d="M "+f.x+","+y1+" C "+f.x+","+m+" "+t.x+","+m+" "+t.x+","+y2;
-  }else if(Math.abs(t.y-f.y)<=1){
-   const y1=f.y-hh, y2=t.y-hh-3;
-   const lift=clamp(36+Math.abs(t.x-f.x)*0.045,36,68);
-   const cx1=f.x+(t.x-f.x)*0.12, cx2=t.x-(t.x-f.x)*0.12;
-   d="M "+f.x+","+y1+" C "+cx1+","+(y1-lift)+" "+cx2+","+(y1-lift)+" "+t.x+","+y2;
+  if(t.x>f.x+1){
+   const x1=f.x+nw/2, x2=t.x-nw/2-3, m=(x1+x2)/2;
+   d="M "+x1+","+f.y+" C "+m+","+f.y+" "+m+","+t.y+" "+x2+","+t.y;
+  }else if(Math.abs(t.x-f.x)<=1){
+   const x1=f.x+nw/2, x2=t.x+nw/2+3;
+   const bow=clamp(gutter*0.64,18,gutter-6);
+   const cy1=f.y+(t.y-f.y)*0.16, cy2=t.y-(t.y-f.y)*0.16;
+   d="M "+x1+","+f.y+" C "+(x1+bow)+","+cy1+" "+(x1+bow)+","+cy2+" "+x2+","+t.y;
   }else{
-   const y1=f.y-hh, y2=t.y+hh+3, m=(y1+y2)/2;
-   const bow=Math.abs(f.x-t.x)<1?34:0;
-   d="M "+f.x+","+y1+" C "+(f.x+bow)+","+m+" "+(t.x+bow)+","+m+" "+t.x+","+y2;
+   const x1=f.x-nw/2, x2=t.x+nw/2+3, m=(x1+x2)/2;
+   const by=Math.abs(f.y-t.y)<12?-30:0;
+   d="M "+x1+","+f.y+" C "+m+","+(f.y+by)+" "+m+","+(t.y+by)+" "+x2+","+t.y;
   }
   return S("path",{class:c,d,"marker-end":"url(#mm-cross-arrow)"});
  }

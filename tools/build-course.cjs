@@ -16,7 +16,7 @@ require("../docs/data.js");
 require("../docs/manim-captions.js");
 
 const strictCliff = fs.existsSync("lessons/bridges-p3.json") || process.argv.includes("--strict-cliff");
-validateGraph(window.COURSE, { strictNoCliffJumps: strictCliff });
+validateGraph(window.COURSE, { strictNoCliffJumps: strictCliff, strictTransitiveReduction: strictCliff, maxDirectDeps: 5 });
 const phaseOrder = computePhaseOrder(window.COURSE);
 
 const ids = window.COURSE.map(n => n[0]), base = new Set(ids);

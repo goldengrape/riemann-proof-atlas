@@ -222,6 +222,7 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     extra_txt = page.locator("#mindmap .mm-extra").inner_text()
     assert "选读类比（非证明依赖）" in extra_txt, f"Unexpected .mm-extra ZH text: {extra_txt}"
     assert page.locator("#mindmap defs marker#mm-cross-arrow").count() == 1, "Missing #mm-cross-arrow marker"
+    assert page.locator("#mindmap defs marker#mm-cor-arrow").count() == 1, "Missing #mm-cor-arrow marker"
 
     # Verify 5 phase legend items (F, B1, B2, D, S)
     assert page.locator("#mindmap .mm-key .mm-level-key").count() == 5, "Expected 5 phase legend items"
@@ -232,30 +233,72 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     count_txt = page.locator("#mindmap .mm-count").inner_text().strip()
     assert count_txt == "证明图已显示 63 / 63", f"Unexpected ZH mindmap count: {count_txt}"
 
-    # Zero 1-char widows and zero Latin-word splits across all 63 visible nodes in ZH
-    wrap_issues = page.evaluate(
+    mm_metrics = page.evaluate(
+        """() => {
+            const svg = document.querySelector('#mindmap svg.mm-canvas');
+            const cards = [...document.querySelectorAll('#mindmap .mm-node .mm-card')].map(c => {
+                const r = c.getBoundingClientRect();
+                const id = c.closest('.mm-node-link')?.getAttribute('data-id') || '';
+                return { id, left: r.left, right: r.right, top: r.top, bottom: r.bottom };
+            });
+            const overlaps = [];
+            for (let i = 0; i < cards.length; i++) {
+                for (let j = i + 1; j < cards.length; j++) {
+                    const a = cards[i], b = cards[j];
+                    if (a.left + 1 < b.right && b.left + 1 < a.right && a.top + 1 < b.bottom && b.top + 1 < a.bottom) {
+                        overlaps.push([a.id, b.id]);
+                    }
+                }
+            }
+            return {
+                aspect: parseFloat(svg?.dataset.bboxAspect || '0'),
+                zoom: parseFloat(svg?.dataset.zoom || '0'),
+                cardCount: cards.length,
+                overlaps
+            };
+        }"""
+    )
+    assert mm_metrics["cardCount"] == 63, f"Expected 63 cards on expand-all, got {mm_metrics['cardCount']}"
+    assert 0.8 <= mm_metrics["aspect"] <= 2.5, f"Mindmap bbox aspect out of range: {mm_metrics}"
+    assert mm_metrics["zoom"] >= 0.44, f"Mindmap desktop expand-all zoom too tiny (<0.44): {mm_metrics}"
+    assert not mm_metrics["overlaps"], f"Overlapping mindmap cards found: {mm_metrics['overlaps']}"
+    summary["zh_all_aspect"] = mm_metrics["aspect"]
+    summary["zh_all_zoom"] = mm_metrics["zoom"]
+
+    # Zero 1-char widows, zero Unicode Latin splits, and zero text-vs-toggle/card overlap across all 63 nodes (ZH)
+    zh_text_issues = page.evaluate(
         """() => {
             const bad = [];
-            for (const txt of document.querySelectorAll('#mindmap text.mm-text')) {
+            for (const g of document.querySelectorAll('#mindmap .mm-node')) {
+                const id = g.querySelector('.mm-node-link')?.getAttribute('data-id') || '';
+                const txt = g.querySelector('text.mm-text');
+                const card = g.querySelector('.mm-card');
+                const tog = g.querySelector('.mm-toggle-bg');
                 const tspans = [...txt.querySelectorAll('tspan')].map(t => t.textContent);
                 if (tspans.length >= 2) {
                     for (const t of tspans) {
-                        if (t.trim().length < 2) bad.push({kind: 'widow', lines: tspans});
+                        if (t.trim().length < 2) bad.push({id, kind: 'widow', lines: tspans});
                     }
                     for (let i = 0; i < tspans.length - 1; i++) {
-                        if (/[A-Za-z0-9_]$/.test(tspans[i]) && /^[A-Za-z0-9_]/.test(tspans[i + 1])) {
-                            bad.push({kind: 'latin-split', lines: tspans});
+                        if (/[\\p{Script=Latin}0-9_]$/u.test(tspans[i]) && /^[\\p{Script=Latin}0-9_]/u.test(tspans[i + 1])) {
+                            bad.push({id, kind: 'latin-split', lines: tspans});
                         }
                     }
+                }
+                const tr = txt.getBoundingClientRect(), cr = card.getBoundingClientRect();
+                if (tr.right > cr.right - 1.5) bad.push({id, kind: 'card-overflow', overflow: tr.right - cr.right});
+                if (tog) {
+                    const br = tog.getBoundingClientRect();
+                    if (tr.right > br.left - 0.5) bad.push({id, kind: 'toggle-overlap', overlap: tr.right - br.left, lines: tspans});
                 }
             }
             return bad;
         }"""
     )
-    assert not wrap_issues, f"Wrapping issues found in ZH mindmap: {wrap_issues}"
+    assert not zh_text_issues, f"Typography/clearance issues found in ZH mindmap: {zh_text_issues}"
     save_shot(page, shots_dir, "desktop_zh_mindmap_all.png")
 
-    # Inspect cross-edges across all expanded nodes (hovering several nodes to verify marker-end and same-row arcs)
+    # Inspect cross-edges across all expanded nodes (hovering several nodes to verify marker-end and L->R gutter arcs)
     node_ids_with_cross = page.evaluate(
         """() => {
             const out = [];
@@ -281,17 +324,39 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
             assert e["markerEnd"] == "url(#mm-cross-arrow)", f"Missing marker-end on cross edge: {e}"
             pts = parse_bezier(e["d"])
             assert pts is not None, f"Could not parse bezier: {e['d']}"
-            if abs(pts["y1"] - pts["y2"]) <= 4:
-                assert pts["cy1"] < pts["y1"] - 20 and pts["cy2"] < pts["y1"] - 20, (
-                    f"Same-row cross edge does not arc above cards: {pts}"
+            if abs(pts["x1"] - pts["x2"]) <= 5:
+                assert pts["cx1"] > pts["x1"] + 14 and pts["cx2"] > pts["x1"] + 14, (
+                    f"Same-column cross edge does not bow into gutter: {pts}"
                 )
-                peak_y = pts["y1"] - 0.75 * (pts["y1"] - pts["cy1"])
-                assert peak_y > pts["y1"] - 112 + 50, (
-                    f"Same-row cross edge intrudes into row above: peak_y={peak_y}, y1={pts['y1']}"
+                peak_x = pts["x1"] + 0.75 * (pts["cx1"] - pts["x1"])
+                assert peak_x < pts["x1"] + 36, (
+                    f"Same-column cross edge intrudes into next column: peak_x={peak_x}, x1={pts['x1']}"
                 )
         page.dispatch_event(f'#mindmap .mm-node-link[data-id="{nid}"]', "pointerleave")
     assert cross_checked > 0, "Expected at least one cross-edge during hover sweep"
     summary["cross_edges_checked"] = cross_checked
+
+    # Verify progressive disclosure controls ("2 tiers" and "+1 tier") before returning to overview
+    page.click('#mindmap button[data-label="two"]')
+    page.wait_for_timeout(100)
+    two_info = page.evaluate(
+        """() => {
+            const svg = document.querySelector('#mindmap svg.mm-canvas');
+            const m = (document.querySelector('#mindmap .mm-count')?.textContent || '').match(/(\\d+)\\s*\\/\\s*63/);
+            return { count: m ? parseInt(m[1], 10) : 0, zoom: parseFloat(svg?.dataset.zoom || '0') };
+        }"""
+    )
+    assert 5 < two_info["count"] < 63, f"Unexpected 'two' tier visible count: {two_info}"
+    assert two_info["zoom"] >= 0.65, f"Unexpectedly small zoom in 'two' view: {two_info}"
+    page.click('#mindmap button[data-label="step"]')
+    page.wait_for_timeout(100)
+    step_count = page.evaluate(
+        """() => {
+            const m = (document.querySelector('#mindmap .mm-count')?.textContent || '').match(/(\\d+)\\s*\\/\\s*63/);
+            return m ? parseInt(m[1], 10) : 0;
+        }"""
+    )
+    assert step_count > two_info["count"], f"Expected '+1 tier' to expand nodes beyond {two_info['count']}, got {step_count}"
 
     # Auto-pan/zoom check on expanding a collapsed depth-1 node
     page.click('#mindmap button[data-label="overview"]')
@@ -423,23 +488,34 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     assert page.locator("#clearQuery").is_hidden(), "#clearQuery should hide after clearing"
     assert page.locator("#groups .node").count() == 64
 
-    # showGraph() independent intuition branch check (balance isolated from RH tree)
+    # showGraph() 3-branch check (RH main tree, post-RH corollary-grh, and isolated balance intuition)
     dep_branch = page.evaluate(
         """() => {
             const topLis = [...document.querySelectorAll('#dependencyGraph > ul > li')];
             const crown = topLis[0];
-            const extra = topLis[1];
+            const corollary = topLis[1];
+            const extra = topLis[2];
+            const extraLinks = [...(extra?.querySelectorAll('a') || [])].map(a => a.getAttribute('href') || '');
             return {
                 topCount: topLis.length,
+                crownHasRh: !!crown?.querySelector('a[href="#node-rh"]'),
+                crownHasGrh: !!crown?.querySelector('a[href="#node-grh-extension"]'),
                 crownHasBalance: !!crown?.querySelector('a[href="#node-balance"]'),
-                extraSummary: extra?.querySelector('summary')?.textContent?.trim() || '',
-                extraHasBalance: !!extra?.querySelector('a[href="#node-balance"]'),
+                corHasDetails: !!corollary?.querySelector('details[data-node="corollary-grh"]'),
+                corHasGrh: !!corollary?.querySelector('a[href="#node-grh-extension"]'),
+                extraLinks
             };
         }"""
     )
-    assert dep_branch["topCount"] == 2 and not dep_branch["crownHasBalance"] and dep_branch["extraHasBalance"], (
-        f"Unexpected showGraph intuition branch layout: {dep_branch}"
-    )
+    assert (
+        dep_branch["topCount"] == 3
+        and dep_branch["crownHasRh"]
+        and not dep_branch["crownHasGrh"]
+        and not dep_branch["crownHasBalance"]
+        and dep_branch["corHasDetails"]
+        and dep_branch["corHasGrh"]
+        and dep_branch["extraLinks"] == ["#node-balance"]
+    ), f"Unexpected showGraph 3-branch layout: {dep_branch}"
 
     # Slider isolation check: square-root has NO slider and links to balance; balance HAS slider
     page.goto(base_url + "/#node-square-root", wait_until="networkidle")
@@ -486,6 +562,26 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
             .map(t => t.textContent).filter(s => s.includes('…'))"""
     )
     assert not en_trunc, f"EN desktop mindmap truncations found: {en_trunc}"
+    en_clear_issues = page.evaluate(
+        """() => {
+            const bad = [];
+            for (const g of document.querySelectorAll('#mindmap .mm-node')) {
+                const id = g.querySelector('.mm-node-link')?.getAttribute('data-id') || '';
+                const txt = g.querySelector('text.mm-text');
+                const card = g.querySelector('.mm-card');
+                const tog = g.querySelector('.mm-toggle-bg');
+                const tspans = [...txt.querySelectorAll('tspan')].map(t => t.textContent);
+                const tr = txt.getBoundingClientRect(), cr = card.getBoundingClientRect();
+                if (tr.right > cr.right - 1.5) bad.push({id, kind: 'card-overflow', overflow: tr.right - cr.right, lines: tspans});
+                if (tog) {
+                    const br = tog.getBoundingClientRect();
+                    if (tr.right > br.left - 0.5) bad.push({id, kind: 'toggle-overlap', overlap: tr.right - br.left, lines: tspans});
+                }
+            }
+            return bad;
+        }"""
+    )
+    assert not en_clear_issues, f"EN desktop mindmap clearance issues: {en_clear_issues}"
     page.locator("#mindmap").scroll_into_view_if_needed()
     save_shot(page, shots_dir, "desktop_en_mindmap.png")
 
@@ -589,6 +685,25 @@ def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
     save_shot(page, shots_dir, "mobile_zh_route.png")
 
     page.locator("#mindmap").scroll_into_view_if_needed()
+    mob_zh_wrap = page.evaluate(
+        """() => {
+            const bad = [];
+            for (const g of document.querySelectorAll('#mindmap .mm-node')) {
+                const id = g.querySelector('.mm-node-link')?.getAttribute('data-id') || '';
+                const tspans = [...g.querySelectorAll('text.mm-text tspan')].map(t => t.textContent);
+                if (tspans.length >= 2) {
+                    for (const t of tspans) if (t.trim().length < 2) bad.push({id, kind: 'widow', lines: tspans});
+                    for (let i = 0; i < tspans.length - 1; i++) {
+                        if (/[\\p{Script=Latin}0-9_]$/u.test(tspans[i]) && /^[\\p{Script=Latin}0-9_]/u.test(tspans[i + 1])) {
+                            bad.push({id, kind: 'latin-split', lines: tspans});
+                        }
+                    }
+                }
+            }
+            return bad;
+        }"""
+    )
+    assert not mob_zh_wrap, f"Mobile ZH mindmap wrapping defects: {mob_zh_wrap}"
     save_shot(page, shots_dir, "mobile_zh_mindmap.png")
 
     page.locator("#lesson").scroll_into_view_if_needed()

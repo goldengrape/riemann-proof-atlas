@@ -734,7 +734,7 @@
     "example": [
       [
         "取 ⟦d=9239,p=21121⟧。模 ⟦Q⟧ 下 ⟦p\\equiv2641⟧、⟦p^2\\equiv7921⟧、⟦p^3\\equiv1⟧。二次符号为 ⟦-1⟧，所以是 ⟦p^3⟧ 而不是 ⟦p⟧ 通过同余与奇次幂双重筛。",
-        "Take ⟦d=9239,p=21121⟧. Modulo ⟦Q⟧ we have ⟦p\\equiv2641⟧, ⟦p^2\\equiv7921⟧, and ⟦p^3\\equiv1⟧. The quadratic symbol is ⟦-1⟧, so ⟦p^3⟧, not ⟦p⟧, passes both the congruence and the odd-power filters."
+        "Take the admissible prime ⟦d=9239⟧ and an inert test prime ⟦p=21121⟧. Reducing successive prime powers modulo ⟦Q=18480⟧ yields ⟦p\\equiv2641⟧, ⟦p^2\\equiv7921⟧, and ⟦p^3\\equiv1\\pmod Q⟧. Because the Legendre symbol satisfies ⟦\\chi_d(p)=-1⟧, only odd exponents earn weight ⟦2⟧, so ⟦p^3⟧—not ⟦p⟧ itself—passes both the congruence class and odd-power parity filters."
       ]
     ],
     "figure": [

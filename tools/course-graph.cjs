@@ -1,9 +1,12 @@
 "use strict";
 
 const PHASE_RANK = { F: 0, B1: 1, B2: 2, D: 3, S: 4 };
+const COROLLARY_IDS = new Set(["grh-extension"]);
 
 function validateGraph(course, opts = {}) {
   const strictNoCliffJumps = Boolean(opts.strictNoCliffJumps);
+  const strictTransitiveReduction = Boolean(opts.strictTransitiveReduction);
+  const maxDirectDeps = opts.maxDirectDeps ?? (strictTransitiveReduction ? 5 : Infinity);
   const deps = new Map(course.map(row => [row[0], row[4]]));
   const phases = new Map(course.map(row => [row[0], row[1]]));
   if (deps.size !== course.length) throw Error("Duplicate node ID");
@@ -39,12 +42,56 @@ function validateGraph(course, opts = {}) {
     seen.add(id);
   }
   visit("rh");
+  for (const cid of COROLLARY_IDS) {
+    if (!deps.has(cid)) throw Error("Missing corollary node: " + cid);
+    if (seen.has(cid)) {
+      throw Error("Corollary inversion: rh must not depend on " + cid);
+    }
+    const revSeen = new Set();
+    const queue = [...deps.get(cid)];
+    let reachesRh = false;
+    while (queue.length) {
+      const u = queue.shift();
+      if (u === "rh") { reachesRh = true; break; }
+      if (!revSeen.has(u) && deps.has(u)) {
+        revSeen.add(u);
+        queue.push(...deps.get(u));
+      }
+    }
+    if (!reachesRh) throw Error("Corollary " + cid + " must depend on rh");
+    visit(cid);
+  }
   for (const id of deps.keys()) {
     if (id === "balance" && !seen.has(id)) continue; // Optional analogy, not an RH proof input.
     if (!seen.has(id)) throw Error("Missing from RH dependencies: " + id);
   }
   if (!deps.has("balance") || seen.has("balance") || deps.get("balance").length) {
     throw Error("AM–GM must remain a separate, self-contained analogy");
+  }
+  if (strictTransitiveReduction) {
+    const canReachExcludingDirect = (start, target) => {
+      const visited = new Set();
+      const stack = (deps.get(start) || []).filter(x => x !== target);
+      while (stack.length) {
+        const cur = stack.pop();
+        if (cur === target) return true;
+        if (!visited.has(cur)) {
+          visited.add(cur);
+          for (const nxt of (deps.get(cur) || [])) stack.push(nxt);
+        }
+      }
+      return false;
+    };
+    for (const [id, reqs] of deps) {
+      if (reqs.length > maxDirectDeps) {
+        throw Error("Fan-in exceeded on " + id + ": " + reqs.length + " > " + maxDirectDeps);
+      }
+      for (const req of reqs) {
+        if (canReachExcludingDirect(id, req)) {
+          throw Error("Redundant transitive dependency: " + id + " -> " + req);
+        }
+      }
+    }
   }
 }
 
@@ -91,4 +138,4 @@ function computePhaseOrder(course) {
   return order;
 }
 
-module.exports = { PHASE_RANK, validateGraph, computePhaseOrder };
+module.exports = { PHASE_RANK, COROLLARY_IDS, validateGraph, computePhaseOrder };

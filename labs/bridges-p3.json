@@ -101,22 +101,22 @@
   },
   "local-global-euler": {
     "goal": [
-      "对全局有理比例因子 a = 180/49（对应 2^2 * 3^2 * 5 * 7^-2）验证全体素点局部绝对值乘积恒为 1，以及带符号对数之和严格归零。",
-      "Check the local-global product formula |a|_Infinity * Prod_p |a|_p == 1 and logarithmic zero balance for a = 180/49."
+      "对换基矩阵 U = {{6, 1}, {0, 5}} 与正定 Gram 矩阵 G = {{2, 1}, {1, 3}}，联合检验有限坏素点集合 S = {2, 3, 5} 的对数指数预算、无穷端行列式跃迁以及扣除 S 后的去局部化 Hecke 欧拉乘积。",
+      "Given basis transform U = {{6, 1}, {0, 5}} and Gram matrix G = {{2, 1}, {1, 3}}, track finite denominator primes S = {2, 3, 5}, match archimedean determinant growth, and compute the S-depleted Ramanujan Euler product."
     ],
-    "code": "Module[{a = 180/49, fac, infNorm, localNorms, prodVal, logSum},\n If[!NumericQ[a] || a == 0, \"Choose nonzero rational a.\",\n  fac = FactorInteger[Abs[a]];\n  infNorm = Abs[a];\n  localNorms = (#[[1]]^(-#[[2]])) & /@ fac;\n  prodVal = infNorm Times @@ localNorms;\n  logSum = N[Log[infNorm] + Total[Log /@ localNorms], 12];\n  {fac, infNorm, localNorms, prodVal, Chop[logSum]}\n ]\n]",
+    "code": "Module[{u = {{6, 1}, {0, 5}}, g = {{2, 1}, {1, 3}}, detU, gp, sPrimes, ledger, euler, tau, s = 7},\n detU = Det[u];\n If[!MatrixQ[u, IntegerQ] || detU == 0, \"Use a nonsingular integer matrix U.\",\n  gp = Transpose[u].g.u;\n  sPrimes = First /@ Select[FactorInteger[Abs[detU]], First[#] > 1 &];\n  ledger = Table[{p, IntegerExponent[Abs[detU], p],\n   2 IntegerExponent[Abs[detU], p] Log[p]}, {p, DeleteDuplicates[Join[sPrimes, {7}]]}];\n  tau = <|2 -> -24, 3 -> 252, 5 -> 4830, 7 -> -16744|>;\n  euler[ps_] := Product[1/(1 - tau[p] p^(-s) + p^(11 - 2 s)), {p, ps}];\n  {\n   sPrimes,\n   ledger,\n   Simplify[Log[Det[gp]/Det[g]] == Total[ledger[[All, 3]]]],\n   N[{euler[{2, 3, 5, 7}], euler[Complement[{2, 3, 5, 7}, sPrimes]], euler[{7}]}, 8]\n  }\n ]\n]",
     "expected": [
-      "分解给出 {2->2, 3->2, 5->1, 7->-2}；无穷范数 180/49 与各局部范数 {1/4, 1/9, 1/5, 49} 乘积精确等于 1，对数平衡和为 0。",
-      "Factors {2->2, 3->2, 5->1, 7->-2} with local norms {1/4, 1/9, 1/5, 49}; global product equals 1 and logSum is 0."
+      "坏素点集 S = {2, 3, 5} 各自记账 2 Log[p]（而未分歧素数 7 记 0），对数和等于 Log[900]；从 {2, 3, 5, 7} 乘积 0.85370237 中剔除 S 后恰好只剩 p = 7 局部因子 0.97728103。",
+      "Bad set S = {2, 3, 5} logs 2 Log[p] each (0 at p = 7), matching Log[Det[gp]/Det[g]] = Log[900] (True), while the S-depleted product matches the unramified p = 7 Euler factor 0.97728103."
     ],
     "task": [
-      "测试一个 2×2 非幺模整数换基矩阵 U = {{6, 1}, {0, 5}}，检验 2 Sum_p IntegerExponent[Det[U], p] Log[p] 与 Log[Det[U^T.U]] 完全相同。",
-      "Test matrix U = {{6, 1}, {0, 5}} to verify 2 Sum_p v_p(Det[U]) Log[p] == Log[Det[U^T.U]]."
+      "将换基矩阵改成整幺模剪切矩阵 U = {{1, 4}, {0, 1}}（|Det[U]| = 1），验证为何没有素数落入 S，且局部-整体净缩放与去 S 乘积都归结为平凡情形。",
+      "Change U to the unimodular shear {{1, 4}, {0, 1}} (|Det[U]| = 1) and check why S becomes empty while the Gram determinant and full Euler product remain intact."
     ],
     "solution": [
-      "Det[U] = 30 = 2 * 3 * 5，有限素点加权对数 2(Log[2]+Log[3]+Log[5]) = 2 Log[30] 与无穷远端 Gram 行列式跃迁 Log[900] 精准一致。",
-      "Det[U] = 30 = 2 * 3 * 5 yields 2(Log[2]+Log[3]+Log[5]) = Log[900] = Log[Det[Transpose[U].U]]."
+      "对幺模矩阵 U，Abs[Det[U]] = 1 没有素因子（FactorInteger 仅返回 {1, 1} 并被 First[#] > 1 滤空），故 S = {}、Det[gp] == Det[g] == 5，且四个素数乘积 0.85370237 原封不动保留。",
+      "For unimodular U, Select[..., First[#] > 1 &] filters out {1, 1} so S = {}, Det[gp] == Det[g] == 5, and the full 4-prime product 0.85370237 survives untouched."
     ],
-    "solutionCode": "Module[{u = {{6, 1}, {0, 5}}, d, gDet, finBudget},\n d = Abs[Det[u]];\n gDet = Det[Transpose[u].u];\n finBudget = 2 Total[(#[[2]] Log[#[[1]]]) & /@ FactorInteger[d]];\n {d, gDet, N[Log[gDet], 10], N[finBudget, 10], Simplify[Exp[finBudget] == gDet]}\n]"
+    "solutionCode": "Module[{u = {{1, 4}, {0, 1}}, g = {{2, 1}, {1, 3}}, detU, gp, sPrimes, tau, s = 7},\n detU = Det[u];\n If[!MatrixQ[u, IntegerQ] || detU == 0, \"Use a nonsingular integer matrix U.\",\n  gp = Transpose[u].g.u;\n  sPrimes = First /@ Select[FactorInteger[Abs[detU]], First[#] > 1 &];\n  tau = <|2 -> -24, 3 -> 252, 5 -> 4830, 7 -> -16744|>;\n  {\n   detU, sPrimes, Det[gp] == Det[g],\n   N[Product[1/(1 - tau[p] p^(-s) + p^(11 - 2 s)), {p, Complement[{2, 3, 5, 7}, sPrimes]}], 8]\n  }\n ]\n]"
   }
 }

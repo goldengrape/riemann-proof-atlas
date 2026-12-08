@@ -77,8 +77,8 @@
       ]
     ],
     "figure": [
-      "左图为以 ⟦0⟧ 为基准的带符号累积瀑布条：负向助力项 ⟦(n-D)h=-12⟧（青）、误差项 ⟦(3D+n)E=+78⟧（金）与指数项 ⟦2\\delta=+2⟧（粉）净得 ⟦68⟧（蓝）；右图展示 ⟦n=9,D=10,h=12,E=2,\\delta=1⟧ 参数代入（仅作代数结构示意）。",
-      "Left: signed cumulative waterfall from zero summing ⟦(n-D)h=-12⟧ (mint), ⟦(3D+n)E=+78⟧ (gold), and ⟦2\\delta=+2⟧ (pink) to ⟦68⟧ (blue); right: algebraic substitution under toy parameters ⟦n=9,D=10,h=12,E=2,\\delta=1⟧."
+      "左图为以 ⟦0⟧ 为基准的带符号累积瀑布条：负向助力项 ⟦(n-D)h=-12⟧（青）、误差项 ⟦(3D+n)E=+78⟧（金）与指数项 ⟦2\\delta=+2⟧（粉）净得 ⟦9m\\,\\mathrm{rem}\\le 68⟧（蓝）；右图展示 ⟦n=9,D=10,h=12,E=2,\\delta=1⟧ 代入及两侧同除 ⟦9⟧ 得 ⟦m\\,\\mathrm{rem}\\le \\tfrac{68}{9}⟧（仅作代数结构示意）。",
+      "Left: signed cumulative waterfall from zero summing ⟦(n-D)h=-12⟧ (mint), ⟦(3D+n)E=+78⟧ (gold), and ⟦2\\delta=+2⟧ (pink) to ⟦9m\\,\\mathrm{rem}\\le 68⟧ (blue); right: algebraic substitution under ⟦n=9,D=10,h=12,E=2,\\delta=1⟧ dividing by ⟦9⟧ to get ⟦m\\,\\mathrm{rem}\\le \\tfrac{68}{9}⟧."
     ],
     "why": [
       "共用同一个主项的上、下界才使算术误差浮出；单有乘积公式或把某个整数估大，并不会自动给出下界里的 ⟦Dh⟧。",
@@ -310,8 +310,8 @@
       ]
     ],
     "figure": [
-      "横轴 ⟦\\Re s⟧，纵轴 ⟦\\Im s⟧（只画非负高度），虚线界为 0 和 1，蓝线为 ⟦1/2⟧。三个金色点取 mpmath 返回的前三个正虚部零点：高度约 14.1347、21.0220、25.0109，实部皆画在 0.5。作图脚本只是对返回的点检查 ζ 数值残差，不是对全体零点的搜索或证明。",
-      "Horizontal is ⟦\\Re s⟧ and vertical is ⟦\\Im s⟧, here showing nonnegative heights only. Dashed boundaries mark 0 and 1; blue marks ⟦1/2⟧. Gold shows the first three positive-height zeros returned by mpmath at about 14.1347, 21.0220 and 25.0109, plotted at real part 0.5. The renderer checks numerical zeta residuals at the returned points; it does not rule out all other zeros."
+      "左图绘制临界带 ⟦\\Re s\\in[0,1]⟧ 与 ⟦\\Im s\\in[0,29]⟧，虚线界为 0 和 1，蓝线为 ⟦1/2⟧。三个金色点是数值求得并经 Borwein Euler–Maclaurin/交替级数验证的前三个正虚部零点（高度约 14.1347、21.0220、25.0109，实部 0.5）；右图核对 ⟦|\\zeta(\\tfrac12+i\\gamma_k)|<10^{-13}⟧ 数值残差，并不构成对全体零点的穷举证明。",
+      "Left: critical strip ⟦\\Re s\\in[0,1]⟧ and ⟦\\Im s\\in[0,29]⟧ with dashed edges at 0 and 1 and blue line ⟦1/2⟧. Gold dots mark the first three numerically computed positive-height zeros near 14.1347, 21.0220, and 25.0109 at real part 0.5. Right: numerical residual checks ⟦|\\zeta(\\tfrac12+i\\gamma_k)|<10^{-13}⟧ verify those returned heights without ruling out zeros elsewhere."
     ],
     "why": [
       "最容易漏掉的是“先对每个 ⟦d⟧，再选一个 ⟦d⟧”和“同时避开实轴上的扭转零点”。这两处确保分析归约不要求预先知道要证明的无零点结论。",
