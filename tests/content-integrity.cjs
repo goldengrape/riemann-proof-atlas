@@ -17,7 +17,7 @@ assert.equal(course.length, 64, "Expected 64 course nodes after Batch P3");
 for (const row of course) {
   assert.ok(row.length === 8 || row.length === 9, `Dead columns in data.js for ${row[0]}: len=${row.length}`);
 }
-validateGraph(course, { strictNoCliffJumps: true });
+validateGraph(course, { strictNoCliffJumps: true, strictTransitiveReduction: true, maxDirectDeps: 5 });
 assert.equal(window.COURSE_PROOF_MATH, undefined, "Dead COURSE_PROOF_MATH should be removed");
 
 const buildSrc = fs.readFileSync("tools/build-course.cjs", "utf8");
@@ -163,8 +163,8 @@ for (let i = 0; i < phaseOrder.length - 1; i++) {
 }
 
 // Verify docs/mindmap.js desktop title wrapping across all 64 nodes
-const glyphW = str => Array.from(str).reduce((a, c) => a + (/[^\x00-\xff]/.test(c) ? 1 : /[MWm@]/.test(c) ? 0.78 : /[ ilItj.,’'()]/.test(c) ? 0.34 : 0.56), 0);
-const tokZh = s => Array.from(s.matchAll(/[A-Za-z0-9_]+(?:[’'\-–—./][A-Za-z0-9_]+)*|\s+|[^\s]/gu), m => m[0]);
+const glyphW = str => Array.from(str).reduce((a, c) => a + (/[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1.04 : /[MW@mw]/.test(c) ? 0.90 : /[A-Z]/.test(c) ? 0.74 : /[ ilItj.,’'()1:]/.test(c) ? 0.36 : 0.65), 0);
+const tokZh = s => Array.from(s.matchAll(/[\p{Script=Latin}0-9_]+(?:[’'\-–—./][\p{Script=Latin}0-9_]+)*|\s+|[^\s]/gu), m => m[0]);
 const splitTwo = (units, joiner, cap, isZh) => {
   let best = null, bestScore = Infinity;
   for (let i = 1; i < units.length; i++) {
@@ -184,18 +184,75 @@ const splitTwo = (units, joiner, cap, isZh) => {
   }
   return best;
 };
-const capDesktop = (228 - 34) / 12.2;
+const capDesktop = (236 - 48) / 12.2;
 for (const row of course) {
   const zhFull = row[0] === "rh" ? "黎曼猜想（RH）" : row[2];
   const enFull = row[0] === "rh" ? "Riemann hypothesis" : row[3];
   const zhLines = glyphW(zhFull) <= capDesktop ? [zhFull] : splitTwo(tokZh(zhFull), "", capDesktop, true);
   assert.ok(zhLines && zhLines.every(l => glyphW(l) <= capDesktop && Array.from(l).length >= 2), `ZH mindmap wrap overflow/widow on ${row[0]}: ${zhFull}`);
   if (zhLines.length === 2) {
-    assert.ok(!(/[A-Za-z0-9_]$/.test(zhLines[0]) && /^[A-Za-z0-9_]/.test(zhLines[1])), `ZH Latin split on ${row[0]}: ${JSON.stringify(zhLines)}`);
+    assert.ok(!(/[\p{Script=Latin}0-9_]$/u.test(zhLines[0]) && /^[\p{Script=Latin}0-9_]/u.test(zhLines[1])), `ZH Latin split on ${row[0]}: ${JSON.stringify(zhLines)}`);
   }
   const enWords = enFull.split(/\s+/);
   const enLines = glyphW(enFull) <= capDesktop ? [enFull] : splitTwo(enWords, " ", capDesktop, false);
   assert.ok(enLines && enLines.every(l => glyphW(l) <= capDesktop), `EN desktop mindmap truncation on ${row[0]}: ${enFull} -> ${JSON.stringify(enLines)}`);
+}
+
+// Enforce bridge depth (>=6 steps, >=2 examples) and bilingual parity across all 64 lessons
+const bridgeFiles = ["bridges-p0.json", "bridges-p1.json", "bridges-p2.json", "bridges-p3.json"];
+const bridgeIds = new Set();
+for (const bf of bridgeFiles) {
+  const bObj = JSON.parse(fs.readFileSync(path.join("lessons", bf), "utf8"));
+  for (const [id, lesson] of Object.entries(bObj)) {
+    bridgeIds.add(id);
+    assert.ok(lesson.steps.length >= 6, `Bridge ${id} has only ${lesson.steps.length} steps (need >= 6)`);
+    assert.ok(lesson.example.length >= 2, `Bridge ${id} has only ${lesson.example.length} examples (need >= 2)`);
+  }
+}
+assert.equal(bridgeIds.size, 21, `Expected 21 bridge lessons, found ${bridgeIds.size}`);
+
+const stripMath = s => s.replace(/⟦[^⟦⟧]*⟧|⟪[^⟪⟫]*⟫/g, " ");
+const countCjk = s => (stripMath(s).match(/[\u4e00-\u9fff]/g) || []).length;
+const countProseWords = s => (stripMath(s).match(/[A-Za-z0-9'-]+/g) || []).length;
+const countRawWords = s => s.trim().split(/\s+/).filter(Boolean).length;
+
+for (const [id, lesson] of Object.entries(lessons)) {
+  const termPairs = lesson.terms.flatMap(([t, d]) => [t, d]);
+  const allPairs = [
+    lesson.lead, ...termPairs, ...lesson.steps, ...lesson.example,
+    lesson.figure, lesson.why, lesson.check.q, lesson.check.a
+  ];
+  const sePairs = [...lesson.steps, ...lesson.example];
+
+  const ratio = pairs => {
+    const zhRaw = pairs.reduce((a, [z]) => a + z.length, 0);
+    const enRaw = Math.max(1, pairs.reduce((a, [, e]) => a + countRawWords(e), 0));
+    const zhCjk = pairs.reduce((a, [z]) => a + countCjk(z), 0);
+    const enProse = Math.max(1, pairs.reduce((a, [, e]) => a + countProseWords(e), 0));
+    return { raw: zhRaw / enRaw, prose: zhCjk / enProse };
+  };
+  const allStat = ratio(allPairs);
+  const stepsStat = ratio(lesson.steps);
+  const seStat = ratio(sePairs);
+
+  assert.ok(allStat.raw <= 4.5, `Lesson ${id} full zhRaw/enWords=${allStat.raw.toFixed(2)} > 4.5`);
+  const stepsLimit = bridgeIds.has(id) ? 5.5 : 6.0;
+  assert.ok(stepsStat.raw <= stepsLimit, `Lesson ${id} steps zhRaw/enWords=${stepsStat.raw.toFixed(2)} > ${stepsLimit}`);
+  assert.ok(allStat.prose <= 2.1, `Lesson ${id} full zhCjk/enProse=${allStat.prose.toFixed(2)} > 2.10`);
+  assert.ok(seStat.prose <= 2.1, `Lesson ${id} steps+example zhCjk/enProse=${seStat.prose.toFixed(2)} > 2.10`);
+}
+
+// Enforce 64/64 unified pure-notation figure coverage in manim/render_figures.py and docs/manim/*.webp
+const figSrc = fs.readFileSync("manim/render_figures.py", "utf8");
+const scenesBlock = figSrc.match(/SCENES:\s*dict\[[^\]]+\]\s*=\s*\{([\s\S]*?)\n\}/);
+assert.ok(scenesBlock, "Could not parse SCENES dictionary in manim/render_figures.py");
+const sceneIds = new Set([...scenesBlock[1].matchAll(/"([^"]+)":\s*scene_/g)].map(m => m[1]));
+assert.equal(sceneIds.size, course.length, `Expected ${course.length} SCENES entries in render_figures.py, got ${sceneIds.size}`);
+for (const row of course) {
+  const id = row[0];
+  assert.ok(sceneIds.has(id), `Missing scene_${id} in manim/render_figures.py SCENES`);
+  const webpPath = path.join("docs", "manim", id + ".webp");
+  assert.ok(fs.existsSync(webpPath) && fs.statSync(webpPath).size > 0, `Missing or empty figure: ${webpPath}`);
 }
 
 // Check build-course.cjs idempotency
@@ -205,4 +262,4 @@ execFileSync(process.execPath, ["tools/build-course.cjs"], { stdio: "pipe" });
 assert.equal(fs.readFileSync("docs/lessons.js", "utf8"), beforeLessons, "build-course.cjs not idempotent for lessons.js");
 assert.equal(fs.readFileSync("docs/wolfram-labs.js", "utf8"), beforeLabs, "build-course.cjs not idempotent for wolfram-labs.js");
 
-console.log(`Content integrity, terminology, math/Wolfram safety, ref dedup, 64-node mindmap wrapping, and build idempotency checks passed (${course.length} nodes).`);
+console.log(`Content integrity, terminology, math/Wolfram safety, ref dedup, 21-bridge depth/parity, 64/64 figures, mindmap wrapping, and build idempotency checks passed (${course.length} nodes).`);

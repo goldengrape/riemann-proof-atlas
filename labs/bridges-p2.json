@@ -4,7 +4,7 @@
       "在二次域 Q(Sqrt[d]) 中验证整范数公式，并用 Legendre/Jacobi 符号分类奇素数在 Z[i] 中的分裂（1）、惰性（-1）与分歧（0）。",
       "Verify quadratic field norms in Q(Sqrt[d]) and classify rational primes in Z[i] into split (1), inert (-1), and ramified (0)."
     ],
-    "code": "Module[{a = 2, b = 1, d = -1, ps = {2, 3, 5, 7, 11, 13}, normK, splitType},\n If[!IntegerQ[d] || SquareFreeQ[d] === False,\n  \"Choose a squarefree integer d.\",\n  normK = a^2 - d b^2;\n  splitType[p_] := If[p == 2,\n   If[Mod[d, 4] == 1, Mod[(d - 1)/4, 2] /. {0 -> 1, _ -> -1}, 0],\n   JacobiSymbol[d, p]];\n  {normK, Table[{p, splitType[p]}, {p, ps}]}\n ]\n]",
+    "code": "Module[{a = 2, b = 1, d = -1, ps = {2, 3, 5, 7, 11, 13}, normK, splitType},\n If[!IntegerQ[d] || d == 0 || d == 1 || SquareFreeQ[d] === False,\n  \"Choose a squarefree integer d != 0, 1.\",\n  normK = a^2 - d b^2;\n  splitType[p_] := If[p == 2,\n   If[Mod[d, 4] == 1, Mod[(d - 1)/4, 2] /. {0 -> 1, _ -> -1}, 0],\n   JacobiSymbol[d, p]];\n  {normK, Table[{p, splitType[p]}, {p, ps}]}\n ]\n]",
     "expected": [
       "对 a=2, b=1, d=-1 得范数 N(2+i) = 5；在 Z[i] 中 2 分歧(0)，3,7,11 惰性(-1)，5,13 分裂(+1)。",
       "Returns N(2+i) = 5 and prime splitting in Z[i]: 2 -> 0 (ramified), {3,7,11} -> -1 (inert), {5,13} -> +1 (split)."
@@ -17,17 +17,17 @@
       "d = -5 时 N(1+Sqrt[-5]) = 1 - (-5) = 6；3 与 7 的 Jacobi 符号均为 +1（分裂），而 11, 13, 17 均为 -1（惰性）。",
       "With d = -5, N(1 + Sqrt[-5]) = 6; JacobiSymbol[-5, p] is +1 (split) at p = 3, 7 and -1 (inert) at p = 11, 13, 17."
     ],
-    "solutionCode": "Module[{a = 1, b = 1, d = -5, ps = {3, 7, 11, 13, 17}},\n If[d == 1 || !SquareFreeQ[d], \"Use squarefree d != 1.\",\n  {a^2 - d b^2, Table[{p, JacobiSymbol[d, p]}, {p, ps}]}\n ]\n]"
+    "solutionCode": "Module[{a = 1, b = 1, d = -5, ps = {3, 7, 11, 13, 17}},\n If[!IntegerQ[d] || d == 0 || d == 1 || !SquareFreeQ[d], \"Use squarefree d != 0, 1.\",\n  {a^2 - d b^2, Table[{p, JacobiSymbol[d, p]}, {p, ps}]}\n ]\n]"
   },
   "p-adic": {
     "goal": [
       "验证 p = 5 的超度量强三角不等式：|50 + 75|_5 = 5^(-3) < max(|50|_5, |75|_5) = 5^(-2)，并演示 x^2 + 1 = 0 在 Q_5 中的 Hensel 提升。",
       "Verify the p = 5 ultrametric inequality |50 + 75|_5 < max(|50|_5, |75|_5) and track the 5-adic Hensel lift of Sqrt[-1]."
     ],
-    "code": "Module[{p = 5, vp, absP, lift},\n vp[n_Integer] := If[n == 0, Infinity, IntegerExponent[n, p]];\n absP[n_Integer] := p^(-vp[n]);\n lift = NestList[Mod[# - (#^2 + 1) PowerMod[2 #, -1, p^4], p^4] &, 2, 3];\n If[!PrimeQ[p], \"Choose a prime p.\",\n  {{\n    {50, vp[50], N[absP[50], 6]},\n    {75, vp[75], N[absP[75], 6]},\n    {125, vp[125], N[absP[125], 6]}\n   },\n   MapIndexed[{5^#2[[1]], #1, Divisible[#1^2 + 1, 5^#2[[1]]]} &, lift]\n  }\n ]\n]",
+    "code": "Module[{p = 5, vp, absP, lift},\n If[!PrimeQ[p] || Mod[p, 4] != 1, \"Choose a prime p == 1 (mod 4).\",\n  vp[n_Integer] := If[n == 0, Infinity, IntegerExponent[n, p]];\n  absP[n_Integer] := If[n == 0, 0, p^(-vp[n])];\n  lift = FoldList[\n   Mod[#1 - (#1^2 + 1) PowerMod[2 #1, -1, p^#2], p^#2] &,\n   Mod[2, p], {2, 3, 4}];\n  {{\n    {50, vp[50], N[absP[50], 6]},\n    {75, vp[75], N[absP[75], 6]},\n    {125, vp[125], N[absP[125], 6]}\n   },\n   MapIndexed[{p^#2[[1]], #1, Divisible[#1^2 + 1, p^#2[[1]]]} &, lift]\n  }\n ]\n]",
     "expected": [
       "|50|_5 = |75|_5 = 0.04，和 125 的局部范数猛降至 0.008；Hensel 根链按模 5^k 依次为 2 -> 7 -> 57 -> 182。",
-      "|50|_5 = |75|_5 = 0.04 drops to |125|_5 = 0.008; the Hensel tower mod 5^k outputs 2 -> 7 -> 57 -> 182."
+      "|50|_5 = |75|_5 = 0.04 drops to |125|_5 = 0.008; the Hensel tower mod 5^k outputs {{5,2,True},{25,7,True},{125,57,True},{625,182,True}}."
     ],
     "task": [
       "改取两个不同 5-adic 尺度的整数 a = 15 与 b = 50，验证当 |a|_5 != |b|_5 时恒取精确等号 |a + b|_5 = max(|a|_5, |b|_5)。",
@@ -37,7 +37,7 @@
       "a = 15 (v_5 = 1, 范数 1/5) 与 b = 50 (v_5 = 2, 范数 1/25) 相加得 65 = 5 * 13，必有 v_5(65) = 1，故 |65|_5 = max(1/5, 1/25) = 1/5。",
       "|15|_5 = 1/5 != 1/25 = |50|_5 forces |15 + 50|_5 = |65|_5 = 1/5 = max(|15|_5, |50|_5)."
     ],
-    "solutionCode": "Module[{p = 5, a = 15, b = 50, absP},\n absP[n_] := p^(-IntegerExponent[n, p]);\n {absP[a], absP[b], absP[a + b], absP[a + b] == Max[absP[a], absP[b]]}\n]"
+    "solutionCode": "Module[{p = 5, a = 15, b = 50, absP},\n If[!PrimeQ[p] || !IntegerQ[a] || !IntegerQ[b] || a == 0 || b == 0,\n  \"Choose prime p and nonzero integers a, b.\",\n  absP[n_] := If[n == 0, 0, p^(-IntegerExponent[n, p])];\n  {absP[a], absP[b], absP[a + b], absP[a + b] == Max[absP[a], absP[b]]}\n ]\n]"
   },
   "elliptic-cm": {
     "goal": [

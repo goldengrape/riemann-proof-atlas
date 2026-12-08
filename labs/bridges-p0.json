@@ -24,7 +24,7 @@
       "用整矩阵 U 改变二维基格并比较 Gram 行列式的乘法变化与 3 进赋值预算。",
       "Transform a 2D lattice basis by an integral matrix U and verify the Gram determinant scaling and p-adic index budget."
     ],
-    "code": "Module[{v = {{1, 0}, {0, 1}}, u = {{1, 2}, {0, 3}}, g, gp, detU},\n detU = Det[u];\n If[detU == 0, \"Singular change-of-basis matrix U.\",\n  g = ConjugateTranspose[v].v;\n  gp = ConjugateTranspose[u].g.u;\n  {detU, Det[g], Det[gp], Det[gp] == Abs[detU]^2 Det[g], FactorInteger[Abs[detU]]}\n ]\n]",
+    "code": "Module[{v = {{1, 0}, {0, 1}}, u = {{1, 2}, {0, 3}}, g, gp, detU},\n If[!MatrixQ[u, IntegerQ] || Det[u] == 0, \"Use a nonsingular integer matrix U.\",\n  detU = Det[u];\n  g = ConjugateTranspose[v].v;\n  gp = ConjugateTranspose[u].g.u;\n  {detU, Det[g], Det[gp], Det[gp] == Abs[detU]^2 Det[g],\n   Select[FactorInteger[Abs[detU]], First[#] > 1 &]}\n ]\n]",
     "expected": [
       "{3, 1, 9, True, {{3, 1}}}：行列式缩放 |det U|² = 9，有限素点 p = 3 贡献单次指数因子 3。",
       "{3, 1, 9, True, {{3, 1}}}: the Gram determinant scales by |det U|^2 = 9, matched by a single factor of 3 at p = 3."
@@ -37,7 +37,7 @@
       "奇异矩阵触发提示；对 {{2, 1}, {1, 3}}，detU = 5，所以 Det[gp] = 25，FactorInteger 为 {{5, 1}}。",
       "The singular matrix triggers the guard; for {{2, 1}, {1, 3}}, detU = 5 so Det[gp] = 25 and FactorInteger gives {{5, 1}}."
     ],
-    "solutionCode": "Module[{v = {{1, 0}, {0, 1}}, u = {{2, 1}, {1, 3}}, g, gp, detU},\n detU = Det[u];\n If[detU == 0, \"Singular change-of-basis matrix U.\",\n  g = ConjugateTranspose[v].v;\n  gp = ConjugateTranspose[u].g.u;\n  {detU, Det[gp], FactorInteger[Abs[detU]]}\n ]\n]"
+    "solutionCode": "Module[{v = {{1, 0}, {0, 1}}, u = {{2, 1}, {1, 3}}, g, gp, detU},\n If[!MatrixQ[u, IntegerQ] || Det[u] == 0, \"Use a nonsingular integer matrix U.\",\n  detU = Det[u];\n  g = ConjugateTranspose[v].v;\n  gp = ConjugateTranspose[u].g.u;\n  {detU, Det[gp], Select[FactorInteger[Abs[detU]], First[#] > 1 &]}\n ]\n]"
   },
   "mollifier": {
     "goal": [

@@ -195,38 +195,61 @@ class Canvas:
 # ---------------------------------------------------------------------------
 
 def scene_abc_blueprint() -> Canvas:
-    # Numerical check: n=9, D=10, h=12, E=2, delta=1 -> D(h-3E) <= c + 2*delta
-    n, D, h, E, delta = 9, 10, 12, 2, 1
-    assert D * (h - 3 * E) == 60 <= n * (h + E) + 2 * delta
+    # Numerical check: n=9, D=10, h=12, E=2.5, delta=1, toy m*rem=6 -> nm*rem=54
+    # Left C floor = Dh - (3DE + 2*delta) = 120 - 77 = 43
+    # Right A+B peak = nh + nE = 108 + 22.5 = 130.5; subtract nm*rem = 54 downward -> ceiling = 76.5 >= 43
+    n, D, h, E, delta = 9, 10, 12, 2.5, 1
+    m_rem = 6
+    c_floor = D * (h - 3 * E) - 2 * delta
+    nh_val, nE_val, nm_rem = n * h, n * E, n * m_rem
+    c_ceil = nh_val + nE_val - nm_rem
+    assert (D * h, c_floor) == (120, 43)
+    assert (nh_val, nh_val + nE_val, nm_rem, c_ceil) == (108, 130.5, 54, 76.5)
+    assert c_floor <= c_ceil
+
     cv = Canvas(
         r"D(h - 3E) - 2\delta \;\le\; c \;\le\; n(h - m\,\mathrm{rem} + E)",
         r"\mathrm{A} + \mathrm{B} + \mathrm{C} \;\Longrightarrow\; m\,\mathrm{rem} \le fa(\log b)^5",
     )
-    # Left column: C lower floor = Dh - (3DE + 2 delta)
-    # Center dashed baseline comparison: n*h <= D*h  (n=9 < D=10)
-    # Right column: A+B upper ceiling = nh + nE - nm*rem
-    # Baseline Dh dashed line at y=188
-    cv.line(95, 188, 445, 188, stroke=GOLD, stroke_width=1.6, dash="6 5")
-    cv.tex(r"Dh \;\ge\; nh", 385, 166, color=GOLD, size=18)
+    y_base = 408.0
+    sc = 1.60  # px per unit
+    y_Dh = y_base - D * h * sc               # 216.0
+    y_floor = y_base - c_floor * sc          # 339.2
+    y_nh = y_base - nh_val * sc              # 235.2
+    y_peak = y_base - (nh_val + nE_val) * sc # 199.2
+    y_ceil = y_base - c_ceil * sc            # 285.6
 
-    # Left bar (C lower bound): y=188..408 (height 220)
-    cv.rect(135, 188, 170, 220, fill=VIOLET, fill_opacity=0.28, stroke=VIOLET, stroke_width=2.0, rx=8)
-    cv.tex(r"D \cdot h", 220, 316, color=WHITE, size=20)
-    cv.rect(135, 188, 170, 62, fill=MINT, fill_opacity=0.25, stroke=MINT, stroke_width=1.6, dash="4 3", rx=6)
-    cv.tex(r"- (3DE + 2\delta)", 220, 219, color=MINT, size=16)
-    cv.tex(r"\mathrm{C}: D(h-3E)-2\delta", 220, 434, color=VIOLET, size=17)
+    # Horizontal Dh baseline guide spanning left and right bars
+    cv.line(90, y_Dh, 625, y_Dh, stroke=GOLD, stroke_width=1.6, dash="6 5")
+    cv.tex(r"Dh \;\ge\; nh", 345, y_Dh - 16, color=GOLD, size=17)
 
-    # Inequality sign between lower and upper bounds
-    cv.tex(r"\le\; c \;\le", 385, 305, color=GOLD, size=22)
+    # Left bar (C lower bound): full Dh dashed box, downward mint deduction -(3DE+2delta), solid violet floor
+    lx, bw = 120.0, 156.0
+    cv.rect(lx, y_Dh, bw, y_base - y_Dh, fill="none", stroke=VIOLET, stroke_width=1.3, dash="4 3", rx=8)
+    cv.rect(lx, y_Dh, bw, y_floor - y_Dh, fill=MINT, fill_opacity=0.22, stroke=MINT, stroke_width=1.6, dash="4 3", rx=6)
+    cv.line(lx + bw - 18, y_Dh + 10, lx + bw - 18, y_floor - 8, stroke=MINT, stroke_width=2.2, marker_end="arr-mint")
+    cv.tex(r"-(3DE + 2\delta)", lx + bw / 2 - 10, 0.5 * (y_Dh + y_floor), color=MINT, size=15)
+    cv.rect(lx, y_floor, bw, y_base - y_floor, fill=VIOLET, fill_opacity=0.34, stroke=VIOLET, stroke_width=2.1, rx=8)
+    cv.tex(r"D(h-3E)-2\delta", lx + bw / 2, 0.5 * (y_floor + y_base), color=WHITE, size=16)
+    cv.tex(r"\mathrm{C}:\ D(h-3E)-2\delta \le c", lx + bw / 2, 434, color=VIOLET, size=16)
 
-    # Right bar (A + B + Hadamard ceiling): nh starts at y=214 (< Dh)
-    cv.rect(465, 214, 170, 194, fill=BLUE, fill_opacity=0.30, stroke=BLUE, stroke_width=2.0, rx=8)
-    cv.tex(r"n \cdot h \quad (n \le D)", 550, 316, color=WHITE, size=18)
-    cv.rect(465, 146, 170, 68, fill=MINT, fill_opacity=0.28, stroke=MINT, stroke_width=1.8, rx=6)
-    cv.tex(r"+ nE", 550, 196, color=MINT, size=18)
-    cv.rect(465, 146, 170, 32, fill=PINK, fill_opacity=0.28, stroke=PINK, stroke_width=1.5, dash="4 3", rx=4)
-    cv.tex(r"- n m\,\mathrm{rem}", 550, 162, color=PINK, size=14)
-    cv.tex(r"\mathrm{A}+\mathrm{B}: n(h-m\,\mathrm{rem}+E)", 550, 434, color=BLUE, size=17)
+    # Center inequality bracket connecting floor & ceiling
+    cv.tex(r"\le\; c \;\le", 345, 0.5 * (y_floor + y_ceil), color=GOLD, size=21)
+
+    # Right bar (A+B upper ceiling): +nE roof labeled in top mint cap, -nm*rem arrow down to blue surviving ceiling
+    rx = 414.0
+    cv.rect(rx, y_peak, bw, y_nh - y_peak, fill=MINT, fill_opacity=0.20, stroke=MINT, stroke_width=1.6, rx=6)
+    cv.tex(r"+nE", rx + bw / 2 - 12, 0.5 * (y_peak + y_nh), color=MINT, size=15)
+    cv.line(rx, y_nh, rx + bw, y_nh, stroke=BLUE, stroke_width=1.3, dash="4 3")
+    # Downward deduction block -nm*rem from y_peak down to y_ceil (label sits cleanly in [y_nh..y_ceil])
+    cv.rect(rx, y_peak, bw, y_ceil - y_peak, fill=PINK, fill_opacity=0.22, stroke=PINK, stroke_width=1.7, dash="4 3", rx=6)
+    cv.line(rx + bw - 18, y_peak + 8, rx + bw - 18, y_ceil - 8, stroke=PINK, stroke_width=2.4, marker_end="arr-pink")
+    cv.tex(r"-n m\,\mathrm{rem}", rx + bw / 2 - 12, 0.5 * (y_nh + y_ceil), color=PINK, size=15)
+    # Surviving A+B ceiling bar
+    cv.rect(rx, y_ceil, bw, y_base - y_ceil, fill=BLUE, fill_opacity=0.34, stroke=BLUE, stroke_width=2.1, rx=8)
+    cv.tex(r"n(h - m\,\mathrm{rem} + E)", rx + bw / 2, 0.5 * (y_ceil + y_base), color=WHITE, size=15)
+    cv.tex(r"nh\quad (n\le D)", rx + bw + 14, y_nh + 4, color=SUB, size=14, anchor="left")
+    cv.tex(r"\mathrm{A}+\mathrm{B}:\ c \le n(h-m\,\mathrm{rem}+E)", rx + bw / 2, 434, color=BLUE, size=16)
 
     # Right deduction chain box
     cv.line(668, 300, 725, 300, stroke=GOLD, stroke_width=2.4, marker_end="arr-gold")
@@ -1272,8 +1295,8 @@ def scene_sandwich() -> Canvas:
     assert (t_h, t_E, t_d) == (-12, 78, 2) and t_h + t_E + t_d == 68 <= 80
 
     cv = Canvas(
-        r"m\,\mathrm{rem}\le (n-D)h+(3D+n)E+2\delta,\qquad n=9,\ D=10,\ h=12,\ E=2,\ \delta=1",
-        r"-12+78+2=68",
+        r"nm\,\mathrm{rem}\le (n-D)h+(3D+n)E+2\delta,\qquad n=9,\ D=10,\ h=12,\ E=2,\ \delta=1",
+        r"9m\,\mathrm{rem}\le 68",
     )
     cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
     cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
@@ -1294,14 +1317,14 @@ def scene_sandwich() -> Canvas:
     # Net sum 0 -> 68
     cv.line(zx + 68 * sc, 140, zx + 68 * sc, 396, stroke=BLUE, stroke_width=1.8, dash="5 4")
     cv.rect(zx, 344, 68 * sc, 32, fill=BLUE, fill_opacity=0.85, stroke="none", rx=4)
-    cv.tex(r"68", zx + 68 * sc + 10, 360, color=BLUE, size=16, anchor="left")
+    cv.tex(r"9m\,\mathrm{rem}\le 68", zx + 68 * sc + 10, 360, color=BLUE, size=15, anchor="left")
 
     # Right panel: derivation from A/B + C cancelling h
     cv.rect(568, 122, 432, 310, fill=BG, fill_opacity=0.82, stroke=BLUE, stroke_width=1.6, rx=10)
     cv.tex(r"D(h-3E)-2\delta\le c\le n(h-m\,\mathrm{rem}+E)", 784, 174, color=WHITE, size=16)
     cv.tex(r"(n-D)h = (9-10)\cdot 12 = -12 \le 0", 784, 240, color=MINT, size=17)
     cv.tex(r"(3D+n)E+2\delta = 39\cdot 2 + 2 = 80", 784, 304, color=GOLD, size=17)
-    cv.tex(r"m\,\mathrm{rem}\le -12+80=68", 784, 370, color=BLUE, size=18)
+    cv.tex(r"9m\,\mathrm{rem}\le -12+80=68\ \implies\ m\,\mathrm{rem}\le \tfrac{68}{9}", 784, 370, color=BLUE, size=16)
     return cv
 
 
@@ -1350,49 +1373,70 @@ def scene_seesaw() -> Canvas:
 
 
 def scene_cm() -> Canvas:
-    def vp(n: int, p: int = 3) -> int:
-        c = 0
+    # Exact rational ODE Taylor recurrence for 1D lemniscatic sine: f'' = -2 f^3, f(0)=0, f'(0)=1
+    N_MAX = 17
+    c = [Fraction(0)] * (N_MAX + 1)
+    c[1] = Fraction(1)
+    for m in range(0, N_MAX - 1):
+        coeff3 = sum(
+            c[i] * c[j] * c[m - i - j]
+            for i in range(m + 1) if c[i]
+            for j in range(m + 1 - i) if c[j]
+        )
+        c[m + 2] = Fraction(-2) * coeff3 / ((m + 1) * (m + 2))
+
+    def vp(n: int, p: int) -> int:
+        cnt = 0
+        n = abs(n)
         while n % p == 0:
             n //= p
-            c += 1
-        return c
+            cnt += 1
+        return cnt
 
-    ms = list(range(1, 10))
-    v_fact = [sum(vp(k, 3) for k in range(1, m + 1)) for m in ms]
-    v_cm = [v + (m // 3) for m, v in zip(ms, v_fact)]
-    assert v_fact == [0, 0, 1, 1, 1, 2, 2, 2, 4] and v_cm == [0, 0, 2, 2, 2, 4, 4, 4, 7]
+    ks = [1, 5, 9, 13, 17]
+    derivs = [int(c[k] * math.factorial(k)) for k in ks]
+    v3_exact = [vp(d, 3) for d in derivs]
+    v5_exact = [vp(d, 5) for d in derivs]
+    bounds_3 = [(3 * k) // 8 for k in ks]
+    assert derivs == [1, -12, 3024, -4390848, 21224560896]
+    assert v3_exact == bounds_3 == [0, 1, 3, 4, 6]
+    assert v5_exact == [0, 0, 0, 0, 0]
 
     cv = Canvas(
-        r"v_{\mathfrak p}\!\bigl(\widetilde{\partial}_{\mathrm{CM}}^m\theta\bigr) > v_p(m!)\qquad \bigl(p\equiv 3\!\!\pmod 4\bigr)",
-        r"\Delta v_{\mathfrak p} > 0",
+        r"f''=-2f^3,\ f(0)=0,\ f'(0)=1\ \Longrightarrow\ v_3\!\bigl(f^{(k)}(0)\bigr)\ge \left\lfloor\frac{3k}{8}\right\rfloor",
+        r"\chi_{-4}(3)=-1,\quad \chi_{-4}(5)=+1",
     )
     cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
     cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
 
     px, py = cv.axes(
-        (104, 132, 376, 288),
-        (0.5, 9.5),
-        (-0.3, 7.6),
-        xlab="m",
-        ylab=r"v_3",
-        xticks=[(1, "1"), (3, "3"), (6, "6"), (9, "9")],
+        (98, 132, 382, 288),
+        (0.0, 18.2),
+        (-0.4, 6.8),
+        xlab="k",
+        ylab=r"v_p",
+        xticks=[(k, str(k)) for k in ks],
         yticks=[(0, "0"), (2, "2"), (4, "4"), (6, "6")],
     )
-    poly_gap = [(px(m), py(vc)) for m, vc in zip(ms, v_cm)] + list(reversed([(px(m), py(vf)) for m, vf in zip(ms, v_fact)]))
-    cv.polyline(poly_gap, stroke="none", fill=GOLD, fill_opacity=0.18, close=True)
-    cv.polyline([(px(m), py(vf)) for m, vf in zip(ms, v_fact)], stroke=BLUE, stroke_width=2.6)
-    cv.polyline([(px(m), py(vc)) for m, vc in zip(ms, v_cm)], stroke=GOLD, stroke_width=2.8)
-    for m, vf, vc in zip(ms, v_fact, v_cm):
-        cv.circle(px(m), py(vf), 4.6, fill=BLUE)
-        cv.circle(px(m), py(vc), 4.8, fill=GOLD)
-    cv.tex(r"v_3(m!)", px(7.8), py(1.3), color=BLUE, size=15)
-    cv.tex(r"v_{\mathfrak p}(\widetilde{\partial}^m\theta)", px(6.0), py(5.3), color=GOLD, size=15)
+    poly_gap = [(px(k), py(v)) for k, v in zip(ks, v3_exact)] + list(reversed([(px(k), py(v)) for k, v in zip(ks, v5_exact)]))
+    cv.polyline(poly_gap, stroke="none", fill=GOLD, fill_opacity=0.16, close=True)
+    cv.polyline([(px(k), py(v)) for k, v in zip(ks, v5_exact)], stroke=BLUE, stroke_width=2.6)
+    cv.polyline([(px(k), py(v)) for k, v in zip(ks, v3_exact)], stroke=GOLD, stroke_width=2.8)
+    for k, v3, v5 in zip(ks, v3_exact, v5_exact):
+        cv.circle(px(k), py(v5), 4.6, fill=BLUE)
+        cv.circle(px(k), py(v3), 5.0, fill=GOLD)
+    cv.tex(r"p=5:\ v_5\bigl(f^{(k)}(0)\bigr)=0", px(12.2), py(0.65), color=BLUE, size=14)
+    cv.tex(r"p=3:\ v_3\bigl(f^{(k)}(0)\bigr)=\lfloor 3k/8\rfloor", px(8.4), py(5.45), color=GOLD, size=14)
+    cv.tex(r"(9,3)", px(9) - 24, py(3) - 16, color=GOLD, size=13)
 
-    cv.rect(570, 122, 428, 310, fill=BG, fill_opacity=0.82, stroke=GOLD, stroke_width=1.6, rx=10)
-    cv.tex(r"p\equiv 3\!\!\pmod 4 \implies \mathbb{Z}[i]/\mathfrak{p}\cong\mathbb{F}_{p^2}", 784, 174, color=BLUE, size=17)
-    cv.tex(r"[p]_{\widehat{E}}(T)=pT+\cdots+uT^{p^2}+\cdots", 784, 240, color=WHITE, size=16)
-    cv.tex(r"\theta\bigl(\mathrm{CM}\bigr)\ \Longrightarrow\ \frac{1}{m!}\,\partial_{\mathrm{CM}}^m\theta", 784, 306, color=MINT, size=17)
-    cv.tex(r"\Delta v_{\mathfrak p}=v_{\mathfrak p}-v_p(m!)>0", 784, 372, color=GOLD, size=18)
+    # Right panel: top box verified 1D lemniscatic sine table; bottom box multivariable CM Frobenius ramp
+    cv.rect(570, 114, 428, 152, fill=BG, fill_opacity=0.82, stroke=GOLD, stroke_width=1.6, rx=10)
+    cv.tex(r"f^{(5)}(0)=-12 \implies v_3=1=\lfloor 15/8\rfloor", 784, 158, color=WHITE, size=15)
+    cv.tex(r"f^{(9)}(0)=3024 \implies v_3=3=\lfloor 27/8\rfloor", 784, 214, color=GOLD, size=15)
+
+    cv.rect(570, 286, 428, 152, fill=BG, fill_opacity=0.82, stroke=MINT, stroke_width=1.6, rx=10)
+    cv.tex(r"[p]_{\widehat{E}}(T)=pT+\cdots+uT^{p^2}+\cdots", 784, 332, color=BLUE, size=15)
+    cv.tex(r"\bigl(a/p^h-\kappa(-p^h\tau)\bigr)_+:\quad (90/3-4)_+=26", 784, 392, color=MINT, size=15)
     return cv
 
 
@@ -1815,6 +1859,790 @@ def scene_cheby() -> Canvas:
     return cv
 
 
+# ---------------------------------------------------------------------------
+# Unified Pure-Notation Scenes for All Remaining 28 Core Figures (64/64)
+# ---------------------------------------------------------------------------
+
+def _zeta_borwein(s: complex, n: int = 45) -> complex:
+    # Borwein (1995) Chebyshev-accelerated Dirichlet eta(s) -> zeta(s)
+    d = [0] * (n + 1)
+    cur = 0
+    for i in range(n + 1):
+        cur += math.factorial(n + i - 1) * (4 ** i) // (math.factorial(n - i) * math.factorial(2 * i))
+        d[i] = n * cur
+    dn = d[n]
+    eta = sum(((-1) ** k) * (d[k] - dn) / ((k + 1) ** s) for k in range(n)) / (-dn)
+    return eta / (1 - 2 ** (1 - s))
+
+
+def scene_geo() -> Canvas:
+    vals = [Fraction(2) - Fraction(1, 2 ** n) for n in range(8)]
+    assert vals[-1] == sum(Fraction(1, 2) ** i for i in range(8)) == Fraction(255, 128)
+    cv = Canvas(
+        r"S_N = \sum_{k=0}^{N}\left(\tfrac{1}{2}\right)^k = 2 - 2^{-N}",
+        r"S_7 = \tfrac{255}{128} = 1.9921875",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (-0.6, 7.6),
+        (0.0, 2.15),
+        xlab="N",
+        ylab="S_N",
+        xticks=[(n, str(n)) for n in range(8)],
+        yticks=[(0, "0"), (1, "1"), (2, "2")],
+    )
+    bw = 0.62 * (px(1) - px(0))
+    for n, val in enumerate(vals):
+        yv = float(val)
+        cv.rect(px(n) - bw / 2, py(yv), bw, py(0) - py(yv), fill=BLUE, fill_opacity=0.52, stroke=BLUE, stroke_width=1.8, rx=4)
+    cv.line(px(-0.5), py(2.0), px(7.5), py(2.0), stroke=GOLD, stroke_width=1.8, dash="6 5")
+    cv.tex(r"\lim_{N\to\infty} S_N = 2", px(6.35), py(2.0) - 16, color=GOLD, size=16)
+    cv.tex(r"S_7 = 1.9921875", px(1.5), py(1.82), color=GOLD, size=18)
+    return cv
+
+
+def scene_calculus() -> Canvas:
+    cv = Canvas(
+        r"A(t)=\sum_{n\le t}1=\lfloor t\rfloor,\qquad \sum_{n\le x}\tfrac{1}{n}=\frac{A(x)}{x}+\int_1^x\frac{A(t)}{t^2}\,\mathrm{d}t",
+        r"a_n = 1,\ f(t)=\tfrac{1}{t}",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (0.9, 6.2),
+        (0.0, 6.4),
+        xlab="t",
+        ylab="A(t)",
+        xticks=[(n, str(n)) for n in range(1, 7)],
+        yticks=[(0, "0"), (2, "2"), (4, "4"), (6, "6")],
+    )
+    for n in range(1, 6):
+        cv.line(px(n), py(n), px(n + 1), py(n), stroke=BLUE, stroke_width=3.2)
+        cv.circle(px(n), py(n), 5.0, fill=GOLD)
+    cv.circle(px(6), py(6), 5.0, fill=GOLD)
+    cv.tex(r"A(t)=\lfloor t\rfloor", px(2.3), py(4.5), color=BLUE, size=18)
+    cv.tex(r"f(t)=\tfrac{1}{t}", px(4.9), py(2.0), color=GOLD, size=18)
+    return cv
+
+
+def scene_polar() -> Canvas:
+    assert abs(2.0 * math.pi * 0.5 * math.exp(-math.pi * 0.25) - math.pi * math.exp(-math.pi / 4)) < 1e-12
+    cv = Canvas(
+        r"I^2=\int_0^{2\pi}\!\!\int_0^\infty e^{-\pi r^2}r\,\mathrm{d}r\,\mathrm{d}\theta=\int_0^\infty 2\pi r e^{-\pi r^2}\,\mathrm{d}r=1",
+        r"I = 1",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (0.0, 1.45),
+        (0.0, 1.57),
+        xlab="r",
+        ylab=r"2\pi r e^{-\pi r^2}",
+        xticks=[(0, "0"), (0.5, "0.5"), (1.0, "1")],
+        yticks=[(0, "0"), (0.5, "0.5"), (1.0, "1"), (1.5, "1.5")],
+    )
+    rs = [1.45 * i / 180 for i in range(181)]
+    pts = [(px(r), py(2.0 * math.pi * r * math.exp(-math.pi * r * r))) for r in rs]
+    cv.polyline([(px(0), py(0))] + pts + [(px(1.45), py(0))], stroke="none", fill=BLUE, fill_opacity=0.18, close=True)
+    cv.polyline(pts, stroke=BLUE, stroke_width=3.2)
+    cv.tex(r"2\pi r e^{-\pi r^2}", px(0.92), py(1.06), color=GOLD, size=19)
+    return cv
+
+
+def scene_poisson() -> Canvas:
+    assert abs(0.5 * math.exp(0) - 0.5) < 1e-15
+    cv = Canvas(
+        r"\widehat{f}(\xi)=\int_{\mathbb{R}}f(x)e^{-2\pi i x\xi}\,\mathrm{d}x,\qquad \sum_{n\in\mathbb{Z}}f(n)=\sum_{k\in\mathbb{Z}}\widehat{f}(k)",
+        r"f \longleftrightarrow \widehat{f}",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (-1.3, 1.3),
+        (0.0, 1.12),
+        xlab=r"x / \xi",
+        xticks=[(-1, "-1"), (0, "0"), (1, "1")],
+        yticks=[(0, "0"), (0.5, "0.5"), (1.0, "1")],
+    )
+    xs = [-1.3 + 2.6 * i / 240 for i in range(241)]
+    cv.polyline([(px(x), py(math.exp(-4.0 * math.pi * x * x))) for x in xs], stroke=BLUE, stroke_width=3.2)
+    cv.polyline([(px(x), py(0.5 * math.exp(-math.pi * x * x / 4.0))) for x in xs], stroke=GOLD, stroke_width=3.0)
+    cv.tex(r"f(x)=e^{-4\pi x^2}", px(0.75), py(0.88), color=BLUE, size=17)
+    cv.tex(r"\widehat{f}(\xi)=\tfrac{1}{2}e^{-\pi\xi^2/4}", px(0.78), py(0.68), color=GOLD, size=17)
+    return cv
+
+
+def scene_cs() -> Canvas:
+    u = (1.0, 2.0)
+    v = (2.0, 1.0)
+    uv = u[0] * v[0] + u[1] * v[1]
+    vv = v[0] * v[0] + v[1] * v[1]
+    P = (v[0] * uv / vv, v[1] * uv / vv)
+    assert abs(P[0] - 1.6) < 1e-12 and abs(P[1] - 0.8) < 1e-12
+    assert abs((u[0] - P[0]) * v[0] + (u[1] - P[1]) * v[1]) < 1e-12
+
+    cv = Canvas(
+        r"|\langle u,v\rangle|^2 \le \|u\|^2\|v\|^2,\qquad P=\frac{\langle u,v\rangle}{\|v\|^2}v",
+        r"|\langle u,v\rangle|^2=16 \le 5\cdot 5=25",
+    )
+    cv.rect(36, 94, 530, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(592, 94, 428, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # 1:1 equal aspect box (width 390 for dx=2.6 => 150px/unit; height 300 for dy=2.0 -> 2.4 -> adjust box 330x300 for dx=2.64, dy=2.4)
+    # 2.5 units -> 285px => 114 px/unit; 2.4 units -> 273.6 px
+    ox, oy, sc = 130.0, 396.0, 114.0
+    cv.line(ox - 18, oy, ox + 2.6 * sc, oy, stroke=GRID, stroke_width=1.2)
+    cv.line(ox, oy + 16, ox, oy - 2.35 * sc, stroke=GRID, stroke_width=1.2)
+    # Dashed orthogonal residual u -> P and right-angle square at P
+    ux, uy = ox + u[0] * sc, oy - u[1] * sc
+    vx, vy = ox + v[0] * sc, oy - v[1] * sc
+    px_pt, py_pt = ox + P[0] * sc, oy - P[1] * sc
+    cv.line(ux, uy, px_pt, py_pt, stroke=MINT, stroke_width=2.0, dash="5 4")
+    # Right angle square along unit dirs toward origin (-v/sqrt5) and toward u ((u-P)/dist)
+    inv_v = 12.0 / math.hypot(v[0], v[1])
+    inv_r = 12.0 / math.hypot(u[0] - P[0], u[1] - P[1])
+    dvx, dvy = -v[0] * inv_v, v[1] * inv_v
+    drx, dry = (u[0] - P[0]) * inv_r, -(u[1] - P[1]) * inv_r
+    cv.polyline([(px_pt + dvx, py_pt + dvy), (px_pt + dvx + drx, py_pt + dvy + dry), (px_pt + drx, py_pt + dry)], stroke=MINT, stroke_width=1.4)
+    cv.line(ox, oy, ux, uy, stroke=BLUE, stroke_width=3.2, marker_end="arr-blue")
+    cv.line(ox, oy, vx, vy, stroke=GOLD, stroke_width=3.2, marker_end="arr-gold")
+    cv.circle(px_pt, py_pt, 5.5, fill=MINT)
+    cv.tex("u", ux - 18, uy - 6, color=BLUE, size=20)
+    cv.tex("v", vx + 16, vy + 2, color=GOLD, size=20)
+    cv.tex("P", px_pt + 16, py_pt + 14, color=MINT, size=18)
+
+    cv.rect(614, 130, 384, 294, fill=BG, fill_opacity=0.82, stroke=BLUE, stroke_width=1.6, rx=10)
+    cv.tex(r"u=(1,2),\quad v=(2,1)", 806, 186, color=WHITE, size=19)
+    cv.tex(r"P=\bigl(\tfrac{8}{5},\,\tfrac{4}{5}\bigr)", 806, 254, color=MINT, size=20)
+    cv.tex(r"(u-P)\perp v", 806, 322, color=GOLD, size=19)
+    cv.tex(r"\|P\|^2=\tfrac{16}{5}\le 5=\|u\|^2", 806, 382, color=SUB, size=16)
+    return cv
+
+
+def scene_gram() -> Canvas:
+    u = (1.0, 0.0)
+    v = (1.0, 1.0)
+    det_g = (u[0] ** 2 + u[1] ** 2) * (v[0] ** 2 + v[1] ** 2) - (u[0] * v[0] + u[1] * v[1]) ** 2
+    assert det_g == 1.0
+
+    cv = Canvas(
+        r"G=(\langle v_i,v_j\rangle),\qquad 0 \le \det G \le \prod_i \|v_i\|^2",
+        r"\det G = 1 \le 1\cdot 2",
+    )
+    cv.rect(36, 94, 530, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(592, 94, 428, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    ox, oy, sc = 120.0, 370.0, 160.0  # exact 1:1 square scaling
+    p0 = (ox, oy)
+    pu = (ox + sc, oy)
+    pv = (ox + sc, oy - sc)
+    puv = (ox + 2 * sc, oy - sc)
+    cv.polyline([p0, pu, puv, pv], stroke=BLUE, stroke_width=1.8, fill=BLUE, fill_opacity=0.22, close=True)
+    cv.line(ox, oy, pu[0], pu[1], stroke=BLUE, stroke_width=3.2, marker_end="arr-blue")
+    cv.line(ox, oy, pv[0], pv[1], stroke=GOLD, stroke_width=3.2, marker_end="arr-gold")
+    cv.line(pv[0], pv[1], pv[0], oy, stroke=MINT, stroke_width=1.6, dash="4 3")
+    cv.tex("u=(1,0)", ox + 0.5 * sc, oy + 24, color=BLUE, size=16)
+    cv.tex("v=(1,1)", pv[0] - 8, pv[1] - 20, color=GOLD, size=16)
+    cv.tex(r"\mathrm{area}=1", ox + 1.0 * sc, oy - 0.48 * sc, color=WHITE, size=17)
+
+    cv.rect(614, 130, 384, 294, fill=BG, fill_opacity=0.82, stroke=GOLD, stroke_width=1.6, rx=10)
+    cv.tex(r"G=\begin{pmatrix}1 & 1\\ 1 & 2\end{pmatrix}", 806, 206, color=WHITE, size=20)
+    cv.tex(r"\det G = 1\cdot 2 - 1^2 = 1", 806, 296, color=MINT, size=19)
+    cv.tex(r"1 \le \|u\|^2\|v\|^2 = 1\cdot 2 = 2", 806, 368, color=GOLD, size=16)
+    return cv
+
+
+def scene_balance() -> Canvas:
+    assert min((Fraction(m) + Fraction(100, m), m) for m in range(1, 31)) == (20, 10)
+    cv = Canvas(
+        r"f(m) = m + \frac{100}{m} \ge 2\sqrt{100} = 20\qquad (m>0)",
+        r"\min_{m>0} f(m)=f(10)=20",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (1.0, 30.0),
+        (15.0, 105.0),
+        xlab="m",
+        ylab=r"m+\tfrac{100}{m}",
+        xticks=[(1, "1"), (5, "5"), (10, "10"), (20, "20"), (30, "30")],
+        yticks=[(20, "20"), (40, "40"), (60, "60"), (80, "80"), (100, "100")],
+    )
+    ms = [1.0 + 29.0 * i / 280 for i in range(281)]
+    cv.polyline([(px(m), py(m + 100.0 / m)) for m in ms], stroke=BLUE, stroke_width=3.2)
+    cv.line(px(10), py(32), px(10), py(52), stroke=MINT, stroke_width=1.6, dash="5 4")
+    for m in [5, 10, 20]:
+        cv.circle(px(m), py(m + 100.0 / m), 5.4, fill=GOLD)
+    cv.tex("(10,20)", px(10), py(20) - 18, color=GOLD, size=15)
+    cv.tex("(5,25)", px(5) + 34, py(25), color=GOLD, size=14)
+    cv.tex("(20,25)", px(20), py(25) - 18, color=GOLD, size=14)
+    return cv
+
+
+def scene_taylor() -> Canvas:
+    cv = Canvas(
+        r"T_N(x)=\sum_{n=0}^{N}\frac{x^n}{n!},\qquad e^x=1+x+\frac{x^2}{2!}+\frac{x^3}{3!}+\cdots",
+        r"N=1,\ N=3",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (-1.1, 1.1),
+        (0.0, 3.2),
+        xlab="x",
+        xticks=[(-1, "-1"), (0, "0"), (1, "1")],
+        yticks=[(0, "0"), (1, "1"), (2, "2"), (3, "3")],
+    )
+    xs = [-1.0 + 2.0 * i / 160 for i in range(161)]
+    cv.polyline([(px(x), py(1.0 + x)) for x in xs], stroke=GOLD, stroke_width=2.6)
+    cv.polyline([(px(x), py(1.0 + x + x * x / 2.0 + x ** 3 / 6.0)) for x in xs], stroke=MINT, stroke_width=2.8)
+    cv.polyline([(px(x), py(math.exp(x))) for x in xs], stroke=BLUE, stroke_width=3.2)
+    cv.circle(px(0), py(1.0), 4.5, fill=WHITE)
+    cv.tex("e^x", px(0.86), py(math.exp(0.86)) + 26, color=BLUE, size=18)
+    cv.tex("T_3(x)", px(0.58), py(1.0 + 0.58 + 0.58 ** 2 / 2 + 0.58 ** 3 / 6) - 20, color=MINT, size=16)
+    cv.tex("T_1(x)=1+x", px(0.75), py(1.75) + 22, color=GOLD, size=16)
+    return cv
+
+
+def scene_euler() -> Canvas:
+    ps = [2, 3, 5, 7, 11, 13, 17, 19]
+    vals = []
+    prod = Fraction(1)
+    for p in ps:
+        prod *= Fraction(p * p, p * p - 1)
+        vals.append(float(prod))
+    assert all(vals[i] < vals[i + 1] for i in range(len(vals) - 1)) and vals[-1] < math.pi ** 2 / 6
+
+    cv = Canvas(
+        r"\zeta(2)=\prod_{p}\bigl(1-p^{-2}\bigr)^{-1}=\frac{\pi^2}{6}\approx 1.6449",
+        r"\Re s > 1",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (0.5, 8.5),
+        (1.25, 1.68),
+        xlab="p",
+        xticks=[(i, str(p)) for i, p in enumerate(ps, 1)],
+        yticks=[(1.3, "1.3"), (1.4, "1.4"), (1.5, "1.5"), (1.6, "1.6")],
+    )
+    cv.line(px(0.5), py(math.pi ** 2 / 6), px(8.5), py(math.pi ** 2 / 6), stroke=GOLD, stroke_width=1.8, dash="6 5")
+    cv.polyline([(px(i), py(v)) for i, v in enumerate(vals, 1)], stroke=BLUE, stroke_width=2.6)
+    for i, v in enumerate(vals, 1):
+        cv.circle(px(i), py(v), 5.0, fill=BLUE)
+    cv.tex(r"\frac{\pi^2}{6}\approx 1.6449", px(7.6), py(math.pi ** 2 / 6) - 16, color=GOLD, size=15)
+    return cv
+
+
+def scene_cauchy() -> Canvas:
+    cv = Canvas(
+        r"f(z)=\frac{1}{2\pi i}\oint_{\gamma}\frac{f(w)}{w-z}\,\mathrm{d}w,\qquad w(t)=e^{it}",
+        r"r=1,\quad \mathrm{Res}_{w=0}\tfrac{1}{w}=1",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    cx, cy, r = 276.0, 278.0, 118.0
+    cv.line(cx - 155, cy, cx + 155, cy, stroke=GRID, stroke_width=1.3)
+    cv.line(cx, cy - 148, cx, cy + 148, stroke=GRID, stroke_width=1.3)
+    cv.circle(cx, cy, r, fill="none", stroke=BLUE, stroke_width=3.0)
+    # Counterclockwise tangent arrow at theta = pi/3
+    th = math.pi / 3.0
+    px0, py0 = cx + r * math.cos(th), cy - r * math.sin(th)
+    dx, dy = -math.sin(th) * 28, -math.cos(th) * 28
+    cv.line(px0 - 0.5 * dx, py0 - 0.5 * dy, px0 + 0.5 * dx, py0 + 0.5 * dy, stroke=GOLD, stroke_width=2.6, marker_end="arr-gold")
+    cv.circle(cx, cy, 5.8, fill=GOLD)
+    cv.tex("0", cx - 16, cy + 18, color=GOLD, size=17)
+    cv.tex("|w|=1", cx + r + 28, cy + 16, color=BLUE, size=16)
+
+    cv.rect(570, 128, 428, 298, fill=BG, fill_opacity=0.82, stroke=BLUE, stroke_width=1.6, rx=10)
+    cv.tex(r"w(t)=e^{it}\quad (0\le t\le 2\pi)", 784, 190, color=WHITE, size=18)
+    cv.tex(r"\frac{\mathrm{d}w}{w}=i\,\mathrm{d}t", 784, 266, color=MINT, size=19)
+    cv.tex(r"\frac{1}{2\pi i}\oint_{|w|=1}\frac{\mathrm{d}w}{w}=1", 784, 350, color=GOLD, size=19)
+    return cv
+
+
+def scene_theta() -> Canvas:
+    th = lambda t: sum(math.exp(-math.pi * n * n * t) for n in range(-14, 15))
+    samples = [0.25, 0.5, 1.0, 2.0, 4.0]
+    for x in samples:
+        y = th(1.0 / x) / math.sqrt(x)
+        assert abs(y - th(x)) < 5e-14
+
+    cv = Canvas(
+        r"\theta(t)=\sum_{n=-14}^{14}e^{-\pi n^2 t},\qquad \theta(1/t)=\sqrt{t}\,\theta(t)",
+        r"|\Delta| < 5\times 10^{-14}",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (0.22, 4.08),
+        (0.95, 2.12),
+        xlab="t",
+        xticks=[(0.25, "0.25"), (1, "1"), (2, "2"), (3, "3"), (4, "4")],
+        yticks=[(1, "1"), (1.5, "1.5"), (2, "2")],
+    )
+    ts = [0.25 + 3.75 * i / 220 for i in range(221)]
+    cv.polyline([(px(t), py(th(t))) for t in ts], stroke=BLUE, stroke_width=3.6)
+    for x in samples:
+        cv.circle(px(x), py(th(1.0 / x) / math.sqrt(x)), 5.8, fill=GOLD)
+    cv.tex(r"\theta(t)", px(1.5), py(th(1.5)) - 22, color=BLUE, size=18)
+    cv.tex(r"\theta(1/t)/\sqrt{t}", px(2.5), py(1.38), color=GOLD, size=17)
+    return cv
+
+
+def scene_gamma() -> Canvas:
+    facts = [math.factorial(n - 1) for n in range(1, 6)]
+    assert facts == [1, 1, 2, 6, 24]
+    cv = Canvas(
+        r"\Gamma(z)=\int_0^\infty e^{-t}t^{z-1}\,\mathrm{d}t,\qquad \Gamma(n)=(n-1)!",
+        r"\Gamma(5)=4!=24",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (0.45, 5.55),
+        (0.0, 27.5),
+        xlab="n",
+        ylab=r"\Gamma(n)",
+        xticks=[(n, str(n)) for n in range(1, 6)],
+        yticks=[(0, "0"), (6, "6"), (12, "12"), (18, "18"), (24, "24")],
+    )
+    bw = 0.56 * (px(2) - px(1))
+    for n, val in enumerate(facts, 1):
+        col = GOLD if n == 5 else BLUE
+        cv.rect(px(n) - bw / 2, py(val), bw, py(0) - py(val), fill=col, fill_opacity=0.52, stroke=col, stroke_width=1.8, rx=4)
+        cv.tex(str(val), px(n), py(val) - 14, color=WHITE if n < 5 else GOLD, size=16)
+    return cv
+
+
+def scene_rh() -> Canvas:
+    zeros = [14.13472514173469379, 21.02203963877155499, 25.01085758014568876]
+    for gamma in zeros:
+        assert abs(_zeta_borwein(0.5 + 1j * gamma, n=45)) < 1e-13
+
+    cv = Canvas(
+        r"\zeta(\rho)=0,\quad 0<\Re\rho<1\ \Longrightarrow\ \Re\rho=\tfrac{1}{2}",
+        r"\gamma_1\approx 14.1347,\ \gamma_2\approx 21.0220,\ \gamma_3\approx 25.0109",
+    )
+    cv.rect(36, 94, 530, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(592, 94, 428, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    px, py = cv.axes(
+        (110, 126, 410, 290),
+        (-0.15, 1.15),
+        (0.0, 29.0),
+        xlab=r"\Re s",
+        ylab=r"\Im s",
+        xticks=[(0, "0"), (0.5, r"\tfrac12"), (1, "1")],
+        yticks=[(0, "0"), (10, "10"), (20, "20")],
+    )
+    cv.line(px(0), py(0), px(0), py(29), stroke=EDGE, stroke_width=1.3, dash="4 3")
+    cv.line(px(1), py(0), px(1), py(29), stroke=EDGE, stroke_width=1.3, dash="4 3")
+    cv.line(px(0.5), py(0), px(0.5), py(29), stroke=BLUE, stroke_width=2.6)
+    for gamma in zeros:
+        cv.circle(px(0.5), py(gamma), 5.6, fill=GOLD)
+        cv.tex(f"{gamma:.4f}", px(0.5) + 52, py(gamma), color=GOLD, size=14)
+
+    cv.rect(614, 128, 384, 298, fill=BG, fill_opacity=0.82, stroke=BLUE, stroke_width=1.6, rx=10)
+    cv.tex(r"\gamma_1\approx 14.1347:\quad |\zeta(\tfrac12+i\gamma_1)|<10^{-15}", 806, 184, color=GOLD, size=15)
+    cv.tex(r"\gamma_2\approx 21.0220:\quad |\zeta(\tfrac12+i\gamma_2)|<10^{-15}", 806, 244, color=GOLD, size=15)
+    cv.tex(r"\gamma_3\approx 25.0109:\quad |\zeta(\tfrac12+i\gamma_3)|<10^{-13}", 806, 304, color=GOLD, size=15)
+    cv.tex(r"0 < \Re\rho < 1 \implies \Re\rho=\tfrac{1}{2}", 806, 376, color=MINT, size=17)
+    return cv
+
+
+def scene_density() -> Canvas:
+    cv = Canvas(
+        r"B=\bigl\{s:\beta\le\Re s\le 1,\ |\Im s|\le H\bigr\},\qquad L(s,\psi\chi_d)\neq 0\ \ (s\in B)",
+        r"\beta=\tfrac{1}{2}+9\delta > \tfrac{1}{2}",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (-0.15, 1.15),
+        (-10.0, 10.0),
+        xlab=r"\Re s",
+        ylab=r"\Im s",
+        xticks=[(0, "0"), (0.5, r"\tfrac12"), (1, "1")],
+        yticks=[(-5, "-5"), (0, "0"), (5, "5")],
+    )
+    cv.line(px(0), py(-10), px(0), py(10), stroke=EDGE, stroke_width=1.3, dash="4 3")
+    cv.line(px(1), py(-10), px(1), py(10), stroke=EDGE, stroke_width=1.3, dash="4 3")
+    cv.line(px(0.5), py(-10), px(0.5), py(10), stroke=BLUE, stroke_width=2.6)
+    cv.rect(px(0.60), py(5), px(1.0) - px(0.60), py(-5) - py(5), fill=GOLD, fill_opacity=0.22, stroke=GOLD, stroke_width=2.2, rx=4)
+    cv.tex("B", px(0.80), py(0), color=GOLD, size=24)
+    cv.tex(r"\beta", px(0.60), py(-6.8), color=GOLD, size=16)
+    return cv
+
+
+def scene_pringsheim() -> Canvas:
+    cv = Canvas(
+        r"a_n\ge 0,\ R=1\ \Longrightarrow\ z_{\mathrm{sing}}=+1\qquad \bigl(\sum z^n\ \longleftrightarrow\ \sum (-z)^n\bigr)",
+        r"|z_{\mathrm{sing}}|=R=1",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    cx, cy, r = 528.0, 276.0, 126.0
+    cv.line(cx - 290, cy, cx + 290, cy, stroke=GRID, stroke_width=1.4)
+    cv.line(cx, cy - 155, cx, cy + 155, stroke=GRID, stroke_width=1.4)
+    cv.circle(cx, cy, r, fill="none", stroke=BLUE, stroke_width=2.6)
+    cv.circle(cx + r, cy, 6.5, fill=GOLD)
+    cv.circle(cx - r, cy, 6.5, fill=MINT)
+    cv.tex("+1", cx + r + 14, cy + 20, color=GOLD, size=17)
+    cv.tex("-1", cx - r - 14, cy + 20, color=MINT, size=17)
+    cv.tex(r"\sum_{n\ge 0} z^n=\frac{1}{1-z}", cx + r + 110, cy - 28, color=GOLD, size=18)
+    cv.tex(r"\sum_{n\ge 0} (-z)^n=\frac{1}{1+z}", cx - r - 125, cy - 28, color=MINT, size=18)
+    return cv
+
+
+def scene_landau() -> Canvas:
+    assert abs(1.0 / (1.5 - 0.5) - 1.0) < 1e-12
+    cv = Canvas(
+        r"\int_1^\infty t^{-\alpha-1}t^{-s}\,\mathrm{d}t = \frac{1}{s-\alpha}\qquad \bigl(\alpha=\tfrac{1}{2},\ \Re s>\tfrac{1}{2}\bigr)",
+        r"s_{\mathrm{pole}} = \tfrac{1}{2}",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (0.0, 2.5),
+        (0.0, 8.2),
+        xlab="s",
+        xticks=[(0, "0"), (0.5, r"\tfrac12"), (1, "1"), (1.5, "1.5"), (2, "2"), (2.5, "2.5")],
+        yticks=[(0, "0"), (2, "2"), (4, "4"), (6, "6"), (8, "8")],
+    )
+    ss = [0.625 + (2.5 - 0.625) * i / 200 for i in range(201)]
+    cv.polyline([(px(s), py(1.0 / (s - 0.5))) for s in ss], stroke=BLUE, stroke_width=3.2)
+    cv.line(px(0.5), py(0), px(0.5), py(8.2), stroke=GOLD, stroke_width=2.0, dash="6 5")
+    cv.tex(r"\frac{1}{s-\tfrac{1}{2}},\quad s>\tfrac{1}{2}", px(1.55), py(4.6), color=GOLD, size=19)
+    return cv
+
+
+def scene_mellin() -> Canvas:
+    assert abs(0.25 - 1.0 / 8.0 - 0.125) < 1e-15
+    cv = Canvas(
+        r"w_4(y)=\max\!\left(0,\,\frac{1}{4}-\frac{1}{y}\right),\qquad \lim_{y\to\infty} w_4(y)=\frac{1}{4}",
+        r"n=4,\quad w_4(8)=\tfrac{1}{8}",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (0.0, 32.0),
+        (0.0, 0.285),
+        xlab="y",
+        ylab="w_4(y)",
+        xticks=[(0, "0"), (4, "4"), (8, "8"), (16, "16"), (24, "24"), (32, "32")],
+        yticks=[(0, "0"), (0.1, "0.1"), (0.2, "0.2"), (0.25, "0.25")],
+    )
+    ys = [32.0 * i / 300 for i in range(301)]
+    cv.polyline([(px(y), py(0.0 if y <= 4.0 else 0.25 - 1.0 / y)) for y in ys], stroke=BLUE, stroke_width=3.2)
+    cv.line(px(0), py(0.25), px(32), py(0.25), stroke=GOLD, stroke_width=1.8, dash="6 5")
+    cv.circle(px(4), py(0), 5.6, fill=GOLD)
+    cv.circle(px(8), py(0.125), 5.6, fill=MINT)
+    cv.tex(r"\lim=\tfrac{1}{4}", px(26.5), py(0.25) - 15, color=GOLD, size=16)
+    cv.tex(r"(8,\tfrac{1}{8})", px(9.5), py(0.125) + 18, color=MINT, size=15)
+    return cv
+
+
+def scene_pnt() -> Canvas:
+    nmax = 600
+    sieve = [True] * (nmax + 1)
+    sieve[0] = sieve[1] = False
+    for p in range(2, int(math.isqrt(nmax)) + 1):
+        if sieve[p]:
+            for m in range(p * p, nmax + 1, p):
+                sieve[m] = False
+    cv = Canvas(
+        r"\pi(x;4,1) \longleftrightarrow \pi(x;4,3),\qquad x\le 600,\quad \varphi(4)=2",
+        r"p\equiv 1\ \mathrm{vs}\ p\equiv 3\pmod{4}",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (0.0, 610.0),
+        (0.0, 62.0),
+        xlab="x",
+        ylab=r"\pi(x;4,a)",
+        xticks=[(0, "0"), (200, "200"), (400, "400"), (600, "600")],
+        yticks=[(0, "0"), (20, "20"), (40, "40"), (60, "60")],
+    )
+    for mod, col in [(1, BLUE), (3, GOLD)]:
+        k = 0
+        pts = [(px(0), py(0))]
+        for p in range(nmax + 1):
+            if sieve[p] and p % 4 == mod:
+                pts.extend([(px(p), py(k)), (px(p), py(k + 1))])
+                k += 1
+        pts.append((px(nmax), py(k)))
+        cv.polyline(pts, stroke=col, stroke_width=2.6)
+    cv.tex(r"p\equiv 1\pmod{4}", px(220), py(48), color=BLUE, size=17)
+    cv.tex(r"p\equiv 3\pmod{4}", px(220), py(39), color=GOLD, size=17)
+    return cv
+
+
+def scene_reciprocity() -> Canvas:
+    below = sum(1 for i in (1, 2, 3) if 7 < 3 * i)
+    assert below == 1
+    cv = Canvas(
+        r"p=7,\ q=3:\quad j=\frac{3}{7}i,\qquad \sum_{i=1}^{3}\left\lfloor\frac{3i}{7}\right\rfloor+\sum_{j=1}^{1}\left\lfloor\frac{7j}{3}\right\rfloor=\frac{7-1}{2}\cdot\frac{3-1}{2}=3",
+        r"2 + 1 = 3",
+    )
+    cv.rect(36, 94, 520, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(582, 94, 438, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    px, py = cv.axes(
+        (106, 132, 410, 286),
+        (0.0, 3.6),
+        (0.0, 1.55),
+        xlab="i",
+        ylab="j",
+        xticks=[(1, "1"), (2, "2"), (3, "3")],
+        yticks=[(0, "0"), (1, "1")],
+    )
+    cv.polyline([(px(0), py(0)), (px(3.5), py(3 * 3.5 / 7))], stroke=GOLD, stroke_width=3.0)
+    for i in (1, 2, 3):
+        is_below = 7 < 3 * i
+        cv.circle(px(i), py(1), 6.2, fill=MINT if is_below else BLUE)
+    cv.tex(r"j=\tfrac{3}{7}i", px(3.15), py(1.16), color=GOLD, size=16)
+
+    cv.rect(604, 128, 394, 298, fill=BG, fill_opacity=0.82, stroke=GOLD, stroke_width=1.6, rx=10)
+    cv.tex(r"\#\{7>3i\} = 2:\quad (1,1),\ (2,1)", 801, 186, color=BLUE, size=16)
+    cv.tex(r"\#\{7<3i\} = 1:\quad (3,1)", 801, 250, color=MINT, size=16)
+    cv.tex(r"2 + 1 = \tfrac{7-1}{2}\cdot\tfrac{3-1}{2} = 3", 801, 316, color=WHITE, size=17)
+    cv.tex(r"\left(\tfrac{7}{3}\right)\left(\tfrac{3}{7}\right)=(-1)^3=-1", 801, 378, color=GOLD, size=17)
+    return cv
+
+
+def scene_moment() -> Canvas:
+    assert Fraction(3 ** 2, 2 ** 2 + 1) == Fraction(9, 5)
+    cv = Canvas(
+        r"\operatorname{rank} T \ge \frac{(\operatorname{tr} T)^2}{\operatorname{tr}(T^2)}=\frac{(2+1+0)^2}{2^2+1^2+0^2}=\frac{9}{5}",
+        r"\lceil 9/5 \rceil = 2",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    px, py = cv.axes(
+        (106, 132, 370, 286),
+        (0.45, 3.55),
+        (0.0, 2.35),
+        xlab="i",
+        ylab=r"\lambda_i",
+        xticks=[(1, "1"), (2, "2"), (3, "3")],
+        yticks=[(0, "0"), (1, "1"), (2, "2")],
+    )
+    bw = 0.55 * (px(2) - px(1))
+    for i, val in enumerate([2, 1, 0], 1):
+        if val > 0:
+            cv.rect(px(i) - bw / 2, py(val), bw, py(0) - py(val), fill=MINT, fill_opacity=0.52, stroke=MINT, stroke_width=1.8, rx=4)
+            cv.tex(str(val), px(i), py(val) - 14, color=MINT, size=16)
+        else:
+            cv.circle(px(i), py(0), 6.0, fill=GOLD)
+
+    cv.rect(570, 128, 428, 298, fill=BG, fill_opacity=0.82, stroke=MINT, stroke_width=1.6, rx=10)
+    cv.tex(r"\operatorname{tr} T = 2 + 1 + 0 = 3", 784, 186, color=WHITE, size=18)
+    cv.tex(r"\operatorname{tr}(T^2) = 2^2 + 1^2 + 0^2 = 5", 784, 248, color=BLUE, size=18)
+    cv.tex(r"\frac{(\operatorname{tr} T)^2}{\operatorname{tr}(T^2)} = \frac{9}{5} = 1.8", 784, 314, color=GOLD, size=18)
+    cv.tex(r"\operatorname{rank} T \ge \lceil 1.8 \rceil = 2", 784, 380, color=MINT, size=18)
+    return cv
+
+
+def scene_three_lines() -> Canvas:
+    assert abs(9 ** 0.5 - 3.0) < 1e-12
+    cv = Canvas(
+        r"F(z)=e^{z\log 9}\ \Longrightarrow\ M(t)=9^t \le M(0)^{1-t}M(1)^t",
+        r"M(\tfrac{1}{2})=\sqrt{1\cdot 9}=3",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (0.0, 1.04),
+        (0.0, 9.7),
+        xlab="t",
+        ylab="M(t)",
+        xticks=[(0, "0"), (0.5, "0.5"), (1, "1")],
+        yticks=[(1, "1"), (3, "3"), (9, "9")],
+    )
+    ts = [i / 160 for i in range(161)]
+    cv.polyline([(px(t), py(9.0 ** t)) for t in ts], stroke=MINT, stroke_width=3.2)
+    for t, y in [(0, 1), (0.5, 3), (1, 9)]:
+        cv.circle(px(t), py(y), 5.8, fill=GOLD)
+    cv.tex(r"(0,1)", px(0) + 28, py(1) + 14, color=GOLD, size=15)
+    cv.tex(r"(\tfrac{1}{2},3)", px(0.5) + 34, py(3) + 14, color=GOLD, size=15)
+    cv.tex(r"(1,9)", px(1) - 36, py(9) + 4, color=GOLD, size=15)
+    return cv
+
+
+def scene_square_root() -> Canvas:
+    for i in range(2, 9):
+        y = 1.0 / math.ceil(math.sqrt(2 ** i))
+        assert 0 < y <= 2 ** (-i / 2.0) + 1e-14
+
+    cv = Canvas(
+        r"x=2^k:\quad \frac{1}{\lceil\sqrt{x}\rceil} \le \frac{1}{\sqrt{x}} = 2^{-k/2}\qquad (k=2,\ldots,8)",
+        r"k=3:\ \tfrac{1}{3} < 2^{-3/2}",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (1.7, 8.2),
+        (0.0, 0.56),
+        xlab="k",
+        xticks=[(i, str(i)) for i in range(2, 9)],
+        yticks=[(0, "0"), (0.125, "0.125"), (0.25, "0.25"), (0.5, "0.5")],
+    )
+    ks = [2.0 + 6.0 * i / 200 for i in range(201)]
+    cv.polyline([(px(k), py(2.0 ** (-k / 2.0))) for k in ks], stroke=BLUE, stroke_width=3.0)
+    for k in range(2, 9):
+        cv.circle(px(k), py(1.0 / math.ceil(math.sqrt(2 ** k))), 5.4, fill=GOLD)
+    cv.tex(r"2^{-k/2}=1/\sqrt{x}", px(5.4), py(0.32), color=BLUE, size=17)
+    cv.tex(r"1/\lceil\sqrt{x}\rceil", px(5.4), py(0.24), color=GOLD, size=17)
+    return cv
+
+
+def scene_gauss() -> Canvas:
+    cv = Canvas(
+        r"\tau(\chi_4)=\sum_{a=1}^{3}\chi_4(a)e^{2\pi i a/4}=1\cdot i + (-1)(-i)=2i",
+        r"|\tau(\chi_4)|=\sqrt{4}=2",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # 1:1 vertical complex plane axis
+    ox, oy, sc = 276.0, 392.0, 118.0
+    cv.line(ox - 125, oy, ox + 125, oy, stroke=GRID, stroke_width=1.3)
+    cv.line(ox, oy + 12, ox, oy - 2.35 * sc, stroke=GRID, stroke_width=1.3)
+    cv.line(ox, oy, ox, oy - sc, stroke=BLUE, stroke_width=3.6, marker_end="arr-blue")
+    cv.line(ox, oy - sc, ox, oy - 2 * sc, stroke=GOLD, stroke_width=3.6, marker_end="arr-gold")
+    cv.tex("0", ox - 20, oy + 14, color=SUB, size=16)
+    cv.tex("i", ox - 22, oy - sc, color=BLUE, size=18)
+    cv.tex("2i", ox - 26, oy - 2 * sc, color=GOLD, size=18)
+
+    cv.rect(570, 128, 428, 298, fill=BG, fill_opacity=0.82, stroke=GOLD, stroke_width=1.6, rx=10)
+    cv.tex(r"\chi_4(1)e^{\pi i/2} = (+1)(i) = i", 784, 196, color=BLUE, size=17)
+    cv.tex(r"\chi_4(3)e^{3\pi i/2} = (-1)(-i) = i", 784, 272, color=GOLD, size=17)
+    cv.tex(r"\tau(\chi_4) = i + i = 2i,\quad |\tau|=\sqrt{4}", 784, 356, color=MINT, size=17)
+    return cv
+
+
+def scene_prime_rem() -> Canvas:
+    cv = Canvas(
+        r"\chi_d(p)=-1\ \Longrightarrow\ 1-\chi_d(p^h)=1-(-1)^h",
+        r"h=1,\ldots,5",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (0.5, 5.5),
+        (0.0, 2.45),
+        xlab="h",
+        ylab=r"1-(-1)^h",
+        xticks=[(h, str(h)) for h in range(1, 6)],
+        yticks=[(0, "0"), (1, "1"), (2, "2")],
+    )
+    bw = 0.45 * (px(2) - px(1))
+    for h in range(1, 6):
+        val = 1 - (-1) ** h
+        if val > 0:
+            cv.rect(px(h) - bw / 2, py(val), bw, py(0) - py(val), fill=BLUE, fill_opacity=0.52, stroke=BLUE, stroke_width=1.8, rx=4)
+            cv.tex("2", px(h), py(val) - 14, color=BLUE, size=16)
+        else:
+            cv.circle(px(h), py(0), 6.0, fill=GOLD)
+    return cv
+
+
+def scene_period() -> Canvas:
+    vals = [math.factorial(j) for j in range(5)]
+    assert vals == [1, 1, 2, 6, 24]
+    cv = Canvas(
+        r"\frac{1}{\pi}\int_{\mathbb{C}}|z|^{2j}e^{-|z|^2}\,\mathrm{d}A = \int_0^\infty 2r^{2j+1}e^{-r^2}\,\mathrm{d}r = j!",
+        r"j=0,\ldots,4",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (-0.5, 4.55),
+        (0.0, 27.5),
+        xlab="j",
+        ylab=r"\|z^j\|^2",
+        xticks=[(j, str(j)) for j in range(5)],
+        yticks=[(0, "0"), (6, "6"), (12, "12"), (18, "18"), (24, "24")],
+    )
+    bw = 0.56 * (px(1) - px(0))
+    for j, val in enumerate(vals):
+        cv.rect(px(j) - bw / 2, py(val), bw, py(0) - py(val), fill=BLUE, fill_opacity=0.52, stroke=BLUE, stroke_width=1.8, rx=4)
+        cv.tex(str(val), px(j), py(val) - 14, color=GOLD, size=16)
+    return cv
+
+
+def scene_height() -> Canvas:
+    cv = Canvas(
+        r"U=\operatorname{diag}(3,1):\quad \operatorname{area}'=3\cdot\operatorname{area},\qquad \det G' = |\det U|^2\det G = 9\,\det G",
+        r"|\det U|^2 = 9",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # True 1:1 geometric squares (100 px per unit)
+    sc = 100.0
+    cv.rect(226, 200, sc, sc, fill=BLUE, fill_opacity=0.26, stroke=BLUE, stroke_width=2.2, rx=4)
+    cv.tex("1", 226 + sc / 2, 184, color=SUB, size=15)
+    cv.tex("1", 210, 200 + sc / 2, color=SUB, size=15)
+    cv.tex(r"\operatorname{area}=1,\quad \det G=1", 276, 362, color=BLUE, size=18)
+
+    cv.rect(634, 200, 3 * sc, sc, fill=GOLD, fill_opacity=0.26, stroke=GOLD, stroke_width=2.2, rx=4)
+    for k in (1, 2):
+        cv.line(634 + k * sc, 200, 634 + k * sc, 200 + sc, stroke=GOLD, stroke_width=1.2, dash="4 3")
+    cv.tex("3", 634 + 1.5 * sc, 184, color=SUB, size=15)
+    cv.tex("1", 618, 200 + sc / 2, color=SUB, size=15)
+    cv.tex(r"\operatorname{area}'=3,\quad \det G'=9", 784, 362, color=GOLD, size=18)
+    return cv
+
+
+def scene_A() -> Canvas:
+    cv = Canvas(
+        r"S_m = 2m\quad (m=1,\ldots,5),\qquad \Delta S_m = 2",
+        r"\log\|v\|_\sigma^2\le h-m\,\mathrm{rem}+E",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    px, py = cv.axes(
+        (110, 126, 840, 290),
+        (0.3, 5.65),
+        (0.0, 11.4),
+        xlab="m",
+        ylab="2m",
+        xticks=[(k, str(k)) for k in range(1, 6)],
+        yticks=[(0, "0"), (2, "2"), (6, "6"), (10, "10")],
+    )
+    bw = 0.54 * (px(2) - px(1))
+    for k in range(1, 6):
+        col = GOLD if k == 5 else BLUE
+        cv.rect(px(k) - bw / 2, py(2 * k), bw, py(0) - py(2 * k), fill=col, fill_opacity=0.52, stroke=col, stroke_width=1.8, rx=4)
+        cv.tex(str(2 * k), px(k), py(2 * k) - 14, color=WHITE if k < 5 else GOLD, size=16)
+    cv.tex("2m", px(3.2), py(8.6), color=GOLD, size=20)
+    return cv
+
+
+def scene_B() -> Canvas:
+    assert (1 - Fraction(4, 100)) * 100 == 96
+    cv = Canvas(
+        r"n \ge \left(1-\frac{4}{b^2}\right)D,\qquad D=100,\ b=10\ \Longrightarrow\ n \ge 96",
+        r"96 / 100",
+    )
+    cv.rect(40, 96, 976, 362, fill=PANEL, fill_opacity=0.60, stroke=EDGE, stroke_width=1.4, rx=14)
+    x0, y0, cw, ch, gap = 148.0, 144.0, 32.0, 32.0, 6.0
+    for i in range(100):
+        col_i = i % 20
+        row_i = i // 20
+        rx_c = x0 + col_i * (cw + gap)
+        ry_c = y0 + row_i * (ch + gap)
+        active = i < 96
+        col = BLUE if active else EDGE
+        cv.rect(rx_c, ry_c, cw, ch, fill=col, fill_opacity=0.72 if active else 0.16, stroke=col, stroke_width=1.4, rx=4)
+    cv.tex(r"\left(1-\frac{4}{10^2}\right)\cdot 100 = 96", 528, 396, color=GOLD, size=20)
+    return cv
+
+
 SCENES: dict[str, callable] = {
     "abc-blueprint": scene_abc_blueprint,
     "index-budget": scene_index_budget,
@@ -1852,6 +2680,34 @@ SCENES: dict[str, callable] = {
     "fta": scene_fta,
     "spectral": scene_spectral,
     "cheby": scene_cheby,
+    "geo": scene_geo,
+    "calculus": scene_calculus,
+    "polar": scene_polar,
+    "poisson": scene_poisson,
+    "cs": scene_cs,
+    "gram": scene_gram,
+    "balance": scene_balance,
+    "taylor": scene_taylor,
+    "euler": scene_euler,
+    "cauchy": scene_cauchy,
+    "theta": scene_theta,
+    "gamma": scene_gamma,
+    "rh": scene_rh,
+    "density": scene_density,
+    "pringsheim": scene_pringsheim,
+    "landau": scene_landau,
+    "mellin": scene_mellin,
+    "pnt": scene_pnt,
+    "reciprocity": scene_reciprocity,
+    "moment": scene_moment,
+    "three-lines": scene_three_lines,
+    "square-root": scene_square_root,
+    "gauss": scene_gauss,
+    "prime-rem": scene_prime_rem,
+    "period": scene_period,
+    "height": scene_height,
+    "A": scene_A,
+    "B": scene_B,
 }
 
 

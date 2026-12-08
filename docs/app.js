@@ -22,7 +22,7 @@ const order=(()=>{
 })();
 const $=s=>document.querySelector(s);
 const ui={
- globalTitle:["展开总依赖树","Explore the complete dependency tree"],globalNote:["从 RH 往下追。点名称打开课程；点三角展开子分支。再次遇到同一节点时标为交叉引用。","Trace dependencies down from RH. Click a name to open its lesson and a triangle to expand its branch. Repeated nodes are marked as cross-references."],reused:["交叉引用","Cross-reference"],intuitionBranch:["选读直觉支线（非正式证明依赖）","Optional intuition branch (not a formal proof dependency)"],
+ globalTitle:["展开总依赖树","Explore the complete dependency tree"],globalNote:["从 RH 往下追。点名称打开课程；点三角展开子分支。再次遇到同一节点时标为交叉引用。","Trace dependencies down from RH. Click a name to open its lesson and a triangle to expand its branch. Repeated nodes are marked as cross-references."],reused:["交叉引用","Cross-reference"],corollaryBranch:["终点推论：广义黎曼猜想（GRH）","Corollary extension: Generalized Riemann Hypothesis (GRH)"],intuitionBranch:["选读直觉支线（非正式证明依赖）","Optional intuition branch (not a formal proof dependency)"],
  labLabel:["Wolfram 语言实验与作业","Wolfram Language lab & homework"],
  labNav:["动手实验","Hands-on lab"],labGoal:["要观察什么","What to look for"],
  labHow:["把完整代码复制到 Mathematica 或 Wolfram Cloud 的 Notebook 的一个输入单元格，按 Shift + Enter。本站不要求你授权账号，也不代你运行。","Paste the whole block into one Mathematica or Wolfram Cloud notebook input cell. Press Shift + Enter. This site does not sign you in or run the code."],
@@ -210,9 +210,11 @@ function showGraph(){
   const open=depth===0||oldOpen.has(id);
   return '<li><details data-node="'+id+'" '+(open?'open':'')+'><summary>'+anchor+'</summary><ul>'+n.need.map(k=>draw(k,depth+1)).join("")+'</ul></details></li>';
  };
- const crown=draw("rh",0); const extraNodes=nodes.filter(n=>!used.has(n.id));
+ const crown=draw("rh",0);
+ const corollary=by["grh-extension"]?'<li><details data-node="corollary-grh"><summary>'+esc(T("corollaryBranch"))+'</summary><ul>'+draw("grh-extension",1)+'</ul></details></li>':"";
+ const extraNodes=nodes.filter(n=>!used.has(n.id));
  const extras=extraNodes.length?'<li><details open><summary>'+esc(T("intuitionBranch"))+'</summary><ul>'+extraNodes.map(n=>'<li>'+link(n.id,esc(A(n.title)))+'</li>').join("")+'</ul></details></li>':"";
- $("#dependencyGraph").innerHTML='<ul>'+crown+extras+'</ul>';
+ $("#dependencyGraph").innerHTML='<ul>'+crown+corollary+extras+'</ul>';
 }
 function renderMap(){
  const mount=$("#mindmap");

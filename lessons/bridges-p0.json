@@ -2,66 +2,74 @@
   "abc-blueprint": {
     "lead": [
       "在走进定理 A、B、C 的技术细节之前，先看清三者如何共用同一套参数与同一个基线 ⟦h⟧：A+B+Hadamard 从上方压住对数 Gram 体积，C 从下方顶起同一个主项，相减后 ⟦h⟧ 消去。",
-      "Before diving into the proofs of Theorems A, B, and C, see how they share one parameter suite and one baseline ⟦h⟧: A + B + Hadamard bounds the logarithmic Gram volume from above, C bounds it from below with the same leading term, and subtracting cancels ⟦h⟧."
+      "Before diving into the proofs of Theorems A, B, and C, see how all three inputs share a single parameter suite and common baseline ⟦h⟧: Theorems A and B paired with Hadamard’s inequality bound the logarithmic Gram volume from above, Theorem C bounds it from below with the same leading term, and subtracting cancels ⟦h⟧."
     ],
     "terms": [
       [
         ["共享维度 ⟦D⟧ 与选定维数 ⟦n⟧", "Target dimension ⟦D⟧ and span count ⟦n⟧"],
-        ["⟦D⟧ 是目标函数空间的维数，⟦n\\le D⟧ 是从源空间平移中选出的线性无关向量的个数。", "⟦D⟧ is the dimension of the target space, and ⟦n\\le D⟧ is the number of linearly independent vectors extracted from translates."]
+        ["⟦D⟧ 是目标函数空间的维数，⟦n\\le D⟧ 是从源空间平移中选出的线性无关向量的个数。", "Here ⟦D⟧ is the dimension of the target space, and ⟦n\\le D⟧ is the count of linearly independent target vectors extracted from translates of the source space."]
       ],
       [
         ["基线 ⟦h\\ge0⟧ 与误差 ⟦E=fa(\\log b)^4⟧", "Baseline ⟦h\\ge0⟧ and budget ⟦E=fa(\\log b)^4⟧"],
-        ["⟦h⟧ 汇总了与零点主项无关的巨大规模常数；⟦E⟧ 来自 CM 导数的周期误差与辅助权重预算，在最终上界中以线性倍数保留。", "⟦h⟧ absorbs the huge scale factor common to both bounds; ⟦E⟧ packages the CM derivative and auxiliary-weight budget, surviving only linearly."]
+        ["⟦h⟧ 汇总了与零点主项无关的巨大规模常数；⟦E⟧ 来自 CM 导数的周期误差与辅助权重预算，在最终上界中以线性倍数保留。", "The nonnegative scalar ⟦h⟧ absorbs the enormous scale constant shared by both sides; ⟦E=fa(\\log b)^4⟧ packages the CM derivative and auxiliary-weight budget, surviving only linearly in the final bound."]
       ],
       [
         ["有限素点指数总预算 ⟦\\delta\\ge0⟧", "Finite-place index budget ⟦\\delta\\ge0⟧"],
-        ["⟦\\delta\\le 10D\\log(1+2b^2)fa(\\log b)^3⟧ 记录把局部整格换回基准格时允许支付的有限素点行列式分母。", "⟦\\delta\\le 10D\\log(1+2b^2)fa(\\log b)^3⟧ bounds the finite-place determinant denominator paid when normalizing local integral lattices."]
+        ["⟦\\delta\\le 10D\\log(1+2b^2)fa(\\log b)^3⟧ 记录把局部整格换回基准格时允许支付的有限素点行列式分母。", "The quantity ⟦\\delta\\le 10D\\log(1+2b^2)fa(\\log b)^3⟧ bounds the total finite-place logarithmic determinant denominator incurred when normalizing local integral lattices back to the global frame."]
       ]
     ],
     "steps": [
       [
-        "记定理 A、B 与 Gram–Hadamard 共同控制的对数体积上界为 ⟦c⟧：由于有 ⟦n⟧ 个短向量，每个向量对数范数平方不超过 ⟦h-m\\,\\mathrm{rem}+E⟧，故 ⟦c\\le n(h-m\\,\\mathrm{rem}+E)⟧。",
-        "Let ⟦c⟧ be the logarithmic Gram volume upper bound from Theorem A, Theorem B, and Hadamard’s inequality: with ⟦n⟧ vectors each of log squared norm at most ⟦h-m\\,\\mathrm{rem}+E⟧, ⟦c\\le n(h-m\\,\\mathrm{rem}+E)⟧."
+        "记定理 A、B 与 Gram–Hadamard 共同控制的对数体积上界为 ⟦c⟧：从平移像中选出 ⟦n⟧ 个独立短向量，每个向量对数范数平方至多为 ⟦h-m\\,\\mathrm{rem}+E⟧。",
+        "Let ⟦c⟧ denote the logarithmic Gram volume bound supplied by Theorems A, B, and Hadamard’s determinant inequality: extract ⟦n⟧ linearly independent vectors from translates, each having logarithmic squared norm at most ⟦h-m\\,\\mathrm{rem}+E⟧."
       ],
       [
-        "定理 C 利用全局乘积公式与 Hecke 局部下界从另一侧封底：⟦D(h-3E)\\le c+2\\delta⟧，即 ⟦D(h-3E)-2\\delta\\le c⟧。",
-        "Theorem C applies the global product formula and Hecke local bounds to establish a matching lower bound: ⟦D(h-3E)\\le c+2\\delta⟧, so ⟦D(h-3E)-2\\delta\\le c⟧."
+        "将 ⟦n⟧ 条单向量对数长度上界相加（等价于乘积后取对数），直接得到对数体积上界 ⟦c\\le n(h-m\\,\\mathrm{rem}+E)⟧，即右侧上限柱。",
+        "Summing the ⟦n⟧ individual log-squared bounds (Hadamard’s product bound in logarithmic coordinates) directly yields the upper ceiling ⟦c\\le n(h-m\\,\\mathrm{rem}+E)⟧."
       ],
       [
-        "联立两式并消除中间量 ⟦c⟧：⟪nm\\,\\mathrm{rem}\\le(n-D)h+(3D+n)E+2\\delta.⟫",
-        "Combining both inequalities eliminates the intermediate log volume ⟦c⟧: ⟪nm\\,\\mathrm{rem}\\le(n-D)h+(3D+n)E+2\\delta.⟫"
+        "与此同时，定理 C 利用全局乘积公式与 Hecke 局部下界从另一侧封底：⟦D(h-3E)\\le c+2\\delta⟧，即 ⟦D(h-3E)-2\\delta\\le c⟧。",
+        "On the opposite side, Theorem C combines the global product formula with local Hecke denominator lower bounds to establish a matching lower floor: ⟦D(h-3E)\\le c+2\\delta⟧, equivalently ⟦D(h-3E)-2\\delta\\le c⟧."
       ],
       [
-        "因为 ⟦n\\le D⟧ 且 ⟦h\\ge0⟧，主项余量 ⟦(n-D)h\\le0⟧ 可直接舍去而不破坏上界，于是巨大且难算的 ⟦h⟧ 彻底退出公式。",
-        "Since ⟦n\\le D⟧ and ⟦h\\ge0⟧, the baseline residual ⟦(n-D)h\\le0⟧ can be dropped without weakening the upper bound, completely eliminating the huge uncomputed baseline ⟦h⟧."
+        "把上下两界沿 ⟦c⟧ 联立并移项，中间的 Gram 对数体积 ⟦c⟧ 消去：⟪nm\\,\\mathrm{rem}\\le(n-D)h+(3D+n)E+2\\delta.⟫",
+        "Chaining the floor and ceiling across ⟦c⟧ and rearranging terms cancels the intermediate Gram log volume ⟦c⟧ identically: ⟪nm\\,\\mathrm{rem}\\le(n-D)h+(3D+n)E+2\\delta.⟫"
       ],
       [
-        "只要定理 B 保证接近满秩 ⟦n\\ge D/2⟧，用 ⟦n⟧ 去除两边即得 ⟦m\\,\\mathrm{rem}\\le 7E+4\\delta/D\\le fa(\\log b)^5⟧（对充分大的 ⟦b⟧）。先懂这张账本，再读 A、B、C 就不会迷失在参数细节里。",
-        "Once Theorem B ensures ⟦n\\ge D/2⟧, dividing by ⟦n⟧ yields ⟦m\\,\\mathrm{rem}\\le 7E+4\\delta/D\\le fa(\\log b)^5⟧ for large ⟦b⟧. Reading this ledger first prevents getting lost in the parameters of A, B, and C."
+        "因为选出的向量在 ⟦D⟧ 维目标空间中独立，必有 ⟦n\\le D⟧；结合 ⟦h\\ge0⟧ 可知主项余量 ⟦(n-D)h\\le0⟧，可以直接舍去而不削弱上界，从而让巨大且未知的 ⟦h⟧ 彻底消失。",
+        "Independence inside the ⟦D⟧-dimensional target forces ⟦n\\le D⟧; together with ⟦h\\ge0⟧, the baseline difference satisfies ⟦(n-D)h\\le0⟧ and can be dropped safely without weakening the upper inequality, eliminating the massive uncomputed scale ⟦h⟧."
+      ],
+      [
+        "再由定理 B 的近满秩保证 ⟦n\\ge(1-4/b^2)D\\ge D/2>0⟧，两边同除正数 ⟦n⟧ 立即化为 ⟦m\\,\\mathrm{rem}\\le 7E+4\\delta/D\\le fa(\\log b)^5⟧（对充分大的 ⟦b⟧）。先懂这张账本，再读 A、B、C 就不会迷失在技术细节里。",
+        "Finally, Theorem B guarantees near-full spanning ⟦n\\ge(1-4/b^2)D\\ge D/2>0⟧; dividing both sides by positive ⟦n⟧ delivers ⟦m\\,\\mathrm{rem}\\le 7E+4\\delta/D\\le fa(\\log b)^5⟧ for sufficiently large ⟦b⟧, turning Theorems A, B, and C into a single transparent cancellation engine."
       ]
     ],
     "example": [
       [
-        "在 ⟦n=9,D=10,h=100,E=2,\\delta=1⟧ 时，下界提供 ⟦10(100-6)-2=938⟧，上界为 ⟦9(100-m\\,\\mathrm{rem}+2)=918-9m\\,\\mathrm{rem}⟧，相减得 ⟦9m\\,\\mathrm{rem}\\le-100+78+2=-20⟧；丢去负项 ⟦-100\\le0⟧ 放宽为 ⟦9m\\,\\mathrm{rem}\\le80⟧，无论 ⟦h⟧ 取 ⟦100⟧ 还是 ⟦10^{50}⟧，右侧都不含 ⟦h⟧。",
-        "With ⟦n=9,D=10,h=100,E=2,\\delta=1⟧, C gives ⟦938⟧ while A+B+Hadamard gives ⟦918-9m\\,\\mathrm{rem}⟧. Subtracting yields ⟦9m\\,\\mathrm{rem}\\le-100+78+2=-20⟧; dropping the negative ⟦-100\\le0⟧ relaxes to ⟦9m\\,\\mathrm{rem}\\le80⟧, independent of whether ⟦h=100⟧ or ⟦10^{50}⟧."
+        "取玩具参数 ⟦n=9,D=10,h=100,E=2,\\delta=1⟧：下界 C 给出 ⟦10(100-6)-2=938⟧，上界 A+B 给出 ⟦9(100-m\\,\\mathrm{rem}+2)=918-9m\\,\\mathrm{rem}⟧，联立得到 ⟦9m\\,\\mathrm{rem}\\le-100+78+2=-20⟧。",
+        "Take toy numbers ⟦n=9,\\ D=10,\\ h=100,\\ E=2,\\ \\delta=1⟧: Theorem C’s lower floor evaluates to ⟦10(100-6)-2=938⟧, while Theorem A+B’s ceiling evaluates to ⟦9(100-m\\,\\mathrm{rem}+2)=918-9m\\,\\mathrm{rem}⟧, yielding ⟦9m\\,\\mathrm{rem}\\le-100+78+2=-20⟧."
+      ],
+      [
+        "丢弃负向主项 ⟦(9-10)\\cdot 100=-100\\le0⟧ 后放松为 ⟦9m\\,\\mathrm{rem}\\le 80\\implies m\\,\\mathrm{rem}\\le\\frac{80}{9}⟧；即使把基线改成 ⟦h=10^{50}⟧，负项只会变得更负，右侧预算始终独立于 ⟦h⟧。",
+        "Dropping the nonpositive term ⟦(9-10)\\cdot 100=-100\\le0⟧ relaxes cleanly to ⟦9m\\,\\mathrm{rem}\\le 80\\implies m\\,\\mathrm{rem}\\le\\frac{80}{9}⟧; replacing ⟦h=100⟧ by ⟦h=10^{50}⟧ only makes the discarded term more negative, keeping the right-hand bound completely independent of ⟦h⟧."
       ]
     ],
     "figure": [
-      "左侧紫柱代表定理 C 给出的下界 ⟦Dh-(3DE+2\\delta)⟧，中间蓝柱代表 A+B 提供的上界 ⟦nh+nE-nm\\,\\mathrm{rem}⟧。因 ⟦n\\le D⟧，蓝基线 ⟦nh⟧ 不高于金虚线 ⟦Dh⟧，右侧框内展示消去 ⟦h⟧ 后得到的素数余项上界。",
-      "The violet column shows C’s lower bound ⟦Dh-(3DE+2\\delta)⟧; the blue column shows A+B’s upper bound ⟦nh+nE-nm\\,\\mathrm{rem}⟧. Since ⟦n\\le D⟧, ⟦nh\\le Dh⟧ (gold dashed line), so subtracting cancels ⟦h⟧ into the final remainder bound on the right."
+      "左紫柱 ⟦Dh-(3DE+2\\delta)⟧ 展示定理 C 从 ⟦Dh⟧（金虚线）向下扣减误差给出下界；右蓝柱从 ⟦nh\\ (n\\le D)⟧ 加上 ⟦+nE⟧ 顶帽后向下扣减 ⟦-nm\\,\\mathrm{rem}⟧（粉箭头），在 ⟦n\\le D⟧ 保证下两柱相减消去 ⟦h⟧，右侧框内逐步汇总出 ⟦m\\,\\mathrm{rem}\\le fa(\\log b)^5⟧。",
+      "Left violet column ⟦Dh-(3DE+2\\delta)⟧ deducts downward from the gold line ⟦Dh⟧ to form C’s lower floor; the right column rises from ⟦nh\\ (n\\le D)⟧ by ⟦+nE⟧ and deducts ⟦-nm\\,\\mathrm{rem}⟧ downward (pink arrow) to leave A+B’s blue ceiling above the floor, visually canceling ⟦h⟧ into the deduction box on the right."
     ],
     "why": [
       "没有这个总览账本，定理 A 中的“短向量”、定理 B 中的“近满维数”和定理 C 中的“局部换基指数”看似毫无关系；有了它，三者的每项误差预算都能精确对号入座。",
-      "Without this blueprint, short forms (A), near-full rank (B), and local change-of-basis indices (C) appear disconnected. With the ledger in view, every budget term in A, B, and C has a clear destination."
+      "Without this determinant ledger in view, short forms in A, near-full rank in B, and local change-of-basis indices in C look disconnected; with it, every parameter and error term locks directly into place."
     ],
     "check": {
       "q": [
         "为什么要同时要求 ⟦n\\le D⟧ 与 ⟦n\\ge D/2⟧？只满足其中一个行不行？",
-        "Why do we need both ⟦n\\le D⟧ and ⟦n\\ge D/2⟧? Could one alone suffice?"
+        "Why do we require both ⟦n\\le D⟧ and ⟦n\\ge D/2⟧ simultaneously? Can one bound alone finish the cancellation?"
       ],
       "a": [
         "缺一不可：⟦n\\le D⟧ 保证 ⟦(n-D)h\\le0⟧ 能消去 ⟦h⟧，而 ⟦n\\ge D/2⟧ 在最后除以 ⟦n⟧ 时保证误差预算不被除大到发散（而且定理 C 本身要求接近满维）。",
-        "Both are essential: ⟦n\\le D⟧ ensures ⟦(n-D)h\\le0⟧ cancels ⟦h⟧, while ⟦n\\ge D/2⟧ ensures dividing by ⟦n⟧ keeps the error ratio ⟦O(1)⟧ (and C itself requires nearly full dimension)."
+        "Neither suffices on its own: ⟦n\\le D⟧ forces ⟦(n-D)h\\le0⟧ so ⟦h⟧ drops out cleanly, while ⟦n\\ge D/2⟧ ensures that dividing by ⟦n⟧ keeps ⟦(3D+n)/n\\le 7⟧ and the error budget bounded (and C itself relies on nearly full dimension)."
       ]
     },
     "refs": [
@@ -74,57 +82,65 @@
   "index-budget": {
     "lead": [
       "换一组矩阵基向量时，Gram 行列式的无穷远体积改变 ⟦|\\det U|^2⟧，同时整格在有限素点 ⟦p⟧ 上付出由 ⟦v_p(\\det U)⟧ 决定的分母预算。理解这个局部—全局对偶账本，就不会再对“指数”与“2δ”感到困惑。",
-      "Changing basis by a matrix ⟦U⟧ scales the archimedean Gram determinant by ⟦|\\det U|^2⟧ while costing a finite-place denominator governed by ⟦v_p(\\det U)⟧. Understanding this local-global change-of-basis ledger clarifies both index bounds and ⟦2\\delta⟧."
+      "Changing a lattice basis by an invertible matrix ⟦U⟧ dilates the archimedean Gram determinant by ⟦|\\det U|^2⟧ while costing a finite-place denominator governed by ⟦v_p(\\det U)⟧. Understanding this local-global index ledger clarifies both lattice index bounds and the recurring factor ⟦2\\delta⟧."
     ],
     "terms": [
       [
         ["换基矩阵 ⟦U⟧ 与格指数 ⟦[\\Lambda:\\Lambda']⟧", "Change-of-basis matrix ⟦U⟧ and lattice index"],
-        ["若整数矩阵 ⟦U\\in M_n(\\mathbb Z)⟧ 满秩，则子格 ⟦U\\Lambda_{\\mathbb Z}⟧ 在原格中的指数恰好等于 ⟦|\\det U|⟧。", "If a full-rank integral matrix ⟦U\\in M_n(\\mathbb Z)⟧ maps a lattice inside itself, the lattice index equals ⟦|\\det U|⟧."]
+        ["若整数矩阵 ⟦U\\in M_n(\\mathbb Z)⟧ 满秩，则子格 ⟦U\\Lambda_{\\mathbb Z}⟧ 在原格中的指数恰好等于 ⟦|\\det U|⟧。", "When an integral matrix ⟦U\\in M_n(\\mathbb Z)⟧ has nonzero determinant, the sublattice ⟦U\\Lambda_{\\mathbb Z}⟧ sits inside ⟦\\Lambda_{\\mathbb Z}⟧ with finite index equal to ⟦|\\det U|⟧."]
       ],
       [
         ["有限素点赋值与 ⟦2\\delta⟧", "Finite-place valuation and ⟦2\\delta⟧"],
-        ["按乘积公式，⟦\\log|\\det U|=\\sum_p v_p(\\det U)\\log p⟧；因为 Gram 变换 ⟦G'=U^*GU⟧ 出现两次 ⟦U⟧，对数 Gram 行列式改变 ⟦2\\log|\\det U|⟧，对应误差中的 ⟦2\\delta⟧。", "By the product formula, ⟦\\log|\\det U|=\\sum_p v_p(\\det U)\\log p⟧; since ⟦G'=U^*GU⟧ carries two factors of ⟦U⟧, the log Gram determinant shifts by ⟦2\\log|\\det U|⟧, explaining ⟦2\\delta⟧."]
+        ["按乘积公式，⟦\\log|\\det U|=\\sum_p v_p(\\det U)\\log p⟧；因为 Gram 变换 ⟦G'=U^*GU⟧ 出现两次 ⟦U⟧，对数 Gram 行列式改变 ⟦2\\log|\\det U|⟧，对应误差中的 ⟦2\\delta⟧。", "By the product formula, ⟦\\log|\\det U|=\\sum_p v_p(\\det U)\\log p⟧; because the Gram matrix ⟦G'=U^*GU⟧ contains both ⟦U^*⟧ and ⟦U⟧, the log Gram determinant shifts by ⟦2\\log|\\det U|⟧, accounting directly for ⟦2\\delta⟧."]
       ],
       [
         ["同时整除预算", "Simultaneous local index budget"],
-        ["在每个与导子互素的有限素点，证明要求存在同一个局部矩阵 ⟦U_p⟧ 对所有允许扭转一起生效，且每个计入维数的分母指数不超过 ⟦2fa(\\log b)^3⟧。", "At each prime coprime to the conductor, one local matrix ⟦U_p⟧ must work simultaneously for all allowed twists, costing at most ⟦2fa(\\log b)^3⟧ per counted direction."]
+        ["在每个与导子互素的有限素点，证明要求存在同一个局部矩阵 ⟦U_p⟧ 对所有允许扭转一起生效，且每个计入维数的分母指数不超过 ⟦2fa(\\log b)^3⟧。", "At each prime coprime to the conductor, one integral change-of-basis matrix ⟦U_p⟧ must clear denominators simultaneously across twists, costing at most ⟦2fa(\\log b)^3⟧ per counted dimension."]
       ]
     ],
     "steps": [
       [
-        "把 ⟦n⟧ 个列向量排成矩阵 ⟦V⟧，标准内积下的 Gram 矩阵满足 ⟦G=V^*V⟧。",
-        "Arrange ⟦n⟧ basis vectors as columns of a matrix ⟦V⟧; their Gram matrix under the standard inner product is ⟦G=V^*V⟧."
+        "把 ⟦n⟧ 个列向量排成矩阵 ⟦V⟧，标准内积下的 Gram 矩阵记录两两内积，满足 ⟦G=V^*V⟧。",
+        "Arrange ⟦n⟧ basis vectors as columns of a matrix ⟦V⟧; under the standard inner product, their pairwise inner products assemble into the Gram matrix ⟦G=V^*V⟧."
       ],
       [
-        "用非奇异矩阵 ⟦U⟧ 做列线性变换得新基 ⟦V'=VU⟧，新 Gram 矩阵为 ⟪G'=(VU)^*(VU)=U^*GU.⟫",
-        "Changing basis via an invertible matrix ⟦U⟧ gives ⟦V'=VU⟧, with new Gram matrix ⟪G'=(VU)^*(VU)=U^*GU.⟫"
+        "用非奇异整数矩阵 ⟦U⟧ 做列线性变换得子格基 ⟦V'=VU⟧，新 Gram 矩阵展开为 ⟪G'=(VU)^*(VU)=U^*GU.⟫",
+        "Transforming the column basis via a nonsingular matrix ⟦U⟧ produces ⟦V'=VU⟧, whose updated Gram matrix transforms quadratically as ⟪G'=(VU)^*(VU)=U^*GU.⟫"
       ],
       [
-        "两边取行列式并利用复共轭转置的乘法性质：⟦\\det G'=|\\det U|^2\\det G⟧；取自然对数得无穷远增量 ⟦\\log\\det G'-\\log\\det G=2\\log|\\det U|⟧。",
-        "Taking determinants gives ⟦\\det G'=|\\det U|^2\\det G⟧; taking logarithms adds ⟦2\\log|\\det U|⟧ on the archimedean side."
+        "对上式两边取行列式并利用 ⟦\\det(U^*)=\\overline{\\det U}⟧ 的乘法性：⟦\\det G'=|\\det U|^2\\det G⟧。",
+        "Taking determinants on both sides and applying ⟦\\det(U^*)=\\overline{\\det U}⟧ yields exact multiplicative scaling ⟦\\det G'=|\\det U|^2\\det G⟧."
       ],
       [
-        "由有理数（以及数域）乘积公式，非零有理数 ⟦\\det U\\in\\mathbb Q^\\times⟧ 满足 ⟦|\\det U|_\\infty\\prod_p|\\det U|_p=1⟧，即 ⟦\\log|\\det U|_\\infty=\\sum_p(-\\log|\\det U|_p)⟧。",
-        "By the product formula on ⟦\\mathbb Q^\\times⟧, ⟦|\\det U|_\\infty\\prod_p|\\det U|_p=1⟧, converting archimedean dilation into the sum of finite-place ⟦p⟧-adic logarithmic budgets."
+        "取自然对数将乘法化为加法增量：⟦\\log\\det G'-\\log\\det G=2\\log|\\det U|⟧，这就是不等式里总是成对出现系数 ⟦2⟧ 的代数根源。",
+        "Taking natural logarithms converts determinant multiplication into an additive offset ⟦\\log\\det G'-\\log\\det G=2\\log|\\det U|⟧, explaining the factor ⟦2⟧ ahead of every finite index budget."
       ],
       [
-        "只要有限素点的局部指数和 ⟦\\sum_p(-\\log|\\det U|_p)\\le\\delta⟧，就把无界矩阵变换的体积差异完全装入受控预算 ⟦2\\delta⟧。",
-        "Controlling the finite-place index sum by ⟦\\delta⟧ traps the archimedean determinant dilation inside the explicit budget ⟦2\\delta⟧."
+        "由有理数与数域乘积公式，任何非零行列式 ⟦\\det U\\in\\mathbb Q^\\times⟧ 满足 ⟦|\\det U|_\\infty\\prod_p|\\det U|_p=1⟧，即无穷端尺度变化等于全部有限素点对数估值之和 ⟦\\sum_p(-\\log|\\det U|_p)⟧。",
+        "By the product formula on ⟦\\mathbb Q^\\times⟧, ⟦|\\det U|_\\infty\\prod_p|\\det U|_p=1⟧ equates the archimedean scaling ⟦\\log|\\det U|_\\infty⟧ identically with the sum of finite-place logarithmic weights ⟦\\sum_p(-\\log|\\det U|_p)⟧."
+      ],
+      [
+        "于是只要在每个有限素点处将局部换基矩阵的分母指数之和控制在 ⟦\\delta⟧ 以内，无穷远体积的潜在亏损就必定被锁定在受控预算 ⟦2\\delta⟧ 中。",
+        "Bounding the finite-place index sum by ⟦\\delta\\ge\\sum_p v_p(\\det U)\\log p⟧ therefore locks every basis-change distortion of archimedean log volume inside the explicit budget ⟦2\\delta⟧."
       ]
     ],
     "example": [
       [
-        "取单位方阵基 ⟦V=I_2⟧（面积 ⟦1⟧，⟦\\det G=1⟧）与上三角整矩阵 ⟦U=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}⟧。新基列向量为 ⟦(1,0)^\\top,(2,3)^\\top⟧，生成指数为 ⟦|\\det U|=3⟧ 的子格，面积变成 ⟦3⟧，新 Gram 矩阵 ⟦G'=\\begin{pmatrix}1&2\\\\2&13\\end{pmatrix}⟧ 满足 ⟦\\det G'=9=|\\det U|^2⟧。",
-        "Start with ⟦V=I_2⟧ (area ⟦1⟧, ⟦\\det G=1⟧) and ⟦U=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}⟧. The transformed basis spans a sublattice of index ⟦|\\det U|=3⟧ and area ⟦3⟧, with ⟦G'=\\begin{pmatrix}1&2\\\\2&13\\end{pmatrix}⟧ and ⟦\\det G'=9=|\\det U|^2⟧."
+        "取单位正交基 ⟦V=I_2⟧（基本格面积为 ⟦1⟧，⟦G=I_2⟧，⟦\\det G=1⟧）与上三角整变换矩阵 ⟦U=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}⟧（行列式 ⟦\\det U=3⟧）。",
+        "Begin with the unit square basis ⟦V=I_2⟧ (fundamental area ⟦1⟧, ⟦G=I_2⟧, ⟦\\det G=1⟧) and apply the upper-triangular integer matrix ⟦U=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}⟧ with ⟦\\det U=3⟧."
+      ],
+      [
+        "新基列向量 ⟦(1,0)^\\top,(2,3)^\\top⟧ 生成指数为 ⟦3⟧、面积为 ⟦3⟧ 的子格，且 ⟦G'=U^\\top U=\\begin{pmatrix}1&2\\\\2&13\\end{pmatrix}⟧ 满足 ⟦\\det G'=13-4=9=|\\det U|^2⟧，无穷端增量 ⟦\\log 9=2\\log 3⟧ 正好与素数 ⟦p=3⟧ 的 ⟦2\\delta_3⟧ 预算相抵。",
+        "The transformed basis columns ⟦(1,0)^\\top,(2,3)^\\top⟧ span an index-⟦3⟧ sublattice of area ⟦3⟧ with ⟦G'=U^\\top U=\\begin{pmatrix}1&2\\\\2&13\\end{pmatrix}⟧ and ⟦\\det G'=9=|\\det U|^2⟧, matching the ⟦p=3⟧ logarithmic budget ⟦2\\log 3=2\\delta_3⟧."
       ]
     ],
     "figure": [
       "左侧绿色与金色向量张成面积为 ⟦1⟧、⟦\\det G=1⟧ 的单位格；右图经 ⟦U=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}⟧ 映射为斜平行四边形，底边仍为 ⟦1⟧、高为 ⟦3⟧，面积增为 ⟦3⟧、⟦\\det G'=9⟧，恰好抵消 ⟦p=3⟧ 处的局部指数预算 ⟦\\delta_3=\\log 3⟧。",
-      "Left: the unit square basis with area ⟦1⟧ and ⟦\\det G=1⟧. Right: after applying ⟦U=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}⟧, the parallelogram has area ⟦3⟧ and ⟦\\det G'=9⟧, paired against the ⟦3⟧-adic finite-place budget ⟦\\delta_3=\\log 3⟧."
+      "Left: the unit square basis of area ⟦1⟧ and ⟦\\det G=1⟧. Right: after transforming by ⟦U=\\begin{pmatrix}1&2\\\\0&3\\end{pmatrix}⟧, the sheared parallelogram has base ⟦1⟧, height ⟦3⟧, area ⟦3⟧, and ⟦\\det G'=9\\det G⟧, matching the finite ⟦3⟧-adic valuation budget ⟦\\delta_3=\\log 3⟧."
     ],
     "why": [
       "把“抽象的局部换基指数”拆解为看得见的二维行列式平方与 ⟦p⟧ 进分母抵消，使定理 A、C 与高度课紧密咬合。",
-      "This breaks the abstract local change-of-basis index into an elementary 2D determinant squared plus ⟦p⟧-adic cancellation, uniting Theorems A, C, and Hermitian height."
+      "Decomposing abstract local basis indices into an explicit 2D determinant squared balanced by finite ⟦p⟧-adic valuations tightly links Theorems A and C with Hermitian height."
     ],
     "check": {
       "q": [
@@ -133,7 +149,7 @@
       ],
       "a": [
         "因为 ⟦\\delta⟧ 是单次换基行列式 ⟦|\\det U|⟧ 的对数界，而 Gram 矩阵 ⟦G'=U^*GU⟧ 包含 ⟦U^*⟧ 与 ⟦U⟧ 两个因子，行列式变倍是 ⟦|\\det U|^2⟧，取对数便乘以 ⟦2⟧。",
-        "Because ⟦\\delta⟧ bounds ⟦\\log|\\det U|⟧, whereas ⟦G'=U^*GU⟧ multiplies by both ⟦U^*⟧ and ⟦U⟧, scaling ⟦\\det G⟧ by ⟦|\\det U|^2⟧ and doubling the logarithm."
+        "Because ⟦\\delta⟧ bounds ⟦\\log|\\det U|⟧ for one basis transform, whereas the Gram matrix ⟦G'=U^*GU⟧ pairs ⟦U^*⟧ with ⟦U⟧, multiplying the Gram determinant by ⟦|\\det U|^2⟧ and doubling the logarithm."
       ]
     },
     "refs": [
@@ -146,66 +162,74 @@
   "mollifier": {
     "lead": [
       "假设在临界带右侧有太多 ⟦L⟧ 函数出现零点，直接估计很难把稀疏的极端峰值压下去；加上一个带 Möbius 权重的短 Dirichlet 多项式（平滑逆因子）后，无零点处乘积被稳稳压在 ⟦1⟧ 附近，任何假设零点都被迫产生异常大的残余能量。",
-      "Rare high peaks obstruct direct zero-density estimates right of ⟦\\tfrac12⟧. Multiplying ⟦L(s,\\psi\\chi_d)⟧ by a short Möbius Dirichlet polynomial (a mollifier) flattens the product near ⟦1⟧ away from zeros, turning any hypothetical zero into an isolated spike."
+      "Rare extreme peaks obstruct direct zero-density bounds to the right of ⟦\\tfrac12⟧. Multiplying ⟦L(s,\\psi\\chi_d)⟧ by a short smoothed Möbius Dirichlet polynomial (a mollifier) flattens the product close to ⟦1⟧ where no zeros exist, forcing any hypothetical off-line zero to create an unmistakable large residual spike."
     ],
     "terms": [
       [
         ["平滑逆因子 ⟦M_X(s)⟧", "Mollifier ⟦M_X(s)⟧"],
-        ["截断 Dirichlet 多项式 ⟦M_X(s)=\\sum_{n\\le X}\\mu(n)\\chi(n)P(\\frac{\\log(X/n)}{\\log X})n^{-s}⟧，其形式逆系数正是 Möbius 函数 ⟦\\mu(n)⟧。", "A truncated Dirichlet polynomial ⟦M_X(s)=\\sum_{n\\le X}\\mu(n)\\chi(n)P(\\frac{\\log(X/n)}{\\log X})n^{-s}⟧ mimicking ⟦L(s,\\chi)^{-1}⟧ via ⟦\\mu(n)⟧."]
+        ["截断 Dirichlet 多项式 ⟦M_X(s)=\\sum_{n\\le X}\\mu(n)\\chi(n)P(\\frac{\\log(X/n)}{\\log X})n^{-s}⟧，其形式逆系数正是 Möbius 函数 ⟦\\mu(n)⟧。", "A truncated Dirichlet polynomial ⟦M_X(s)=\\sum_{n\\le X}\\mu(n)\\chi(n)P(\\frac{\\log(X/n)}{\\log X})n^{-s}⟧ mimicking the reciprocal ⟦L(s,\\chi)^{-1}⟧ via Möbius coefficients ⟦\\mu(n)⟧."]
       ],
       [
         ["抵消原理 ⟦L(s)\\approx M_X(s)^{-1}⟧", "Approximate inverse ⟦LM_X\\approx 1⟧"],
-        ["在绝对收敛区 ⟦\\zeta(s)\\sum_{n\\ge1}\\mu(n)n^{-s}=1⟧；平滑权 ⟦P⟧ 让截断在临界线附近继续把 ⟦L\\cdot M_X⟧ 拉向 ⟦1⟧。", "Since ⟦\\zeta(s)\\sum_{n\\ge1}\\mu(n)n^{-s}=1⟧ identically for ⟦\\Re s>1⟧, smooth cutoff ⟦P⟧ reduces oscillations of ⟦LM_X⟧ near ⟦1⟧ inside the strip."]
+        ["在绝对收敛区 ⟦\\zeta(s)\\sum_{n\\ge1}\\mu(n)n^{-s}=1⟧；平滑权 ⟦P⟧ 让截断在临界线附近继续把 ⟦L\\cdot M_X⟧ 拉向 ⟦1⟧。", "Since ⟦L(s,\\chi)\\sum_{n\\ge1}\\mu(n)\\chi(n)n^{-s}=1⟧ identically in ⟦\\Re s>1⟧, smoothing with ⟦P\\to 0⟧ keeps oscillations of ⟦LM_X⟧ damped close to ⟦1⟧ inside the strip."]
       ],
       [
         ["零点迫使偏差", "Zero forces an overshoot"],
-        ["若 ⟦L(\\rho)=0⟧，则无论 ⟦M_X(\\rho)⟧ 多好，乘积 ⟦L(\\rho)M_X(\\rho)⟧ 必为 ⟦0⟧，于是在 ⟦\\rho⟧ 周围的短竖段上产生至少 ⟦|1-0|=1⟧ 的强偏差。", "At any zero ⟦\\rho⟧, ⟦L(\\rho)M_X(\\rho)=0⟧ forces ⟦1-L(\\rho)M_X(\\rho)=1⟧, magnifying the mean-square norm on the theta line."]
+        ["若 ⟦L(\\rho)=0⟧，则无论 ⟦M_X(\\rho)⟧ 多好，乘积 ⟦L(\\rho)M_X(\\rho)⟧ 必为 ⟦0⟧，于是在 ⟦\\rho⟧ 周围的短竖段上产生至少 ⟦|1-0|=1⟧ 的强偏差。", "At any zero ⟦\\rho⟧, ⟦L(\\rho,\\psi\\chi_d)M_X(\\rho)=0⟧ forces the residual ⟦1-L(\\rho)M_X(\\rho)⟧ to equal ⟦1⟧, guaranteeing a large mean-square norm along the vertical theta segment."]
       ]
     ],
     "steps": [
       [
-        "由 Euler 乘积与 Möbius 反演可知，在 ⟦\\Re s>1⟧ 处恒有 ⟦L(s,\\chi)\\sum_{n=1}^\\infty \\mu(n)\\chi(n)n^{-s}=1⟧。",
-        "From Euler products and Möbius inversion, ⟦L(s,\\chi)\\sum_{n=1}^\\infty \\mu(n)\\chi(n)n^{-s}=1⟧ identically for ⟦\\Re s>1⟧."
+        "由 Euler 乘积与 Möbius 反演可知，在绝对收敛区 ⟦\\Re s>1⟧ 处恒有 ⟦L(s,\\chi)\\sum_{n=1}^\\infty \\mu(n)\\chi(n)n^{-s}=1⟧。",
+        "Expanding Euler products and applying Möbius inversion gives the exact Dirichlet identity ⟦L(s,\\chi)\\sum_{n=1}^\\infty\\mu(n)\\chi(n)n^{-s}=1⟧ throughout ⟦\\Re s>1⟧."
       ],
       [
-        "将其在有限长度 ⟦X⟧ 截断，并乘上在端点光滑归零的截断权 ⟦P(\\log(X/n)/\\log X)⟧，得到全解析的多项式 ⟦M_X(s)⟧。",
-        "Truncating at ⟦n\\le X⟧ with a smooth cutoff weight vanishing at ⟦n=X⟧ produces an entire Dirichlet polynomial ⟦M_X(s)⟧."
+        "将其在有限长度 ⟦X⟧ 截断，并乘上在端点光滑归零的截断权 ⟦P(\\log(X/n)/\\log X)⟧（例如 ⟦P(u)=u⟧），得到全复平面解析的 Dirichlet 多项式 ⟦M_X(s)⟧。",
+        "Truncating at ⟦n\\le X⟧ with a smooth weight ⟦P(\\log(X/n)/\\log X)⟧ vanishing at ⟦n=X⟧ (such as ⟦P(u)=u⟧) constructs an entire Dirichlet polynomial ⟦M_X(s)⟧."
       ],
       [
-        "若某扭转函数在点 ⟦\\rho⟧ 取零点，因 ⟦M_X⟧ 全纯有界，积函数 ⟦L(\\rho)M_X(\\rho)=0⟧。",
-        "If ⟦L(\\rho,\\psi\\chi_d)=0⟧, then ⟦L(\\rho,\\psi\\chi_d)M_X(\\rho)=0⟧ regardless of how smooth ⟦M_X⟧ is."
+        "考察差函数 ⟦E(z)=G_j(z)L(z,\\chi)M_X(z)-G_j(z)^2⟧（以 Mellin 形式写法），在 ⟦\\Re z=2⟧ 的右参考线上，截断尾部被快速压成 ⟦O(T^{-1})⟧ 的极小偏差。",
+        "Form the mollified discrepancy ⟦E(z)⟧ (in Mellin-theta coordinates): on the right reference line ⟦\\Re z=2⟧, missing terms beyond ⟦X=T⟧ decay to a uniformly tiny bound ⟦|E|\\ll T^{-1}⟧."
       ],
       [
-        "而在右边界线（例如 ⟦\\Re s=\\sigma_1>1⟧）上，⟦LM_X\\approx 1⟧ 的均值可控。利用 Hadamard 三线定理把右线与假设零点左线接起来，得到较大的内线积分。",
-        "On a right reference line ⟦\\Re s>1⟧, ⟦LM_X-1⟧ is uniformly tiny. Connecting this to a vertical line just left of ⟦\\rho⟧ via the three-lines theorem forces a large interior theta average."
+        "相反，若某个扭转函数 ⟦L(s,\\psi\\chi_d)⟧ 在盒内点 ⟦\\rho⟧ 处取零点，因 ⟦M_X(\\rho)⟧ 有界而 ⟦L(\\rho)=0⟧，乘积强制归零并留下正下界 ⟦|E(\\rho)|=|G_j(\\rho)|^2\\gg 1⟧。",
+        "Conversely, whenever a twisted ⟦L(s,\\psi\\chi_d)⟧ vanishes at ⟦\\rho\\in B⟧, finite ⟦M_X(\\rho)⟧ kills the product term and forces a nonvanishing lower bound ⟦|E(\\rho)|=|G_j(\\rho)|^2\\gg 1⟧."
       ],
       [
-        "对许可素数 ⟦d\\equiv a\\pmod{Q}⟧ 展开这个平滑逆后的平方均值（在 §4 中配合 Pólya–Vinogradov），即可统计坏参数 ⟦d⟧ 数量至幂次节省，从而在零密度课里跳过“大筛黒箱”直接控制坏 ⟦d⟧。",
-        "Expanding the mean square over permitted primes ⟦d\\equiv a\\pmod{Q}⟧ (with Pólya–Vinogradov in §4) produces a power saving on exceptional twists without assuming GRH."
+        "再用 Hadamard 三线定理把左边界 ⟦\\Re z=1/2⟧ 与右边界 ⟦\\Re z=2⟧（以及零点 ⟦\\rho⟧）连接起来：右端极小与中心不小共同迫使 ⟦\\Re z=1/2⟧ 上的 theta 积分均值 ⟦J(\\chi,T)⟧ 必须超过幂次阈值 ⟦T^{2\\delta}⟧。",
+        "Applying Hadamard’s three-lines theorem across ⟦\\tfrac12\\le\\Re z\\le 2⟧ combines smallness on ⟦\\Re z=2⟧ with largeness at ⟦\\rho⟧ to force the left-line theta integral ⟦J(\\chi,T)⟧ above ⟦T^{2\\delta}⟧."
+      ],
+      [
+        "最后对许可素数 ⟦d\\equiv a\\pmod{Q}⟧ 展开平滑逆后的平方均值（在 §4 中配合 Pólya–Vinogradov），即可证明只有极少比例 ⟦O(X^{-\\delta/2}\\log X)⟧ 的坏 ⟦d⟧ 存在，在零密度课里跳过“大筛黑箱”直接得到好扭转。",
+        "Expanding the mean square over candidate primes ⟦d\\equiv a\\pmod{Q}⟧ with Pólya–Vinogradov bounds proves that only a vanishing fraction ⟦O(X^{-\\delta/2}\\log X)⟧ of twists can be bad, replacing large-sieve black boxes in the zero-density theorem."
       ]
     ],
     "example": [
       [
-        "取截断权 ⟦P(u)=u⟧、⟦X=20⟧ 与部分和 ⟦\\zeta_{60}(s)⟧ 在 ⟦\\sigma=1.08⟧ 上观察：未平滑前 ⟦|\\zeta_{60}(\\sigma+it)|⟧ 在小 ⟦t⟧ 处剧烈波动（近 3 到 0.4）；乘以 ⟦M_{20}(s)⟧ 后振幅明显向金虚线 ⟦1⟧ 收缩。",
-        "With ⟦P(u)=u⟧, ⟦X=20⟧, and partial sum ⟦\\zeta_{60}(s)⟧ at ⟦\\sigma=1.08⟧, raw values ⟦|\\zeta_{60}|⟧ swing from near 3 down to 0.4, whereas ⟦|\\zeta_{60}(s)M_{20}(s)|⟧ contracts much closer to the horizontal line ⟦1⟧."
+        "取截断权 ⟦P(u)=u⟧、⟦X=20⟧ 与 60 项部分和 ⟦\\zeta_{60}(s)⟧ 沿竖线 ⟦\\sigma=1.08⟧ 实测：未乘逆因子时 ⟦|\\zeta_{60}(1.08+it)|⟧ 在小虚部处剧烈起伏（最高近 ⟦2.8⟧、最低接近 ⟦0.4⟧）。",
+        "Inspecting the 60-term partial sum ⟦\\zeta_{60}(s)⟧ along the vertical line ⟦\\sigma=1.08⟧ with linear cutoff ⟦P(u)=u⟧ and ⟦X=20⟧: raw magnitudes ⟦|\\zeta_{60}(1.08+it)|⟧ swing sharply from roughly ⟦2.8⟧ down to ⟦0.4⟧ at small heights ⟦t⟧."
+      ],
+      [
+        "乘入 20 项平滑逆因子 ⟦M_{20}(1.08+it)⟧ 后，各离散素因子振荡互相对消，乘积模长被迅速抚平并紧贴水平参考线 ⟦1⟧ 附近，平均偏离显著下降；当 ⟦X⟧ 从 ⟦20⟧ 增至 ⟦40⟧ 时收敛得更紧。",
+        "Multiplying by the 20-term mollifier ⟦M_{20}(1.08+it)⟧ cancels prime oscillations across terms, tightening amplitudes closely around the horizontal line ⟦1⟧; increasing ⟦X⟧ from ⟦20⟧ to ⟦40⟧ damps the residual deviation even further."
       ]
     ],
     "figure": [
       "横轴是虚部 ⟦t⟧：粉线画出部分和 ⟦|\\zeta_{60}(1.08+it)|⟧ 的起伏，绿线则是乘入 20 项 Möbius 平滑逆因子 ⟦M_{20}⟧ 后的乘积振幅。绿线被紧锁在金虚线 ⟦1⟧ 周围；只有真实零点才能把乘积强行拉到 0。",
-      "Vertical height ⟦t⟧ versus amplitude along ⟦\\sigma=1.08⟧. Pink traces the raw partial sum ⟦|\\zeta_{60}|⟧; mint traces ⟦|\\zeta_{60}M_{20}|⟧ damped closely around the gold reference line ⟦1⟧."
+      "Horizontal height ⟦t⟧ versus amplitude along ⟦\\sigma=1.08⟧: pink traces the raw partial sum ⟦|\\zeta_{60}(1.08+it)|⟧ swinging widely, while mint traces the mollified product ⟦|\\zeta_{60}M_{20}|⟧ tightly damped around the gold reference line ⟦1⟧."
     ],
     "why": [
       "平滑逆因子解释了 §4 零密度估计最神秘的“先把 ⟦L⟧ 乘成一个小量”步骤：它的作用是消除已知背景，专门放大不存在于允许区域的假想零点信号。",
-      "The mollifier demystifies §4’s key device: by flattening normal behavior toward ⟦1⟧, any hypothetical off-line zero creates an unmistakable anomaly."
+      "The mollifier demystifies §4’s key device: by flattening regular Euler behavior toward ⟦1⟧, any hypothetical off-line zero creates a detectable analytic anomaly."
     ],
     "check": {
       "q": [
         "为什么直接把 Möbius 级数截断在 ⟦n\\le X⟧ 后仍然可能发生极端偏差？为什么要加平滑权 ⟦P(\\log(X/n)/\\log X)⟧？",
-        "Why does the mollifier weight coefficients by ⟦P(\\log(X/n)/\\log X)⟧ instead of a sharp cutoff at ⟦n\\le X⟧?"
+        "Why does a sharp cutoff of the Möbius sum at ⟦n\\le X⟧ suffer larger error than weighting coefficients by ⟦P(\\log(X/n)/\\log X)⟧?"
       ],
       "a": [
         "硬截断在 Mellin 变换里产生缓慢衰减的 ⟦1/z⟧ 振荡（类似吉布斯现象），而端点归零的光滑函数 ⟦P⟧ 使 Mellin 核快速衰减，显著压低交叉项误差。",
-        "A sharp cutoff yields slowly decaying ⟦1/z⟧ Mellin weights (Gibbs-like oscillation), whereas smoothing by ⟦P\\to 0⟧ makes the contour kernel decay rapidly and tightens the mean square."
+        "A hard step cutoff creates slowly decaying ⟦1/z⟧ Mellin kernels (Gibbs-like ringing), whereas a smooth weight vanishing at ⟦n=X⟧ accelerates vertical decay to ⟦1/z^2⟧ or faster and dramatically tightens mean-square cross terms."
       ]
     },
     "refs": [
@@ -217,73 +241,81 @@
   },
   "grh-extension": {
     "lead": [
-      "在整条证明主线中，模数一直看似固定为 ⟦Q=18480⟧（用来证明 ⟦\\zeta⟧ 的 RH）。其实把主同余换为 ⟦Q'=\\mathrm{lcm}(18480,q)⟧，同一个不等式架构就原样推广到所有模 ⟦q⟧ 的本原 Dirichlet ⟦L(s,\\chi)⟧，一次收官 GRH。",
-      "Throughout the main route, the auxiliary modulus appears fixed at ⟦Q=18480⟧ (for ⟦\\zeta⟧). Replacing it with ⟦Q'=\\mathrm{lcm}(18480,q)⟧ embeds any Dirichlet character ⟦\\chi\\bmod q⟧ into the same twist family, extending the proof uniformly to GRH."
+      "在整条主线证明中，模数一直固定在 ⟦Q=18480⟧ 从而确立了黎曼 ⟦\\zeta⟧ 函数的 RH（见 `rh` 节点）。作为 §15 的直接推论延伸，只要把主同余提升到最小公倍数 ⟦Q'=\\mathrm{lcm}(18480,q)⟧，完全同一套反抵消、零密度与三明治论证便无需重写地推广到任意模 ⟦q⟧ 本原 Dirichlet ⟦L(s,\\chi)⟧ 的广义黎曼猜想（GRH）。",
+      "The main pipeline fixes ⟦Q=18480⟧ to establish RH for ⟦\\zeta(s)⟧ (the `rh` destination). As the Section 15 corollary extension, lifting the auxiliary modulus to ⟦Q'=\\mathrm{lcm}(18480,q)⟧ transfers the exact same no-cancellation, zero-density, and sandwich machinery verbatim to prove GRH for every primitive Dirichlet ⟦L(s,\\chi\\bmod q)⟧."
     ],
     "terms": [
       [
         ["合模 ⟦Q'=\\mathrm{lcm}(Q,q)⟧", "Combined modulus ⟦Q'=\\mathrm{lcm}(Q,q)⟧"],
-        ["给定目标 Dirichlet 特征 ⟦\\chi\\bmod q⟧，取最小公倍数 ⟦Q'\\equiv0\\pmod{q}⟧；于是 ⟦\\chi\\bmod q⟧ 提升为模 ⟦Q'⟧ 的一个特征 ⟦\\psi_0⟧。", "Given a target character ⟦\\chi\\bmod q⟧, lifting moduli to ⟦Q'=\\mathrm{lcm}(Q,q)⟧ embeds ⟦\\chi⟧ into the character group modulo ⟦Q'⟧."]
+        ["给定目标 Dirichlet 特征 ⟦\\chi\\bmod q⟧，取最小公倍数 ⟦Q'\\equiv0\\pmod{q}⟧；于是 ⟦\\chi\\bmod q⟧ 提升为模 ⟦Q'⟧ 的一个特征 ⟦\\widetilde{\\chi}⟧。", "Given a target modulus ⟦q⟧ and primitive character ⟦\\chi\\bmod q⟧, lifting to ⟦Q'=\\mathrm{lcm}(18480,q)⟧ ensures ⟦q\\mid Q'⟧ and embeds ⟦\\chi⟧ cleanly as a character ⟦\\widetilde{\\chi}\\bmod Q'⟧."]
       ],
       [
         ["同余滤子 ⟦n\\equiv1\\pmod{Q'}⟧", "Congruence filter ⟦n\\equiv1\\pmod{Q'}⟧"],
-        ["模 ⟦Q'⟧ 的特征正交能同时分离全部模 ⟦Q'⟧ 的 ⟦L(s,\\psi)⟧，于是每个模 ⟦q⟧ 特征的假想右半零点都会在 ⟦R_d(y)⟧ 的 Mellin 变换中以固定正符号极点出现。", "Character orthogonality mod ⟦Q'⟧ detects all ⟦L(s,\\psi)⟧ simultaneously, forcing any hypothetical right-half zero of ⟦L(s,\\chi)⟧ to appear cleanly in the Mellin transform of ⟦R_d(y)⟧."]
+        ["模 ⟦Q'⟧ 的特征正交能同时分离全部模 ⟦Q'⟧ 的 ⟦L(s,\\psi)⟧，于是每个模 ⟦q⟧ 特征的假想右半零点都会在 ⟦R_d(y)⟧ 的 Mellin 变换中以固定正符号极点出现。", "Character orthogonality mod ⟦Q'⟧ scans every character ⟦\\psi\\bmod Q'⟧ simultaneously (each weight ⟦\\psi(1)=1⟧), so any hypothetical right-half zero of ⟦L(s,\\chi)⟧ produces a positive residue in the Mellin transform of ⟦R_d(y)⟧."]
       ],
       [
         ["函数方程对称延拓", "Functional equation symmetry"],
-        ["对于本原特征 ⟦\\chi\\bmod q⟧，补全 ⟦\\Lambda(s,\\chi)⟧ 关于 ⟦s\\leftrightarrow1-s⟧ 与共轭 ⟦\\overline{\\chi}⟧ 配对；排除了右半临界带零点后，自动排除左半零点。", "For primitive ⟦\\chi\\bmod q⟧, ⟦\\Lambda(s,\\chi)⟧ links zeros at ⟦s⟧ to zeros of ⟦\\Lambda(1-s,\\overline{\\chi})⟧, so clearing the right half of the strip simultaneously clears the left half."]
+        ["对于本原特征 ⟦\\chi\\bmod q⟧，补全 ⟦\\Lambda(s,\\chi)⟧ 关于 ⟦s\\leftrightarrow1-s⟧ 与共轭 ⟦\\overline{\\chi}⟧ 配对；排除了右半临界带零点后，自动排除左半零点。", "For primitive ⟦\\chi\\bmod q⟧, the completed ⟦\\Lambda(s,\\chi)⟧ relates zeros at ⟦s⟧ to zeros of ⟦\\Lambda(1-s,\\overline{\\chi})⟧; clearing all right-half zeros across mod-⟦Q'⟧ characters simultaneously clears the left half-strip."]
       ]
     ],
     "steps": [
       [
-        "对固定的基底模 ⟦Q=18480⟧ 与任意给定特征模 ⟦q\\ge1⟧，定义升级模数 ⟦Q'=\\mathrm{lcm}(Q,q)⟧。",
-        "For the base modulus ⟦Q=18480⟧ and any character modulus ⟦q\\ge1⟧, define ⟦Q'=\\mathrm{lcm}(Q,q)⟧."
+        "由 `rh` 节点已证：基底模数 ⟦Q=18480=2^4\\cdot 3\\cdot 5\\cdot 7\\cdot 11⟧ 上的全套论证能排除一切 ⟦\\Re\\rho>1/2⟧ 的 ⟦\\zeta(\\rho)=0⟧；现在针对任意给定的本原特征 ⟦\\chi\\bmod q⟧，定义升级模数 ⟦Q'=\\mathrm{lcm}(Q,q)⟧。",
+        "Building directly on the completed `rh` node—which runs at base modulus ⟦Q=18480=2^4\\cdot 3\\cdot 5\\cdot 7\\cdot 11⟧ to exclude every zero ⟦\\zeta(\\rho)=0⟧ with ⟦\\Re\\rho>1/2⟧—we now fix an arbitrary primitive target character ⟦\\chi\\bmod q⟧ and raise the working auxiliary modulus to the least common multiple ⟦Q'=\\mathrm{lcm}(18480,q)⟧."
       ],
       [
-        "任意模 ⟦q⟧ 的特征 ⟦\\chi⟧ 都诱导一个模 ⟦Q'⟧ 的特征 ⟦\\widetilde{\\chi}⟧，它与原 ⟦L(s,\\chi)⟧ 只相差有限个整除 ⟦Q'/q⟧ 的 Euler 因子（在临界带 ⟦0<\\Re s<1⟧ 无零点）。",
-        "Any ⟦\\chi\\bmod q⟧ induces a character ⟦\\widetilde{\\chi}\\bmod Q'⟧ differing from ⟦L(s,\\chi)⟧ by finitely many Euler factors at primes dividing ⟦Q'⟧, none vanishing in ⟦0<\\Re s<1⟧."
+        "核对局部素因子相容性：因为 ⟦18480\\mid Q'⟧，必有 ⟦16\\mid Q'⟧，且许可素数同余类 ⟦d\\equiv Q'/2-1\\pmod{Q'}⟧ 仍保持 ⟦d\\equiv 7\\pmod 8⟧ 与全部奇素因子 ⟦p\\mid Q'\\Rightarrow (-d/p)=+1⟧（在二次域 ⟦\\mathbb{Q}(\\sqrt{-d})⟧ 全分裂）。",
+        "Verify every arithmetic compatibility requirement at the enlarged modulus: because ⟦18480\\mid Q'⟧, we still guarantee ⟦16\\mid Q'⟧, and selecting admissible primes in the residue class ⟦d\\equiv Q'/2-1\\pmod{Q'}⟧ automatically maintains ⟦d\\equiv 7\\pmod 8⟧ while forcing Legendre symbols ⟦(-d/p)=+1⟧ at every odd prime ⟦p\\mid Q'⟧ so all bad primes split in ⟦\\mathbb{Q}(\\sqrt{-d})⟧."
       ],
       [
-        "在平滑素数余项 ⟦R_d(y)⟧ 中，把同余要求替换为 ⟦n\\equiv1\\pmod{Q'}⟧，同时只从模 ⟦Q'⟧ 的单位类中选取合适二次扭转素数 ⟦d⟧。",
-        "Replace the congruence condition in ⟦R_d(y)⟧ by ⟦n\\equiv1\\pmod{Q'}⟧, selecting admissible primes ⟦d\\equiv a\\pmod{Q'}⟧ in the required unit class."
+        "任意模 ⟦q⟧ 的本原特征 ⟦\\chi⟧ 诱导一个模 ⟦Q'⟧ 的特征 ⟦\\widetilde{\\chi}⟧；它与原 ⟦L(s,\\chi)⟧ 只相差有限个整除 ⟦Q'/q⟧ 的 Euler 因子 ⟦1-\\chi(p)p^{-s}⟧，这些因子在临界带 ⟦0<\\Re s<1⟧ 内恒非零。",
+        "Next, any primitive character ⟦\\chi\\bmod q⟧ induces an enlarged Dirichlet character ⟦\\widetilde{\\chi}\\bmod Q'⟧ via restricting to integers coprime to ⟦Q'⟧; its ⟦L⟧-function differs from the original ⟦L(s,\\chi)⟧ solely by finitely many Euler factors ⟦1-\\chi(p)p^{-s}⟧ at primes dividing ⟦Q'/q⟧, which vanish only on ⟦\\Re s=0⟧ and never inside ⟦0<\\Re s<1⟧."
       ],
       [
-        "对每个 ⟦\\psi\\bmod Q'⟧ 重复反抵消与零密度论证，排除所有 ⟦L(s,\\psi)⟧ 在 ⟦\\Re s>1/2⟧ 内的零点；特别是排除了 ⟦L(s,\\chi)⟧ 在右半临界带的零点。",
-        "Repeating the zero-density and no-cancellation argument over all ⟦\\psi\\bmod Q'⟧ clears all right-half zeros for the family, and therefore for ⟦L(s,\\chi)⟧."
+        "把平滑素数余项 ⟦R_d(y)⟧ 中的同余条件换成 ⟦n\\equiv1\\pmod{Q'}⟧，在零密度步骤中对全部 ⟦\\varphi(Q')⟧ 个模 ⟦Q'⟧ 特征取并集；因为 ⟦q⟧ 与 ⟦Q'⟧ 在证明过程中固定，前置因子 ⟦\\varphi(Q')⟧ 不改变量纲 ⟦X⟧ 的幂次节省。",
+        "Replace the congruence progression inside the smooth prime remainder ⟦R_d(y)⟧ with ⟦n\\equiv 1\\pmod{Q'}⟧, and take the zero-density exceptional union across all ⟦\\varphi(Q')⟧ characters modulo ⟦Q'⟧ inside the fixed box ⟦B⟧; since both ⟦q⟧ and ⟦Q'⟧ stay completely fixed once chosen, multiplying constants by ⟦\\varphi(Q')⟧ never weakens the quantitative power savings in the parameter ⟦X⟧."
       ],
       [
-        "最后把原参数对 ⟦q⟧ 的依赖吸收到允许常数与第二截点 ⟦x_1\\asymp\\exp((x^{\\varepsilon/6}))⟧ 中，并通过对偶函数方程把左半侧一并归零，得到所有本原 Dirichlet ⟦L⟧ 函数的 GRH。",
-        "Absorbing ⟦q⟧-dependence into the fixed constants and secondary cutoff, and invoking the completed functional equation for ⟦L(s,\\chi)⟧, yields GRH on the critical line ⟦\\Re s=1/2⟧."
+        "挑出一个在盒 ⟦B\\cup(\\beta,1)⟧ 避开所有 ⟦L(s,\\psi\\chi_d)⟧ 零点的许可素数 ⟦d\\equiv Q'/2-1\\pmod{Q'}⟧；假设的 ⟦L(\\rho,\\chi)=0⟧ 必经诱导特征 ⟦\\widetilde{\\chi}\\bmod Q'⟧ 在 ⟦\\Phi_d(s)⟧ 里制造无法抵消的正极点留数，触发 Landau 正性矛盾。",
+        "Pick an admissible prime ⟦d\\equiv Q'/2-1\\pmod{Q'}⟧ such that no twisted ⟦L(s,\\psi\\chi_d)⟧ vanishes inside ⟦B\\cup(\\beta,1)⟧; any hypothetical right-half zero of ⟦L(s,\\chi)⟧ then reappears through the induced character ⟦\\widetilde{\\chi}\\bmod Q'⟧ inside ⟦\\Phi_d(s)⟧ as an uncancelled positive residue, directly contradicting Landau’s positivity theorem on real Mellin abscissas."
+      ],
+      [
+        "排除了模 ⟦q⟧ 本原特征在 ⟦\\Re s>1/2⟧ 的零点后，利用本原补全方程 ⟦\\Lambda(s,\\chi)=\\varepsilon(\\chi)\\Lambda(1-s,\\overline{\\chi})⟧（左半带点映向共轭特征 ⟦\\overline{\\chi}⟧ 的右半带），同步清空左半临界带，完成全部 GRH。",
+        "Having cleared all primitive modulus-⟦q⟧ Dirichlet ⟦L⟧-functions across the right half-strip ⟦\\Re s>1/2⟧, apply the primitive functional equation ⟦\\Lambda(s,\\chi)=\\varepsilon(\\chi)\\Lambda(1-s,\\overline{\\chi})⟧; since left-half zeros of ⟦L(s,\\chi)⟧ reflect cleanly into right-half zeros of the conjugate character ⟦\\overline{\\chi}\\bmod q⟧, the left strip clears simultaneously, completing the Generalized Riemann Hypothesis."
       ]
     ],
     "example": [
       [
-        "若要证明 ⟦\\chi_4\\bmod 4⟧（与 Leibniz 级数 ⟦1-1/3+1/5-\\cdots⟧ 关联）的 GRH，因 ⟦4\\mid18480⟧，甚至连模数都不必扩大（⟦\\mathrm{lcm}(18480,4)=18480⟧）；若考察 ⟦q=13⟧，则用 ⟦Q'=\\mathrm{lcm}(18480,13)=240240⟧。",
-        "For ⟦\\chi_4\\bmod 4⟧ (governing ⟦1-1/3+1/5-\\cdots⟧), ⟦4\\mid18480⟧ keeps ⟦Q'=18480⟧ unchanged; for ⟦q=13⟧, lifting to ⟦Q'=\\mathrm{lcm}(18480,13)=240240⟧ puts ⟦\\chi\\bmod 13⟧ directly inside the main route."
+        "若将 RH 论证扩展到模 ⟦q=4⟧ 的非主特征 ⟦\\chi_4⟧（对应 Leibniz 级数 ⟦1-1/3+1/5-\\cdots⟧），因 ⟦4\\mid 18480⟧，最小公倍数仍保持 ⟦Q'=\\mathrm{lcm}(18480,4)=18480⟧、⟦\\varphi(Q')=3840⟧ 与同余类 ⟦9239\\bmod 18480⟧ 丝毫不变。",
+        "Suppose we extend RH to the unique nonprincipal character ⟦\\chi_4\\bmod 4⟧ (which generates the Leibniz series ⟦1-1/3+1/5-\\cdots⟧); because ⟦4\\mid 18480⟧, the least common multiple holds steady at ⟦Q'=\\mathrm{lcm}(18480,4)=18480⟧ with ⟦\\varphi(Q')=3840⟧, leaving the admissible residue progression ⟦9239\\bmod 18480⟧ completely untouched."
+      ],
+      [
+        "若目标改为与 ⟦18480⟧ 互素的素模 ⟦q=13⟧，合模升级为 ⟦Q'=\\mathrm{lcm}(18480,13)=240240⟧（⟦\\varphi(Q')=46080⟧），许可素数类取 ⟦d\\equiv 120119\\pmod{240240}⟧，依然满足 ⟦120119\\equiv 7\\pmod 8⟧ 与 ⟦(-d/13)=(-3/13)=+1⟧。",
+        "By contrast, when targeting a coprime prime modulus such as ⟦q=13⟧, lifting gives ⟦Q'=\\mathrm{lcm}(18480,13)=240240⟧ (with ⟦\\varphi(Q')=46080⟧) and shifts the admissible prime class to ⟦d\\equiv Q'/2-1=120119\\pmod{240240}⟧, which automatically maintains ⟦120119\\equiv 7\\pmod 8⟧ and verifies the Legendre condition ⟦(-d/13)=(-3/13)=+1⟧."
       ]
     ],
     "figure": [
-      "左图表示单个模 ⟦q⟧ 特征的临界带与零点 ⟦L(s,\\chi)⟧；中央经合模 ⟦Q'=\\mathrm{lcm}(18480,q)⟧ 嵌入同余类簇，右图粉色区域展示主线如何把 ⟦\\Re s>1/2⟧ 的所有右半零点整族清空，从而把零点锁定在临界线 ⟦\\Re s=1/2⟧。",
-      "Left: a single character ⟦L(s,\\chi\\bmod q)⟧. Center: lifting moduli via ⟦Q'=\\mathrm{lcm}(18480,q)⟧ embeds it into the congruence family. Right: the shared zero-density and no-cancellation machinery clears the entire shaded half-strip ⟦\\Re s>1/2⟧."
+      "左图表示单个模 ⟦q⟧ 特征的临界带与零点 ⟦L(s,\\chi)⟧；中央经合模 ⟦Q'=\\mathrm{lcm}(18480,q)⟧ 嵌入同余类簇，右图粉色区域展示 `rh` 的单侧余项与零密度机制如何整族清空 ⟦\\Re s>1/2⟧ 零点并锁定到临界线 ⟦\\Re s=1/2⟧。",
+      "Left: critical strip of a single character ⟦L(s,\\chi\\bmod q)⟧. Center: lifting moduli via ⟦Q'=\\mathrm{lcm}(18480,q)⟧ embeds it into the congruence family. Right: applying the `rh` zero-density and no-cancellation machinery uniformly clears the shaded strip ⟦\\Re s>1/2⟧ for GRH."
     ],
     "why": [
-      "解释了为什么这套形式的证明最初被称作广义黎曼猜想（GRH）的形式化证明：黎曼 ⟦\\zeta⟧ 只是 ⟦q=1⟧ 时的特例，底层机制天然对全体 Dirichlet 特征一致有效。",
-      "Explains why this architecture proves the Generalized Riemann Hypothesis in full: ⟦\\zeta(s)⟧ is simply the ⟦q=1⟧ instance of a mechanism valid uniformly across all Dirichlet characters."
+      "澄清了为什么整套 Lean 形式证明以“广义黎曼猜想（GRH）”命名：⟦\\zeta(s)⟧（即 `rh` 节点）正是取 ⟦q=1⟧ 时的核心情况，而以 ⟦Q'=\\mathrm{lcm}(18480,q)⟧ 做推论扩张无需引入任何额外算术黑箱。",
+      "Clarifies why the Lean formalization establishes GRH in full generality: the classical Riemann zeta function (`rh`) is simply the ⟦q=1⟧ specialization, and lifting to any composite modulus ⟦Q'=\\mathrm{lcm}(18480,q)⟧ is a direct corollary requiring no new arithmetic machinery beyond Section 15."
     ],
     "check": {
       "q": [
         "为什么要按 ⟦\\mathrm{lcm}(18480,q)⟧ 合并模数，而不能只用 ⟦q⟧？",
-        "Why lift to ⟦Q'=\\mathrm{lcm}(18480,q)⟧ rather than working solely modulo ⟦q⟧?"
+        "Why must we lift to the combined modulus ⟦Q'=\\mathrm{lcm}(18480,q)⟧ rather than running the proof solely modulo ⟦q⟧?"
       ],
       "a": [
         "因为平方根步骤中的 CM 形式与特征筛选依赖 ⟦18480=2^4\\cdot3\\cdot5\\cdot7\\cdot11⟧ 编码好的局部惰性与分歧条件；取最小公倍数才能同时继承两条构造。",
-        "Because the CM forms and inert-prime arithmetic require the local prime congruences built into ⟦18480=2^4\\cdot3\\cdot5\\cdot7\\cdot11⟧; taking the lcm preserves both simultaneously."
+        "Because the CM forms, level structures, and inert-prime splitting depend critically on the congruence restrictions already encoded into ⟦18480=2^4\\cdot3\\cdot5\\cdot7\\cdot11⟧; taking the least common multiple ensures every prime dividing ⟦18480q⟧ still splits cleanly in the imaginary quadratic field ⟦\\mathbb{Q}(\\sqrt{-d})⟧."
       ]
     },
     "refs": [
       {
-        "title": ["Rubinstein 大纲 v1.5.7，§§2–3", "Rubinstein outline v1.5.7, §§2–3"],
-        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=4"
+        "title": ["Rubinstein 大纲 v1.5.7，§15 Dirichlet 推广", "Rubinstein outline v1.5.7, §15 Dirichlet case"],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41"
       }
     ]
   }

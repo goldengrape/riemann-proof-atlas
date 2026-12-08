@@ -8,7 +8,7 @@
 .mm-button:hover,.mm-button[aria-pressed=true]{background:#355387;border-color:#90b2f2}
 .mm-button:disabled{color:#afbed9;cursor:default;opacity:.64}
 .mm-main{position:relative;min-width:0;overflow:hidden;border-block:1px solid #344a77;background:radial-gradient(circle,#819ccc38 1px,transparent 1.45px) 0 0/18px 18px,radial-gradient(ellipse at 50% 35%,#203a64,#0d172c 88%)}
-.mm-canvas{width:100%;height:clamp(390px,45vw,530px);display:block;cursor:grab;touch-action:none}
+.mm-canvas{width:100%;height:clamp(430px,56vw,700px);display:block;cursor:grab;touch-action:none}
 .mm-canvas.is-panning{cursor:grabbing}
 .mm-hud{position:absolute;left:12px;right:12px;bottom:11px;display:flex;justify-content:space-between;align-items:end;gap:5px;pointer-events:none}
 .mm-count{padding:6px 9px;border:1px solid #617ba9;border-radius:7px;background:#142443ef;color:#dbe6fc;font-size:.81rem;font-variant-numeric:tabular-nums}
