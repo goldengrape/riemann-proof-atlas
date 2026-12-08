@@ -1,5 +1,37 @@
 {
   "gram": {
+    "videos": [
+      {
+        "title": "The Gram-Schmidt process | Alternate coordinate systems (bases) | Linear Algebra | Khan Academy",
+        "url": "https://www.youtube.com/watch?v=rHonltF77zI",
+        "channel": "Khan Academy",
+        "kind": "direct",
+        "summary": [
+          "逐步演示如何用投影把一组基向量正交化。",
+          "Works through orthogonalizing basis vectors by projection."
+        ]
+      },
+      {
+        "title": "17. Orthogonal Matrices and Gram-Schmidt",
+        "url": "https://www.youtube.com/watch?v=0MtwqhIwdrI",
+        "channel": "MIT OpenCourseWare (Gilbert Strang)",
+        "kind": "direct",
+        "summary": [
+          "讲解正交矩阵及 Gram–Schmidt 正交化。",
+          "Covers orthogonal matrices and Gram–Schmidt orthogonalization."
+        ]
+      },
+      {
+        "title": "The Magic of the Gramian (Gram Determinant in an Inner Product Space)",
+        "url": "https://www.youtube.com/watch?v=IOrqUQscNOQ",
+        "channel": "blargoner",
+        "kind": "direct",
+        "summary": [
+          "解释 Gram 行列式如何表示向量张成的体积。",
+          "Relates the Gram determinant to the volume spanned by vectors."
+        ]
+      }
+    ],
     "lead": [
       "以一组向量为棱可以张成一个倾斜的平行多面体。Gram 矩阵的行列式等于这个多面体体积的平方；在 Gram–Schmidt 正交化过程中，每条新边向前面各边正交补投影后的垂直高度都不超过该边自身的长度，因此多面体的体积受各向量长度之积约束。",
       "A list of vectors spans a slanted parallelepiped whose squared volume equals the determinant of its Gram matrix. Because each Gram–Schmidt orthogonal height is no larger than the corresponding edge vector, the Gram determinant is bounded by the product of the squared vector lengths."
@@ -106,6 +138,38 @@
     }
   },
   "spectral": {
+    "videos": [
+      {
+        "title": "25. Symmetric Matrices and Positive Definiteness",
+        "url": "https://www.youtube.com/watch?v=UCc9q_cAhho",
+        "channel": "MIT OpenCourseWare (Gilbert Strang)",
+        "kind": "direct",
+        "summary": [
+          "从对称矩阵的特征值讲到正定性。",
+          "Connects eigenvalues of symmetric matrices with positive definiteness."
+        ]
+      },
+      {
+        "title": "Spectral Theorem For Dummies - 3Blue1Brown Summer of Math Exposition #SoME1",
+        "url": "https://www.youtube.com/watch?v=4zD8Kd3HgJA",
+        "channel": "Jacqueline Doan",
+        "kind": "direct",
+        "summary": [
+          "直观介绍谱定理及正交特征基。",
+          "Gives an intuitive introduction to the spectral theorem and orthogonal eigenbases."
+        ]
+      },
+      {
+        "title": "Oxford Linear Algebra: Spectral Theorem Proof",
+        "url": "https://www.youtube.com/watch?v=ADwsk9G5s_8",
+        "channel": "Tom Rocks Maths",
+        "kind": "direct",
+        "summary": [
+          "推导谱定理，说明正交对角化的依据。",
+          "Proves the spectral theorem and explains why orthogonal diagonalization works."
+        ]
+      }
+    ],
     "lead": [
       "厄米矩阵在原坐标系下可能把不同分量混杂在一起，但在复向量空间中总存在一套两两垂直的单位特征方向，使矩阵在每个方向上都只作实数倍伸缩。矩阵的秩就等于其中缩放系数非零的方向个数。",
       "A Hermitian matrix may mix coordinates in the original basis, yet there always exists an orthonormal basis of eigenvectors on which it acts purely by real scaling along each axis. The rank of the matrix equals the number of directions whose scaling factor is nonzero."
@@ -212,6 +276,38 @@
     }
   },
   "euler": {
+    "videos": [
+      {
+        "title": "But what is the Riemann hypothesis? Visualizing the zeta function",
+        "url": "https://www.youtube.com/watch?v=sD0NjbwqlYw",
+        "channel": "3Blue1Brown",
+        "kind": "background",
+        "summary": [
+          "从 ζ 函数的 Euler 乘积说明级数与素数的联系。",
+          "Introduces how the Euler product connects the zeta series with primes."
+        ]
+      },
+      {
+        "title": "Euler’s Pi Prime Product and Riemann’s Zeta Function",
+        "url": "https://www.youtube.com/watch?v=LFwSIdLSosI",
+        "channel": "Mathologer",
+        "kind": "direct",
+        "summary": [
+          "从 Euler 的素数乘积切入，讲解 ζ 函数的乘积展开。",
+          "Explains the zeta product starting from Euler’s prime product."
+        ]
+      },
+      {
+        "title": "Zeta Explained #06: The Logarithmic Derivative and the Von Mangoldt Function",
+        "url": "https://www.youtube.com/watch?v=I0P7DfA17x0",
+        "channel": "Zeta Explained",
+        "kind": "direct",
+        "summary": [
+          "推导 ζ 函数的对数导数及其 von Mangoldt 系数。",
+          "Derives the logarithmic derivative of zeta and its von Mangoldt coefficients."
+        ]
+      }
+    ],
     "lead": [
       "在右半平面 ⟦\\Re s>1⟧ 上，Riemann ⟦\\zeta⟧ 函数既可以表示为全部正整数负幂的无穷级数，也可以分解为遍历全体素数的无穷乘积。对乘积取复对数并逐项求导，每个素数的各次幂便各自独立出来，得到连接解析函数与素数分布的 von Mangoldt 权重级数。",
       "In the right half-plane ⟦\\Re s>1⟧, the Riemann zeta function can be expressed either as an infinite sum over all positive integers or as an infinite product over all primes. Taking the logarithm of this product and differentiating term by term isolates powers of individual primes, yielding the von Mangoldt Dirichlet series."
@@ -359,6 +455,38 @@
     }
   },
   "cauchy": {
+    "videos": [
+      {
+        "title": "Complex integration, Cauchy and residue theorems | Essence of Complex Analysis #6",
+        "url": "https://www.youtube.com/watch?v=EyBDtUtyshk",
+        "channel": "Mathemaniac",
+        "kind": "direct",
+        "summary": [
+          "把复积分、Cauchy 公式和留数定理串起来讲解。",
+          "Connects complex integration, Cauchy’s formula and the residue theorem."
+        ]
+      },
+      {
+        "title": "Complex Analysis L10: Cauchy Integral Formula",
+        "url": "https://www.youtube.com/watch?v=4epESGF3qcU",
+        "channel": "Steve Brunton",
+        "kind": "direct",
+        "summary": [
+          "讲解 Cauchy 积分公式及围道积分中的应用。",
+          "Explains Cauchy’s integral formula and its use in contour integration."
+        ]
+      },
+      {
+        "title": "Complex Analysis L09: Complex Residues",
+        "url": "https://www.youtube.com/watch?v=ywAEVq9ULxs",
+        "channel": "Steve Brunton",
+        "kind": "direct",
+        "summary": [
+          "用例子计算留数并求围道积分。",
+          "Uses examples to compute residues and evaluate contour integrals."
+        ]
+      }
+    ],
     "lead": [
       "沿封闭曲线绕行一圈的复路径积分，如同一道精密的筛选工具：当围道逆时针绕奇点旋转一周时，Laurent 展开式的所有正负幂项中只有负一次幂留下贡献。借助这一性质，既能直接算出奇点处的留数，也能从边界上的积分恢复区域内部任意一点的解析函数值。",
       "Integrating around a closed loop in the complex plane acts like an algebraic sieve: on a single counterclockwise turn around an isolated singularity, only the inverse first power of a Laurent expansion survives. This property underlies both Cauchy's integral formula, which recovers interior values from boundary data, and the residue theorem."
@@ -465,6 +593,38 @@
     }
   },
   "poisson": {
+    "videos": [
+      {
+        "title": "Deriving the Poisson Summation Formula",
+        "url": "https://www.youtube.com/watch?v=4Bex-4BFYWo",
+        "channel": "Physics and Math Lectures",
+        "kind": "direct",
+        "summary": [
+          "通过周期化和 Fourier 系数推导 Poisson 求和。",
+          "Derives Poisson summation by periodizing a function and computing Fourier coefficients."
+        ]
+      },
+      {
+        "title": "The Poisson Summation Formula",
+        "url": "https://www.youtube.com/watch?v=uZ_4_aVC_Ts",
+        "channel": "Mike, the Mathematician",
+        "kind": "direct",
+        "summary": [
+          "讲解 Poisson 求和公式两端的关系。",
+          "Explains the relation between the two sums in Poisson summation."
+        ]
+      },
+      {
+        "title": "Derivation of Poisson summation formula",
+        "url": "https://www.youtube.com/watch?v=eALaHChjzFU",
+        "channel": "Beyond Equations with Emanuele",
+        "kind": "direct",
+        "summary": [
+          "从 Fourier 分析出发推导 Poisson 求和公式。",
+          "Derives the Poisson summation formula using Fourier analysis."
+        ]
+      }
+    ],
     "lead": [
       "将一条迅速衰减的光滑曲线向左右平移所有整数步长并叠加起来，就得到周期为 ⟦1⟧ 的新函数。计算这一周期函数的 Fourier 系数时，各平移区间的积分恰好拼成整条实轴上的 Fourier 变换，从而在位置空间整数格点求和与频率空间整数频率求和之间建立起精确的等价关系。",
       "Translating a rapidly decaying smooth curve by every integer and summing all shifted copies creates a periodic function of period ⟦1⟧. Computing its Fourier coefficients reassembles those unit-interval integrals into the Fourier transform over the full real line, equating integer samples in position space with integer frequencies in Fourier space."
@@ -584,6 +744,38 @@
     }
   },
   "theta": {
+    "videos": [
+      {
+        "title": "Counting points on the E8 lattice with modular forms (theta functions) | #SoME2",
+        "url": "https://www.youtube.com/watch?v=AxPwhJTHxSg",
+        "channel": "World Equation",
+        "kind": "background",
+        "summary": [
+          "用 E8 格的点数展示 theta 级数和模形式的联系。",
+          "Uses E8 lattice point counts to connect theta series and modular forms."
+        ]
+      },
+      {
+        "title": "Zeta Function - Part 10 - Jacobi Theta Function",
+        "url": "https://www.youtube.com/watch?v=-GQFljOVZ7I",
+        "channel": "MrYouMath",
+        "kind": "direct",
+        "summary": [
+          "介绍 Jacobi theta 函数，为推导 ζ 函数方程作准备。",
+          "Introduces Jacobi’s theta function in preparation for the zeta functional equation."
+        ]
+      },
+      {
+        "title": "Modular forms: Theta functions",
+        "url": "https://www.youtube.com/watch?v=9xQd9Ab8iNg",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "用 Poisson 求和讲解格 theta 级数的变换。",
+          "Uses Poisson summation to explain the transformation of lattice theta series."
+        ]
+      }
+    ],
     "lead": [
       "当参数 ⟦t⟧ 很小时，整数格点上的高斯函数 ⟦e^{-\\pi n^2 t}⟧ 展得很宽，直接求和需要计入大量整数项。应用 Poisson 求和公式可以把小参数 ⟦t⟧ 的宽级数变换为尺度 ⟦1/t⟧ 的窄高斯级数乘以显式因子 ⟦\\sqrt{1/t}⟧，从而使级数在两端都迅速收敛。",
       "When ⟦t⟧ is small, the lattice Gaussian ⟦e^{-\\pi n^2 t}⟧ decays slowly and summing over ⟦n\\in\\mathbb Z⟧ requires many terms. Poisson summation transforms this broad sum into the rapidly decaying sum at scale ⟦1/t⟧ multiplied by an explicit factor ⟦t^{-1/2}⟧."
@@ -680,6 +872,38 @@
     }
   },
   "gamma": {
+    "videos": [
+      {
+        "title": "How to Take the Factorial of Any Number",
+        "url": "https://www.youtube.com/watch?v=v_HeaeUUOnc",
+        "channel": "Lines That Connect",
+        "kind": "background",
+        "summary": [
+          "从阶乘推广引出 Gamma 函数。",
+          "Introduces the gamma function as an extension of factorials."
+        ]
+      },
+      {
+        "title": "Zeta function in terms of Gamma function and Bose integral",
+        "url": "https://www.youtube.com/watch?v=ctG4YgMs74w",
+        "channel": "blackpenredpen",
+        "kind": "direct",
+        "summary": [
+          "通过积分换元把 ζ 函数与 Gamma 函数联系起来。",
+          "Relates zeta to gamma through a substitution in an integral."
+        ]
+      },
+      {
+        "title": "Complex analysis: Gamma function",
+        "url": "https://www.youtube.com/watch?v=tgD1Bznt5wo",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "介绍 Gamma 函数的积分定义、递推与延拓。",
+          "Covers the integral definition, recurrence and continuation of the gamma function."
+        ]
+      }
+    ],
     "lead": [
       "阶乘只对整数乘法有定义。Gamma 函数以带指数衰减的积分将其延拓到复平面，既保留阶乘递推，又借倒数无穷乘积证明处处非零，从而能在补全 ⟦\\zeta⟧ 函数中乘除而不改临界带零点。",
       "Factorials multiply integers, whereas the Gamma function uses an exponentially damped integral to extend this sequence into a meromorphic function on the complex plane. It preserves the factorial recurrence and never vanishes anywhere, allowing it to serve as a nonzero multiplier in the completed zeta function."
@@ -806,6 +1030,38 @@
     }
   },
   "functional": {
+    "videos": [
+      {
+        "title": "Complex analysis: Zeta function functional equation",
+        "url": "https://www.youtube.com/watch?v=e5B17ddLXzs",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "推导 ζ 函数的函数方程并解释两侧的对称关系。",
+          "Derives the zeta functional equation and explains its symmetry."
+        ]
+      },
+      {
+        "title": "Functional Equation for The Riemann Zeta Function",
+        "url": "https://www.youtube.com/watch?v=xR-kcOyV0m8",
+        "channel": "Mr.Mustache Man",
+        "kind": "direct",
+        "summary": [
+          "讲解黎曼 ζ 函数方程的形式与推导。",
+          "Explains the form and derivation of the Riemann zeta functional equation."
+        ]
+      },
+      {
+        "title": "A Proof of the Functional Equation for the Riemann Zeta Function using Mellin Transforms",
+        "url": "https://www.youtube.com/watch?v=H2fiE_G0idg",
+        "channel": "Andrew Sotomayor",
+        "kind": "direct",
+        "summary": [
+          "用 Mellin 变换把 theta 函数的变换关系转成 ζ 函数方程。",
+          "Uses a Mellin transform to turn the theta transformation into the zeta functional equation."
+        ]
+      }
+    ],
     "lead": [
       "将 ⟦\\zeta(s)⟧ 乘上 ⟦\\pi^{-s/2}\\Gamma(s/2)⟧ 后，可改写为包含高斯格点级数的 Mellin 积分。把积分在 ⟦t=1⟧ 处拆分，再经 ⟦\\theta⟧ 函数的倒数变换把下段 ⟦(0,1)⟧ 翻折到 ⟦[1,\\infty)⟧，便得到全平面亚纯延拓且关于 ⟦s\\mapsto1-s⟧ 对称的函数方程。",
       "Multiplying ⟦\\zeta(s)⟧ by ⟦\\pi^{-s/2}\\Gamma(s/2)⟧ expresses the completed zeta function as a Mellin integral of a theta series over ⟦(0,\\infty)⟧. Splitting this integral at ⟦t=1⟧ and reflecting the lower half ⟦(0,1)⟧ onto ⟦[1,\\infty)⟧ via the theta transformation formula yields a meromorphic continuation symmetric under ⟦s\\mapsto1-s⟧."

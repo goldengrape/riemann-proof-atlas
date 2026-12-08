@@ -1,5 +1,38 @@
 {
   "A": {
+    "videos": [
+      {
+        "title": "A preliminary overview of Alpöge/Claude's proof of GRH -- Robin Zhang (IHES)",
+        "url": "https://www.youtube.com/watch?v=bDtAO5fRuGE&t=1680",
+        "channel": "Alvaro Lozano-Robledo",
+        "kind": "overview",
+        "segment": "28:00–38:00",
+        "summary": [
+          "观看酉群、周期与 theta 提升部分，了解短形式构造的背景。",
+          "Focus on unitary groups, periods and theta lifts for context on constructing short forms."
+        ]
+      },
+      {
+        "title": "Modular forms: Theta functions",
+        "url": "https://www.youtube.com/watch?v=9xQd9Ab8iNg",
+        "channel": "Richard E Borcherds",
+        "kind": "background",
+        "summary": [
+          "从格 theta 级数和 Poisson 求和了解 theta 构造。",
+          "Introduces theta constructions through lattice theta series and Poisson summation."
+        ]
+      },
+      {
+        "title": "Noah Stephens-Davidowitz: A reverse Minkowski theorem",
+        "url": "https://www.youtube.com/watch?v=aSxUhq91b2E",
+        "channel": "Hausdorff Center for Mathematics",
+        "kind": "background",
+        "summary": [
+          "讨论逆 Minkowski 定理以及格的 Gaussian 质量。",
+          "Discusses reverse Minkowski and Gaussian mass of lattices."
+        ]
+      }
+    ],
     "terms": [
       [
         [
@@ -140,6 +173,39 @@
     }
   },
   "B": {
+    "videos": [
+      {
+        "title": "Exploring the announced Riemann Hypothesis proof (Lean) – Part 4/4",
+        "url": "https://www.youtube.com/watch?v=b2oeI1M4FL4&t=1999",
+        "channel": "Hilbert’s Program",
+        "kind": "overview",
+        "segment": "00:33:19",
+        "summary": [
+          "观看第 49–50 章，了解平移后的近满秩估计。",
+          "Chapters 49–50 cover the near-full-rank estimate after translation."
+        ]
+      },
+      {
+        "title": "Effective equidistribution of some one-parameter unipotent flows... - Amir Mohammadi and Zhiren Wang",
+        "url": "https://www.youtube.com/watch?v=2LAuVpRKtGk",
+        "channel": "Institute for Advanced Study",
+        "kind": "background",
+        "summary": [
+          "讨论幂幺流的有效等分布，提供轨道分散性的背景。",
+          "Discusses effective equidistribution of unipotent flows as background for dispersed orbits."
+        ]
+      },
+      {
+        "title": "The Generalized Riemann Hypothesis and the Alpöge–Claude Proof E22 Spread like random",
+        "url": "https://www.youtube.com/watch?v=xSUV2kU84Fo",
+        "channel": "Hao Xing",
+        "kind": "overview",
+        "summary": [
+          "用近等距和二阶矩解释平移后的像空间怎样扩展。",
+          "Uses near-isometry and second moments to explain how translated images span more of the space."
+        ]
+      }
+    ],
     "terms": [
       [
         [
@@ -266,6 +332,39 @@
     }
   },
   "C": {
+    "videos": [
+      {
+        "title": "What is a theta lift?",
+        "url": "https://www.youtube.com/watch?v=4Lw5sRDDv8I",
+        "channel": "pdehaye",
+        "kind": "background",
+        "summary": [
+          "介绍 theta 提升，为理解整形式的构造作准备。",
+          "Introduces theta lifts as preparation for the construction of integral forms."
+        ]
+      },
+      {
+        "title": "Exploring the announced Riemann Hypothesis proof (Lean) – Part 3/4",
+        "url": "https://www.youtube.com/watch?v=CHv0bPaOs3I&t=14874",
+        "channel": "Hilbert’s Program",
+        "kind": "overview",
+        "segment": "04:07:54",
+        "summary": [
+          "从 Lean 逐章导读中了解整形式与体积下界所需的输入。",
+          "A chapter-by-chapter Lean walkthrough of inputs to the volume bound for integral forms."
+        ]
+      },
+      {
+        "title": "The Generalized Riemann Hypothesis and the Alpöge–Claude Proof E23 Why the volume cannot be small",
+        "url": "https://www.youtube.com/watch?v=_KXJ8-jQ7qc",
+        "channel": "Hao Xing",
+        "kind": "overview",
+        "summary": [
+          "概述整形式的体积下界及其在主不等式中的作用。",
+          "Summarizes the lower bound on the volume of integral forms and its role in the main inequality."
+        ]
+      }
+    ],
     "terms": [
       [
         [

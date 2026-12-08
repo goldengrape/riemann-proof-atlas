@@ -94,6 +94,19 @@ for (const id of ids) {
       pair(ref.title, id + " reference");
       if (!/^https:\/\/[^\s]+$/.test(ref.url)) throw Error("Bad URL " + id + " " + ref.url);
     }
+    if ((!partial || n.videos !== undefined) && (!Array.isArray(n.videos) || !n.videos.length)) {
+      throw Error("Missing video references " + id);
+    }
+    const videoIds = new Set();
+    for (const video of n.videos || []) {
+      const match = /^https:\/\/www\.youtube\.com\/watch\?v=([\w-]{11})(?:&t=\d+)?$/.exec(video.url);
+      if (!match || videoIds.has(match[1])) throw Error("Bad or duplicate video URL " + id + " " + video.url);
+      videoIds.add(match[1]);
+      if (!["direct", "background", "overview"].includes(video.kind)) throw Error("Bad video reference type " + id);
+      checkText(video.title, id + " video title");
+      checkText(video.channel, id + " video channel");
+      pair(video.summary, id + " video summary");
+    }
   }
   if (lab) {
     for (const k of ["goal", "expected", "task", "solution"]) pair(lab[k], id + " lab " + k);

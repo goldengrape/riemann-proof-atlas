@@ -1,5 +1,37 @@
 {
   "pringsheim": {
+    "videos": [
+      {
+        "title": "When CAN'T Math Be Generalized? | The Limits of Analytic Continuation",
+        "url": "https://www.youtube.com/watch?v=krtf-v19TJg",
+        "channel": "Morphocular",
+        "kind": "background",
+        "summary": [
+          "用幂级数例子说明解析延拓遇到的边界障碍。",
+          "Uses power series to illustrate obstacles to analytic continuation."
+        ]
+      },
+      {
+        "title": "Why imaginary numbers are needed to understand the radius of convergence",
+        "url": "https://www.youtube.com/watch?v=83exawMU9Fg",
+        "channel": "Zach Star",
+        "kind": "background",
+        "summary": [
+          "比较最近奇点在实轴或虚轴时的收敛半径。",
+          "Compares convergence radii when the nearest singularities lie on the real or imaginary axis."
+        ]
+      },
+      {
+        "title": "Zeta Explained #85: Landau's Theorem on Dirichlet Series",
+        "url": "https://www.youtube.com/watch?v=1EwMTK6uVnM",
+        "channel": "Zeta Explained",
+        "kind": "background",
+        "summary": [
+          "讲解 Dirichlet 级数的对应定理，便于比较非负系数的作用。",
+          "Presents the corresponding Dirichlet-series result for comparison with the role of nonnegative coefficients."
+        ]
+      }
+    ],
     "lead": [
       "非负系数给收敛圆指明了方向：一旦幂级数不能继续跨过边界延拓，正实轴端点 ⟦R⟧ 处必然存在真正的解析奇点。",
       "Nonnegative coefficients fix a definite direction on the circle of convergence: if a power series cannot be extended beyond its disk, the positive real endpoint ⟦R⟧ must be a genuine singularity."
@@ -92,6 +124,30 @@
     }
   },
   "landau": {
+    "videos": [
+      {
+        "title": "Zeta Explained #85: Landau's Theorem on Dirichlet Series",
+        "url": "https://www.youtube.com/watch?v=1EwMTK6uVnM",
+        "channel": "Zeta Explained",
+        "kind": "direct",
+        "summary": [
+          "证明非负系数 Dirichlet 级数在有限收敛横坐标对应的实点有奇点。",
+          "Proves that a Dirichlet series with nonnegative coefficients has a singularity at its finite real abscissa of convergence."
+        ]
+      },
+      {
+        "title": "The proof of the Riemann hypothesis announced by L. Alpöge: a guide to its architecture",
+        "url": "https://www.youtube.com/watch?v=36heg1oGVZQ&t=2002",
+        "channel": "Neural Casts",
+        "kind": "overview",
+        "aiNarration": true,
+        "segment": "33:22–54:00",
+        "summary": [
+          "导读经典 Landau 正性与证明中加窗版本的关系。",
+          "Discusses the relation between classical Landau positivity and the windowed criterion in the proof."
+        ]
+      }
+    ],
     "lead": [
       "若把 Mellin 积分视作沿正实轴累积的连续权重，当被积函数在充分大之后保持非负时，实收敛轴 ⟦\\sigma_c⟧ 上必然存在真正的解析奇点。",
       "When the integrand of a Mellin transform is eventually nonnegative, the real abscissa of absolute convergence marks a genuine analytic obstruction at that boundary."
@@ -193,6 +249,38 @@
     }
   },
   "mellin": {
+    "videos": [
+      {
+        "title": "The Mellin Transform: An Integration Secret Weapon",
+        "url": "https://www.youtube.com/watch?v=YGBk6rjY0Co",
+        "channel": "3 minutes",
+        "kind": "background",
+        "summary": [
+          "用积分例子介绍 Mellin 变换的计算方法。",
+          "Introduces Mellin transform calculations through examples."
+        ]
+      },
+      {
+        "title": "Zeta Explained #84: Perron's Inversion Formula",
+        "url": "https://www.youtube.com/watch?v=mPv3wnRgFjE",
+        "channel": "Zeta Explained",
+        "kind": "direct",
+        "summary": [
+          "从 Perron 反演理解如何把变换还原为部分和。",
+          "Uses Perron inversion to recover partial sums from a transform."
+        ]
+      },
+      {
+        "title": "Analytic number theory: Mellin inverse transformation and Perron's formula proof",
+        "url": "https://www.youtube.com/watch?v=EEar1jZc-vA",
+        "channel": "Math Geeks",
+        "kind": "direct",
+        "summary": [
+          "推导 Mellin 反演与 Perron 公式的联系。",
+          "Derives the connection between Mellin inversion and Perron’s formula."
+        ]
+      }
+    ],
     "lead": [
       "线性斜坡权重 ⟦1/n-1/y⟧ 在 Mellin 变换下化为显式分母 ⟦s(s-1)⟧，既消除了截断处的跳跃，又保留了 L 函数零点所对应的极点信息。",
       "Taking Mellin transforms against the linear ramp ⟦1/n-1/y⟧ introduces an explicit denominator ⟦s(s-1)⟧, removing truncation jumps while preserving the pole signals of L-function zeros."
@@ -294,6 +382,38 @@
     }
   },
   "pnt": {
+    "videos": [
+      {
+        "title": "Why do prime numbers make these spirals? | Dirichlet’s theorem and pi approximations",
+        "url": "https://www.youtube.com/watch?v=EK32jo7i5LQ",
+        "channel": "3Blue1Brown",
+        "kind": "background",
+        "summary": [
+          "从素数螺旋观察不同同余类中的分布。",
+          "Uses prime spirals to observe how primes are distributed among residue classes."
+        ]
+      },
+      {
+        "title": "Introduction to number theory lecture 49. Dirichlet's theorem",
+        "url": "https://www.youtube.com/watch?v=eHhyVx2cTw4",
+        "channel": "Richard E Borcherds",
+        "kind": "background",
+        "summary": [
+          "用 Dirichlet 定理铺垫等差数列中的素数分布。",
+          "Uses Dirichlet’s theorem to set up the study of primes in progressions."
+        ]
+      },
+      {
+        "title": "James Maynard | Primes in arithmetic progressions: The Riemann Hypothesis - and beyond!",
+        "url": "https://www.youtube.com/watch?v=wwJTF7xHab4",
+        "channel": "Jared ONGARO (African Mathematics Seminar)",
+        "kind": "direct",
+        "summary": [
+          "讲解等差数列中的素数计数以及 RH 型假设在估计中的作用。",
+          "Discusses prime counts in progressions and the role of RH-type assumptions in estimates."
+        ]
+      }
+    ],
     "lead": [
       "当模数 ⟦q⟧ 固定时，加权素数幂总量会均匀分配到各个可逆同余类中；本节使用的是无条件的经典零点自由区误差界，其强度弱于黎曼猜想级别的估计。",
       "For a fixed modulus ⟦q⟧, weighted prime powers distribute asymptotically equally among the invertible residue classes, with an unconditional classical error term weaker than an RH-strength bound."
@@ -409,6 +529,38 @@
     }
   },
   "inert": {
+    "videos": [
+      {
+        "title": "Why did they prove this amazing theorem in 200 different ways? Quadratic Reciprocity MASTERCLASS",
+        "url": "https://www.youtube.com/watch?v=X63MWZIN3gM",
+        "channel": "Mathologer",
+        "kind": "direct",
+        "summary": [
+          "通过实例和不同证法介绍二次互反律。",
+          "Introduces quadratic reciprocity with examples and different proofs."
+        ]
+      },
+      {
+        "title": "Introduction to number theory lecture 33. Quadratic reciprocity",
+        "url": "https://www.youtube.com/watch?v=k8qJaV7qGL4",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "讲解如何用 Legendre 符号和二次互反律做计算。",
+          "Shows how to compute with Legendre symbols and quadratic reciprocity."
+        ]
+      },
+      {
+        "title": "[ANT10] Prime decomposition in Z[√2]",
+        "url": "https://www.youtube.com/watch?v=m-9Fjgp8BH0",
+        "channel": "Billy Woods",
+        "kind": "direct",
+        "summary": [
+          "以 Z[√2] 为例说明素数怎样分裂或保持惰性。",
+          "Uses Z[√2] to illustrate how primes split or remain inert."
+        ]
+      }
+    ],
     "lead": [
       "一个有理素数进入二次域后，既可能保持为单个素理想（惰性），也可能分解为两个不同素理想（分裂）。对于未分歧的素数，这两种行为完全由模该素数的二次剩余检验决定。",
       "A rational prime entering a quadratic field may remain a single prime ideal or split into two prime ideals. For unramified primes, checking whether the discriminant is a square modulo the prime distinguishes the two cases."
@@ -520,6 +672,38 @@
     }
   },
   "gauss": {
+    "videos": [
+      {
+        "title": "Introduction to number theory lecture 34. Gauss sums",
+        "url": "https://www.youtube.com/watch?v=arL7oQV4asY",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "介绍 Gauss 和及其与有限 Fourier 变换的关系。",
+          "Introduces Gauss sums and their connection with finite Fourier transforms."
+        ]
+      },
+      {
+        "title": "Ertan Elma - The Pólya-Vinogradov Inequality",
+        "url": "https://www.youtube.com/watch?v=W1-lI0B9KqM",
+        "channel": "Kurt Mahler (University of Waterloo Colloquium)",
+        "kind": "direct",
+        "summary": [
+          "讲解 Pólya–Vinogradov 不等式如何估计不完整特征和。",
+          "Explains how Pólya–Vinogradov bounds incomplete character sums."
+        ]
+      },
+      {
+        "title": "Lecture 6, Analytic Number Theory Rutgers Math 572 Prof. Kontorovich, 2/08/2022",
+        "url": "https://www.youtube.com/watch?v=hhdnXnZMKD0",
+        "channel": "Alex Kontorovich",
+        "kind": "direct",
+        "summary": [
+          "通过课堂推导复习特征和及其估计。",
+          "Reviews character sums and their estimates through classroom derivations."
+        ]
+      }
+    ],
     "lead": [
       "将周期为 ⟦q⟧ 的特征展开为离散傅里叶波，每个非零频率的振幅仅为 ⟦\\sqrt q⟧，由此可控制连续整数区间上的特征和。",
       "Decomposing one period of a character into rotating Fourier waves reveals that every nonzero mode has square-root amplitude ⟦\\sqrt q⟧, which bounds the character sum over any consecutive interval of integers."
@@ -622,6 +806,38 @@
     }
   },
   "density": {
+    "videos": [
+      {
+        "title": "Zeta Explained #110: From Zero Density to Prime Gaps",
+        "url": "https://www.youtube.com/watch?v=ayhkR01whUw",
+        "channel": "Zeta Explained",
+        "kind": "background",
+        "summary": [
+          "讲解如何把零点密度界用于素数间隔问题。",
+          "Explains how zero-density bounds apply to prime gaps."
+        ]
+      },
+      {
+        "title": "Zeta Explained #104: The Density Hypothesis",
+        "url": "https://www.youtube.com/watch?v=wFkEA5XFBUw",
+        "channel": "Zeta Explained",
+        "kind": "background",
+        "summary": [
+          "介绍密度假设及零点计数中的指数。",
+          "Introduces the density hypothesis and its zero-counting exponents."
+        ]
+      },
+      {
+        "title": "Riemann Hypothesis, Step 3: The Reduction (One Side Is Enough)",
+        "url": "https://www.youtube.com/watch?v=jqnc_DdItyU",
+        "channel": "jasperkentzz",
+        "kind": "direct",
+        "summary": [
+          "从证明导读了解单侧归约及零点筛选的作用。",
+          "Introduces the one-sided reduction and the role of selecting zeros in the proof."
+        ]
+      }
+    ],
     "lead": [
       "这一步无需为每一个二次扭转 L 函数证明广义黎曼猜想。只要针对事先锁定的矩形盒，证明存在至少一枚满足同余条件的素数 ⟦d⟧，使模 ⟦Q⟧ 的全部特征扭转同时在该盒内没有零点即可。",
       "The argument does not require GRH for every quadratic twist. For a single fixed rectangle, it suffices to find one admissible prime ⟦d⟧ for which every twist by characters modulo ⟦Q⟧ avoids zeros inside that box."
@@ -759,6 +975,38 @@
     }
   },
   "prime-rem": {
+    "videos": [
+      {
+        "title": "How The Riemann Zeta Function Encodes The Prime Numbers",
+        "url": "https://www.youtube.com/watch?v=9vs0OpmcjXY",
+        "channel": "CMMath",
+        "kind": "background",
+        "summary": [
+          "用 ζ 零点与素数计数的关系铺垫素数余项。",
+          "Motivates prime remainders through the connection between zeta zeros and prime counting."
+        ]
+      },
+      {
+        "title": "How Chebyshev's Method Led to a Proof of the Riemann Hypothesis",
+        "url": "https://www.youtube.com/watch?v=7TNj74KXtBA",
+        "channel": "Dirac",
+        "kind": "direct",
+        "summary": [
+          "从 Chebyshev 思路切入，介绍整除性约束怎样进入素数估计。",
+          "Starts from Chebyshev’s method to explain how divisibility enters prime estimates."
+        ]
+      },
+      {
+        "title": "Chebyshev's theorem (Chebyshev's attempt at proving the Prime Number Theorem)",
+        "url": "https://www.youtube.com/watch?v=21fYY_RqSmI",
+        "channel": "Graduate Mathematics (Ram Murty)",
+        "kind": "background",
+        "summary": [
+          "回顾 Chebyshev 对素数计数函数的经典估计。",
+          "Reviews Chebyshev’s classical bounds for prime counting."
+        ]
+      }
+    ],
     "lead": [
       "将经同余与二次特征筛选后的素数幂和加上斜坡平滑权重，再扣除对数主项与极限常数，得到的余项 ⟦R_d(y)⟧ 表示加权偏差自截点 ⟦y⟧ 至无穷远的尾积分。",
       "Filtering prime powers by congruence and quadratic character, smoothing with a ramp cutoff, and subtracting the logarithmic main term and constant leaves a remainder ⟦R_d(y)⟧ equal to the tail integral of the weighted prime deviation."

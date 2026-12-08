@@ -1,5 +1,37 @@
 {
   "analytic-cont": {
+    "videos": [
+      {
+        "title": "But what is the Riemann hypothesis? Visualizing the zeta function",
+        "url": "https://www.youtube.com/watch?v=sD0NjbwqlYw",
+        "channel": "3Blue1Brown",
+        "kind": "direct",
+        "summary": [
+          "用复平面网格展示 ζ 函数的解析延拓。",
+          "Visualizes analytic continuation of zeta with a complex-plane grid."
+        ]
+      },
+      {
+        "title": "Analytic Continuation and the Zeta Function",
+        "url": "https://www.youtube.com/watch?v=CjSKmcWRFzE",
+        "channel": "zetamath",
+        "kind": "direct",
+        "summary": [
+          "以 ζ 函数为例说明如何把函数延拓到原定义域之外。",
+          "Uses zeta to show how a function extends beyond its original domain."
+        ]
+      },
+      {
+        "title": "Complex analysis: Analytic continuation",
+        "url": "https://www.youtube.com/watch?v=Oh-IG_igGag",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "讲解解析函数的局部表达如何在重叠区域拼接。",
+          "Explains how local holomorphic representations agree and extend across overlaps."
+        ]
+      }
+    ],
     "lead": [
       "幂级数只在各自的收敛圆盘内收敛，但解析函数的定义域往往大于单个圆盘。只要新旧两个圆盘存在非空开交集，唯一性定理就能把函数唯一地延拓到原收敛边界之外，并分离出孤立极点。",
       "A power series converges only within an initial open disk, yet the underlying holomorphic function often exists on a much larger domain. Whenever two disks share a nonempty open overlap, the identity principle extends the function uniquely beyond its initial convergence boundary and isolates any poles."
@@ -115,6 +147,38 @@
     }
   },
   "dirichlet-series": {
+    "videos": [
+      {
+        "title": "Analytic Number Theory: Dirichlet series - Oxford Mathematics 4th Year Student Lecture",
+        "url": "https://www.youtube.com/watch?v=T7aqj1r7CsA",
+        "channel": "Oxford Mathematics",
+        "kind": "direct",
+        "summary": [
+          "从公开课了解 Dirichlet 级数的收敛域及基本运算。",
+          "An Oxford lecture on convergence domains and operations on Dirichlet series."
+        ]
+      },
+      {
+        "title": "Introduction to number theory lecture 45 Dirichlet series",
+        "url": "https://www.youtube.com/watch?v=A4n-Zy6OAwE",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "用常见算术函数讲解 Dirichlet 级数和 Euler 乘积。",
+          "Uses familiar arithmetic functions to explain Dirichlet series and Euler products."
+        ]
+      },
+      {
+        "title": "Introduction to analytic number theory 3: convergence domain of Dirichlet series.",
+        "url": "https://www.youtube.com/watch?v=GnIKvBcaWlk",
+        "channel": "Masoud Khalkhali",
+        "kind": "direct",
+        "summary": [
+          "用例子区分普通收敛与绝对收敛的横坐标。",
+          "Uses examples to distinguish the abscissae of convergence and absolute convergence."
+        ]
+      }
+    ],
     "lead": [
       "将幂级数 ⟦\\sum a_n z^n⟧ 中的项 ⟦z^n⟧ 替换为 ⟦n^{-s}⟧ 后，收敛域从圆盘变为右半平面。绝对收敛轴 ⟦\\sigma_a⟧ 与条件收敛轴 ⟦\\sigma_c⟧ 至多相距 ⟦1⟧，两者夹出的带状区域正是计数与 Mellin 积分展开所处的工作范围。",
       "Replacing the power-series monomials ⟦z^n⟧ by ⟦n^{-s}=e^{-s\\log n}⟧ changes the domain of convergence from an open disk to a vertical right half-plane. The abscissa of conditional convergence ⟦\\sigma_c⟧ and the abscissa of absolute convergence ⟦\\sigma_a⟧ satisfy ⟦\\sigma_c\\le\\sigma_a\\le\\sigma_c+1⟧, framing the vertical boundaries where analytic continuation and Mellin transforms apply."
@@ -230,6 +294,38 @@
     }
   },
   "dirichlet-L": {
+    "videos": [
+      {
+        "title": "Why do prime numbers make these spirals? | Dirichlet’s theorem and pi approximations",
+        "url": "https://www.youtube.com/watch?v=EK32jo7i5LQ",
+        "channel": "3Blue1Brown",
+        "kind": "background",
+        "summary": [
+          "用素数螺旋引出同余类中的素数分布问题。",
+          "Uses prime spirals to introduce the distribution of primes in residue classes."
+        ]
+      },
+      {
+        "title": "Introduction to number theory lecture 49. Dirichlet's theorem",
+        "url": "https://www.youtube.com/watch?v=eHhyVx2cTw4",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "讲解 Dirichlet 定理中如何使用特征和 L 函数。",
+          "Explains how characters and L-functions enter Dirichlet’s theorem."
+        ]
+      },
+      {
+        "title": "Lecture 6, Analytic Number Theory Rutgers Math 572 Prof. Kontorovich, 2/08/2022",
+        "url": "https://www.youtube.com/watch?v=hhdnXnZMKD0",
+        "channel": "Alex Kontorovich",
+        "kind": "direct",
+        "summary": [
+          "通过解析数论课堂复习 Dirichlet 特征与相关估计。",
+          "Reviews Dirichlet characters and associated estimates in an analytic number theory lecture."
+        ]
+      }
+    ],
     "lead": [
       "用完全积性周期函数（Dirichlet 特征 ⟦\\chi(n)⟧）去加权 ⟦n^{-s}⟧，便将单一的 ⟦\\zeta(s)⟧ 扩展为一族 ⟦L(s,\\chi)⟧ 函数：它们既保留了素数 Euler 乘积，又能按模 ⟦q⟧ 的剩余类分离算术信息。",
       "Weighting the terms ⟦n^{-s}⟧ by a completely multiplicative periodic Dirichlet character ⟦\\chi(n)⟧ extends ⟦\\zeta(s)⟧ into the family ⟦L(s,\\chi)⟧, preserving prime Euler products while separating arithmetic information across residue classes modulo ⟦q⟧."
@@ -345,6 +441,38 @@
     }
   },
   "perron": {
+    "videos": [
+      {
+        "title": "Zeta Explained #84: Perron's Inversion Formula",
+        "url": "https://www.youtube.com/watch?v=mPv3wnRgFjE",
+        "channel": "Zeta Explained",
+        "kind": "direct",
+        "summary": [
+          "推导 Perron 反演，说明怎样从 Dirichlet 级数提取部分和。",
+          "Derives Perron inversion for extracting partial sums from a Dirichlet series."
+        ]
+      },
+      {
+        "title": "Analytic number theory: Mellin inverse transformation and Perron's formula proof",
+        "url": "https://www.youtube.com/watch?v=EEar1jZc-vA",
+        "channel": "Math Geeks",
+        "kind": "direct",
+        "summary": [
+          "从 Mellin 反演出发证明 Perron 公式。",
+          "Proves Perron’s formula starting from Mellin inversion."
+        ]
+      },
+      {
+        "title": "Perron's formula",
+        "url": "https://www.youtube.com/watch?v=Jh0zziyozkU",
+        "channel": "Alex Cowan",
+        "kind": "direct",
+        "summary": [
+          "讲解 Perron 公式及其在部分和估计中的用法。",
+          "Explains Perron’s formula and its use in estimating partial sums."
+        ]
+      }
+    ],
     "lead": [
       "在垂直线段 ⟦c\\pm iT⟧（⟦c>1⟧）上对 ⟦F(s)x^s/s⟧ 求积分，可借助示性核 ⟦\\frac{1}{2\\pi i}\\int_{c-iT}^{c+iT}(x/n)^s\\frac{\\mathrm ds}{s}⟧ 将右半平面上的解析级数 ⟦F(s)⟧ 化为有限截断算术和 ⟦\\sum_{n\\le x}a_n⟧；随后将积分围道向左移动越过极点，即可读出主项与零点贡献。",
       "Integrating ⟦F(s)x^s/s⟧ along a vertical segment ⟦c\\pm iT⟧ inside ⟦\\Re s=c>1⟧ converts an analytic Dirichlet series ⟦F(s)⟧ into a truncated arithmetic sum ⟦\\sum_{n\\le x}a_n⟧; shifting the contour leftward past poles then isolates the main term and zero contributions via residue calculations."
@@ -460,6 +588,38 @@
     }
   },
   "zero-free": {
+    "videos": [
+      {
+        "title": "Zeta Explained #22: The Classical Zero-Free Region Inside the Critical Strip",
+        "url": "https://www.youtube.com/watch?v=7qo7tN9HoLM",
+        "channel": "Zeta Explained",
+        "kind": "direct",
+        "summary": [
+          "讲解临界带内经典的 ζ 函数零点自由区域。",
+          "Explains the classical zero-free region for zeta inside the critical strip."
+        ]
+      },
+      {
+        "title": "Lecture 4, Analytic Number Theory Rutgers Math 572 Prof. Kontorovich, 2/01/2022",
+        "url": "https://www.youtube.com/watch?v=U11HOX8GZ3c",
+        "channel": "Alex Kontorovich",
+        "kind": "direct",
+        "summary": [
+          "从解析数论课堂了解 ζ 函数的零点估计。",
+          "Introduces estimates for zeta zeros in an analytic number theory lecture."
+        ]
+      },
+      {
+        "title": "Zeta Explained #48: Proof of the Prime Number Theorem",
+        "url": "https://www.youtube.com/watch?v=tam5Gjo5Z5k",
+        "channel": "Zeta Explained",
+        "kind": "direct",
+        "summary": [
+          "展示零点信息在素数定理证明中的用途。",
+          "Shows how information about zeros enters a proof of the prime number theorem."
+        ]
+      }
+    ],
     "lead": [
       "三角恒等式 ⟦3+4\\cos\\theta+\\cos 2\\theta\\ge0⟧ 可将 ⟦\\zeta⟧ 与 Dirichlet ⟦L⟧ 函数的零点推离直线 ⟦\\Re s=1⟧；零点距离该直线越远，经由 Perron 围道移线得到的素数计数误差余项就衰减得越快。",
       "The trigonometric identity ⟦3+4\\cos\\theta+\\cos 2\\theta\\ge0⟧ pushes nontrivial zeros of ⟦\\zeta⟧ and ⟦L(s,\\chi)⟧ away from the line ⟦\\Re s=1⟧; the resulting zero-free region turns Perron’s contour shift into quantitative decay for prime-sum remainders."

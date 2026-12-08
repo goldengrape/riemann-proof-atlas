@@ -1,5 +1,39 @@
 {
   "sandwich": {
+    "videos": [
+      {
+        "title": "How Chebyshev's Method Led to a Proof of the Riemann Hypothesis",
+        "url": "https://www.youtube.com/watch?v=7TNj74KXtBA",
+        "channel": "Dirac",
+        "kind": "overview",
+        "summary": [
+          "从 Chebyshev 的方法切入，解释整除性为什么能用格指数和体积表示。",
+          "Starts from Chebyshev’s method to explain how lattice indices and volumes encode divisibility."
+        ]
+      },
+      {
+        "title": "Explaining the Alpöge–Claude proof of the Riemann Hypothesis",
+        "url": "https://www.youtube.com/watch?v=gxjlTRaNsag",
+        "channel": "John Dvorak",
+        "kind": "overview",
+        "summary": [
+          "概述证明的核心不等式及上下界的比较。",
+          "Surveys the proof’s central inequality and its comparison of upper and lower bounds."
+        ]
+      },
+      {
+        "title": "The proof of the Riemann hypothesis announced by L. Alpöge: a guide to its architecture",
+        "url": "https://www.youtube.com/watch?v=36heg1oGVZQ&t=3240",
+        "channel": "Neural Casts",
+        "kind": "overview",
+        "aiNarration": true,
+        "segment": "54:00–1:41:51",
+        "summary": [
+          "观看指定章节，跟随导读比较行列式的两侧估计。",
+          "The indicated chapters walk through the two determinant bounds."
+        ]
+      }
+    ],
     "lead": [
       "将同一族向量的长度上界与体积下界放在同一个基准 ⟦h⟧ 上比较。上下两端都包含这个不必显式算出的巨大主项；两式相减消去主项后，留下的便是算术余项的单侧上界。",
       "Bound the size of one family of vectors from above and below against a shared baseline ⟦h⟧. Neither side requires computing this large baseline explicitly: subtracting the two bounds cancels it and leaves a one-sided upper bound on an arithmetic remainder."
@@ -119,6 +153,40 @@
     }
   },
   "square-root": {
+    "videos": [
+      {
+        "title": "Inside the AI Riemann Hypothesis Proof: From 17M Lines to 76K (Explained)",
+        "url": "https://www.youtube.com/watch?v=fVobaPK06qM&t=387",
+        "channel": "Lone Striker",
+        "kind": "overview",
+        "segment": "06:27",
+        "summary": [
+          "介绍 Lean 证明精简过程，并导读产生平方根尺度的估计。",
+          "Introduces the streamlined Lean proof and outlines the estimates that produce a square-root scale."
+        ]
+      },
+      {
+        "title": "The Other Riemann Hypothesis: Counting Points on Curves mod p",
+        "url": "https://www.youtube.com/watch?v=R4Hf_2IPfG8",
+        "channel": "Dirac",
+        "kind": "background",
+        "summary": [
+          "通过有限域曲线点数提供理解平方根误差的另一类例子。",
+          "Uses point counts on curves over finite fields as another example of square-root error."
+        ]
+      },
+      {
+        "title": "Exploring the announced Riemann Hypothesis proof (Lean) – Part 2/4",
+        "url": "https://www.youtube.com/watch?v=CaI-nCHt7iQ",
+        "channel": "Hilbert’s Program",
+        "kind": "overview",
+        "segment": "00:00:00",
+        "summary": [
+          "观看指定章节，了解解析归约中怎样选择两个截点。",
+          "The indicated chapter discusses how the analytic reduction selects two cutoffs."
+        ]
+      }
+    ],
     "lead": [
       "定理 (M) 右侧的算术结构给出 ⟦m\\asymp\\sqrt{x}⟧ 次提升，而近、远两个截点之间的精确恒等式又将主误差项与主项常数联系在一起。将不等式两侧同除 ⟦m⟧，即可把单侧误差压到接近平方根尺度 ⟦x^{-1/2+\\eta}⟧。",
       "The arithmetic construction supplies ⟦m\\asymp\\sqrt{x}⟧ lifts, and an exact two-cutoff identity isolates the prime remainder from a constant shift. Dividing the sandwich inequality by ⟦m⟧ reduces the one-sided error bound to near square-root decay ⟦x^{-1/2+\\eta}⟧."
@@ -253,6 +321,38 @@
     }
   },
   "rh": {
+    "videos": [
+      {
+        "title": "The Riemann Hypothesis, Explained",
+        "url": "https://www.youtube.com/watch?v=zlm1aajH6gY",
+        "channel": "Quanta Magazine",
+        "kind": "direct",
+        "summary": [
+          "用动画说明 ζ 函数零点怎样影响素数计数。",
+          "Uses animation to explain how zeros of zeta affect prime counting."
+        ]
+      },
+      {
+        "title": "But what is the Riemann hypothesis? Visualizing the zeta function",
+        "url": "https://www.youtube.com/watch?v=sD0NjbwqlYw",
+        "channel": "3Blue1Brown",
+        "kind": "direct",
+        "summary": [
+          "可视化 ζ 函数的解析延拓、临界线和非平凡零点。",
+          "Visualizes analytic continuation, the critical line and nontrivial zeros of zeta."
+        ]
+      },
+      {
+        "title": "We've been asking: “What if AI solved the Riemann Hypothesis?”",
+        "url": "https://www.youtube.com/watch?v=zqzk43bSdDI",
+        "channel": "3Blue1Brown",
+        "kind": "overview",
+        "summary": [
+          "通过访谈讨论形式化证明、独立核验与数学理解。",
+          "Discusses formal proof, independent verification and mathematical understanding through interviews."
+        ]
+      }
+    ],
     "lead": [
       "最后一步由量词顺序决定：证明先对每一个许可二次扭转建立单侧误差界，然后再针对一个假设落在临界线右侧的零点挑出适用的扭转。至于临界线左侧的带内零点，则由函数方程的镜像对称直接归约到右半带。",
       "Quantifier order governs the endgame: first establish the one-sided remainder bound for every permitted quadratic twist, and only then choose a single twist tailored to a hypothetical zero right of the critical line. Functional-equation symmetry reduces the left half of the strip to the right."

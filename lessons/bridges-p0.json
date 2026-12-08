@@ -1,5 +1,37 @@
 {
   "abc-blueprint": {
+    "videos": [
+      {
+        "title": "A preliminary overview of Alpöge/Claude's proof of GRH -- Robin Zhang (IHES)",
+        "url": "https://www.youtube.com/watch?v=bDtAO5fRuGE",
+        "channel": "Alvaro Lozano-Robledo",
+        "kind": "overview",
+        "summary": [
+          "Robin Zhang 从 Mellin 归约讲到乘积公式、算术几何和斜率估计。",
+          "Robin Zhang surveys the Mellin reduction, product formula, arithmetic geometry and slope estimates."
+        ]
+      },
+      {
+        "title": "How Chebyshev's Method Led to a Proof of the Riemann Hypothesis",
+        "url": "https://www.youtube.com/watch?v=7TNj74KXtBA",
+        "channel": "Dirac",
+        "kind": "overview",
+        "summary": [
+          "从 Chebyshev 的整除性估计讲到格映射与体积比较。",
+          "Traces a path from Chebyshev’s divisibility arguments to lattice maps and volume comparisons."
+        ]
+      },
+      {
+        "title": "Minkowski’s Convex Body Theorem & Lagrange’s Four Squares Theorem",
+        "url": "https://www.youtube.com/watch?v=ohEzxPr8Y6I",
+        "channel": "AKSS",
+        "kind": "background",
+        "summary": [
+          "通过 Minkowski 凸体定理练习用格体积控制短向量。",
+          "Uses Minkowski’s convex body theorem to relate covolume to short vectors."
+        ]
+      }
+    ],
     "lead": [
       "定理 A、B、C 共用同一套参数与同一基线 ⟦h⟧：定理 A、B 与 Hadamard 不等式从上方界定对数 Gram 体积，定理 C 从下方给出含有同一主项的下界，两界相减后便将基线 ⟦h⟧ 消去。",
       "Theorems A, B, and C operate on a single parameter suite and common baseline ⟦h⟧: Theorems A and B combined with Hadamard’s inequality bound the logarithmic Gram volume from above, Theorem C bounds it from below with the same leading term, and subtracting the two bounds cancels ⟦h⟧."
@@ -115,6 +147,39 @@
     }
   },
   "index-budget": {
+    "videos": [
+      {
+        "title": "Smith normal form",
+        "url": "https://www.youtube.com/watch?v=eUVO5g_Cv6M",
+        "channel": "Melvin Leok",
+        "kind": "background",
+        "summary": [
+          "讲解 Smith 标准形如何从整数矩阵读出子格指数。",
+          "Explains how Smith normal form recovers the index of a sublattice from an integer matrix."
+        ]
+      },
+      {
+        "title": "Abstract Algebra II: Smith Normal Form for Abelian Groups, 4-7-17",
+        "url": "https://www.youtube.com/watch?v=XghRy_jwUbk",
+        "channel": "James Cook Math",
+        "kind": "background",
+        "summary": [
+          "通过有限生成 Abel 群的商结构演示 Smith 标准形。",
+          "Demonstrates Smith normal form through quotients of finitely generated abelian groups."
+        ]
+      },
+      {
+        "title": "Exploring the announced Riemann Hypothesis proof (Lean) – Part 4/4",
+        "url": "https://www.youtube.com/watch?v=b2oeI1M4FL4&t=26930",
+        "channel": "Hilbert’s Program",
+        "kind": "direct",
+        "segment": "07:28:50–07:55:17",
+        "summary": [
+          "观看指定章节，了解局部换基和指数在 Lean 证明中的用法。",
+          "The indicated chapter covers local basis changes and indices in the Lean proof."
+        ]
+      }
+    ],
     "lead": [
       "将格基乘以整矩阵 ⟦U⟧ 时，无穷远处的 Gram 行列式会缩放为原来的 ⟦|\\det U|^2⟧ 倍，同时有限素点 ⟦p⟧ 处也会出现由赋值 ⟦v_p(\\det U)⟧ 决定的分母指数。这种局部与整体之间的守恒关系，既说明了格指数的来源，也解释了不等式中因子 ⟦2\\delta⟧ 的成因。",
       "Transforming a lattice basis by a nonsingular matrix ⟦U⟧ multiplies the archimedean Gram determinant by ⟦|\\det U|^2⟧ while incurring finite-place denominators governed by the valuations ⟦v_p(\\det U)⟧. Through the product formula, this local-global balance accounts for both the lattice index bounds and the recurring factor ⟦2\\delta⟧."
@@ -230,6 +295,38 @@
     }
   },
   "mollifier": {
+    "videos": [
+      {
+        "title": "This Could Have Proven The Riemann Hypothesis",
+        "url": "https://www.youtube.com/watch?v=ABz9L2miL-I",
+        "channel": "Euclidea",
+        "kind": "background",
+        "summary": [
+          "介绍用平滑逆因子研究 ζ 函数零点的思路。",
+          "Introduces mollifiers as smoothed reciprocal factors for studying zeta zeros."
+        ]
+      },
+      {
+        "title": "Zeta Explained #125: At Least KT log T Zeros on Critical Line (Selberg)",
+        "url": "https://www.youtube.com/watch?v=2pGOzSTpSPo",
+        "channel": "Zeta Explained",
+        "kind": "direct",
+        "summary": [
+          "通过 Selberg 的临界线结果说明平滑因子的用途。",
+          "Illustrates mollification through Selberg’s result on critical-line zeros."
+        ]
+      },
+      {
+        "title": "Twisted moments by Brian Conrey",
+        "url": "https://www.youtube.com/watch?v=u6_RicLqQJw",
+        "channel": "matsciencechannel",
+        "kind": "direct",
+        "summary": [
+          "讲解扭转矩，为理解含平滑因子的矩估计提供背景。",
+          "Discusses twisted moments as background for mollified moment estimates."
+        ]
+      }
+    ],
     "lead": [
       "在临界带右半部分建立零密度估计时，直接估计均值容易受到少数极端峰值的干扰。将 ⟦L(s,\\psi\\chi_d)⟧ 乘以一个带 Möbius 系数的短截断 Dirichlet 多项式（平滑逆因子）后，无零点处的乘积在 ⟦1⟧ 附近保持平稳，从而使任何假设零点都在积分均值中产生不可忽略的偏离。",
       "Occasional large peaks obstruct direct mean-value bounds to the right of ⟦\\tfrac12⟧. Multiplying ⟦L(s,\\psi\\chi_d)⟧ by a short smoothed Möbius Dirichlet polynomial (a mollifier) damps regular oscillations near ⟦1⟧, so any hypothetical off-line zero produces a measurable excess in the residual mean square."
@@ -345,6 +442,39 @@
     }
   },
   "grh-extension": {
+    "videos": [
+      {
+        "title": "Zeta Explained #125.5: Alpöge (with Claude) Claims Proof of Riemann Hypothesis and GRH",
+        "url": "https://www.youtube.com/watch?v=DsDSxUDuXFQ",
+        "channel": "Zeta Explained",
+        "kind": "overview",
+        "summary": [
+          "介绍证明公告中 ζ 函数与 Dirichlet L 函数所覆盖的范围。",
+          "Introduces the scope of the proof announcement for zeta and Dirichlet L-functions."
+        ]
+      },
+      {
+        "title": "A preliminary overview of Alpöge/Claude's proof of GRH -- Robin Zhang (IHES)",
+        "url": "https://www.youtube.com/watch?v=bDtAO5fRuGE&t=480",
+        "channel": "Alvaro Lozano-Robledo",
+        "kind": "overview",
+        "segment": "08:00–17:45",
+        "summary": [
+          "观看相关片段，了解二次扭转与一般模数问题的关系。",
+          "The indicated segment discusses how quadratic twists relate to the general-modulus problem."
+        ]
+      },
+      {
+        "title": "The Generalized Riemann Hypothesis (RH Saga S1E3)",
+        "url": "https://www.youtube.com/watch?v=5RjrczAOxqg",
+        "channel": "PeakMath",
+        "kind": "direct",
+        "summary": [
+          "介绍 Dirichlet L 函数版本的广义黎曼猜想。",
+          "Introduces the generalized Riemann hypothesis for Dirichlet L-functions."
+        ]
+      }
+    ],
     "lead": [
       "主线证明在固定模数 ⟦Q=18480⟧ 下确立了黎曼 ⟦\\zeta⟧ 函数的 RH（见主线 RH 节点）。作为第 15 节的推论，只要将同余模数提升至最小公倍数 ⟦Q'=\\mathrm{lcm}(18480,q)⟧，同一套反抵消、零密度与三明治不等式论证便可直接推广到任意模 ⟦q⟧ 本原 Dirichlet ⟦L(s,\\chi)⟧ 函数的广义黎曼猜想（GRH）。",
       "The main argument fixes ⟦Q=18480⟧ to prove RH for ⟦\\zeta(s)⟧ (the RH node). As a corollary in Section 15, replacing the auxiliary modulus by ⟦Q'=\\mathrm{lcm}(18480,q)⟧ transfers the same no-cancellation, zero-density, and sandwich steps directly to prove GRH for every primitive Dirichlet ⟦L(s,\\chi\\bmod q)⟧."

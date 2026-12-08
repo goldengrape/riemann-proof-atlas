@@ -1,5 +1,37 @@
 {
   "no-cancel": {
+    "videos": [
+      {
+        "title": "What Does the Riemann Hypothesis ACTUALLY Mean?",
+        "url": "https://www.youtube.com/watch?v=yCZgKep5iBc",
+        "channel": "Physics Explained",
+        "kind": "background",
+        "summary": [
+          "从显式公式了解零点如何影响素数计数误差。",
+          "Uses the explicit formula to explain how zeros affect prime-counting errors."
+        ]
+      },
+      {
+        "title": "Proving everything you need to know about the Riemann zeta function",
+        "url": "https://www.youtube.com/watch?v=_v0-VkrFV1Q",
+        "channel": "MathExplainerVideos",
+        "kind": "background",
+        "summary": [
+          "复习 ζ 函数的基本性质，为从素数数据辨认零点作准备。",
+          "Reviews zeta-function properties that help connect prime data with zeros."
+        ]
+      },
+      {
+        "title": "The Fake Zeta Test: How the Balance Identity Guards the Riemann Hypothesis",
+        "url": "https://www.youtube.com/watch?v=rwUdCHMQR4k",
+        "channel": "Academic Comeback",
+        "kind": "direct",
+        "summary": [
+          "用替代 ζ 模型讨论证明中的平衡恒等式。",
+          "Discusses the proof’s balance identity through an alternative zeta model."
+        ]
+      }
+    ],
     "lead": [
       "为什么仅凭素数余项的单侧上界，就能排除临界带右半侧的复零点？因为这条上界配合适选的二次扭转，会在实轴收敛边界上推导出自相矛盾的极点留数符号。",
       "Why does a one-sided ceiling on the prime remainder rule out complex zeros in the right half of the critical strip? Combined with a suitable quadratic twist, the ceiling forces a contradictory pole sign along the real boundary of convergence."
@@ -122,6 +154,38 @@
     }
   },
   "cheby": {
+    "videos": [
+      {
+        "title": "You should know this number theory result -- Bertrand's Postulate",
+        "url": "https://www.youtube.com/watch?v=X41dbvYGZzo",
+        "channel": "Michael Penn",
+        "kind": "background",
+        "summary": [
+          "通过 Bertrand 公设展示二项式系数的整除性技巧。",
+          "Uses Bertrand’s postulate to illustrate divisibility arguments with binomial coefficients."
+        ]
+      },
+      {
+        "title": "The 19th-Century Trick Behind the Lean Riemann Proof",
+        "url": "https://www.youtube.com/watch?v=k-NkbcdTngo",
+        "channel": "Dirac",
+        "kind": "direct",
+        "summary": [
+          "介绍 Lean 证明导读中借用的 Chebyshev 思路。",
+          "Introduces Chebyshev’s idea as it appears in a guide to the Lean proof."
+        ]
+      },
+      {
+        "title": "How Erdos Proved a Prime Sits Between n and 2n",
+        "url": "https://www.youtube.com/watch?v=acyyts_cQWg",
+        "channel": "Euclidea",
+        "kind": "background",
+        "summary": [
+          "讲解 Erdős 如何通过二项式系数控制素数乘积。",
+          "Explains how Erdős uses binomial coefficients to control products of primes."
+        ]
+      }
+    ],
     "lead": [
       "切比雪夫通过构造受控的非零整数并清点其已知素因子幂次，由整数的对数大小反推出素数对数和的上界。",
       "Chebyshev's method turns a nonzero integer of controlled magnitude into an upper bound on prime logarithms by tallying the prime powers known to divide it."
@@ -233,6 +297,38 @@
     }
   },
   "hensel": {
+    "videos": [
+      {
+        "title": "Hensel's Lemma -- Number Theory 15",
+        "url": "https://www.youtube.com/watch?v=n-re4ral9Aw",
+        "channel": "Michael Penn",
+        "kind": "direct",
+        "summary": [
+          "讲解怎样把模素数的简单根逐步提升。",
+          "Explains how to lift a simple root modulo a prime."
+        ]
+      },
+      {
+        "title": "Number Theory | Hensel's Lemma",
+        "url": "https://www.youtube.com/watch?v=7MAiB-TTF8w",
+        "channel": "Michael Penn",
+        "kind": "direct",
+        "summary": [
+          "给出 Hensel 引理及同余方程提升的算例。",
+          "Presents Hensel’s lemma and examples of lifting congruence solutions."
+        ]
+      },
+      {
+        "title": "evan explains hensel's lemma",
+        "url": "https://www.youtube.com/watch?v=D0OY2h3MkSQ",
+        "channel": "vEnhance (Evan Chen)",
+        "kind": "direct",
+        "summary": [
+          "通过局部近似解释根逐次提升的过程。",
+          "Explains successive root lifting using local approximations."
+        ]
+      }
+    ],
     "lead": [
       "如果已知整数多项式模 ⟦p^k⟧ 的一个简单根，就能在保持低位数字不变的前提下，每次唯一确定下一位模 ⟦p^{k+1}⟧ 的数字，从而将根逐层提升到任意素数幂精度。",
       "Given a simple root of an integer polynomial modulo ⟦p^k⟧, keeping its lower base-⟦p⟧ digits fixed determines a unique next digit modulo ⟦p^{k+1}⟧, lifting the root step by step to arbitrary prime-power precision."
@@ -335,6 +431,38 @@
     }
   },
   "cm": {
+    "videos": [
+      {
+        "title": "The Sine Function That Repeats in Two Directions",
+        "url": "https://www.youtube.com/watch?v=8OpOSK1Sgws",
+        "channel": "Dirac",
+        "kind": "direct",
+        "summary": [
+          "用双周期函数介绍 CM 相关的椭圆函数背景。",
+          "Introduces elliptic-function background for CM through doubly periodic functions."
+        ]
+      },
+      {
+        "title": "Elliptic Curves - Lecture 15 - Introduction to the formal group of an elliptic curve",
+        "url": "https://www.youtube.com/watch?v=1c0AtPqhlJA",
+        "channel": "Alvaro Lozano-Robledo",
+        "kind": "background",
+        "summary": [
+          "说明如何在椭圆曲线单位元附近进行局部展开。",
+          "Shows how to work with local expansions near the identity of an elliptic curve."
+        ]
+      },
+      {
+        "title": "Elliptic curves with complex multiplication: history and perspectives",
+        "url": "https://www.youtube.com/watch?v=E_iSWkrUPbE",
+        "channel": "Microsoft Research",
+        "kind": "background",
+        "summary": [
+          "介绍复乘椭圆曲线，为理解惰性素数处的约化提供背景。",
+          "Introduces CM elliptic curves as background for reduction at inert primes."
+        ]
+      }
+    ],
     "lead": [
       "带有复乘对称性的椭圆曲线在模不同素数约化时呈现截然不同的形式群加法规律：在惰性素数处，局部结构会迫使相关的泰勒高阶导数积累额外的素因子幂次。",
       "Elliptic curves with complex multiplication exhibit distinct formal-group addition laws modulo split and inert primes; at inert primes, this local structure forces extra prime powers to divide high-order Taylor derivatives."
@@ -457,6 +585,38 @@
     }
   },
   "period": {
+    "videos": [
+      {
+        "title": "Elliptic functions 1. Weierstrass function.",
+        "url": "https://www.youtube.com/watch?v=7kPKICWkVG0",
+        "channel": "Richard E Borcherds",
+        "kind": "background",
+        "summary": [
+          "介绍 Weierstrass 函数及其周期格。",
+          "Introduces the Weierstrass function and its period lattice."
+        ]
+      },
+      {
+        "title": "The complete elliptic integral of the first kind",
+        "url": "https://www.youtube.com/watch?v=h19xcTPzlEc",
+        "channel": "Maths 505",
+        "kind": "background",
+        "summary": [
+          "通过第一类完全椭圆积分说明周期积分的形式。",
+          "Illustrates period integrals through the complete elliptic integral of the first kind."
+        ]
+      },
+      {
+        "title": "Sum over integer n of exp(-π n^2) = 2^(-1/2) π^(-3/4) Γ(1/4) (Jacobi theta 3 of exp(-π))",
+        "url": "https://www.youtube.com/watch?v=xNGms1C4MqE",
+        "channel": "AKSS",
+        "kind": "background",
+        "summary": [
+          "展示一个 Gaussian theta 和如何用 Gamma 特殊值表示。",
+          "Shows how a Gaussian theta sum can be expressed in terms of a special gamma value."
+        ]
+      }
+    ],
     "lead": [
       "以高斯平方范数度量导数大小并确定 CM 格点的周期尺度：第一步给出精确的阶乘正交长度，第二步说明周期缩放为何会把素数和常数中的主特征部分带入尺寸上界。",
       "Measuring derivatives in a Gaussian norm and scaling by the CM period yields two pieces: exact factorial orthogonality and the appearance of the prime-sum constant in the linear growth term of the size bound."
@@ -572,6 +732,38 @@
     }
   },
   "seesaw": {
+    "videos": [
+      {
+        "title": "Wee Teck Gan: Howe to transfer Harish-Chandra characters using Weil’s representation",
+        "url": "https://www.youtube.com/watch?v=fNo8vJAaM7w",
+        "channel": "Centre International de Rencontres Mathématiques",
+        "kind": "direct",
+        "summary": [
+          "讨论如何借 Weil 表示在对应的表示之间转移特征标。",
+          "Discusses transfer of characters via the Weil representation."
+        ]
+      },
+      {
+        "title": "The Theta Correspondence Origins, Results, and Ramifications Part I",
+        "url": "https://www.youtube.com/watch?v=BZFHqDEbcmc",
+        "channel": "Institute for Mathematical Sciences",
+        "kind": "direct",
+        "summary": [
+          "回顾 theta 对应的起源、基本结果及其应用。",
+          "Reviews the origins, main results and applications of theta correspondence."
+        ]
+      },
+      {
+        "title": "Mini-course on Theta correspondences (1/5)",
+        "url": "https://www.youtube.com/watch?v=RPsMtyM7l4k",
+        "channel": "Institute for Mathematical Sciences",
+        "kind": "direct",
+        "summary": [
+          "从小课第一讲了解 theta 对应的基本框架。",
+          "Introduces the framework of theta correspondence in the first lecture of a mini-course."
+        ]
+      }
+    ],
     "lead": [
       "当原初的积分提升路径庞大到难以列成有限运算时，若两条路径通过同一核函数耦合在一起，便可把连续积分转写为另一侧由有限格类矩阵组成的算术路径。",
       "When a continuous lift is too large to tabulate directly, coupling two dual pairs through a shared kernel trades that route for a finite matrix calculation on definite lattice classes."
@@ -700,6 +892,38 @@
     }
   },
   "product": {
+    "videos": [
+      {
+        "title": "Ostrowski's Theorem (p-adic metric continued)",
+        "url": "https://www.youtube.com/watch?v=aSxvz0NUXfc",
+        "channel": "SuperScript",
+        "kind": "background",
+        "summary": [
+          "从 Ostrowski 定理了解有理数上的绝对值分类。",
+          "Uses Ostrowski’s theorem to classify absolute values on the rationals."
+        ]
+      },
+      {
+        "title": "“Ostrowski’s Theorem” by Andrew Jay Shannon",
+        "url": "https://www.youtube.com/watch?v=t_PGYbiKjA4",
+        "channel": "Edray Goins",
+        "kind": "direct",
+        "summary": [
+          "介绍有理数上的通常绝对值与 p 进绝对值。",
+          "Introduces the usual and p-adic absolute values on the rationals."
+        ]
+      },
+      {
+        "title": "Zehra Demirhan - p-adic Numbers",
+        "url": "https://www.youtube.com/watch?v=EQWA4GFQLFY",
+        "channel": "DRP Türkiye",
+        "kind": "direct",
+        "summary": [
+          "用 p 进数例子说明有限素点处的绝对值。",
+          "Illustrates absolute values at finite places with p-adic examples."
+        ]
+      }
+    ],
     "lead": [
       "同一个非零数在不同素点处的局部度量有大有小，但只要按照归一化规则把全部有限素点与无穷远处的绝对值相乘，所得乘积严格等于 1。",
       "A nonzero number may appear small at one place and large at another, yet multiplying its normalized local absolute values over all finite and archimedean places always yields 1."
