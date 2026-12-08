@@ -922,6 +922,309 @@ def scene_kronecker_epstein() -> Canvas:
     return cv
 
 
+def scene_unitary_groups() -> Canvas:
+    assert (5 / 4) ** 2 - (3 / 4) ** 2 == 1.0
+    cv = Canvas(
+        r"G^* J G = J:\qquad \mathrm{U}(2)\ (J=I_2)\quad\longleftrightarrow\quad \mathrm{U}(1,1)\ \bigl(J=\operatorname{diag}(1,-1)\bigr)",
+        r"|\lambda|=1\ \longleftrightarrow\ \lambda=2^{\pm 1}",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: definite U(2)/O(2) unit circle (100 px/unit)
+    px, py = cv.axes(
+        (100, 132, 360, 288),
+        (-1.8, 1.8),
+        (-1.44, 1.44),
+        xlab="x_1",
+        ylab="x_2",
+        xticks=[(-1, "-1"), (0, "0"), (1, "1")],
+        yticks=[(-1, "-1"), (0, "0"), (1, "1")],
+    )
+    cv.circle(px(0), py(0), 100.0, fill=BLUE, fill_opacity=0.14, stroke=BLUE, stroke_width=2.6)
+    th = 0.65
+    cv.line(px(0), py(0), px(1), py(0), stroke=EDGE, stroke_width=1.8, dash="4 3")
+    cv.line(px(0), py(0), px(math.cos(th)), py(math.sin(th)), stroke=MINT, stroke_width=2.6, marker_end="arr-mint")
+    cv.line(px(0), py(0), px(-math.sin(th)), py(math.cos(th)), stroke=MINT, stroke_width=2.6, marker_end="arr-mint")
+    cv.tex(r"x_1^2+x_2^2=1", px(-0.98), py(1.18), color=BLUE, size=16)
+    cv.tex(r"\mathrm{U}(2):|\lambda|=1", px(1.05), py(-1.12), color=MINT, size=16)
+
+    # Right panel: indefinite U(1,1)/O(1,1) hyperbola (72 px/unit)
+    px2, py2 = cv.axes(
+        (606, 132, 360, 288),
+        (-2.5, 2.5),
+        (-2.0, 2.0),
+        xlab="x_1",
+        ylab="x_2",
+        xticks=[(-2, "-2"), (0, "0"), (2, "2")],
+        yticks=[(-1, "-1"), (0, "0"), (1, "1")],
+    )
+    cv.line(px2(-1.9), py2(-1.9), px2(1.9), py2(1.9), stroke=EDGE, stroke_width=1.6, dash="5 4")
+    cv.line(px2(-1.9), py2(1.9), px2(1.9), py2(-1.9), stroke=EDGE, stroke_width=1.6, dash="5 4")
+    ts = [-1.25 + 0.05 * i for i in range(51)]
+    cv.polyline([(px2(math.cosh(t)), py2(math.sinh(t))) for t in ts], stroke=GOLD, stroke_width=2.8)
+    cv.polyline([(px2(-math.cosh(t)), py2(math.sinh(t))) for t in ts], stroke=GOLD, stroke_width=2.8)
+    cv.circle(px2(1.0), py2(0.0), 4.8, fill=PINK)
+    cv.circle(px2(1.25), py2(0.75), 5.5, fill=MINT)
+    cv.line(px2(1.0), py2(0.0), px2(1.25), py2(0.75), stroke=MINT, stroke_width=2.2, marker_end="arr-mint")
+    cv.tex(r"x_1^2-x_2^2=1", px2(0.0), py2(1.56), color=GOLD, size=16)
+    cv.tex(r"(\tfrac54,\tfrac34)", px2(1.42), py2(0.88), color=MINT, size=15, anchor="left")
+    cv.tex(r"\mathrm{U}(1,1):\det=1", px2(0.0), py2(-1.56), color=GOLD, size=15)
+    return cv
+
+
+def scene_kernel_operators() -> Canvas:
+    # K = [[2,1],[0,1]] -> K^* K = [[4,2],[2,2]], tr = 6 = sum |K_ij|^2 = sigma_1^2 + sigma_2^2
+    tr_ksk = 4 + 2
+    sum_sq = 2**2 + 1**2 + 0**2 + 1**2
+    s1_sq = 3.0 + math.sqrt(5.0)
+    s2_sq = 3.0 - math.sqrt(5.0)
+    assert tr_ksk == sum_sq == 6 and abs((s1_sq + s2_sq) - 6.0) < 1e-12
+
+    cv = Canvas(
+        r"(Tf)(x)=\int K(x,y)f(y)\,\mathrm{d}y,\qquad \|T\|_{\mathrm{HS}}^2=\operatorname{tr}(T^*T)=\sum_{i,j}|K_{ij}|^2",
+        r"\operatorname{tr}(K^*K)=6=\sigma_1^2+\sigma_2^2",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: K and K^*K matrix grids
+    def draw_mat(x0: float, y0: float, vals: list[list[int]], title: str, col: str) -> None:
+        cv.tex(title, x0 + 68, y0 - 24, color=col, size=17)
+        sz = 64
+        max_v = max(abs(v) for row in vals for v in row) or 1
+        for r in range(2):
+            for c in range(2):
+                v = vals[r][c]
+                op = 0.08 + 0.34 * (abs(v) / max_v)
+                cv.rect(x0 + c * (sz + 6), y0 + r * (sz + 6), sz, sz, fill=col, fill_opacity=op, stroke=col, stroke_width=1.5, rx=6)
+                cv.tex(str(v), x0 + c * (sz + 6) + sz / 2, y0 + r * (sz + 6) + sz / 2, color=WHITE, size=18)
+
+    draw_mat(72, 168, [[2, 1], [0, 1]], r"K", BLUE)
+    cv.line(226, 236, 286, 236, stroke=GOLD, stroke_width=2.6, marker_end="arr-gold")
+    cv.tex(r"K^*K", 256, 212, color=GOLD, size=16)
+    draw_mat(302, 168, [[4, 2], [2, 2]], r"K^*K", MINT)
+    cv.tex(r"\operatorname{tr}(K^*K)=4+2=6=2^2+1^2+0^2+1^2", 276, 392, color=GOLD, size=16)
+
+    # Right panel: Hilbert-Schmidt decomposition bars comparing entry squares vs eigenvalues
+    x0, scale = 588, 52.0  # 6 * 52 = 312 px
+    cv.line(x0, 136, x0, 356, stroke=EDGE, stroke_width=2.0)
+    cv.line(x0 + 6 * scale, 136, x0 + 6 * scale, 356, stroke=GOLD, stroke_width=1.8, dash="5 4")
+    cv.tex(r"\|K\|_{\mathrm{HS}}^2=6", x0 + 6 * scale, 118, color=GOLD, size=15)
+
+    cv.tex(r"\sum_{i,j}|K_{ij}|^2=4+1+1", x0, 168, color=WHITE, size=16, anchor="left")
+    cv.rect(x0, 186, 4 * scale, 32, fill=BLUE, fill_opacity=0.85, stroke="none", rx=4)
+    cv.rect(x0 + 4 * scale + 2, 186, 1 * scale - 2, 32, fill=MINT, fill_opacity=0.85, stroke="none", rx=4)
+    cv.rect(x0 + 5 * scale + 2, 186, 1 * scale - 2, 32, fill=VIOLET, fill_opacity=0.85, stroke="none", rx=4)
+
+    cv.tex(r"\sigma_1^2+\sigma_2^2\approx 5.236+0.764", x0, 266, color=WHITE, size=16, anchor="left")
+    cv.rect(x0, 284, s1_sq * scale, 32, fill=GOLD, fill_opacity=0.88, stroke="none", rx=4)
+    cv.rect(x0 + s1_sq * scale + 2, 284, s2_sq * scale - 2, 32, fill=PINK, fill_opacity=0.88, stroke="none", rx=4)
+    cv.tex(r"K=K^*\ \Longrightarrow\ \|T\|_{\mathrm{HS}}^2=\sum_n \lambda_n^2", 784, 392, color=SUB, size=16)
+    return cv
+
+
+def scene_automorphic_forms() -> Canvas:
+    z0 = complex(0.25, 0.5)
+    z1 = -1.0 / z0
+    z2 = z1 + 1.0
+    assert abs(z2.real - 0.2) < 1e-12 and abs(z2.imag - 1.6) < 1e-12 and abs(z2) > 1.0
+
+    cv = Canvas(
+        r"\mathcal{F}=\bigl\{z\in\mathbb{H}:|\Re z|\le\tfrac12,\ |z|\ge 1\bigr\},\qquad f(\gamma z)=(cz+d)^k f(z)",
+        r"\mathrm{SL}_2(\mathbb{Z})=\langle S,T\rangle",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: SL_2(Z) fundamental domain with 1:1 scaling (144 px/unit)
+    px, py = cv.axes(
+        (100, 132, 360, 288),
+        (-1.25, 1.25),
+        (0.0, 2.0),
+        xlab=r"\Re z",
+        ylab=r"\Im z",
+        xticks=[(-1, "-1"), (-0.5, r"-\tfrac12"), (0, "0"), (0.5, r"\tfrac12"), (1, "1")],
+        yticks=[(0, "0"), (1, "i"), (2, "2i")],
+    )
+    arc = [(px(math.cos(th)), py(math.sin(th))) for th in [math.pi / 3 + i * (math.pi / 3) / 40 for i in range(41)]]
+    f_poly = [(px(0.5), py(2.0)), (px(0.5), py(math.sqrt(3) / 2))] + arc + [(px(-0.5), py(2.0))]
+    cv.polyline(f_poly, stroke=MINT, stroke_width=2.6, fill=MINT, fill_opacity=0.16, close=True)
+    # Full unit semicircle reference
+    semi = [(px(math.cos(th)), py(math.sin(th))) for th in [i * math.pi / 60 for i in range(61)]]
+    cv.polyline(semi, stroke=EDGE, stroke_width=1.4, dash="4 3")
+    cv.line(px(-0.5), py(1.16), px(0.5), py(1.16), stroke=BLUE, stroke_width=1.8, marker_end="arr-blue")
+    cv.tex(r"T", px(0.0), py(1.26), color=BLUE, size=15)
+
+    # Orbit reduction path z0 -> S(z0) -> T(S(z0))
+    cv.circle(px(z0.real), py(z0.imag), 5.0, fill=PINK)
+    cv.line(px(z0.real), py(z0.imag), px(z1.real), py(z1.imag), stroke=PINK, stroke_width=1.8, dash="4 3", marker_end="arr-pink")
+    cv.circle(px(z1.real), py(z1.imag), 5.0, fill=VIOLET)
+    cv.line(px(z1.real), py(z1.imag), px(z2.real), py(z2.imag), stroke=GOLD, stroke_width=2.2, marker_end="arr-gold")
+    cv.circle(px(z2.real), py(z2.imag), 5.8, fill=GOLD)
+    cv.tex(r"\mathcal{F}", px(-0.18), py(1.40), color=MINT, size=18)
+    cv.tex(r"z_0", px(0.28), py(0.32), color=PINK, size=14, anchor="left")
+    cv.tex(r"Sz_0", px(-0.84), py(1.76), color=VIOLET, size=14, anchor="right")
+    cv.tex(r"TSz_0\in\mathcal{F}", px(0.10), py(1.82), color=GOLD, size=14)
+
+    # Right panel: transformation identities & metric invariance
+    cv.rect(568, 122, 432, 310, fill=BG, fill_opacity=0.82, stroke=MINT, stroke_width=1.6, rx=10)
+    cv.tex(r"S:z\mapsto -\frac{1}{z},\qquad T:z\mapsto z+1", 784, 174, color=WHITE, size=18)
+    cv.tex(r"\Im(\gamma z)=\frac{\Im z}{|cz+d|^2},\qquad \mathrm{d}\mu(\gamma z)=\frac{\mathrm{d}x\,\mathrm{d}y}{y^2}", 784, 240, color=BLUE, size=17)
+    cv.tex(r"z_0=\tfrac14+\tfrac{i}{2}\xrightarrow{S}-\tfrac45+\tfrac85 i\xrightarrow{T}\tfrac15+\tfrac85 i\in\mathcal{F}", 784, 306, color=GOLD, size=16)
+    cv.tex(r"\langle f,g\rangle=\int_{\mathcal{F}}f(z)\overline{g(z)}\,y^k\,\mathrm{d}\mu(z)", 784, 372, color=MINT, size=17)
+    return cv
+
+
+def scene_poincare_series() -> Canvas:
+    cv = Canvas(
+        r"P\phi(z)=\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}\phi(\gamma z),\qquad \langle P\phi,f\rangle_{\Gamma\backslash\mathbb{H}}=\langle\phi,f\rangle_{\Gamma_\infty\backslash\mathbb{H}}",
+        r"\Gamma_\infty=\langle T\rangle",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: coset tiling F and S(F) inside strip |Re z| <= 1/2 (180 px/unit)
+    px, py = cv.axes(
+        (100, 132, 360, 288),
+        (-1.0, 1.0),
+        (0.0, 1.6),
+        xlab=r"\Re z",
+        ylab=r"\Im z",
+        xticks=[(-0.5, r"-\tfrac12"), (0, "0"), (0.5, r"\tfrac12")],
+        yticks=[(0, "0"), (0.5, r"\tfrac12"), (1.0, "1"), (1.5, r"\tfrac32")],
+    )
+    arc = [(px(math.cos(th)), py(math.sin(th))) for th in [math.pi / 3 + i * (math.pi / 3) / 40 for i in range(41)]]
+    f_poly = [(px(0.5), py(1.6)), (px(0.5), py(math.sqrt(3) / 2))] + arc + [(px(-0.5), py(1.6))]
+    cv.polyline(f_poly, stroke=BLUE, stroke_width=2.4, fill=BLUE, fill_opacity=0.16, close=True)
+
+    # S(F): bounded top by |z|=1 (pi/3..2pi/3), left by |z+1|=1 (0..pi/3), right by |z-1|=1 (2pi/3..pi)
+    arc_r = [(px(1.0 + math.cos(th)), py(math.sin(th))) for th in [math.pi - i * (math.pi / 3) / 30 for i in range(31)]]
+    arc_top = [(px(math.cos(th)), py(math.sin(th))) for th in [math.pi / 3 + i * (math.pi / 3) / 30 for i in range(31)]]
+    arc_l = [(px(-1.0 + math.cos(th)), py(math.sin(th))) for th in [math.pi / 3 - i * (math.pi / 3) / 30 for i in range(31)]]
+    sf_poly = arc_r + arc_top + arc_l
+    cv.polyline(sf_poly, stroke=GOLD, stroke_width=2.2, fill=GOLD, fill_opacity=0.22, close=True)
+    # Auxiliary TS and T^-1 S cusp circles |z - 0.5| = 0.5 or |z +- 1| = 1
+    cv.circle(px(0), py(0.5), 4.0, fill="none")
+    cv.line(px(-0.5), py(0), px(-0.5), py(1.6), stroke=EDGE, stroke_width=1.4, dash="4 3")
+    cv.line(px(0.5), py(0), px(0.5), py(1.6), stroke=EDGE, stroke_width=1.4, dash="4 3")
+    cv.tex(r"\mathcal{F}", px(0.0), py(1.28), color=BLUE, size=18)
+    cv.tex(r"S(\mathcal{F})", px(0.0), py(0.56), color=GOLD, size=16)
+
+    # Right panel: Rankin-Selberg / Petersson unfolding sequence
+    cv.rect(570, 124, 428, 92, fill=BG, fill_opacity=0.82, stroke=BLUE, stroke_width=1.6, rx=10)
+    cv.tex(r"\int_{\mathcal{F}}\sum_{\gamma\in\Gamma_\infty\backslash\Gamma}\phi(\gamma z)\overline{f(z)}\,\mathrm{d}\mu(z)", 784, 170, color=BLUE, size=16)
+    cv.line(784, 218, 784, 260, stroke=GOLD, stroke_width=2.4, marker_end="arr-gold")
+    cv.tex(r"\bigcup_\gamma \gamma\mathcal{F}=\Gamma_\infty\backslash\mathbb{H}", 858, 239, color=GOLD, size=14)
+    cv.rect(570, 264, 428, 92, fill=BG, fill_opacity=0.82, stroke=GOLD, stroke_width=1.6, rx=10)
+    cv.tex(r"\int_0^1\!\!\int_0^\infty e^{2\pi i m(x+iy)}\overline{f(x+iy)}\,\frac{\mathrm{d}x\,\mathrm{d}y}{y^2}", 784, 310, color=GOLD, size=16)
+    cv.tex(r"\propto\ \overline{a_m(f)}\,m^{-(k-1)}", 784, 404, color=MINT, size=18)
+    return cv
+
+
+def scene_hecke_L() -> Canvas:
+    # Verify Ramanujan tau(1..6) from q * prod(1-q^n)^24 and Deligne bound |tau(p)| <= 2 p^{11/2}
+    N = 7
+    c = [0] * N
+    c[0] = 1
+    for n in range(1, N):
+        for _ in range(24):
+            for k in range(N - 1, n - 1, -1):
+                c[k] -= c[k - n]
+    taus = {n: c[n - 1] for n in range(1, 7)}
+    assert taus == {1: 1, 2: -24, 3: 252, 4: -1472, 5: 4830, 6: -6048}
+    ratios = [(p, taus[p], abs(taus[p]) / (2.0 * (p ** 5.5))) for p in (2, 3, 5)]
+    assert all(r < 1.0 for _, _, r in ratios)
+
+    cv = Canvas(
+        r"T_p f = a_p(f)f,\qquad L(s,f)=\sum_{n\ge1}a_n n^{-s}=\prod_p\bigl(1-a_p p^{-s}+p^{k-1-2s}\bigr)^{-1}",
+        r"\Delta(q)=\sum_{n\ge1}\tau(n)q^n\ (k=12)",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: normalized Deligne ratios |\tau(p)| / (2 p^{11/2}) <= 1
+    x0, full_w = 72, 340
+    cv.line(x0, 134, x0, 390, stroke=EDGE, stroke_width=2.0)
+    cv.line(x0 + full_w, 134, x0 + full_w, 390, stroke=PINK, stroke_width=1.8, dash="5 4")
+    cv.tex(r"2p^{11/2}\ (1.0)", x0 + full_w, 118, color=PINK, size=14)
+
+    ys = [174, 256, 338]
+    cols = [BLUE, MINT, GOLD]
+    for (p, tv, rat), y, col in zip(ratios, ys, cols):
+        cv.tex(rf"p={p}:\ |\tau({p})|={abs(tv)}", x0, y - 18, color=col, size=16, anchor="left")
+        cv.rect(x0, y, rat * full_w, 28, fill=col, fill_opacity=0.88, stroke="none", rx=5)
+        cv.tex(rf"{rat:.3f}", x0 + rat * full_w + 10, y + 14, color=col, size=15, anchor="left")
+    cv.tex(r"|\tau(p)|\le 2\,p^{11/2}", 276, 422, color=WHITE, size=17)
+
+    # Right panel: Hecke Euler factor & recursion identities
+    cv.rect(568, 122, 432, 310, fill=BG, fill_opacity=0.82, stroke=GOLD, stroke_width=1.6, rx=10)
+    cv.tex(r"\Delta(z)=q\prod_{n\ge1}(1-q^n)^{24}=\sum_{n\ge1}\tau(n)q^n", 784, 172, color=WHITE, size=17)
+    cv.tex(r"\tau(2)=-24,\quad \tau(3)=252,\quad \tau(5)=4830", 784, 236, color=MINT, size=17)
+    cv.tex(r"\tau(p^2)=\tau(p)^2-p^{11}\implies\tau(4)=576-2048=-1472", 784, 300, color=GOLD, size=15)
+    cv.tex(r"\tau(6)=\tau(2)\tau(3)=-24\cdot 252=-6048", 784, 364, color=BLUE, size=16)
+    return cv
+
+
+def scene_local_global_euler() -> Canvas:
+    a = 180.0 / 49.0
+    logs = [
+        (r"v=\infty", math.log(a), GOLD),
+        (r"p=7", math.log(49.0), PINK),
+        (r"p=2", -math.log(4.0), BLUE),
+        (r"p=3", -math.log(9.0), MINT),
+        (r"p=5", -math.log(5.0), VIOLET),
+    ]
+    assert abs(sum(v for _, v, _ in logs)) < 1e-14
+
+    cv = Canvas(
+        r"|a|_\infty \prod_p |a|_p = 1,\qquad a=\frac{180}{49}=2^2\cdot 3^2\cdot 5^1\cdot 7^{-2}",
+        r"\sum_v \log|a|_v = 0",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: place ring converging into global ledger
+    cx, cy = 276, 264
+    cv.circle(cx, cy, 48, fill=BLUE, fill_opacity=0.22, stroke=BLUE, stroke_width=2.2)
+    cv.tex(r"\prod_v |a|_v=1", cx, cy, color=WHITE, size=14)
+    places = [
+        (-90, r"\infty:\ \tfrac{180}{49}", GOLD),
+        (-18, r"p=2:\ 2^{-2}", BLUE),
+        (54, r"p=3:\ 3^{-2}", MINT),
+        (126, r"p=5:\ 5^{-1}", VIOLET),
+        (198, r"p=7:\ 7^{2}", PINK),
+    ]
+    r_ring = 130.0
+    for deg, lbl, col in places:
+        ang = math.radians(deg)
+        ux, uy = math.cos(ang), math.sin(ang)
+        px_p, py_p = cx + r_ring * ux, cy + r_ring * uy
+        t = min(55.0 / max(abs(ux), 1e-6), 23.0 / max(abs(uy), 1e-6))
+        cv.line(px_p - t * ux, py_p - t * uy, cx + 52 * ux, cy + 52 * uy, stroke=col, stroke_width=2.0, marker_end="arr-edge")
+        cv.rect(px_p - 52, py_p - 20, 104, 40, fill=BG, fill_opacity=0.92, stroke=col, stroke_width=1.6, rx=8)
+        cv.tex(lbl, px_p, py_p, color=col, size=14)
+    cv.tex(r"\tfrac{180}{49}\cdot\tfrac14\cdot\tfrac19\cdot\tfrac15\cdot 49=1", 276, 434, color=GOLD, size=16)
+
+    # Right panel: signed log|a|_v balance bars summing to zero
+    zx, sc = 762, 48.0
+    cv.line(zx, 134, zx, 390, stroke=EDGE, stroke_width=2.0)
+    cv.tex(r"0", zx, 118, color=SUB, size=14)
+    ys = [154, 204, 254, 304, 354]
+    for (lbl, val, col), y in zip(logs, ys):
+        bw = abs(val) * sc
+        if val >= 0:
+            cv.rect(zx, y, bw, 26, fill=col, fill_opacity=0.86, stroke="none", rx=4)
+            cv.tex(lbl, zx - 10, y + 13, color=col, size=15, anchor="right")
+            cv.tex(rf"+{val:.2f}", zx + bw + 8, y + 13, color=col, size=14, anchor="left")
+        else:
+            cv.rect(zx - bw, y, bw, 26, fill=col, fill_opacity=0.86, stroke="none", rx=4)
+            cv.tex(lbl, zx + 10, y + 13, color=col, size=15, anchor="left")
+            cv.tex(rf"{val:.2f}", zx - bw - 8, y + 13, color=col, size=14, anchor="right")
+    cv.tex(r"\log\tfrac{180}{49}+\log 49-\log 4-\log 9-\log 5=0", 784, 426, color=WHITE, size=15)
+    return cv
+
+
 SCENES: dict[str, callable] = {
     "abc-blueprint": scene_abc_blueprint,
     "index-budget": scene_index_budget,
@@ -938,6 +1241,12 @@ SCENES: dict[str, callable] = {
     "formal-groups": scene_formal_groups,
     "lattice-covolume": scene_lattice_covolume,
     "kronecker-epstein": scene_kronecker_epstein,
+    "unitary-groups": scene_unitary_groups,
+    "kernel-operators": scene_kernel_operators,
+    "automorphic-forms": scene_automorphic_forms,
+    "poincare-series": scene_poincare_series,
+    "hecke-L": scene_hecke_L,
+    "local-global-euler": scene_local_global_euler,
 }
 
 

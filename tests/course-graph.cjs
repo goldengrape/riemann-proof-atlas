@@ -6,13 +6,14 @@ require("../docs/data.js");
 const base = window.COURSE;
 const tweak = (id, f) => base.map(r => r[0] === id ? [...r.slice(0, 4), f(r[4]), ...r.slice(5)] : r);
 
-assert.doesNotThrow(() => validateGraph(base));
+assert.doesNotThrow(() => validateGraph(base, { strictNoCliffJumps: true }));
 assert.throws(() => validateGraph([...base, base[0]]), /Duplicate node/);
 assert.throws(() => validateGraph(tweak("rh", d => [...d, "ghost"])), /Unknown dependency/);
 assert.throws(() => validateGraph(tweak("rh", d => [...d, "rh"])), /Cycle/);
 assert.throws(() => validateGraph([...base, ["unused", "F", "Unused", "Unused", []]]), /Missing from RH dependencies/);
 assert.throws(() => validateGraph(tweak("rh", d => [...d, "balance"])), /separate/);
 assert.throws(() => validateGraph(tweak("cs", d => [...d, "functional"])), /Phase inversion/);
+assert.throws(() => validateGraph(tweak("C", d => [...d, "geo"]), { strictNoCliffJumps: true }), /Cliff jump/);
 
 const order = computePhaseOrder(base);
 const proofRows = base.filter(r => r[0] !== "balance");
@@ -30,4 +31,4 @@ for (const r of order) {
   }
 }
 
-console.log(`Graph baseline (${order.length} proof nodes, 0 phase regressions) and 6 negative fixture cases passed.`);
+console.log(`Graph baseline (${order.length} proof nodes, 0 phase regressions, 0 F->D cliff jumps) and 7 negative fixture cases passed.`);

@@ -1,0 +1,442 @@
+{
+  "unitary-groups": {
+    "lead": [
+      "经典的内积矩阵是正定的（如旋转群 ⟦\\mathrm{U}(2)⟧ 保持 ⟦|z_1|^2+|z_2|^2=1⟧ 的紧致圆球），而证明中的 theta 提升却同时在两类对称群之间“搭桥”：一侧是紧凑的正定酉群 ⟦\\mathrm{U}(p,0)⟧，另一侧是带有 ⟦(+,-)⟧ 号差、双曲非紧的不定酉群 ⟦\\mathrm{U}(p,q)⟧。",
+      "Classical Euclidean and Hermitian inner products are positive-definite (making ⟦\\mathrm{U}(2)⟧ compact on ⟦|z_1|^2+|z_2|^2=1⟧), whereas the proof’s theta correspondence bridges two dual families: compact definite unitary groups ⟦\\mathrm{U}(n)⟧ paired with noncompact indefinite unitary groups ⟦\\mathrm{U}(p,q)⟧."
+    ],
+    "terms": [
+      [
+        ["保形群与号差矩阵 ⟦J⟧", "Metric-preserving group & signature matrix ⟦J⟧"],
+        ["给定 Hermitian 号差矩阵 ⟦J=\\operatorname{diag}(I_p,-I_q)⟧，酉群 ⟦\\mathrm{U}(p,q)=\\{G\\in\\mathrm{GL}_{p+q}(\\mathbb{C}):G^*JG=J\\}⟧ 保持不定双线性型 ⟦\\langle u,v\\rangle_J=u^*Jv⟧ 不变。", "For signature matrix ⟦J=\\operatorname{diag}(I_p,-I_q)⟧, the unitary group ⟦\\mathrm{U}(p,q)=\\{G:G^*JG=J\\}⟧ preserves the Hermitian form ⟦u^*Jv⟧."]
+      ],
+      [
+        ["正定紧致 vs 不定双曲分支", "Definite compact vs indefinite hyperbolic geometry"],
+        ["正定群 ⟦\\mathrm{U}(n)⟧（⟦q=0⟧）的所有特征值均满足 ⟦|\\lambda|=1⟧，轨道有界且紧致，适合有限格上的求和计算；不定群 ⟦\\mathrm{U}(p,q)⟧（⟦pq>0⟧）包含双曲平移，允许特征值按 ⟦e^{\\pm t}⟧ 任意伸缩，产生与 ⟦L(s,\\chi)⟧ 相连的连续谱。", "Definite ⟦\\mathrm{U}(n)⟧ has all eigenvalues on the unit circle (compact lattice sums), whereas indefinite ⟦\\mathrm{U}(p,q)⟧ admits hyperbolic boosts with eigenvalues ⟦e^{\\pm t}⟧ generating noncompact continuous spectra tied to ⟦L(s,\\chi)⟧."]
+      ],
+      [
+        ["对偶对与跷跷板几何基础", "Dual reductive pairs & seesaw foundation"],
+        ["把正定空间的有限格类与不定空间上的自守表示嵌进一个更大的辛空间，两个子群互为中心化子（形成对偶对），这正是后面 `seesaw` 把无限积分换成有限矩阵乘法的代数来源。", "Embedding compact and indefinite unitary groups as mutual centralizers inside a larger symplectic space forms a dual pair—the algebraic foundation enabling `seesaw` to reduce continuous lifts to finite matrices."]
+      ]
+    ],
+    "steps": [
+      [
+        "设标准正定度量 ⟦J_+=I_2⟧，矩阵 ⟦R(\\theta)=\\begin{pmatrix}\\cos\\theta&-\\sin\\theta\\\\\\sin\\theta&\\cos\\theta\\end{pmatrix}⟧ 满足 ⟦R^*I_2R=I_2⟧，保持圆周 ⟦x_1^2+x_2^2=1⟧，其特征值为 ⟦e^{\\pm i\\theta}⟧，模长恒等于 ⟦1⟧。",
+        "Under the definite metric ⟦J_+=I_2⟧, rotation matrices ⟦R(\\theta)⟧ satisfy ⟦R^*I_2R=I_2⟧, preserve the circle ⟦x_1^2+x_2^2=1⟧, and stay bounded with unit-modulus eigenvalues ⟦e^{\\pm i\\theta}⟧."
+      ],
+      [
+        "将第二个分量的符号反转，令 ⟦J=\\operatorname{diag}(1,-1)⟧；双曲旋转 ⟪B(t)=\\begin{pmatrix}\\cosh t&\\sinh t\\\\\\sinh t&\\cosh t\\end{pmatrix}⟫ 因 ⟦\\cosh^2 t-\\sinh^2 t=1⟧ 严格满足 ⟦B^*JB=J⟧。",
+        "Flipping the second sign to ⟦J=\\operatorname{diag}(1,-1)⟧ yields hyperbolic boosts ⟪B(t)=\\begin{pmatrix}\\cosh t&\\sinh t\\\\\\sinh t&\\cosh t\\end{pmatrix},⟫ satisfying ⟦B^*JB=J⟧ by ⟦\\cosh^2 t-\\sinh^2 t=1⟧."
+      ],
+      [
+        "因为双曲线 ⟦x_1^2-x_2^2=1⟧ 向无穷远延伸，⟦B(t)⟧ 的特征值 ⟦\\cosh t\\pm\\sinh t=e^{\\pm t}⟧ 无界放大或收缩，使得 ⟦\\mathrm{U}(1,1)⟧ 非紧致，从而承载自守尖点形式与 Eisenstein 级数。",
+        "Since the hyperbola ⟦x_1^2-x_2^2=1⟧ is unbounded, ⟦B(t)⟧ has eigenvalues ⟦e^{\\pm t}⟧, making ⟦\\mathrm{U}(1,1)⟧ noncompact and able to carry automorphic forms and Eisenstein series."
+      ],
+      [
+        "同时由 ⟦G^*JG=J⟧ 取行列式得 ⟦|\\det G|^2=1⟧，表明不论正定或不定群，对任意向量保留的体积（或双曲 Haar 测度）依然受单模约束。",
+        "Taking determinants in ⟦G^*JG=J⟧ always gives ⟦|\\det G|=1⟧, ensuring canonical Haar volume elements survive across both compact and indefinite groups."
+      ],
+      [
+        "于是 `automorphic-forms` 能在不定上半平面/对称空间上展开自守形式，再经 `seesaw` 把来自 ⟦\\mathrm{U}(p,q)⟧ 的积分与来自 ⟦\\mathrm{U}(n)⟧ 的有限 Gram 矩阵对等起来。",
+        "This dichotomy equips `automorphic-forms` with symmetric spaces for ⟦\\mathrm{U}(p,q)⟧ and sets up `seesaw` to translate indefinite integrals into finite definite Gram matrices."
+      ]
+    ],
+    "example": [
+      [
+        "取参数 ⟦\\cosh t=\\frac54,\\ \\sinh t=\\frac34⟧ 得精确有理矩阵 ⟦B=\\frac14\\begin{pmatrix}5&3\\\\3&5\\end{pmatrix}⟧：检验 ⟦(\\tfrac54)^2-(\\tfrac34)^2=1⟧，且 ⟦B^\\top\\operatorname{diag}(1,-1)B=\\operatorname{diag}(1,-1)⟧，将顶点 ⟦(1,0)⟧ 沿双曲线推至 ⟦(\\tfrac54,\\tfrac34)⟧；其特征值为 ⟦2⟧ 与 ⟦\\tfrac12⟧（乘积仍为 ⟦1⟧）。相比之下，任意正交旋转 ⟦R(\\theta)⟧ 在圆 ⟦x_1^2+x_2^2=1⟧ 上永远只给出模长为 ⟦1⟧ 的特征值。",
+        "At ⟦\\cosh t=\\frac54,\\ \\sinh t=\\frac34⟧, the rational boost ⟦B=\\frac14\\begin{pmatrix}5&3\\\\3&5\\end{pmatrix}⟧ satisfies ⟦B^\\top\\operatorname{diag}(1,-1)B=\\operatorname{diag}(1,-1)⟧ and maps ⟦(1,0)\\mapsto(\\tfrac54,\\tfrac34)⟧ along the hyperbola with eigenvalues ⟦2,\\ \\tfrac12⟧, whereas rotations on ⟦x_1^2+x_2^2=1⟧ stay unit-modulus."
+      ]
+    ],
+    "figure": [
+      "左图展示正定 ⟦\\mathrm{U}(2)⟧ 保持单位圆 ⟦x_1^2+x_2^2=1⟧（旋转后特征值模长 ⟦|\\lambda|=1⟧）；右图展示不定 ⟦\\mathrm{U}(1,1)⟧ 保持双曲线 ⟦x_1^2-x_2^2=1⟧，并以青色箭头标出将 ⟦(1,0)⟧ 变为 ⟦(\\tfrac54,\\tfrac34)⟧ 的双曲拉伸（特征值 ⟦2,\\tfrac12⟧）。",
+      "Left: compact ⟦\\mathrm{U}(2)⟧ preserving the unit circle ⟦x_1^2+x_2^2=1⟧ (eigenvalues ⟦|\\lambda|=1⟧). Right: noncompact ⟦\\mathrm{U}(1,1)⟧ preserving the hyperbola ⟦x_1^2-x_2^2=1⟧, boosting ⟦(1,0)\\mapsto(\\tfrac54,\\tfrac34)⟧ with eigenvalues ⟦2^{\\pm 1}⟧."
+    ],
+    "why": [
+      "如果不分清正定紧致酉群与不定非紧酉群的几何差别，后面看见 `seesaw` 用正定格上的有限矩阵去计算不定群提升时，就会不明白两边为何“完全不像却能等值互换”。",
+      "Understanding compact definite versus noncompact indefinite unitary groups explains how `seesaw` turns noncompact indefinite theta lifts into finite definite matrix arithmetic."
+    ],
+    "check": {
+      "q": [
+        "为何 ⟦\\mathrm{U}(1,1)⟧ 中的 ⟦B(t)=\\begin{pmatrix}\\cosh t&\\sinh t\\\\\\sinh t&\\cosh t\\end{pmatrix}⟧ 当 ⟦t\\to\\infty⟧ 时矩阵元素无界增大，却依然保持 ⟦\\det B(t)=1⟧？",
+        "Why do the entries of ⟦B(t)=\\begin{pmatrix}\\cosh t&\\sinh t\\\\\\sinh t&\\cosh t\\end{pmatrix}⟧ grow unboundedly as ⟦t\\to\\infty⟧ while keeping ⟦\\det B(t)=1⟧?"
+      ],
+      "a": [
+        "因为它的两个特征值分别是 ⟦e^t⟧ 与 ⟦e^{-t}⟧：一个方向沿渐近线指数拉伸，另一个垂直方向以完全相同的比例指数压缩，两者乘积 ⟦e^t\\cdot e^{-t}=1⟧ 恰好守恒双曲面积与度量 ⟦x_1^2-x_2^2⟧。",
+        "Because its eigenvalues are reciprocals ⟦e^t⟧ and ⟦e^{-t}⟧: hyperbolic expansion along one asymptote cancels contraction along the other so ⟦e^t\\cdot e^{-t}=1⟧ and ⟦x_1^2-x_2^2⟧ stays invariant."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["Rubinstein §8（图 8.13）：双侧酉群与对偶对", "Rubinstein §8, diagram (8.13): Dual unitary pairs"],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=23"
+      }
+    ]
+  },
+  "kernel-operators": {
+    "lead": [
+      "对有限维矩阵 ⟦K⟧，奇异值平方和等于所有矩阵元模平方和 ⟦\\sum |K_{ij}|^2=\\operatorname{tr}(K^*K)⟧；将其推广到无限维 ⟦L^2⟧ 函数空间上的积分算子 ⟦(Tf)(x)=\\int K(x,y)f(y)\\,\\mathrm{d}y⟧，只要核函数平方可积，算子就成为紧致且行为几乎与有限矩阵一致的 Hilbert–Schmidt 算子。",
+      "For a matrix ⟦K⟧, the sum of squared entries equals ⟦\\operatorname{tr}(K^*K)=\\sum_n\\sigma_n^2⟧. Passing to infinite-dimensional integral operators ⟦(Tf)(x)=\\int K(x,y)f(y)\\,\\mathrm{d}y⟧, any square-integrable kernel yields a compact Hilbert–Schmidt operator whose trace-moment bounds behave cleanly like finite matrices."
+    ],
+    "terms": [
+      [
+        ["积分核与共轭转置算子", "Integral kernel & adjoint operator"],
+        ["算子 ⟦(Tf)(x)=\\int K(x,y)f(y)\\,\\mathrm{d}y⟧ 的伴随算子 ⟦T^*⟧ 对应共轭交换核 ⟦K^*(x,y)=\\overline{K(y,x)}⟧；当 ⟦K(x,y)=\\overline{K(y,x)}⟧ 时 ⟦T⟧ 自伴。", "The adjoint of ⟦(Tf)(x)=\\int K(x,y)f(y)\\,\\mathrm{d}y⟧ has kernel ⟦K^*(x,y)=\\overline{K(y,x)}⟧; Hermitian symmetry makes ⟦T⟧ self-adjoint."]
+      ],
+      [
+        ["Hilbert–Schmidt 范数 ⟦\\|T\\|_{\\mathrm{HS}}⟧", "Hilbert–Schmidt norm ⟦\\|T\\|_{\\mathrm{HS}}⟧"],
+        ["定义为矩阵元或核函数全局 ⟦L^2⟧ 积分 ⟦\\|T\\|_{\\mathrm{HS}}^2=\\iint |K(x,y)|^2\\,\\mathrm{d}x\\,\\mathrm{d}y=\\operatorname{tr}(T^*T)⟧，由极分解等于全体特征值（或奇异值）平方和 ⟦\\sum_n \\sigma_n^2⟧。", "Defined by ⟦\\|T\\|_{\\mathrm{HS}}^2=\\iint |K(x,y)|^2\\,\\mathrm{d}x\\,\\mathrm{d}y=\\operatorname{tr}(T^*T)⟧, which equals the sum of squared singular values ⟦\\sum_n \\sigma_n^2⟧."]
+      ],
+      [
+        ["复合核与迹矩下界", "Composed kernel & trace-moment lower bound"],
+        ["自伴算子平方 ⟦T^2⟧ 的核为卷积 ⟦K^{(2)}(x,y)=\\int K(x,w)K(w,y)\\,\\mathrm{d}w⟧；结合 ⟦(\\operatorname{tr}T)^2/\\operatorname{tr}(T^2)⟧（即 `moment` 节点），核积分直接下界估计有效秩与子空间张成维数。", "Composing a self-adjoint kernel gives ⟦K^{(2)}(x,y)=\\int K(x,w)K(w,y)\\,\\mathrm{d}w⟧, feeding ⟦(\\operatorname{tr}T)^2/\\operatorname{tr}(T^2)⟧ in `moment` to lower-bound effective rank."]
+      ]
+    ],
+    "steps": [
+      [
+        "记有限维 ⟦n\\times n⟧ 矩阵 ⟦K⟧ 作用在列向量上；计算 ⟦K^*K⟧ 的第 ⟦j⟧ 个对角元正是第 ⟦j⟧ 列向量模长的平方 ⟦\\sum_i |K_{ij}|^2⟧。",
+        "For an ⟦n\\times n⟧ matrix ⟦K⟧, the ⟦j⟧-th diagonal entry of ⟦K^*K⟧ is simply the squared column norm ⟦\\sum_i |K_{ij}|^2⟧."
+      ],
+      [
+        "把全部对角元相加，立得恒等式：⟪\\operatorname{tr}(K^*K)=\\sum_{i,j}|K_{ij}|^2=\\sum_{r=1}^n \\sigma_r(K)^2,⟫ 其中 ⟦\\sigma_r⟧ 为奇异值（自伴正半定时即为特征值 ⟦\\lambda_r⟧）。",
+        "Summing all diagonal entries yields the basis-invariant identity ⟪\\operatorname{tr}(K^*K)=\\sum_{i,j}|K_{ij}|^2=\\sum_{r=1}^n \\sigma_r(K)^2,⟫ where ⟦\\sigma_r\\ge 0⟧ are singular values."
+      ],
+      [
+        "在无限维 ⟦L^2(X,\\mu)⟧ 上，若 ⟦\\iint |K(x,y)|^2\\,\\mathrm{d}\\mu(x)\\mathrm{d}\\mu(y)<\\infty⟧，按 Mercer / 谱展开可将 ⟦T⟧ 分解为离散的正交特征模式 ⟦\\lambda_r\\varphi_r\\otimes\\overline{\\varphi_r}⟧ 之和且 ⟦\\sum_r|\\lambda_r|^2=\\|T\\|_{\\mathrm{HS}}^2<\\infty⟧。",
+        "On ⟦L^2(X,\\mu)⟧, square-integrability ⟦\\|T\\|_{\\mathrm{HS}}^2<\\infty⟧ makes self-adjoint ⟦T=T^*⟧ compact with discrete real eigenvalues satisfying ⟦\\sum_r \\lambda_r^2=\\|T\\|_{\\mathrm{HS}}^2⟧."
+      ],
+      [
+        "进一步对核函数取正交投影或 Gram-矩阵积分算子（如 Poincaré 级数核 ⟦\\sum_{\\gamma}K(\\gamma x,y)⟧），可将连续自守谱与有限维二次型 Gram 矩无缝连接。",
+        "Averaging kernels over discrete orbits or forming Gram operators ⟦\\langle T e_i, e_j\\rangle⟧ maps infinite-dimensional automorphic sums back to finite trace computations."
+      ],
+      [
+        "在 `moment`、`seesaw` 与定理 B 中，正是凭借把算子分解成有限维核矩阵并同时追踪 ⟦\\operatorname{tr} T⟧ 与 ⟦\\operatorname{tr}(T^2)=\\|T\\|_{\\mathrm{HS}}^2⟧，证明了平移像能张满几乎整个目标空间 ⟦n\\ge (1-4/b^2)D⟧。",
+        "In `moment`, `seesaw`, and Theorem B, comparing ⟦\\operatorname{tr}T⟧ with the Hilbert–Schmidt trace ⟦\\operatorname{tr}(T^2)=\\|T\\|_{\\mathrm{HS}}^2⟧ forces translated images to span dimension ⟦n\\ge(1-4/b^2)D⟧."
+      ]
+    ],
+    "example": [
+      [
+        "取矩阵 ⟦K=\\begin{pmatrix}2&1\\\\0&1\\end{pmatrix}⟧：元素平方和为 ⟦2^2+1^2+0^2+1^2=6⟧；计算 ⟦K^*K=\\begin{pmatrix}4&2\\\\2&2\\end{pmatrix}⟧，其迹也是 ⟦4+2=6⟧；再解特征多项式 ⟦\\lambda^2-6\\lambda+4=0⟧ 得两奇异值平方 ⟦\\sigma_1^2=3+\\sqrt{5}\\approx 5.236,\\ \\sigma_2^2=3-\\sqrt{5}\\approx 0.764⟧，和精确为 ⟦6⟧。",
+        "Take ⟦K=\\begin{pmatrix}2&1\\\\0&1\\end{pmatrix}⟧: its entry squares sum to ⟦4+1+0+1=6⟧; ⟦K^*K=\\begin{pmatrix}4&2\\\\2&2\\end{pmatrix}⟧ also has trace ⟦4+2=6⟧; and its singular-value squares ⟦\\sigma_1^2=3+\\sqrt{5}\\approx 5.236,\\ \\sigma_2^2=3-\\sqrt{5}\\approx 0.764⟧ sum identically to ⟦6⟧."
+      ]
+    ],
+    "figure": [
+      "左图展示矩阵 ⟦K=\\begin{pmatrix}2&1\\\\0&1\\end{pmatrix}⟧ 经 ⟦K^*K=\\begin{pmatrix}4&2\\\\2&2\\end{pmatrix}⟧ 后对角迹为 ⟦6⟧；右图以等长分解条对比逐项平方和 ⟦4+1+1=6⟧ 与奇异值平方和 ⟦\\sigma_1^2+\\sigma_2^2\\approx 5.236+0.764=6⟧。",
+      "Left: kernel matrix ⟦K=\\begin{pmatrix}2&1\\\\0&1\\end{pmatrix}⟧ mapping to ⟦K^*K=\\begin{pmatrix}4&2\\\\2&2\\end{pmatrix}⟧ with trace ⟦6⟧. Right: matching bar decompositions of ⟦\\sum|K_{ij}|^2=4+1+1=6⟧ and ⟦\\sigma_1^2+\\sigma_2^2=6⟧."
+    ],
+    "why": [
+      "把连续分析中的“积分核 ⟦K(x,y)⟧”看作矩阵，就能立刻理解为什么后续 `seesaw` 与定理 B 可以安全地把无限维内积算成离散迹与二阶矩下界。",
+      "Viewing integral kernels ⟦K(x,y)⟧ as Hilbert–Schmidt matrices bridges continuous spectral analysis (`poincare-series`) directly into the rank-trace inequalities of `seesaw` and Theorem B."
+    ],
+    "check": {
+      "q": [
+        "为什么哪怕对一个无限维对称积分核 ⟦K(x,y)⟧，一旦 ⟦\\iint|K(x,y)|^2<\\infty⟧，它就不能像恒等算子 ⟦I⟧ 那样拥有无穷多个等于 ⟦1⟧ 的特征值？",
+        "Why can a Hilbert–Schmidt operator with ⟦\\iint|K(x,y)|^2<\\infty⟧ never have infinitely many eigenvalues equal to ⟦1⟧ like the identity operator?"
+      ],
+      "a": [
+        "因为如果 ⟦1⟧ 是无穷重特征值（或者存在不衰减的特征值列），特征值平方和 ⟦\\sum_n \\lambda_n^2⟧ 就会发散至无穷大，这与有限 Hilbert–Schmidt 范数 ⟦\\sum_n\\lambda_n^2=\\iint|K|^2<\\infty⟧ 直接矛盾。",
+        "Because infinitely many eigenvalues of size ⟦1⟧ would make ⟦\\sum_n\\lambda_n^2=\\infty⟧, contradicting ⟦\\sum_n\\lambda_n^2=\\iint|K(x,y)|^2<\\infty⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["Rubinstein §13：二阶矩与迹不等式", "Rubinstein §13: Second moment and trace bounds"],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=39"
+      }
+    ]
+  },
+  "automorphic-forms": {
+    "lead": [
+      "实数域上的周期函数只需要满足 ⟦f(x+1)=f(x)⟧；而双曲上半平面 ⟦\\mathbb{H}⟧ 上的自守形式（模形式是其全纯原型）则必须在整个离散群 ⟦\\Gamma=\\mathrm{SL}_2(\\mathbb{Z})⟧ 的分式线性变换下保持对称不变，把整张无限上半平面折叠进一块面积有限、带着一个尖点的基本区域 ⟦\\mathcal{F}⟧。",
+      "Ordinary periodic functions obey translation ⟦f(x+1)=f(x)⟧; automorphic forms on the upper half-plane ⟦\\mathbb{H}⟧ obey full fractional-linear symmetry under discrete subgroups ⟦\\Gamma\\subset\\mathrm{SL}_2(\\mathbb{R})⟧, folding the entire half-plane into a finite-volume fundamental domain ⟦\\mathcal{F}⟧ with cusps."
+    ],
+    "terms": [
+      [
+        ["双曲上半平面与不变测度", "Upper half-plane & hyperbolic measure"],
+        ["设 ⟦\\mathbb{H}=\\{x+iy:y>0\\}⟧，矩阵 ⟦\\gamma=\\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\in\\mathrm{SL}_2(\\mathbb{Z})⟧ 作用为 ⟦\\gamma z=\\frac{az+b}{cz+d}⟧，它保持双曲面积元 ⟦\\mathrm{d}\\mu(z)=\\frac{\\mathrm{d}x\\,\\mathrm{d}y}{y^2}⟧ 绝对不变。", "For ⟦\\gamma\\in\\mathrm{SL}_2(\\mathbb{R})\\ (\\det=1)⟧ acting on ⟦\\mathbb{H}=\\{x+iy:y>0\\}⟧ via ⟦\\frac{az+b}{cz+d}⟧, the Poincaré area element ⟦\\mathrm{d}\\mu=\\frac{\\mathrm{d}x\\,\\mathrm{d}y}{y^2}⟧ is strictly invariant."]
+      ],
+      [
+        ["权-⟦k⟧ 模形式与自守变换因子", "Weight-⟦k⟧ modular / automorphic transformation"],
+        ["权为 ⟦k⟧ 的自守形式满足 ⟦f(\\gamma z)=(cz+d)^k f(z)⟧，并在尖点 ⟦y\\to\\infty⟧ 具有收敛 Fourier 展开 ⟦f(z)=\\sum_{n\\ge 0}a_n e^{2\\pi i n z}⟧；当 ⟦a_0=0⟧ 时称为尖点形式。", "A weight-⟦k⟧ modular form transforms as ⟦f(\\gamma z)=(cz+d)^k f(z)⟧ and expands at the cusp as ⟦\\sum_{n\\ge0}a_n e^{2\\pi i n z}⟧; when ⟦a_0=0⟧ it is a cusp form."]
+      ],
+      [
+        ["基本区域 ⟦\\mathcal{F}⟧ 与 Petersson 内积", "Fundamental domain ⟦\\mathcal{F}⟧ & Petersson inner product"],
+        ["区域 ⟦\\mathcal{F}=\\{|\\Re z|\\le\\tfrac12,\\ |z|\\ge 1\\}⟧ 是 ⟦\\mathrm{SL}_2(\\mathbb{Z})\\backslash\\mathbb{H}⟧ 的代表集（双曲面积 ⟦\\pi/3⟧）；在其上定义保持有限的内积 ⟦\\langle f,g\\rangle=\\int_{\\mathcal{F}}f(z)\\overline{g(z)}\\,y^k\\,\\mathrm{d}\\mu(z)⟧。", "The region ⟦\\mathcal{F}=\\{|\\Re z|\\le\\tfrac12,\\ |z|\\ge 1\\}⟧ represents ⟦\\mathrm{SL}_2(\\mathbb{Z})\\backslash\\mathbb{H}⟧ with hyperbolic area ⟦\\pi/3⟧, supporting the invariant Petersson inner product ⟦\\langle f,g\\rangle=\\int_{\\mathcal{F}}f\\overline{g}y^k\\,\\mathrm{d}\\mu⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "直接求虚部并化简得基本恒等式：⟪\\Im(\\gamma z)=\\frac{\\Im z}{|cz+d|^2},\\qquad \\frac{\\mathrm{d}(\\gamma x)\\,\\mathrm{d}(\\gamma y)}{(\\gamma y)^2}=\\frac{\\mathrm{d}x\\,\\mathrm{d}y}{y^2}.⟫ 因此双曲面积可在任何 ⟦\\gamma\\mathcal{F}⟧ 上无畸变地比较。",
+        "Differentiating ⟦\\gamma z=\\frac{az+b}{cz+d}⟧ yields ⟪\\Im(\\gamma z)=\\frac{\\Im z}{|cz+d|^2},\\qquad \\mathrm{d}\\mu(\\gamma z)=\\frac{\\mathrm{d}x\\,\\mathrm{d}y}{y^2},⟫ keeping hyperbolic volume strictly invariant across tiles ⟦\\gamma\\mathcal{F}⟧."
+      ],
+      [
+        "离散群 ⟦\\mathrm{SL}_2(\\mathbb{Z})⟧ 由两个简单生成元生成：平移 ⟦T(z)=z+1⟧ 与反演旋转 ⟦S(z)=-1/z⟧。反复交替使用 ⟦T⟧（把实部移进 ⟦[-1/2,1/2]⟧）与 ⟦S⟧（若 ⟦|z|<1⟧ 则增大虚部 ⟦\\Im(-1/z)=\\Im z/|z|^2>\\Im z⟧），任何点 ⟦z\\in\\mathbb{H}⟧ 必在有限步内落入基本区域 ⟦\\mathcal{F}⟧。",
+        "Since ⟦\\mathrm{SL}_2(\\mathbb{Z})=\\langle S,T\\rangle⟧ with ⟦T(z)=z+1⟧ and ⟦S(z)=-1/z⟧, alternating translations to keep ⟦|\\Re z|\\le\\tfrac12⟧ and inversions when ⟦|z|<1⟧ strictly lifts ⟦\\Im z\\mapsto\\Im z/|z|^2⟧ until ⟦z\\in\\mathcal{F}⟧."
+      ],
+      [
+        "由于变换因子 ⟦f(\\gamma z)=(cz+d)^k f(z)⟧ 与 ⟦(\\Im\\gamma z)^{k/2}=(\\Im z)^{k/2}|cz+d|^{-k}⟧ 的模长完美抵消，量 ⟦|f(z)|^2(\\Im z)^k⟧ 在整个 ⟦\\mathrm{SL}_2(\\mathbb{Z})⟧ 群作用下严格不变。",
+        "Because ⟦|f(\\gamma z)|^2(\\Im\\gamma z)^k=|cz+d|^{2k}|f(z)|^2\\cdot (\\Im z)^k|cz+d|^{-2k}=|f(z)|^2(\\Im z)^k⟧, the integrand of the Petersson inner product is strictly ⟦\\Gamma⟧-invariant."
+      ],
+      [
+        "对非全纯的 Maaß 波形或不定酉群 ⟦\\mathrm{U}(p,q)⟧ 上的自守形式，同样通过离散格子群 ⟦\\Gamma\\subset G(\\mathbb{Z})⟧ 商出有限体积局部对称空间，把无限连续几何与整数矩阵算术绑在一起。",
+        "Generalizing to Maass forms and ⟦\\mathrm{U}(p,q)⟧ takes quotients ⟦\\Gamma\\backslash X⟧ by arithmetic lattice subgroups, tying harmonic analysis on symmetric spaces directly to arithmetic lattices."
+      ],
+      [
+        "这既是接下来构造 `poincare-series` 与 `hecke-L` 乘积的基础空间，也是 `seesaw` 左侧连续自守积分所在的精确定义域。",
+        "This quotient space supplies both the arena for `poincare-series` and `hecke-L` and the continuous-spectrum side of the `seesaw` identity."
+      ]
+    ],
+    "example": [
+      [
+        "从基本区域外一点 ⟦z_0=\\frac14+\\frac i2\\ (|z_0|^2=\\frac{5}{16}<1)⟧ 出发：先施以反演 ⟦S(z_0)=\\frac{-1}{\\tfrac14+\\tfrac i2}=\\frac{-4+8i}{5}=-0.8+1.6i⟧，虚部从 ⟦0.5⟧ 跃升至 ⟦1.6⟧；再平移一次 ⟦T(Sz_0)=0.2+1.6i⟧，此时 ⟦|\\Re|=0.2\\le\\tfrac12,\\ |0.2+1.6i|=\\sqrt{2.6}\\approx 1.612>1⟧，正好落入 ⟦\\mathcal{F}⟧ 内部！",
+        "Start outside ⟦\\mathcal{F}⟧ at ⟦z_0=\\frac14+\\frac i2\\ (|z_0|^2=5/16<1)⟧. Applying ⟦S(z_0)=-1/z_0=-0.8+1.6i⟧ raises height from ⟦0.5⟧ to ⟦1.6⟧, and translating by ⟦T⟧ yields ⟦0.2+1.6i⟧ with ⟦|\\Re|=0.2\\le\\tfrac12⟧ and ⟦|z|\\approx 1.612>1⟧ cleanly inside ⟦\\mathcal{F}⟧."
+      ]
+    ],
+    "figure": [
+      "左图以 ⟦1:1⟧ 等距像素绘制双曲基本区域 ⟦\\mathcal{F}=\\{|\\Re z|\\le\\tfrac12,\\ |z|\\ge 1\\}⟧（青色阴影），并追踪轨道 ⟦z_0=\\tfrac14+\\tfrac i2\\xrightarrow{S}-\\tfrac45+\\tfrac85 i\\xrightarrow{T}\\tfrac15+\\tfrac85 i\\in\\mathcal{F}⟧；右图列出群生成元、双曲不变测度与 Petersson 内积。",
+      "Left: true-aspect hyperbolic fundamental domain ⟦\\mathcal{F}⟧ (mint) showing orbit reduction ⟦z_0=\\tfrac14+\\tfrac i2\\xrightarrow{S}-\\tfrac45+\\tfrac85 i\\xrightarrow{T}\\tfrac15+\\tfrac85 i\\in\\mathcal{F}⟧. Right: generators ⟦S,T⟧, invariant measure ⟦\\mathrm{d}\\mu⟧, and Petersson inner product."
+    ],
+    "why": [
+      "没有 ⟦\\mathrm{SL}_2(\\mathbb{Z})\\backslash\\mathbb{H}⟧ 与对称空间商概念，就不可能理解自守形式的谱理论、Poincaré 级数展开法，或是 `seesaw` 与 `B` 里出现的自守提升。",
+      "Without discrete quotients and automorphic invariance, neither Poincaré unfolding nor Hecke Euler products nor the automorphic lifts in `seesaw` and Theorem B can be defined."
+    ],
+    "check": {
+      "q": [
+        "为何反复交替使用平移 ⟦T⟧ 和反演 ⟦S⟧ 最终一定停下来而不会陷入死循环？",
+        "Why must the reduction algorithm alternating ⟦T⟧ and ⟦S⟧ always terminate in finitely many steps?"
+      ],
+      "a": [
+        "因为 ⟦\\Gamma\\cdot z_0=\\{(az_0+b)/(cz_0+d)\\}⟧ 中 ⟦|cz_0+d|⟧ 在离散整点格 ⟦\\mathbb{Z}z_0+\\mathbb{Z}⟧ 中离开原点有离散下界，从而轨道高度 ⟦\\Im(\\gamma z_0)=\\Im z_0/|cz_0+d|^2⟧ 有上界、且 ⟦S⟧ 只在虚部严格增大时触发，所以过程必在有限步到达最高点。",
+        "Because ⟦|cz_0+d|⟧ on the discrete lattice ⟦\\mathbb{Z}z_0+\\mathbb{Z}⟧ takes boundedly discrete minimum values, upper-bounding orbit heights ⟦\\Im(\\gamma z_0)⟧; since each ⟦S⟧ strictly increases ⟦\\Im z⟧, termination is guaranteed."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["LMFDB · 模形式与尖点形式文档", "LMFDB · Classical Modular Forms"],
+        "url": "https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/"
+      },
+      {
+        "title": ["NIST DLMF §23.15 · 模变换与基本区域", "NIST DLMF §23.15 · Modular transformations"],
+        "url": "https://dlmf.nist.gov/23.15"
+      }
+    ]
+  },
+  "poincare-series": {
+    "lead": [
+      "要凭空造出一个处处服从 ⟦\\mathrm{SL}_2(\\mathbb{Z})⟧ 对称性的尖点形式并不容易；Poincaré 想出了“把非对称种子函数在全部群陪集上求和平均”的直接办法。更惊人的是，一旦拿这个 Poincaré 级数去与任意尖点形式 ⟦f⟧ 做内积，“展开法”（unfolding）会自动把复杂基本区域 ⟦\\mathcal{F}⟧ 拆回最简单的水平带 ⟦[0,1]\\times(0,\\infty)⟧，一步抽出 ⟦f⟧ 的精确 Fourier 系数 ⟦a_m(f)⟧。",
+      "Building an ⟦\\mathrm{SL}_2(\\mathbb{Z})⟧-invariant form directly is subtle, yet Poincaré simply averaged a seed function across all cosets ⟦\\Gamma_\\infty\\backslash\\Gamma⟧. Integrating this Poincaré series against any cusp form ⟦f⟧ triggers the unfolding trick, replacing ⟦\\mathcal{F}⟧ by the vertical strip ⟦[0,1]\\times(0,\\infty)⟧ and isolating the exact Fourier coefficient ⟦a_m(f)⟧."
+    ],
+    "terms": [
+      [
+        ["陪集平均构造 Poincaré 级数", "Coset-averaged Poincaré series"],
+        ["选定在稳定子 ⟦\\Gamma_\\infty=\\langle T\\rangle⟧ 下不变的种子 ⟦\\phi_m(z)=e^{2\\pi i m z}⟧，对其右陪集求和 ⟦P_m(z)=\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}\\phi_m(\\gamma z)(cz+d)^{-k}⟧（⟦k\\ge 4⟧ 绝对收敛），自动强制全群自守不变性。", "Averaging the ⟦T⟧-periodic seed ⟦\\phi_m(z)=e^{2\\pi i m z}⟧ over ⟦\\Gamma_\\infty\\backslash\\Gamma⟧ produces ⟦P_m(z)=\\sum_\\gamma \\phi_m(\\gamma z)(cz+d)^{-k}⟧, automatically satisfying full weight-⟦k⟧ invariance."]
+      ],
+      [
+        ["Rankin–Selberg / Petersson 展开法（Unfolding）", "Unfolding trick"],
+        ["将 ⟦P_m⟧ 的陪集和提到基本区域积分外部，由于 ⟦\\bigcup_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}\\gamma\\mathcal{F}=\\Gamma_\\infty\\backslash\\mathbb{H}⟧ 无重叠密铺竖带 ⟦0\\le x\\le 1,\\ y>0⟧，内积立刻简化为单期积分。", "Swapping the coset sum outside the integral over ⟦\\mathcal{F}⟧ uses the exact tiling ⟦\\bigcup_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}\\gamma\\mathcal{F}=[0,1]\\times(0,\\infty)⟧, collapsing the integral to a single Fourier period."]
+      ],
+      [
+        ["繁殖核性质（Reproducing property）", "Fourier reproducing kernel property"],
+        ["展开积分后仅剩下指数 ⟦n=m⟧ 的正交项：⟦\\langle P_m, f\\rangle = c_{k,m}\\,\\overline{a_m(f)}⟧（正比于 ⟦m^{-(k-1)}⟧），从而 Poincaré 级数张成全体尖点形式空间。", "Unfolding leaves only the ⟦n=m⟧ orthogonal term, giving ⟦\\langle P_m, f\\rangle\\propto \\overline{a_m(f)}\\,m^{-(k-1)}⟧—proving Poincaré series span the entire space of cusp forms."]
+      ]
+    ],
+    "steps": [
+      [
+        "记无穷远点稳定子群 ⟦\\Gamma_\\infty=\\{\\pm\\begin{pmatrix}1&n\\\\0&1\\end{pmatrix}:n\\in\\mathbb{Z}\\}⟧，注意到模函数 ⟦e^{2\\pi i m z}⟧ 天然满足 ⟦e^{2\\pi i m(z+n)}=e^{2\\pi i m z}⟧，因此级数求和只需遍历右陪集 ⟦\\Gamma_\\infty\\backslash\\Gamma⟧。",
+        "Let ⟦\\Gamma_\\infty=\\{\\pm T^n\\}⟧ be the cusp stabilizer; since ⟦\\phi_m(z)=e^{2\\pi i m z}⟧ is already ⟦\\Gamma_\\infty⟧-invariant, coset representatives ⟦\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma⟧ give well-defined summands."
+      ],
+      [
+        "计算内积 ⟦\\langle P_m, f\\rangle = \\int_{\\mathcal{F}}\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}\\phi_m(\\gamma z)\\,(cz+d)^{-k}\\overline{f(z)}\\,y^k\\,\\mathrm{d}\\mu(z)⟧，利用 ⟦f(\\gamma z)=(cz+d)^k f(z)⟧ 把因子全吸进 ⟦\\gamma z⟧ 中：⟪\\langle P_m, f\\rangle=\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}\\int_{\\gamma\\mathcal{F}}\\phi_m(w)\\overline{f(w)}\\,(\\Im w)^k\\,\\mathrm{d}\\mu(w).⟫",
+        "Using ⟦f(\\gamma z)=(cz+d)^k f(z)⟧ and metric invariance under ⟦w=\\gamma z⟧ rewrites the Petersson integral into a sum over disjoint tiles ⟪\\langle P_m, f\\rangle=\\sum_{\\gamma\\in\\Gamma_\\infty\\backslash\\Gamma}\\int_{\\gamma\\mathcal{F}}\\phi_m(w)\\overline{f(w)}\\,(\\Im w)^k\\,\\mathrm{d}\\mu(w).⟫"
+      ],
+      [
+        "因为 ⟦\\Gamma_\\infty\\backslash\\Gamma⟧ 把整个半无限竖带 ⟦[0,1]\\times(0,\\infty)⟧ 不重不漏地铺满，拼接全部分块即得竖带积分 ⟦\\int_0^\\infty\\int_0^1 e^{2\\pi i m x-2\\pi m y}\\overline{f(x+iy)}\\,y^{k-2}\\,\\mathrm{d}x\\,\\mathrm{d}y⟧。",
+        "Because the translates ⟦\\gamma\\mathcal{F}⟧ tessellate the quotient strip ⟦[0,1]\\times(0,\\infty)⟧ seamlessly, the tiles reassemble into ⟦\\int_0^\\infty\\int_0^1 e^{2\\pi i m(x+iy)}\\overline{f(x+iy)}\\,y^{k-2}\\,\\mathrm{d}x\\,\\mathrm{d}y⟧."
+      ],
+      [
+        "先对 ⟦x\\in[0,1]⟧ 积分，Parseval 正交性杀死一切 ⟦n\\neq m⟧ 的系数 ⟦a_n(f)⟧；再对 ⟦y\\in(0,\\infty)⟧ 积分 ⟦\\int_0^\\infty e^{-4\\pi m y}y^{k-2}\\mathrm{d}y=(k-2)!/(4\\pi m)^{k-1}⟧（Gamma 积分），直接给出正比于 ⟦\\overline{a_m(f)}⟧ 的闭式！",
+        "Integrating ⟦x\\in[0,1]⟧ filters out all frequencies ⟦n\\neq m⟧ by orthogonality, while the vertical Gamma integral yields ⟦\\Gamma(k-1)/(4\\pi m)^{k-1}⟧, recovering ⟦\\overline{a_m(f)}⟧ cleanly."
+      ],
+      [
+        "这种“先铺满轨道，再展开积分提取系数”的机制正是定理 B 研究平移 Poincaré / Eisenstein 投影算子以及 `seesaw` 把连续积分转成核函数求和时所用的同一套几何展开方法。",
+        "This orbit-averaging and unfolding mechanism underlies both the translate projections of Theorem B and the continuous-integral side of `seesaw`."
+      ]
+    ],
+    "example": [
+      [
+        "验证前两块轨道拼图：基本区域 ⟦\\mathcal{F}⟧ 占据 ⟦[-\\tfrac12,\\tfrac12]⟧ 内 ⟦|z|\\ge 1⟧ 区域；它的反演像 ⟦S(\\mathcal{F})=\\{|z|\\le 1,\\ |z\\pm 1|\\ge 1\\}⟧ 恰好完美贴合在单位圆下方到实轴尖点 ⟦0⟧ 之间（面积同样为 ⟦\\pi/3⟧）。展开式积分算得精确繁殖恒等式 ⟦\\langle f, P_m\\rangle=\\frac{\\Gamma(k-1)}{(4\\pi m)^{k-1}}a_m(f)⟧（例如 ⟦k=12,m=1⟧ 时得 ⟦\\frac{10!}{(4\\pi)^{11}}a_1(f)⟧）。",
+        "Geometrically, ⟦S(\\mathcal{F})=\\{|z|\\le 1,\\ |z\\pm 1|\\ge 1\\}⟧ nests seamlessly beneath ⟦\\mathcal{F}⟧ down to the cusp ⟦0⟧ with identical hyperbolic area ⟦\\pi/3⟧. Unfolding yields the exact reproducing formula ⟦\\langle f, P_m\\rangle=\\frac{(k-2)!}{(4\\pi m)^{k-1}}a_m(f)⟧."
+      ]
+    ],
+    "figure": [
+      "左图绘制竖带 ⟦|\\Re z|\\le\\tfrac12⟧ 内基本区域 ⟦\\mathcal{F}⟧（蓝）与紧贴在其正下方的反演像 ⟦S(\\mathcal{F})⟧（金）；右图展示陪集积分从基本区域展开至竖带 ⟦[0,1]\\times(0,\\infty)⟧ 并提取 ⟦a_m(f)\\,m^{-(k-1)}⟧ 的流程。",
+      "Left: ⟦\\mathcal{F}⟧ (blue) and its inverted twin tile ⟦S(\\mathcal{F})⟧ (gold) inside the vertical strip ⟦|\\Re z|\\le\\tfrac12⟧. Right: unfolding the coset sum from ⟦\\mathcal{F}⟧ into ⟦[0,1]\\times(0,\\infty)⟧ to extract ⟦a_m(f)\\,m^{-(k-1)}⟧."
+    ],
+    "why": [
+      "没有 Poincaré 级数与展开法，自守形式的 Fourier 系数、核函数构造以及定理 B 中如何用平移几乎张满目标空间就会像黑箱魔法。",
+      "Without Poincaré series and unfolding, Fourier extraction on automorphic quotients and the near-full spanning argument of Theorem B would remain opaque."
+    ],
+    "check": {
+      "q": [
+        "为什么在展开法积分计算 ⟦\\langle P_m,f\\rangle⟧ 时，要求 ⟦f⟧ 必须是尖点形式（或者迅速衰减），且通常需要权 ⟦k\\ge 4⟧？",
+        "Why does unfolding ⟦\\langle P_m,f\\rangle⟧ require sufficient weight ⟦k\\ge 4⟧ and rapid cusp decay of ⟦f⟧?"
+      ],
+      "a": [
+        "因为 ⟦P_m(z)⟧ 自身定义在 ⟦\\Gamma_\\infty\\backslash\\Gamma⟧ 上的无穷求和只有在 ⟦k\\ge 4⟧ 时才绝对一致收敛（允许积分与求和合法交换），而 ⟦f(x+iy)⟧ 在 ⟦y\\to\\infty⟧ 指数衰减保证了展开后的半无限竖带积分不发散。",
+        "Weight ⟦k\\ge 4⟧ ensures absolute uniform convergence of the coset sum so sum and integral interchange validly, while cusp decay ⟦f(z)=O(e^{-2\\pi y})⟧ keeps the unfolded strip integral convergent."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["Rubinstein §13：从二阶矩与核平均到张满", "Rubinstein §13: From second moment to spanning"],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=39"
+      }
+    ]
+  },
+  "hecke-L": {
+    "lead": [
+      "为什么一条模形式展开式的系数 ⟦a_n(f)⟧ 会拥有类似 ⟦\\zeta(s)⟧ 的乘性、甚至写进像 Euler 乘积那样的局部素因子连乘 ⟦L(s,f)⟧？答案在于存在一族互相交换的自伴算子——Hecke 算子 ⟦T_n⟧。同时特征函数（Hecke eigenform）会把对称算术直接印成二次局部因子，这正是证明中用特征值与局部分数控制全局欧拉系的核心机器。",
+      "Why should Fourier coefficients ⟦a_n(f)⟧ of a modular form behave multiplicatively and assemble into an Euler product ⟦L(s,f)⟧ like ⟦\\zeta(s)⟧? The secret is a commuting algebra of self-adjoint Hecke operators ⟦T_n⟧ whose simultaneous eigenforms stamp arithmetic multiplicativity directly into degree-2 local Euler factors—feeding the Hecke L-inputs of Euler systems."
+    ],
+    "terms": [
+      [
+        ["Hecke 算子代数 ⟦T_n⟧", "Hecke operator algebra ⟦T_n⟧"],
+        ["对每个素数 ⟦p⟧（权 ⟦k⟧、满水平），算子 ⟦(T_p f)(z)=p^{k-1}f(pz)+\\frac1p\\sum_{j=0}^{p-1}f\\!\\left(\\frac{z+j}{p}\\right)⟧ 把自守形式映回自身，且全体 ⟦T_n⟧ 两两交换、关于 Petersson 内积自伴。", "At prime ⟦p⟧, ⟦(T_p f)(z)=p^{k-1}f(pz)+\\frac1p\\sum_{j=0}^{p-1}f((z+j)/p)⟧ preserves weight-⟦k⟧ modular forms and generates a commuting algebra of Petersson self-adjoint operators."]
+      ],
+      [
+        ["Hecke 特征形式与乘性关系", "Hecke eigenform & multiplicativity"],
+        ["若正规化形式 ⟦f=\\sum_{n\\ge 1}a_n q^n\\ (a_1=1)⟧ 对所有 ⟦T_p⟧ 是特征函数 ⟦T_p f=a_p f⟧，则系数满足完全乘性 ⟦a_{mn}=a_m a_n\\ ((m,n)=1)⟧ 及素幂递推 ⟦a_{p^{r+1}}=a_p a_{p^r}-p^{k-1}a_{p^{r-1}}⟧。", "A normalized eigenform (⟦a_1=1, T_p f=a_p f⟧) automatically obeys ⟦a_{mn}=a_m a_n⟧ for coprime indices and ⟦a_{p^{r+1}}=a_p a_{p^r}-p^{k-1}a_{p^{r-1}}⟧."]
+      ],
+      [
+        ["二次 Euler 乘积与 Ramanujan–Deligne 界", "Degree-2 Euler product & Deligne bound"],
+        ["素幂递推把 ⟦L(s,f)=\\sum a_n n^{-s}⟧ 打包成无穷乘积 ⟦\\prod_p(1-a_p p^{-s}+p^{k-1-2s})^{-1}⟧；Deligne 定理证明每枚特征值均满足 ⟦|a_p|\\le 2 p^{(k-1)/2}⟧。", "The prime-power recursion packs ⟦L(s,f)=\\sum a_n n^{-s}⟧ identically into ⟦\\prod_p(1-a_p p^{-s}+p^{k-1-2s})^{-1}⟧, with eigenvalues bounded sharply by Deligne’s theorem ⟦|a_p|\\le 2p^{(k-1)/2}⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "由 ⟦T_p⟧ 定义直接作用到 Fourier 展开 ⟦f(z)=\\sum_{n\\ge 1}a_n q^n⟧，单位根平均消去一切非 ⟦p⟧ 倍数，给出算术公式 ⟪a_n(T_p f)=a_{pn}(f)+p^{k-1}a_{n/p}(f)⟫（当 ⟦p\\nmid n⟧ 时后项为零）。",
+        "Applying ⟦T_p⟧ termwise to ⟦f(z)=\\sum_{n\\ge 1}a_n q^n⟧ averages roots of unity to cancel non-multiples of ⟦p⟧, giving ⟪a_n(T_p f)=a_{pn}(f)+p^{k-1}a_{n/p}(f)⟫ (with ⟦a_{n/p}=0⟧ when ⟦p\\nmid n⟧)."
+      ],
+      [
+        "若 ⟦T_p f=\\lambda_p f⟧ 且首项归一化 ⟦a_1=1⟧，代入 ⟦n=1⟧ 立得 ⟦\\lambda_p=a_p⟧；代入 ⟦(n,p)=1⟧ 即得 ⟦a_{pn}=a_p a_n⟧；代入 ⟦n=p^r⟧ 即得二阶递推 ⟦a_{p^{r+1}}=a_p a_{p^r}-p^{k-1}a_{p^{r-1}}⟧。",
+        "For an eigenform ⟦T_p f=\\lambda_p f⟧ with ⟦a_1=1⟧, setting ⟦n=1⟧ identifies ⟦\\lambda_p=a_p⟧, coprime ⟦n⟧ gives ⟦a_{pn}=a_p a_n⟧, and ⟦n=p^r⟧ produces the two-term prime-power recursion."
+      ],
+      [
+        "将此二阶递推乘以 ⟦p^{-rs}⟧ 并对 ⟦r\\ge 0⟧ 求和，立刻得到局部生成函数恒等式：⟪\\sum_{r=0}^\\infty a_{p^r}p^{-rs}=\\frac{1}{1-a_p p^{-s}+p^{k-1-2s}}.⟫ 对一切素数连乘就变成全局二次 Euler 乘积 ⟦L(s,f)⟧。",
+        "Multiplying the recursion by ⟦p^{-rs}⟧ and summing ⟦r\\ge 0⟧ sums the local geometric series identically to ⟪\\sum_{r=0}^\\infty a_{p^r}p^{-rs}=\\frac{1}{1-a_p p^{-s}+p^{k-1-2s}},⟫ assembling into the global Euler product ⟦L(s,f)⟧."
+      ],
+      [
+        "Deligne 对 Weil 猜想的证明锁定了局部二次多项式的两个根 ⟦\\alpha_p,\\beta_p⟧ 均落在绝对值圆 ⟦|\\alpha_p|=|\\beta_p|=p^{(k-1)/2}⟧ 上，由此给出 ⟦|a_p|=|\\alpha_p+\\beta_p|\\le 2p^{(k-1)/2}⟧，决定临界带解析性质。",
+        "Deligne’s proof of the Weil conjectures puts both Satake roots of ⟦1-a_p X+p^{k-1}X^2⟧ on ⟦|X|=p^{-(k-1)/2}⟧, establishing the Ramanujan–Petersson bound ⟦|a_p|\\le 2p^{(k-1)/2}⟧."
+      ],
+      [
+        "在证明的 `euler-systems` 与定理 C 中，正是扭转后的 Hecke L 函数值及其局部 Euler 多项式控制了一步提升的高度下界，使每个局部素点的值都能按精确乘积组装起来。",
+        "In `euler-systems` and Theorem C, special values and local Euler factors of twisted Hecke L-functions supply the critical one-step lower bounds needed in the local denominator ledger."
+      ]
+    ],
+    "example": [
+      [
+        "考虑权 ⟦k=12⟧ 的唯一全纯尖点特征形式——Ramanujan ⟦\\Delta(z)=q\\prod_{n\\ge 1}(1-q^n)^{24}=\\sum_{n\\ge 1}\\tau(n)q^n⟧：首几项系数分别为 ⟦\\tau(1)=1,\\ \\tau(2)=-24,\\ \\tau(3)=252,\\ \\tau(5)=4830⟧；由递推与乘性立得 ⟦\\tau(4)=\\tau(2)^2-2^{11}=576-2048=-1472⟧，⟦\\tau(6)=\\tau(2)\\tau(3)=-24\\cdot 252=-6048⟧；且 ⟦|\\tau(2)|/2^{6.5}=24/90.51\\approx 0.265\\le 1,\\ |\\tau(3)|/(2\\cdot 3^{5.5})\\approx 0.299\\le 1,\\ |\\tau(5)|/(2\\cdot 5^{5.5})\\approx 0.346\\le 1⟧。",
+        "For Ramanujan’s weight-12 cusp eigenform ⟦\\Delta(z)=q\\prod_{n\\ge 1}(1-q^n)^{24}=\\sum_{n\\ge 1}\\tau(n)q^n⟧, ⟦\\tau(1)=1,\\ \\tau(2)=-24,\\ \\tau(3)=252,\\ \\tau(5)=4830⟧ satisfy ⟦\\tau(4)=(-24)^2-2^{11}=-1472⟧ and ⟦\\tau(6)=-24\\cdot 252=-6048⟧, while ⟦|\\tau(p)|/(2p^{11/2})\\in\\{0.265,0.299,0.346\\}\\le 1⟧."
+      ]
+    ],
+    "figure": [
+      "左图验证 Ramanujan ⟦\\Delta⟧ 函数在 ⟦p=2,3,5⟧ 处的特征值模长占比 ⟦|\\tau(p)|/(2p^{11/2})\\in\\{0.265,0.299,0.346\\}⟧ 均严格落在粉虚线 Deligne 上界 ⟦1.0⟧ 之内；右图列出 ⟦\\Delta(z)⟧ 展开与 ⟦\\tau(4)=-1472,\\ \\tau(6)=-6048⟧ 算术检验。",
+      "Left: Ramanujan ⟦\\Delta⟧ eigenvalues at ⟦p=2,3,5⟧ plotted as fractions ⟦|\\tau(p)|/(2p^{11/2})\\in\\{0.265,0.299,0.346\\}⟧ cleanly inside Deligne’s bound ⟦1.0⟧ (pink dashed). Right: explicit Euler recursion and multiplicativity values."
+    ],
+    "why": [
+      "没有 Hecke 算子及其二次 Euler 乘积，人们看到 `euler-systems` 里用 Hecke L-值去给局部格高度托底时，就会不清楚为什么 L-值竟然知道格点素分母的信息。",
+      "Without Hecke operators and degree-2 Euler products, the link between Hecke L-values and local prime-by-prime lattice denominators in `euler-systems` would look arbitrary."
+    ],
+    "check": {
+      "q": [
+        "给定一个权 ⟦k=12⟧ 的归一化 Hecke 特征形式 ⟦f⟧，仅仅已知 ⟦a_2=-24⟧，如何在不展开无穷乘积的情况下手算出 ⟦a_8⟧？",
+        "Given ⟦a_2=-24⟧ for a normalized weight-12 eigenform, how can you compute ⟦a_8⟧ directly without expanding any power series?"
+      ],
+      "a": [
+        "连续两次应用素幂递推 ⟦a_{2^{r+1}}=a_2 a_{2^r}-2^{11}a_{2^{r-1}}⟧：由 ⟦a_4=(-24)^2-2048=-1472⟧，再代入 ⟦r=2⟧ 得 ⟦a_8=(-24)(-1472)-2048(-24)=35328+49152=84480⟧。",
+        "Apply ⟦a_{2^{r+1}}=a_2 a_{2^r}-2^{11}a_{2^{r-1}}⟧ twice: ⟦a_4=(-24)^2-2048=-1472⟧, then ⟦a_8=(-24)(-1472)-2048(-24)=84480⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["LMFDB · Ramanujan Δ 函数 (1.12.a.a)", "LMFDB · Ramanujan Δ Cusp Form (1.12.a.a)"],
+        "url": "https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/1/12/a/a/"
+      }
+    ]
+  },
+  "local-global-euler": {
+    "lead": [
+      "一个有理数或全局数域高度看似庞大，但按乘积公式把它拆解到全部局部素点 ⟦p=2,3,5,\\dots⟧ 与无穷远点 ⟦\\infty⟧ 上时，所有局部尺度取对数之后必定精准正负抵消归零。这种“局部逐素点度量 + 全局欧拉乘积/高度恒等”的局部-整体拼装法则，正是把每个素数处的选择汇聚成 `euler-systems` 与定理 `C` 全局体积下界的总装配线。",
+      "A single global rational number or lattice determinant can look arbitrarily large or small at infinity, yet decomposing it across all finite primes ⟦p⟧ and the Archimedean place ⟦\\infty⟧ forces logarithmic norms to sum identically to zero. This local-to-global assembly engine merges local ⟦p⟧-adic indices and Hecke Euler bounds directly into `euler-systems` and Theorem `C`."
+    ],
+    "terms": [
+      [
+        ["局部-整体素点分解（Adelic / Places）", "Local-global place decomposition"],
+        ["数域的全体相容度量由有限非 Archimedean 素点 ⟦v\\nmid\\infty\\ (|\\cdot|_p)⟧ 与无穷远 Archimedean 嵌入 ⟦v\\mid\\infty\\ (|\\cdot|_\\infty)⟧ 组成，任意非零代数元只在有限个素点处不等于 ⟦1⟧。", "All places of a global field divide into finite primes ⟦v\\nmid\\infty⟧ and Archimedean embeddings ⟦v\\mid\\infty⟧, with any nonzero element having trivial norm ⟦1⟧ at all but finitely many places."]
+      ],
+      [
+        ["对数高度平衡法则", "Logarithmic product-formula balance"],
+        ["乘积公式 ⟦|a|_\\infty\\prod_p |a|_p=1⟧ 取对数后成为对称天平：⟦\\log|a|_\\infty+\\sum_p\\log|a|_p=0⟧；对格换基行列式 ⟦\\det U⟧，有限端分母预算 ⟦2\\delta⟧ 恰好平衡无穷端体积跃迁。", "Taking logarithms of ⟦|a|_\\infty\\prod_p|a|_p=1⟧ gives ⟦\\log|a|_\\infty+\\sum_p\\log|a|_p=0⟧, linking finite-place denominator budgets ⟦2\\delta⟧ directly to archimedean covolume shifts."]
+      ],
+      [
+        ["全局 Euler 系统与局部扭转选择", "Global Euler assembly & local twist tuning"],
+        ["在 `euler-systems` 与定理 `C` 中，我们可以逐个素点微调局部扭转与积分格基以压制残余分母 ⟦\\delta_p⟧，确保合起来仍牢牢托住全局体积基线 ⟦D(h-3E)-2\\delta\\le c⟧。", "By tuning twists and integral bases locally place by place in `euler-systems`, each denominator contribution ⟦\\delta_p⟧ stays bounded so the global assembly enforces ⟦D(h-3E)-2\\delta\\le c⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "记整数换基（或有理行列式比例因子）为非零有理数 ⟦a=\\pm\\prod_p p^{v_p(a)}⟧；在无穷远端测量实绝对值 ⟦|a|_\\infty⟧，在每一有限素点测量 ⟦|a|_p=p^{-v_p(a)}⟧。",
+        "Factor a nonzero global determinant ratio ⟦a=\\pm\\prod_p p^{v_p(a)}⟧ across its Archimedean absolute value ⟦|a|_\\infty⟧ and finite local norms ⟦|a|_p=p^{-v_p(a)}⟧."
+      ],
+      [
+        "将全部素点处贡献相乘，分子中 ⟦p^{v_p(a)}⟧ 与局部因子的 ⟦p^{-v_p(a)}⟧ 逐一精确消去，立得全局平衡恒等式 ⟪\\log|a|_\\infty+\\sum_{p}\\bigl(-v_p(a)\\log p\\bigr)=0.⟫",
+        "Multiplying all places cancels every ⟦p^{v_p(a)}⟧ factor identically, leaving the additive log-balance law ⟪\\log|a|_\\infty+\\sum_{p}\\bigl(-v_p(a)\\log p\\bigr)=0.⟫"
+      ],
+      [
+        "将其套用到 Hermitian 格族 ⟦G'=U^*GU⟧ 的 Gram 行列式 ⟦a=\\det U\\in\\mathbb{Q}^\\times⟧（分母指数为 ⟦\\delta=\\sum_p\\max(0,-v_p(\\det U))\\log p⟧）：无穷端 ⟦\\log|\\det U|^2⟧ 从来不会凭空冒出来，必须被有限端的整除/分母估值精确买单。",
+        "Applying this to ⟦G'=U^*GU⟧ with ⟦a=\\det U\\in\\mathbb{Q}^\\times⟧ ties archimedean metric shifts ⟦\\log|\\det U|^2⟧ strictly to finite-place valuations ⟦v_p(\\det U)⟧."
+      ],
+      [
+        "同时对每个素点 ⟦p⟧ 检查局部 Hecke L 因子 ⟦(1-a_p p^{-s}+p^{k-1-2s})^{-1}⟧（来自 `hecke-L`），局部欧拉多项式的局部非零/界定确保每个有限素点处都能找到分母可控的好基向量。",
+        "Simultaneously at each prime ⟦p⟧, local Hecke Euler factors from `hecke-L` control special-value norms and allow selecting local bases whose denominator loss remains tiny."
+      ],
+      [
+        "把全部有限素点预算 ⟦2\\delta=2\\sum_p \\delta_p⟧ 与无穷端协体积 ⟦c⟧ 汇回 `euler-systems` 与定理 `C`：只要每一素点局部可控，全局必满足 ⟦D(h-3E)\\le c+2\\delta⟧，完成向主三明治不等式的最后一跃！",
+        "Aggregating all local budgets ⟦2\\delta=2\\sum_p\\delta_p⟧ with archimedean covolume ⟦c⟧ enters `euler-systems` and Theorem `C`, locking in ⟦D(h-3E)\\le c+2\\delta⟧ for the final sandwich step."
+      ]
+    ],
+    "example": [
+      [
+        "取有理数 ⟦a=\\frac{180}{49}=2^2\\cdot 3^2\\cdot 5^1\\cdot 7^{-2}⟧：各个局部绝对值为 ⟦|a|_\\infty=\\tfrac{180}{49},\\ |a|_2=\\tfrac14,\\ |a|_3=\\tfrac19,\\ |a|_5=\\tfrac15,\\ |a|_7=49⟧，其余素点均为 ⟦1⟧。连乘得 ⟦\\frac{180}{49}\\cdot\\frac14\\cdot\\frac19\\cdot\\frac15\\cdot 49=1⟧，对数精确恒等式 ⟦\\log\\tfrac{180}{49}+\\log 49-\\log 4-\\log 9-\\log 5=0⟧（近似值 ⟦1.301+3.892-1.386-2.197-1.609\\approx 0⟧）使天平完美归零！",
+        "For ⟦a=\\frac{180}{49}=2^2\\cdot 3^2\\cdot 5\\cdot 7^{-2}⟧, local norms are ⟦|a|_\\infty=\\tfrac{180}{49},\\ |a|_2=\\tfrac14,\\ |a|_3=\\tfrac19,\\ |a|_5=\\tfrac15,\\ |a|_7=49⟧ (and ⟦1⟧ elsewhere). Their product is ⟦1⟧, giving the exact log identity ⟦\\log\\tfrac{180}{49}+\\log 49-\\log 4-\\log 9-\\log 5=0⟧ (numerically ⟦1.301+3.892-1.386-2.197-1.609\\approx 0⟧)."
+      ]
+    ],
+    "figure": [
+      "左图以正五边形节点环展示无穷端 ⟦\\infty:\\tfrac{180}{49}⟧ 与有限素点 ⟦p=2,3,5,7⟧ 的局部绝对值汇入全局乘积 ⟦\\prod_v|a|_v=1⟧；右图按精确比例画出各素点带符号对数长度 ⟦\\log|a|_v⟧（正端与负端严格抵消为 ⟦0⟧）。",
+      "Left: pentagonal ring feeding Archimedean ⟦\\infty:\\tfrac{180}{49}⟧ and finite norms ⟦p=2,3,5,7⟧ into the global invariant ⟦\\prod_v|a|_v=1⟧. Right: exact signed logarithmic bars ⟦\\log|a|_v⟧ balancing to ⟦0⟧."
+    ],
+    "why": [
+      "没有局部-整体素点拼装框架，读者无法看出 `p-adic`、`hecke-L`、`product` 与 `index-budget` 怎么共同汇聚为 `euler-systems` 与定理 `C` 中的 ⟦2\\delta⟧ 分母界。",
+      "Without local-global place assembly, it is invisible how `p-adic`, `hecke-L`, `product`, and `index-budget` combine directly into the denominator budget ⟦2\\delta⟧ of `euler-systems` and Theorem `C`."
+    ],
+    "check": {
+      "q": [
+        "若两个不同有理数 ⟦a_1, a_2⟧ 在所有素数 ⟦p\\neq 2, 7⟧ 上的局部绝对值完全相同，且 ⟦|a_1|_\\infty = |a_2|_\\infty⟧，而只差了 ⟦2⟧ 与 ⟦7⟧ 处的因子，能否仅通过改变 ⟦v=2⟧ 来补偿 ⟦v=7⟧ 保持乘积不变？",
+        "If ⟦a_1,a_2\\in\\mathbb{Q}^\\times⟧ match at infinity and at every prime ⟦p\\notin\\{2,7\\}⟧, can changing only ⟦|a|_2⟧ compensate a change at ⟦v=7⟧ while keeping the global product equal to ⟦1⟧?"
+      ],
+      "a": [
+        "如果同时固定了无穷远绝对值 ⟦|a|_\\infty⟧，答案是否定的！因为对所有素数都有 ⟦|a|_p=p^{-v_p(a)}⟧，⟦2^k\\cdot 7^m=1\\ (k,m\\in\\mathbb{Z})⟧ 的唯一整解只能是 ⟦k=m=0⟧。若想改变某有限素点的分母（如 ⟦v_7⟧），多出来的局部账必须实打实由无穷远高度 ⟦|a|_\\infty⟧（或其它素点分母）来支付。",
+        "Not if ⟦|a|_\\infty⟧ is fixed! Since ⟦2^k 7^m = 1⟧ has only the trivial integer solution ⟦k=m=0⟧, any change at prime ⟦7⟧ must be paid for either at another finite prime or directly in the Archimedean size ⟦|a|_\\infty⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["Rubinstein §14：逐素点比较与定理 C 指南", "Rubinstein §14: Place-by-place comparisons and C"],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=40"
+      },
+      {
+        "title": ["Zhang §5：Galois 上同调与分母的算术来源", "Zhang §5: Arithmetic origin of denominators"],
+        "url": "https://www.ihes.fr/~rzhang/files/GRH%20note.pdf#page=53"
+      }
+    ]
+  }
+}

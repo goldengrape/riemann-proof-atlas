@@ -13,11 +13,11 @@ require("../docs/lessons.js");
 require("../docs/wolfram-labs.js");
 
 const course = window.COURSE;
-assert.equal(course.length, 58, "Expected 58 course nodes after Batch P2");
+assert.equal(course.length, 64, "Expected 64 course nodes after Batch P3");
 for (const row of course) {
   assert.ok(row.length === 8 || row.length === 9, `Dead columns in data.js for ${row[0]}: len=${row.length}`);
 }
-validateGraph(course);
+validateGraph(course, { strictNoCliffJumps: true });
 assert.equal(window.COURSE_PROOF_MATH, undefined, "Dead COURSE_PROOF_MATH should be removed");
 
 const buildSrc = fs.readFileSync("tools/build-course.cjs", "utf8");
@@ -162,6 +162,42 @@ for (let i = 0; i < phaseOrder.length - 1; i++) {
   assert.ok(PHASE_RANK[phaseOrder[i + 1][1]] >= PHASE_RANK[phaseOrder[i][1]], "Phase regression detected");
 }
 
+// Verify docs/mindmap.js desktop title wrapping across all 64 nodes
+const glyphW = str => Array.from(str).reduce((a, c) => a + (/[^\x00-\xff]/.test(c) ? 1 : /[MWm@]/.test(c) ? 0.78 : /[ ilItj.,’'()]/.test(c) ? 0.34 : 0.56), 0);
+const tokZh = s => Array.from(s.matchAll(/[A-Za-z0-9_]+(?:[’'\-–—./][A-Za-z0-9_]+)*|\s+|[^\s]/gu), m => m[0]);
+const splitTwo = (units, joiner, cap, isZh) => {
+  let best = null, bestScore = Infinity;
+  for (let i = 1; i < units.length; i++) {
+    const l = units.slice(0, i).join(joiner).trim(), r = units.slice(i).join(joiner).trim();
+    if (!l || !r) continue;
+    if (isZh && (Array.from(l).length < 2 || Array.from(r).length < 2)) continue;
+    const lw = glyphW(l), rw = glyphW(r);
+    const over = (lw > cap ? (lw - cap) * 8 : 0) + (rw > cap ? (rw - cap) * 6 : 0);
+    let pen = 0;
+    if (isZh) {
+      if (/[：、，）)]$/.test(r[0])) pen += 10;
+      if (/[：、，与和及]$/.test(l)) pen -= 1.4;
+      if (/^的/.test(r)) pen += 1.6;
+    }
+    const score = Math.abs(lw - rw) + over + pen;
+    if (score < bestScore) { bestScore = score; best = [l, r]; }
+  }
+  return best;
+};
+const capDesktop = (228 - 34) / 12.2;
+for (const row of course) {
+  const zhFull = row[0] === "rh" ? "黎曼猜想（RH）" : row[2];
+  const enFull = row[0] === "rh" ? "Riemann hypothesis" : row[3];
+  const zhLines = glyphW(zhFull) <= capDesktop ? [zhFull] : splitTwo(tokZh(zhFull), "", capDesktop, true);
+  assert.ok(zhLines && zhLines.every(l => glyphW(l) <= capDesktop && Array.from(l).length >= 2), `ZH mindmap wrap overflow/widow on ${row[0]}: ${zhFull}`);
+  if (zhLines.length === 2) {
+    assert.ok(!(/[A-Za-z0-9_]$/.test(zhLines[0]) && /^[A-Za-z0-9_]/.test(zhLines[1])), `ZH Latin split on ${row[0]}: ${JSON.stringify(zhLines)}`);
+  }
+  const enWords = enFull.split(/\s+/);
+  const enLines = glyphW(enFull) <= capDesktop ? [enFull] : splitTwo(enWords, " ", capDesktop, false);
+  assert.ok(enLines && enLines.every(l => glyphW(l) <= capDesktop), `EN desktop mindmap truncation on ${row[0]}: ${enFull} -> ${JSON.stringify(enLines)}`);
+}
+
 // Check build-course.cjs idempotency
 const beforeLessons = fs.readFileSync("docs/lessons.js", "utf8");
 const beforeLabs = fs.readFileSync("docs/wolfram-labs.js", "utf8");
@@ -169,4 +205,4 @@ execFileSync(process.execPath, ["tools/build-course.cjs"], { stdio: "pipe" });
 assert.equal(fs.readFileSync("docs/lessons.js", "utf8"), beforeLessons, "build-course.cjs not idempotent for lessons.js");
 assert.equal(fs.readFileSync("docs/wolfram-labs.js", "utf8"), beforeLabs, "build-course.cjs not idempotent for wolfram-labs.js");
 
-console.log(`Content integrity, terminology, math/Wolfram safety, ref dedup, and build idempotency checks passed (${course.length} nodes).`);
+console.log(`Content integrity, terminology, math/Wolfram safety, ref dedup, 64-node mindmap wrapping, and build idempotency checks passed (${course.length} nodes).`);
