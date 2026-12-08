@@ -69,8 +69,8 @@
       ]
     ],
     "figure": [
-      "四张卡片的下排标出 6 的正因子编号 1、2、3、6；上排分别是相应的加减权重 +1、−1、−1、+1。两个素因子同时被选的 6 对应两个负号相乘，故权重为 +1。卡片上的数不是报告值。",
-      "The lower labels give the positive divisors 1, 2, 3 and 6; the upper labels give weights +1, −1, −1 and +1. Choosing both primes for divisor 6 multiplies two minus signs. The card values are not the reported totals."
+      "左图绘制 ⟦n=6⟧ 的正因子 Hasse 偏序菱形格（底层 ⟦1:+1⟧ 经 ⟦2:-1,\\ 3:-1⟧ 汇至顶层 ⟦6:+1⟧）；右图以正负柱形在零线上下直观呈现 ⟦+1-1-1+1=0⟧。",
+      "Left: Hasse divisor diamond for ⟦n=6⟧ labeling ⟦\\mu(1)=+1,\\mu(2)=-1,\\mu(3)=-1,\\mu(6)=+1⟧; right: signed bar weights around zero showing cancellation ⟦+1-1-1+1=0⟧."
     ],
     "why": [
       "证明里的“倒过来”也是卷积。若 ⟦\\chi⟧ 是 Dirichlet 特征，满足 ⟦\\chi(d)\\chi(n/d)=\\chi(n)⟧，则 ⟦L(s,\\chi)⟧ 与系数为 ⟦\\mu(n)\\chi(n)⟧ 的 Dirichlet 级数相乘时，第 ⟦n⟧ 项的系数是 ⟦\\chi(n)\\sum_{d\\mid n}\\mu(d)⟧，只留下 ⟦n=1⟧。这个计算在绝对收敛区域合法；零密度课中的截断近似并不是临界带处处成立的倒数等式。",
@@ -578,8 +578,8 @@
       ]
     ],
     "figure": [
-      "图的三格从左到右读：为一个地方选合规扭转；用特殊值与分母比较两个格；最后用乘积公式合并。它没有横纵数值坐标，也没有算出特殊值、同余数或误差。",
-      "Read the three boxes left to right: choose an admissible local twist; compare lattices using special values and denominators; combine through the product formula. There are no numerical axes and no plotted L-values, congruence numbers, or error estimates."
+      "左图并排展示各有限素点分母 ⟦\\delta_p\\ll E⟧ 与无穷端高度均受统一上限 ⟦c_{\\max}⟧ 约束；右图列出三步归约链：选合规局部扭转、对比格分母 ⟦v_p(\\det U)\\le\\delta_p⟧、按乘积公式合成为 ⟦D(h-3E)\\le c+2\\delta⟧。",
+      "Left: local place denominator budgets ⟦\\delta_p\\ll E⟧ and archimedean height held below ceiling ⟦c_{\\max}⟧; right: three-step reduction chain linking local twists, lattice indices, and the global inequality ⟦D(h-3E)\\le c+2\\delta⟧."
     ],
     "why": [
       "如果只说“这个 L 值非零”，它依然可以有很大的分母，或者比例的局部赋值非常不利。能把小空间拼成足够大的行列式，并定量地限制每一步的损失，才足以进入真正的 Theorem C。",

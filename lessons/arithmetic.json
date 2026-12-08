@@ -73,8 +73,8 @@
       ]
     ],
     "figure": [
-      "图中先画还没有除以 ⟦s(s-1)⟧ 的对数导数账。若实数 ⟦s⟧ 在 0 和 1 之间，分母一正一负相乘为负，因此真正变换的未扭转留数为正，扭转留数为负。相消逻辑一样，但解释 Landau 正性时要用变换后的符号。",
-      "The diagram shows the logarithmic-derivative ledger before dividing by ⟦s(s-1)⟧. For real ⟦s⟧ between 0 and 1 that product is negative: the transformed untwisted residue is positive and the twisted residue is negative. Cancellation logic is unchanged, but Landau positivity uses the transformed signs."
+      "左右面板对照未除以 ⟦s(s-1)⟧ 前在极点 ⟦\\rho⟧ 处的对数导数留数（若实部在 ⟦(0,1)⟧ 内则变换后整体反号）：左面板当 ⟦L(\\rho,\\psi\\chi_d)=0⟧ 时 ⟦-2+2=0⟧ 相消；右面板改选无零点扭转 ⟦L(\\rho,\\psi\\chi_d)\\neq 0⟧ 后净留数保号为 ⟦-2\\neq 0⟧。",
+      "Left vs right compares logarithmic-derivative residues at ⟦\\rho⟧ (before dividing by ⟦s(s-1)⟧): left cancels ⟦-2+2=0⟧ when ⟦L(\\rho,\\psi\\chi_d)=0⟧, whereas choosing an unvanishing twist keeps ⟦-2+0=-2\\neq 0⟧."
     ],
     "why": [
       "局部避开扭转零点是一项输入，不是结论。单侧界与实轴符号把局部输入变成全半平面的解析性，再返过来检验目标零点。",
@@ -177,8 +177,8 @@
       ]
     ],
     "figure": [
-      "读图时先把 84 除以 12，看到余因子 7；取对数后除法才变成图上的减法。",
-      "First divide 84 by 12 to see the leftover factor 7. Only after taking logs does division become the subtraction shown."
+      "左图上下对齐两组精确比例的对数尺度条：上条 ⟦\\log 12+\\log 7⟧ 与下条素原子拆解 ⟦2\\log 2+\\log 3+\\log 7⟧ 在 ⟦\\log 84\\approx 4.431⟧ 处对齐；右图总结整除界如何化为对数与 Chebyshev 权重 ⟦\\Lambda(n)⟧。",
+      "Left: vertically aligned log rulers comparing ⟦\\log 12+\\log 7⟧ against prime-atom blocks ⟦2\\log 2+\\log 3+\\log 7⟧ summing to ⟦\\log 84\\approx 4.431⟧; right: divisibility-to-logarithm conversion and ⟦\\Lambda(n)⟧."
     ],
     "why": [
       "这给出了整篇证明要放大的方向：从可控的大小推出素数账本的上界。",
@@ -274,8 +274,8 @@
       ]
     ],
     "figure": [
-      "图给出了首个提升的两次代入。比较的不是 98 比 7 小，而是谁含有更多份 7。",
-      "The figure compares the two substitutions in the first lift. It is not about 98 being smaller than 7, but about which contains more factors of 7."
+      "左图以同心同余球画出 ⟦x\\equiv 3\\pmod 7⟧ 内的全部 ⟦7⟧ 个模 ⟦49⟧ 剩余类，金圈高亮唯一满足 ⟦f(10)=98\\equiv 0\\pmod{49}⟧ 的提升根 ⟦x_1=10⟧；右图给出牛顿递推与估值跃升 ⟦v_7(f(3))=1\\to v_7(f(10))=2⟧。",
+      "Left: nested congruence disk splitting ⟦x\\equiv 3\\pmod 7⟧ into its 7 classes mod ⟦49⟧ and isolating ⟦x_1=10\\pmod{49}⟧; right: Newton lift step and valuation jump ⟦v_7(f(3))=1\\to v_7(f(10))=2⟧."
     ],
     "why": [
       "这训练的是局部思维：逐层追踪整除，而非用实数大小判断。它不提供 CM 导数的整除下界；后者需要额外的局部恒等式。",
@@ -366,8 +366,8 @@
       ]
     ],
     "figure": [
-      "把结构图读成从「惰性类型」到「局部形式」再到「整除下界」的箭头；图不宣称绘出了实际赋值。",
-      "Read the schematic as arrows from inert local type to local normal form to a divisibility bound. It does not plot actual valuations."
+      "左图对比惰性素数 ⟦p=3⟧ 处的阶乘估值 ⟦v_3(m!)⟧（蓝）与归一化 CM 导数估值 ⟦v_{\\mathfrak p}(\\widetilde{\\partial}^m\\theta)⟧（金），金色阴影示出超出 ⟦m!⟧ 的正余量 ⟦\\Delta v_{\\mathfrak p}>0⟧；右图归纳惰性素数与形式群提升结构（结构示意，非通用精确常数）。",
+      "Left: at inert prime ⟦p=3⟧, compares ordinary factorial valuation ⟦v_3(m!)⟧ (blue) against enhanced CM derivative valuation ⟦v_{\\mathfrak p}(\\widetilde{\\partial}^m\\theta)⟧ (gold shaded margin ⟦\\Delta v_{\\mathfrak p}>0⟧); right: inert formal-group structure."
     ],
     "why": [
       "这一环节让先前的抽象账本真正收到指定素数的因子；斜坡形状恰把局部整除连到全局素数余项。",
@@ -581,8 +581,8 @@
       ]
     ],
     "figure": [
-      "图只展示换序的算术。真正难的是先制造可供两边使用的同一个核，再验证矩阵出口的归一化。",
-      "The figure only demonstrates reordering. The real work is constructing a common kernel and verifying the normalization at the matrix output."
+      "左图以真实 ⟦2\\times 2⟧ 矩阵表格 ⟦\\begin{pmatrix}2&1\\\\3&4\\end{pmatrix}⟧ 对比按行求和（⟦3+7=10⟧，金）与按列求和（⟦5+5=10⟧，青）；右图对照 ⟦\\mathrm{U}(p,q)⟧ 与 ⟦\\mathrm{U}(n)⟧ 对偶伴随内积（实际构造难点在于公共核与常数归一化）。",
+      "Left: concrete ⟦2\\times 2⟧ matrix ⟦\\begin{pmatrix}2&1\\\\3&4\\end{pmatrix}⟧ comparing row sums (⟦3+7=10⟧, gold) with column sums (⟦5+5=10⟧, mint); right: dual-pair seesaw identity connecting ⟦\\mathrm{U}(p,q)⟧ lifts to definite ⟦\\mathrm{U}(n)⟧ calculations."
     ],
     "why": [
       "等式交付的不是关于零点的结论，而是可测量的输出。它允许在有限矩阵上逐层追踪整除和大小，再把这些估计送回原提升。",
@@ -685,8 +685,8 @@
       ]
     ],
     "figure": [
-      "四个标记是四个需要相乘的因子，不是相加的四个量。等取对数之后才改用加法。",
-      "The four marks multiply; they do not add. The accounting becomes additive only after taking logarithms."
+      "左图显示 ⟦a=\\frac{12}{5}⟧ 在无穷远与素点 ⟦2,3,5⟧ 的四个局部绝对值相乘恒等于 ⟦1⟧；右图取对数将乘法天平化为零和，正项 ⟦\\log\\frac{12}{5}+\\log 5⟧ 与负项 ⟦-\\log 4-\\log 3⟧ 精确抵消为 ⟦0⟧。",
+      "Left: local factors of ⟦a=\\frac{12}{5}⟧ across ⟦\\infty,2,3,5⟧ multiplying identically to ⟦1⟧; right: signed logarithmic bars balancing ⟦\\log\\tfrac{12}{5}+\\log 5-\\log 4-\\log 3=0⟧."
     ],
     "why": [
       "非零整数至少为 1 的简单比较被推广到允许代数数和分母的场景，这恰好是行列式下界需要的全局换算。",

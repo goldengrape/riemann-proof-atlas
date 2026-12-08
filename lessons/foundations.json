@@ -363,8 +363,8 @@
       ]
     ],
     "figure": [
-      "图中三个卡片分别记录素数 ⟦2,3,7⟧。卡片上的指数 ⟦2,1,1⟧ 表示每个零件重复几次，不代表排序；未画出的素数指数都是 ⟦0⟧。",
-      "The three cards record primes ⟦2,3,7⟧. The exponents ⟦2,1,1⟧ count repetitions, not position or order. Every unshown prime has exponent ⟦0⟧."
+      "左图按素数横坐标 ⟦p=2,3,5,7,11⟧ 绘出 ⟦84=2^2\\cdot 3^1\\cdot 5^0\\cdot 7^1⟧ 的指数柱谱，未出现的素数（如 ⟦5,11⟧）以空心零点明确标出指数 ⟦0⟧；右图列出素坐标双射关系。",
+      "Left: prime-exponent bar spectrum of ⟦84=2^2\\cdot 3^1\\cdot 7^1⟧ across ⟦p=2,3,5,7,11⟧, explicitly marking exponent ⟦0⟧ at unshown primes ⟦5,11⟧; right: bijection to valuation coordinates."
     ],
     "why": [
       "唯一分解让 Euler 乘积中的每个整数只出现一次。取对数之后，乘积变成各个素数的加法账本，正是 Chebyshev 整除性和乘积公式的初级版本。",
@@ -723,8 +723,8 @@
       ]
     ],
     "figure": [
-      "左、中卡片是两个可逆类 ⟦1,3⟧ 上的实际值 ⟦+1,-1⟧，右卡片给合计为零。这里画的是一个特征在所有可逆类上的和，不是对两个不同特征求平均。",
-      "The left and middle cards give actual values ⟦+1,-1⟧ on the two unit classes ⟦1,3⟧, followed by their zero sum. The figure sums one character over unit classes; it does not average two different characters."
+      "左图在 ⟦1:1⟧ 等距单位圆上画出 ⟦(\\mathbb{Z}/4\\mathbb{Z})^\\times=\\{1,3\\}⟧ 的对向单位向量 ⟦\\chi(1)=+1,\\ \\chi(3)=-1⟧ 于原点相消；右图列出特征表与正交内积 ⟦\\tfrac12(1-1)=0⟧。",
+      "Left: true unit circle showing opposite character values ⟦\\chi(1)=+1,\\ \\chi(3)=-1⟧ mod ⟦4⟧ canceling at the origin; right: character table and orthogonality identity."
     ],
     "why": [
       "惰性素数余项只保留指定同余类。对特征取平均起筛选作用，把计数问题转成很多 Dirichlet L 函数的对数导数。",

@@ -73,6 +73,8 @@ label{display:block;font-weight:720;margin-bottom:4px}
 .lesson h2{margin:5px 0 6px;font-size:clamp(1.67rem,3.6vw,2.55rem);line-height:1.18;letter-spacing:-.04em;overflow-wrap:anywhere}
 .translation{color:#52627f;margin:0 0 16px}
 .badge{display:inline-flex;align-items:center;background:#e9efff;color:#233e86;padding:4px 10px;border-radius:6px;font-size:.86rem;font-weight:720}
+.badge.B1{background:#eaf2ff;color:#1d428f}
+.badge.B2{background:#efeafc;color:#4b278f}
 .badge.D{background:#fcf0df;color:#744000}
 .badge.S{background:#e6f4ef;color:#17604c}
 .statement{padding:14px 18px;border-left:4px solid #4e69c0;background:#f2f5ff;border-radius:0 9px 9px 0;margin:13px 0 18px;overflow-wrap:anywhere}

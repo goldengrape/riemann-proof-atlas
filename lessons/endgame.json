@@ -77,8 +77,8 @@
       ]
     ],
     "figure": [
-      "四张卡没有数轴：依次列出主项剩余 −12、误差 +78、指数费用 +2、总和 68。箭头表示同一右端的三项相加，不表示真实实验数据或定理 C 的推导。",
-      "The four cards have no coordinate axes. They list the leftover baseline −12, error +78, index cost +2, and sum 68. The arrows show an addition, not measured data or a proof of C."
+      "左图为以 ⟦0⟧ 为基准的带符号累积瀑布条：负向助力项 ⟦(n-D)h=-12⟧（青）、误差项 ⟦(3D+n)E=+78⟧（金）与指数项 ⟦2\\delta=+2⟧（粉）净得 ⟦68⟧（蓝）；右图展示 ⟦n=9,D=10,h=12,E=2,\\delta=1⟧ 参数代入（仅作代数结构示意）。",
+      "Left: signed cumulative waterfall from zero summing ⟦(n-D)h=-12⟧ (mint), ⟦(3D+n)E=+78⟧ (gold), and ⟦2\\delta=+2⟧ (pink) to ⟦68⟧ (blue); right: algebraic substitution under toy parameters ⟦n=9,D=10,h=12,E=2,\\delta=1⟧."
     ],
     "why": [
       "共用同一个主项的上、下界才使算术误差浮出；单有乘积公式或把某个整数估大，并不会自动给出下界里的 ⟦Dh⟧。",

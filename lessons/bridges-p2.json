@@ -1,0 +1,442 @@
+{
+  "number-fields": {
+    "lead": [
+      "有理数域只是算术的起点；当我们将方程的根（例如 ⟦i=\\sqrt{-1}⟧ 或 ⟦\\sqrt{d}⟧）加入有理数，就得到数域 ⟦K/\\mathbb{Q}⟧ 及其整数环 ⟦\\mathcal{O}_K⟧。在这里，整性、唯一素理想分解、以及共轭嵌入下的局部大小（Archimedean 与非 Archimedean）为后续 CM 与高度下界提供统一舞台。",
+      "The rationals are only the base stage; adjoining algebraic roots such as ⟦i=\\sqrt{-1}⟧ or ⟦\\sqrt{d}⟧ produces a number field ⟦K/\\mathbb{Q}⟧ and its ring of integers ⟦\\mathcal{O}_K⟧. Ideal factorization, norms, discriminants, and real/complex embeddings provide the unified geometry needed for CM derivatives and height budgets."
+    ],
+    "terms": [
+      [
+        ["整数环与整基", "Ring of integers & integral basis"],
+        ["⟦\\mathcal{O}_K\\subset K⟧ 是由所有首一整系数多项式根构成的环，在任何二次域 ⟦\\mathbb{Q}(\\sqrt{d})⟧（无平方因子整数 ⟦d⟧）中，它是一个秩为 ⟦2⟧ 的自由 ⟦\\mathbb{Z}⟧-格。", "The subring ⟦\\mathcal{O}_K\\subset K⟧ consists of elements integral over ⟦\\mathbb{Z}⟧; for any squarefree quadratic field ⟦\\mathbb{Q}(\\sqrt{d})⟧, it forms a rank-⟦2⟧ lattice over ⟦\\mathbb{Z}⟧."]
+      ],
+      [
+        ["域范数与嵌入乘积", "Field norm & product of embeddings"],
+        ["对 ⟦[K:\\mathbb{Q}]=r_1+2r_2⟧ 个嵌入 ⟦\\sigma_j:K\\hookrightarrow\\mathbb{C}⟧，域范数 ⟦N_{K/\\mathbb{Q}}(\\alpha)=\\prod_j\\sigma_j(\\alpha)\\in\\mathbb{Q}⟧；对整元 ⟦\\alpha\\in\\mathcal{O}_K⟧ 必有 ⟦N(\\alpha)\\in\\mathbb{Z}⟧。", "Across the ⟦r_1+2r_2⟧ embeddings ⟦\\sigma_j:K\\hookrightarrow\\mathbb{C}⟧, ⟦N_{K/\\mathbb{Q}}(\\alpha)=\\prod_j\\sigma_j(\\alpha)\\in\\mathbb{Q}⟧, taking integer values whenever ⟦\\alpha\\in\\mathcal{O}_K⟧."]
+      ],
+      [
+        ["素理想的分裂、惰性与分歧", "Splitting, inertia & ramification of primes"],
+        ["有理素数 ⟦p⟧ 提升为 ⟦p\\mathcal{O}_K⟧ 后可分裂为不同素理想乘积（如 ⟦(5)=(2+i)(2-i)⟧）、保持惰性（如 ⟦3\\mathbb{Z}[i]⟧），或当且仅当 ⟦p\\mid D_K⟧ 时分歧。", "When lifted to ⟦\\mathcal{O}_K⟧, a rational prime ⟦p⟧ splits into distinct prime ideals (e.g., ⟦5=(2+i)(2-i)⟧), remains inert (⟦3\\mathbb{Z}[i]⟧), or ramifies cleanly iff ⟦p\\mid D_K⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "记无平方因子整数 ⟦d\\neq 1⟧ 的二次域为 ⟦K=\\mathbb{Q}(\\sqrt{d})⟧：当 ⟦d\\equiv 2,3\\pmod 4⟧ 时 ⟦\\mathcal{O}_K=\\mathbb{Z}[\\sqrt{d}]⟧（判别式 ⟦D_K=4d⟧）；当 ⟦d\\equiv 1\\pmod 4⟧ 时 ⟦\\mathcal{O}_K=\\mathbb{Z}[\\tfrac{1+\\sqrt{d}}{2}]⟧（判别式 ⟦D_K=d⟧）。",
+        "For squarefree ⟦d\\neq 1⟧, ⟦K=\\mathbb{Q}(\\sqrt{d})⟧ has ring of integers ⟦\\mathcal{O}_K=\\mathbb{Z}[\\sqrt{d}]⟧ when ⟦d\\equiv 2,3\\pmod 4⟧ (discriminant ⟦D_K=4d⟧) and ⟦\\mathbb{Z}[\\tfrac{1+\\sqrt{d}}{2}]⟧ when ⟦d\\equiv 1\\pmod 4⟧ (⟦D_K=d⟧)."
+      ],
+      [
+        "实域（⟦d>0⟧）拥有两个实嵌入 ⟦\\sigma_1,\\sigma_2:K\\hookrightarrow\\mathbb{R}⟧（⟦r_1=2,r_2=0⟧），而虚二次域（⟦d<0⟧）有一对共轭复嵌入 ⟦\\sigma,\\bar\\sigma:K\\hookrightarrow\\mathbb{C}⟧（⟦r_1=0,r_2=1⟧），于是范数等于复模平方 ⟦N(\\beta)=|\\beta|^2\\ge 0⟧。",
+        "Real quadratic fields (⟦d>0⟧) carry two real embeddings (⟦r_1=2,r_2=0⟧), whereas imaginary quadratic fields (⟦d<0⟧) carry a conjugate complex pair (⟦r_1=0,r_2=1⟧), making the norm positive definite: ⟦N(\\beta)=|\\beta|^2⟧."
+      ],
+      [
+        "对 ⟦\\mathcal{O}_K⟧ 中的元素不一定成立唯一因子分解，但对非零理想 ⟦\\mathfrak{a}\\subset\\mathcal{O}_K⟧ 始终成立唯一的素理想分解 ⟪(a)=\\prod_{\\mathfrak p}\\mathfrak{p}^{v_{\\mathfrak p}(a)},\\qquad N(\\mathfrak{a})=|\\mathcal{O}_K/\\mathfrak{a}|.⟫",
+        "Element factorization may fail in ⟦\\mathcal{O}_K⟧, yet every nonzero ideal decomposes uniquely into prime ideals via ⟪(a)=\\prod_{\\mathfrak p}\\mathfrak{p}^{v_{\\mathfrak p}(a)},\\qquad N(\\mathfrak{a})=|\\mathcal{O}_K/\\mathfrak{a}|.⟫"
+      ],
+      [
+        "理想范数乘积与有理嵌入共同构成数域上的全局绝对值 ⟦|x|_\\nu⟧：在各 ⟦\\sigma_j⟧ 上记无穷远绝对值，在每个素理想 ⟦\\mathfrak p⟧ 上记局部指数绝对值 ⟦|x|_{\\mathfrak p}=N(\\mathfrak p)^{-v_{\\mathfrak p}(x)}⟧。",
+        "Together, the embeddings and prime ideals supply normalized places ⟦|x|_\\nu⟧: archimedean places at each ⟦\\sigma_j⟧ and finite places ⟦|x|_{\\mathfrak p}=N(\\mathfrak p)^{-v_{\\mathfrak p}(x)}⟧ at each prime ideal ⟦\\mathfrak p⟧."
+      ],
+      [
+        "当 ⟦p⟧ 保持惰性（⟦\\chi_D(p)=-1⟧）时，剩余域扩张至 ⟦\\mathbb{F}_{p^2}⟧ 且 ⟦N(p\\mathcal{O}_K)=p^2⟧；这一性质使惰性素点成为证明中 CM 导数估值与乘积公式高度控界的天然探测针。",
+        "When ⟦p⟧ is inert (⟦\\chi_D(p)=-1⟧), the residue field expands to ⟦\\mathbb{F}_{p^2}⟧ with norm ⟦N(p\\mathcal{O}_K)=p^2⟧; inert primes serve as natural probes in CM derivative valuations and product-formula height bounds."
+      ]
+    ],
+    "example": [
+      [
+        "在 ⟦\\mathbb{Q}(i)⟧ 中（⟦D_K=-4,\\ \\mathcal{O}_K=\\mathbb{Z}[i]⟧）：素数 ⟦5=(2+i)(2-i)⟧ 分裂，两个因子范数都是 ⟦2^2+1^2=5⟧；素数 ⟦3⟧ 惰性，范数为 ⟦N(3)=9⟧；而 ⟦2=-i(1+i)^2⟧ 分歧。另外在 ⟦\\mathbb{Q}(\\sqrt{-5})⟧ 中，⟦6=2\\cdot 3=(1+\\sqrt{-5})(1-\\sqrt{-5})⟧ 虽元素分解不唯一，却对应唯一理想分解 ⟦(6)=\\mathfrak{p}_2^2\\mathfrak{p}_3\\overline{\\mathfrak{p}_3}⟧（各自范数 ⟦N(2)=4,\\ N(3)=9,\\ N(1\\pm\\sqrt{-5})=6⟧）。",
+        "In ⟦\\mathbb{Q}(i)⟧ (⟦D_K=-4⟧), ⟦5=(2+i)(2-i)⟧ splits with ⟦N(2\\pm i)=5⟧, ⟦3⟧ is inert with ⟦N(3)=9⟧, and ⟦2=-i(1+i)^2⟧ ramifies. In ⟦\\mathbb{Q}(\\sqrt{-5})⟧, non-unique element factorizations ⟦6=2\\cdot 3=(1+\\sqrt{-5})(1-\\sqrt{-5})⟧ resolve into the unique ideal factorization ⟦(6)=\\mathfrak{p}_2^2\\mathfrak{p}_3\\overline{\\mathfrak{p}_3}⟧."
+      ]
+    ],
+    "figure": [
+      "左图展示 ⟦\\mathbb{Z}[i]⟧ 格点及范数圆周：粉圈过分歧素因子 ⟦1+i\\,(N=2)⟧，金圈过分裂素因子 ⟦2\\pm i\\,(N=5)⟧，紫点标出惰性素数 ⟦3\\,(N=9)⟧；右图对比实域 ⟦\\mathbb{Q}(\\sqrt{2})⟧ 的两个实嵌入 ⟦(2.414,-0.414)⟧（乘积 ⟦-1⟧）与虚域 ⟦\\mathbb{Q}(i)⟧ 的复共轭嵌入 ⟦2\\pm i⟧（范数 ⟦5⟧）。",
+      "Left: ⟦\\mathbb{Z}[i]⟧ lattice with norm circles through ramified ⟦1+i\\,(N=2)⟧, split ⟦2\\pm i\\,(N=5)⟧, and inert ⟦3\\,(N=9)⟧. Right: two real embeddings of ⟦\\mathbb{Q}(\\sqrt{2})⟧ with product ⟦-1⟧ contrasted with complex conjugate embeddings of ⟦\\mathbb{Q}(i)⟧ yielding positive norm ⟦5⟧."
+    ],
+    "why": [
+      "没有数域与理想范数框架，就无法谈论惰性素点 ⟦\\mathfrak p⟧、复乘自同态环 ⟦\\mathcal{O}_K\\hookrightarrow\\operatorname{End}(E)⟧，也无法把乘积公式从 ⟦\\mathbb{Q}⟧ 推广到定理 A 与定理 C 所用的全局高度。",
+      "Without number fields and ideal norms, neither inert primes ⟦\\mathfrak p⟧ nor complex multiplication ⟦\\mathcal{O}_K\\hookrightarrow\\operatorname{End}(E)⟧ nor number-field product formulas in Theorems A and C can be stated."
+    ],
+    "check": {
+      "q": [
+        "为何在虚二次域 ⟦\\mathbb{Q}(\\sqrt{-5})⟧ 中，有理素数 ⟦p=3⟧ 会“分裂”而不是像在 ⟦\\mathbb{Q}(i)⟧ 中那样“惰性”？",
+        "Why does ⟦p=3⟧ split in ⟦\\mathbb{Q}(\\sqrt{-5})⟧ even though it is inert in ⟦\\mathbb{Q}(i)⟧?"
+      ],
+      "a": [
+        "因为在模 ⟦3⟧ 下 ⟦-5\\equiv 1\\pmod 3⟧ 是二次剩余（⟦1^2\\equiv -5\\pmod 3⟧），从而 ⟦(3)=(3,1+\\sqrt{-5})(3,1-\\sqrt{-5})⟧ 分裂为两个范数为 ⟦3⟧ 的素理想；而在 ⟦\\mathbb{Q}(i)⟧ 中 ⟦-1\\equiv 2\\pmod 3⟧ 非二次剩余。",
+        "Because ⟦-5\\equiv 1\\pmod 3⟧ is a quadratic residue mod ⟦3⟧, so ⟦x^2+5\\equiv (x+1)(x-1)\\pmod 3⟧ splits ⟦3\\mathcal{O}_K⟧, whereas ⟦-1\\equiv 2\\pmod 3⟧ has no root mod ⟦3⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["LMFDB · 数域与判别式数据库", "LMFDB · Number Fields Database"],
+        "url": "https://www.lmfdb.org/NumberField/"
+      }
+    ]
+  },
+  "p-adic": {
+    "lead": [
+      "实数域 ⟦\\mathbb{R}⟧ 按常规距离把小数和无限大区分开；但在每个素数 ⟦p⟧ 处，“能被 ⟦p⟧ 的高次幂整除”本身就是一种几何上的“接近”。按 ⟦|x|_p=p^{-v_p(x)}⟧ 完备化有理数，就得到拥有非 Archimedean 超度量几何的 ⟦p⟧-adic 域（即局部域 ⟦\\mathbb{Q}_p⟧）。",
+      "The real numbers complete ⟦\\mathbb{Q}⟧ by Archimedean size, whereas at every prime ⟦p⟧ divisibility by high powers of ⟦p⟧ defines an alternative metric ⟦|x|_p=p^{-v_p(x)}⟧. Completing ⟦\\mathbb{Q}⟧ under ⟦|\\cdot|_p⟧ produces the ⟦p⟧-adic local field ⟦\\mathbb{Q}_p⟧ with ultrametric geometry."
+    ],
+    "terms": [
+      [
+        ["素数赋值与局部绝对值", "p-adic valuation & absolute value"],
+        ["设 ⟦x=p^k\\frac{a}{b}\\neq 0⟧（⟦p\\nmid ab⟧），记赋值 ⟦v_p(x)=k⟧，绝对值 ⟦|x|_p=p^{-k}⟧（⟦|0|_p=0⟧）。整除越深，局部绝对值越小。", "Write nonzero ⟦x=p^k a/b⟧ with ⟦p\\nmid ab⟧; define ⟦v_p(x)=k⟧ and ⟦|x|_p=p^{-k}⟧ (with ⟦|0|_p=0⟧). Higher ⟦p⟧-divisibility means exponentially smaller ⟦p⟧-adic norm."]
+      ],
+      [
+        ["强三角不等式（超度量）", "Strong triangle inequality (ultrametric)"],
+        ["对任意 ⟦x,y\\in\\mathbb{Q}_p⟧ 满足 ⟦|x+y|_p\\le\\max(|x|_p,|y|_p)⟧，且当 ⟦|x|_p\\neq|y|_p⟧ 时必取等号。", "For all ⟦x,y\\in\\mathbb{Q}_p⟧, ⟦|x+y|_p\\le\\max(|x|_p,|y|_p)⟧, with strict equality whenever ⟦|x|_p\\neq|y|_p⟧."]
+      ],
+      [
+        ["p-adic 整数环 ⟦\\mathbb{Z}_p⟧", "Ring of p-adic integers ⟦\\mathbb{Z}_p⟧"],
+        ["定义闭单位球 ⟦\\mathbb{Z}_p=\\{x\\in\\mathbb{Q}_p:|x|_p\\le 1\\}⟧；其唯一极大理想 ⟦p\\mathbb{Z}_p⟧ 恰好是所有能被 ⟦p⟧ 整除的局部元素，构成逆向极限 ⟦\\varprojlim \\mathbb{Z}/p^n\\mathbb{Z}⟧。", "The closed unit disk ⟦\\mathbb{Z}_p=\\{x\\in\\mathbb{Q}_p:|x|_p\\le 1\\}⟧ has unique maximal ideal ⟦p\\mathbb{Z}_p⟧ and identifies with the inverse limit ⟦\\varprojlim\\mathbb{Z}/p^n\\mathbb{Z}⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "对任意非零有理数 ⟦x=a/b⟧，在唯一素因子分解下确定各素点 ⟦p⟧ 上的指数 ⟦v_p(x)=v_p(a)-v_p(b)\\in\\mathbb{Z}⟧；从而局部整性等价于 ⟦v_p(x)\\ge 0⟧，即 ⟦|x|_p\\le 1⟧。",
+        "Using unique prime factorization of ⟦x=a/b\\in\\mathbb{Q}^\\times⟧, define ⟦v_p(x)=v_p(a)-v_p(b)⟧; local integrality at ⟦p⟧ means ⟦v_p(x)\\ge 0\\iff |x|_p\\le 1⟧."
+      ],
+      [
+        "因两个分数的通分子至少保留两项各自最小的 ⟦p⟧ 幂次，赋值满足 ⟪v_p(x+y)\\ge\\min\\bigl(v_p(x),v_p(y)\\bigr),⟫ 取 ⟦p^{-(\\cdot)}⟧ 后立刻得到超度量不等式 ⟦|x+y|_p\\le\\max(|x|_p,|y|_p)⟧。",
+        "Factoring out ⟦p^{\\min(v_p(x),v_p(y))}⟧ immediately implies ⟪v_p(x+y)\\ge\\min\\bigl(v_p(x),v_p(y)\\bigr),⟫ or equivalently the ultrametric bound ⟦|x+y|_p\\le\\max(|x|_p,|y|_p)⟧."
+      ],
+      [
+        "超度量空间中没有连续渐变：任意开球内部的点都是该球的圆心，且级数 ⟦\\sum c_n⟧ 在 ⟦\\mathbb{Q}_p⟧ 中收敛当且仅当一般项趋于 ⟦0⟧（即 ⟦|c_n|_p\\to 0⟧）。",
+        "In an ultrametric space every point in a ball is its center, and an infinite series ⟦\\sum c_n⟧ converges in ⟦\\mathbb{Q}_p⟧ if and only if its general term tends to zero: ⟦|c_n|_p\\to 0⟧."
+      ],
+      [
+        "将满足一致 Cauchy 列的同余序列 ⟦x_k\\in\\mathbb{Z}/p^k\\mathbb{Z}⟧（Hensel 提升所得解链）视为一个点，便把离散同余 ⟦\\bmod p^k⟧ 粘合进完备域 ⟦\\mathbb{Q}_p⟧ 中的极限根。",
+        "Viewing coherent residue towers ⟦x_k\\bmod p^k⟧ (such as Hensel lifts) as single Cauchy sequences embeds discrete congruence chains into exact limits inside ⟦\\mathbb{Q}_p⟧."
+      ],
+      [
+        "最后把局部估值收集起来：对于任何 ⟦a\\in\\mathbb{Q}^\\times⟧，每个局部绝对值 ⟦|a|_p=p^{-v_p(a)}⟧ 与实模 ⟦|a|_\\infty⟧ 相乘恒等于 ⟦1⟧，这为定理 C 把局部素点分母换算成整体下界奠定基石。",
+        "Collecting all primes together, the product of ⟦|a|_\\infty\\prod_p |a|_p=1⟧ translates finite-place ⟦p⟧-adic denominators directly into global archimedean height lower bounds in Theorem C."
+      ]
+    ],
+    "example": [
+      [
+        "在 ⟦p=5⟧ 下取 ⟦a=50=2\\cdot 5^2⟧ 与 ⟦b=75=3\\cdot 5^2⟧，则 ⟦|a|_5=|b|_5=5^{-2}=0.04⟧；但两者相加 ⟦50+75=125=5^3⟧ 使 ⟦v_5⟧ 跃升至 ⟦3⟧，绝对值反而缩小到 ⟦5^{-3}=0.008<0.04⟧。又如 ⟦x^2+1=0⟧ 在 ⟦\\mathbb{Q}_5⟧ 里的 Hensel 根列：⟦2\\bmod 5\\to 7\\bmod 25\\to 57\\bmod 125\\to 182\\bmod 625⟧，验证 ⟦57^2+1=3250=26\\cdot 5^3\\equiv 0\\pmod{125}⟧。",
+        "At ⟦p=5⟧, let ⟦a=50=2\\cdot 5^2⟧ and ⟦b=75=3\\cdot 5^2⟧ so ⟦|a|_5=|b|_5=5^{-2}=0.04⟧; adding them yields ⟦125=5^3⟧ with smaller norm ⟦|125|_5=5^{-3}=0.008⟧. Meanwhile, solving ⟦x^2+1=0⟧ in ⟦\\mathbb{Q}_5⟧ gives the Cauchy lift ⟦2\\to 7\\to 57\\to 182\\pmod{625}⟧, where ⟦57^2+1=3250=26\\cdot 125⟧."
+      ]
+    ],
+    "figure": [
+      "左图为 ⟦\\mathbb{Z}_5\\supset 5\\mathbb{Z}_5\\supset 25\\mathbb{Z}_5⟧ 嵌套超度量圆盘，⟦7,|7|_5=1⟧、⟦15,|15|_5=1/5⟧ 与 ⟦50,|50|_5=1/25⟧ 分居各层；右图用严格 ⟦5:1⟧ 长度比例对比 ⟦|50|_5=|75|_5=0.04⟧ 相加后跌落到 ⟦|125|_5=0.008⟧ 的锐降现象。",
+      "Left: nested ultrametric balls ⟦\\mathbb{Z}_5\\supset 5\\mathbb{Z}_5\\supset 25\\mathbb{Z}_5⟧ containing ⟦7⟧, ⟦15⟧, and ⟦50⟧. Right: exact ⟦5:1⟧ horizontal scale contrast between ⟦|50|_5=|75|_5=0.04⟧ and the sharper norm drop ⟦|50+75|_5=|125|_5=0.008⟧."
+    ],
+    "why": [
+      "局部域 ⟦\\mathbb{Q}_p⟧（与数域局部完备化 ⟦K_{\\mathfrak p}⟧）使我们能把同余算术写成分析级数与格体积问题，也是构建形式群、CM 估值下界和全局乘积公式的共同语言。",
+      "Completing to ⟦\\mathbb{Q}_p⟧ and ⟦K_{\\mathfrak p}⟧ lets us unify congruences, formal power series, local lattice indices, and the global product formula in one analytic language."
+    ],
+    "check": {
+      "q": [
+        "为什么在 ⟦\\mathbb{Q}_p⟧ 中级数 ⟦\\sum_{n\\ge 0} p^n⟧ 绝对收敛且恰好等于 ⟦1/(1-p)⟧，而实数中却发散？",
+        "Why does ⟦\\sum_{n\\ge 0} p^n⟧ converge to ⟦1/(1-p)⟧ in ⟦\\mathbb{Q}_p⟧ even though it diverges in ⟦\\mathbb{R}⟧?"
+      ],
+      "a": [
+        "因为在 ⟦\\mathbb{Q}_p⟧ 中通项绝对值为 ⟦|p^n|_p=p^{-n}\\to 0⟧；部分和 ⟦\\sum_{n=0}^{N-1}p^n=\\frac{1-p^N}{1-p}⟧ 与 ⟦\\frac{1}{1-p}⟧ 之差的 ⟦p⟧-adic 绝对值为 ⟦|p^N|_p=p^{-N}\\to 0⟧。",
+        "Because ⟦|p^n|_p=p^{-n}\\to 0⟧, and the error ⟦\\frac{1-p^N}{1-p}-\\frac{1}{1-p}=-\\frac{p^N}{1-p}⟧ has ⟦p⟧-adic absolute value ⟦p^{-N}\\to 0⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["Rubinstein §8：乘积公式与局部绝对值", "Rubinstein §8: Product formula and local valuations"],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=19"
+      }
+    ]
+  },
+  "elliptic-cm": {
+    "lead": [
+      "大多数椭圆曲线在复平面上只允许整倍数映射 ⟦[n]:P\\mapsto nP⟧；但当环面格 ⟦\\Lambda\\subset\\mathbb{C}⟧ 拥有额外几何对称（如正方形格 ⟦\\mathbb{Z}[i]⟧ 可旋转 ⟦90^\\circ⟧）时，曲线就获得“复乘”（Complex Multiplication, CM）。这种额外对称把 Frobenius 迹锁定在虚二次整数环上，并直接催生了超越常规阶乘界的高阶惰性素数整除规律。",
+      "Generic elliptic curves admit only integer multiplications ⟦[n]⟧, whereas special lattices such as the square grid ⟦\\mathbb{Z}[i]⟧ carry extra rotational symmetries generating Complex Multiplication (CM). CM locks Frobenius traces to imaginary quadratic integers and drives the deep inert-prime divisibility in CM theta derivatives."
+    ],
+    "terms": [
+      [
+        ["复环面与格商 ⟦\\mathbb{C}/\\Lambda⟧", "Complex torus ⟦\\mathbb{C}/\\Lambda⟧"],
+        ["任意满秩格 ⟦\\Lambda=\\mathbb{Z}\\omega_1+\\mathbb{Z}\\omega_2\\subset\\mathbb{C}⟧ 经 Weierstrass ⟦\\wp⟧ 函数同构于平面三次曲线 ⟦E(\\mathbb{C})\\cong\\mathbb{C}/\\Lambda⟧，且 ⟦z\\mapsto( \\wp(z),\\wp'(z))⟧ 将复加法变为曲线群律。", "Any full lattice ⟦\\Lambda\\subset\\mathbb{C}⟧ uniformizes an elliptic curve via ⟦z\\mapsto(\\wp(z),\\wp'(z))\\in E(\\mathbb{C})⟧, turning complex translation mod ⟦\\Lambda⟧ into the group law."]
+      ],
+      [
+        ["复乘自同态环 ⟦\\operatorname{End}(E)⟧", "CM endomorphism ring ⟦\\operatorname{End}(E)⟧"],
+        ["若复倍数 ⟦\\alpha\\in\\mathbb{C}\\setminus\\mathbb{Z}⟧ 满足 ⟦\\alpha\\Lambda\\subset\\Lambda⟧，则称 ⟦E⟧ 有复乘；此时 ⟦\\operatorname{End}(E)⟧ 同构于虚二次域 ⟦K⟧ 中的某序（如 ⟦\\mathbb{Z}[i]⟧）。", "When a non-real scalar ⟦\\alpha\\in\\mathbb{C}\\setminus\\mathbb{Z}⟧ satisfies ⟦\\alpha\\Lambda\\subset\\Lambda⟧, ⟦E⟧ has CM and ⟦\\operatorname{End}(E)⟧ embeds as an order in an imaginary quadratic field ⟦K⟧."]
+      ],
+      [
+        ["分裂（常规）vs 惰性（超奇异）约化", "Split (ordinary) vs inert (supersingular) reduction"],
+        ["当素数 ⟦p\\equiv 1\\pmod 4⟧ 在 ⟦\\mathbb{Z}[i]⟧ 中分裂时，Frobenius 迹 ⟦a_p\\neq 0⟧（常规约化）；而当 ⟦p\\equiv 3\\pmod 4⟧ 为惰性素数时，Frobenius 迹 ⟦a_p=0⟧，曲线约化呈超奇异状态。", "For ⟦y^2=x^3-x⟧, primes ⟦p\\equiv 1\\pmod 4⟧ split with ordinary reduction (⟦a_p\\neq 0⟧), whereas inert primes ⟦p\\equiv 3\\pmod 4⟧ force supersingular reduction with ⟦a_p=0⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "选取 ⟦j=1728⟧ 的标准 CM 曲线 ⟦E:y^2=x^3-x⟧，其周期格缩放后就是正方形格 ⟦\\mathbb{Z}[i]⟧。因为 ⟦i\\cdot\\mathbb{Z}[i]=\\mathbb{Z}[i]⟧，复平面旋转 ⟦90^\\circ⟧ 给出了代数自同态 ⟪[i](x,y)=(-x,iy),\\qquad [i]^2=[-1].⟫",
+        "Take the CM curve ⟦E:y^2=x^3-x⟧ (⟦j=1728⟧), whose period lattice scales to ⟦\\mathbb{Z}[i]⟧. Since ⟦i\\cdot\\mathbb{Z}[i]=\\mathbb{Z}[i]⟧, the quarter-turn yields the endomorphism ⟪[i](x,y)=(-x,iy),\\qquad [i]^2=[-1].⟫"
+      ],
+      [
+        "对有限域 ⟦\\mathbb{F}_p⟧ 上的有理点数 ⟦\\#E(\\mathbb{F}_p)=p+1-a_p⟧（不计特征 ⟦2⟧），Frobenius 迹 ⟦a_p⟧ 正是特征在约化上诱导的代数整数共轭和 ⟦\\pi_p+\\overline{\\pi_p}⟧。",
+        "Over finite fields ⟦\\mathbb{F}_p\\ (p>2)⟧, the point-count deviation ⟦a_p=p+1-\\#E(\\mathbb{F}_p)⟧ equals the Frobenius trace ⟦\\pi_p+\\overline{\\pi_p}⟧ of the lifted CM element ⟦\\pi_p\\in\\mathbb{Z}[i]⟧."
+      ],
+      [
+        "若 ⟦p\\equiv 1\\pmod 4⟧（在 ⟦\\mathbb{Z}[i]⟧ 中分裂 ⟦p=\\pi\\bar\\pi=a^2+b^2⟧），存在非零迹 ⟦a_p=2a\\neq 0⟧；若 ⟦p\\equiv 3\\pmod 4⟧（惰性素数），对称共轭强制 ⟦\\pi_p=\\pm\\sqrt{-p}⟧ 从而 ⟦a_p=0⟧。",
+        "If ⟦p\\equiv 1\\pmod 4⟧ splits as ⟦a^2+b^2⟧, ⟦a_p=2a\\neq 0⟧; if ⟦p\\equiv 3\\pmod 4⟧ is inert, conjugate symmetry enforces ⟦\\pi_p\\in i\\sqrt{p}⟧ and kills the trace: ⟦a_p=0⟧."
+      ],
+      [
+        "这种 ⟦\\mathbb{Z}[i]⟧ 作用把全纯 theta 序列的 ⟦[i]⟧ 导数或复乘平移联系起来：规范化微分算子在不变全纯坐标下保留了格点与 ⟦\\mathcal{O}_K⟧ 的整结构。",
+        "This ⟦\\mathcal{O}_K⟧ action propagates through invariant holomorphic differentials on CM theta series, forcing normalized derivatives to inherit sharp divisibility by split or inert primes."
+      ],
+      [
+        "结合局部形式群对高阶导数在惰性素点上的估值，CM 曲线为下一步 `cm` 节点中“为什么规范化导数能够获得超越 ⟦m!⟧ 的额外素因子幂次”提供了核心几何机制。",
+        "Combined with formal-group coordinate valuations at inert primes, CM symmetries explain how normalized CM derivatives in node `cm` earn divisibility strictly beyond ordinary factorials."
+      ]
+    ],
+    "example": [
+      [
+        "对 ⟦E:y^2=x^3-x⟧：在分裂素数 ⟦p=5\\equiv 1\\pmod 4⟧ 处（⟦5=(-1+2i)(-1-2i)⟧），遍历 ⟦\\mathbb{F}_5⟧ 共有含无穷远点在内的 ⟦8⟧ 个点，故 ⟦a_5=5+1-8=-2=2\\cdot(-1)⟧；而在 ⟦p=13\\equiv 1\\pmod 4⟧ 处得 ⟦a_{13}=6⟧。相反，在惰性素数 ⟦p=3,7,11,19\\equiv 3\\pmod 4⟧ 处总有 ⟦\\#E(\\mathbb{F}_p)=p+1⟧，迹恒为 ⟦a_p=0⟧。",
+        "For ⟦E:y^2=x^3-x⟧: at the split prime ⟦p=5⟧, direct point counting over ⟦\\mathbb{F}_5\\cup\\{\\infty\\}⟧ finds ⟦8⟧ points so ⟦a_5=5+1-8=-2⟧ (corresponding to ⟦5=(-1+2i)(-1-2i)⟧), and at ⟦p=13⟧ one gets ⟦a_{13}=6⟧. Conversely, at inert primes ⟦p=3,7,11,19\\equiv 3\\pmod 4⟧ one always finds ⟦\\#E(\\mathbb{F}_p)=p+1\\implies a_p=0⟧."
+      ]
+    ],
+    "figure": [
+      "左图为基本周期环面 ⟦\\mathbb{C}/\\mathbb{Z}[i]⟧（对边同向粘合、标出 ⟦2⟧-挠点 ⟦E[2]⟧），金色弧线表示使格保持不变的 ⟦\\times i\\ (90^\\circ)⟧ 复乘旋转；右图绘制实轨迹 ⟦y^2=x^3-x⟧ 及其三个 ⟦2⟧-挠根 ⟦x=-1,0,1⟧。",
+      "Left: fundamental torus square ⟦\\mathbb{C}/\\mathbb{Z}[i]⟧ with opposite-edge identifications, ⟦2⟧-torsion points ⟦E[2]⟧, and the invariant ⟦\\times i\\ (90^\\circ)⟧ CM rotation. Right: real locus ⟦y^2=x^3-x⟧ marking its three roots ⟦x=-1,0,1⟧."
+    ],
+    "why": [
+      "证明中的关键突破正来自把自守提升锚定到具有额外对称（CM）的点上；正是这种 ⟦\\mathcal{O}_K⟧ 自同态作用产生出非平凡的惰性素数整除下界，为后续定理 A 赢得空间。",
+      "The proof’s breakthrough hinges on anchoring theta lifts at CM points whose extra ⟦\\mathcal{O}_K⟧ symmetries generate inert-prime divisibility and unlock Theorem A."
+    ],
+    "check": {
+      "q": [
+        "对于 ⟦y^2=x^3-x⟧，为什么在每当 ⟦p\\equiv 3\\pmod 4⟧ 时不需要逐点列举也能立刻断定 ⟦\\#E(\\mathbb{F}_p)=p+1⟧？",
+        "Why does ⟦\\#E(\\mathbb{F}_p)=p+1⟧ hold automatically for ⟦y^2=x^3-x⟧ whenever ⟦p\\equiv 3\\pmod 4⟧?"
+      ],
+      "a": [
+        "因为 ⟦p\\equiv 3\\pmod 4⟧ 时 ⟦-1⟧ 在 ⟦\\mathbb{F}_p⟧ 中非二次剩余，从而对于每个 ⟦x\\neq 0,\\pm 1⟧，⟦(-x)^3-(-x)=-(x^3-x)⟧ 与原式恰好一正一负（一为平方、一为非平方），每对 ⟦\\pm x⟧ 共贡献 ⟦2⟧ 个点，加上三个零点与无穷远点合计恰好 ⟦(p-3)+3+1=p+1⟧。",
+        "Because ⟦-1⟧ is a non-square mod ⟦p⟧ when ⟦p\\equiv 3\\pmod 4⟧: pairing ⟦x\\leftrightarrow -x⟧ swaps ⟦x^3-x\\leftrightarrow -(x^3-x)⟧, so each nonzero pair contributes ⟦2⟧ affine points, yielding ⟦(p-3)+3+1=p+1\\implies a_p=0⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["LMFDB · CM 椭圆曲线 1728 (32.a3)", "LMFDB · CM Elliptic Curve 32.a3 (j = 1728)"],
+        "url": "https://www.lmfdb.org/EllipticCurve/Q/32/a/3"
+      },
+      {
+        "title": ["Rubinstein §6：CM 正规形与局部计算", "Rubinstein §6: CM normal form and local calculation"],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=11"
+      }
+    ]
+  },
+  "formal-groups": {
+    "lead": [
+      "在复分析里，我们围绕一点展开 Taylor 级数；而在 ⟦p⟧-adic 世界里，把椭圆曲线（或代数群）在单位元 ⟦O⟧ 附近的加法群律写成二元整系数幂级数，就得到形式群 ⟦\\widehat{E}⟧。其中的形式对数与不变微分暴露出 ⟦p^k\\mid n⟧ 带来的分母估值阶梯，精确刻画出 CM 高阶导数的 ⟦p⟧ 幂增长规律。",
+      "Around the identity point in local coordinates ⟦T=-x/y⟧, the group law of an elliptic curve becomes an integral power series—its formal group ⟦\\widehat{E}⟧. Comparing its formal logarithm and exponential reveals exact ⟦p⟧-adic denominator valuations driving CM derivative divisibility bounds."
+    ],
+    "terms": [
+      [
+        ["一元形式群律 ⟦F(X,Y)⟧", "One-dimensional formal group law ⟦F(X,Y)⟧"],
+        ["整系数幂级数 ⟦F(X,Y)=X+Y+\\sum_{i,j\\ge 1}c_{i,j}X^i Y^j\\in R[[X,Y]]⟧ 满足结合律与单位律，描述局部邻域 ⟦T\\in p\\mathbb{Z}_p⟧ 中的群加法。", "A power series ⟦F(X,Y)=X+Y+\\sum_{i,j\\ge 1}c_{i,j}X^i Y^j\\in R[[X,Y]]⟧ encoding associativity and identity near ⟦0⟧ inside ⟦p\\mathbb{Z}_p⟧."]
+      ],
+      [
+        ["形式对数与不变微分", "Formal logarithm & invariant differential"],
+        ["利用不变微分 ⟦\\omega(T)=\\bigl(\\partial_Y F(T,0)\\bigr)^{-1}\\mathrm{d}T⟧ 积分得形式对数 ⟦\\log_{\\widehat{F}}(T)=\\sum_{n\\ge 1}\\frac{a_n}{n}T^n\\in K[[T]]⟧，它把形式加法 ⟦F(X,Y)⟧ 拉直为普通加法。", "Integrating the invariant differential gives the formal logarithm ⟦\\log_{\\widehat{F}}(T)=\\sum_{n\\ge1}\\frac{a_n}{n}T^n⟧, straightening ⟦F(X,Y)⟧ into ordinary addition ⟦\\log_{\\widehat{F}}(X)+\\log_{\\widehat{F}}(Y)⟧."]
+      ],
+      [
+        ["分母估值与收敛半径 ⟦R_p=p^{-1/(p-1)}⟧", "Denominator valuation & ⟦R_p=p^{-1/(p-1)}⟧"],
+        ["对数系数只含 ⟦1/n⟧（估值 ⟦v_p(n)\\le\\log_p n⟧），故在开单位球 ⟦|T|_p<1⟧ 收敛；而逆映射指数 ⟦\\exp_{\\widehat{F}}(T)⟧ 出现 ⟦1/n!⟧（估值 ⟦v_p(n!)\\sim\\frac{n}{p-1}⟧），仅在更小圆盘 ⟦|T|_p<p^{-1/(p-1)}⟧ 收敛。", "Logarithm denominators ⟦1/n⟧ grow at most logarithmically (converging on ⟦|T|_p<1⟧), whereas exponential denominators ⟦1/n!⟧ grow linearly at rate ⟦\\frac{n}{p-1}⟧, restricting convergence to ⟦|T|_p<p^{-1/(p-1)}⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "对 Weierstrass 曲线 ⟦y^2+a_1 xy+a_3 y=x^3+a_2 x^2+a_4 x+a_6⟧ 取局部参数 ⟦T=-x/y, w=-1/y⟧，代入迭代求出 ⟦w(T)\\in\\mathbb{Z}[a_1,\\dots,a_6][[T]]⟧，使单位元附近的加法化为整系数形式群 ⟦F(T_1,T_2)⟧。",
+        "Using local coordinates ⟦T=-x/y,\\ w=-1/y⟧ near the point at infinity, recursive substitution expresses ⟦w(T)\\in\\mathbb{Z}[a_i][[T]]⟧ and casts the curve addition near ⟦O⟧ as an integral formal group law ⟦F(T_1,T_2)⟧."
+      ],
+      [
+        "以乘法形式群 ⟦\\widehat{\\mathbb{G}}_m:F(X,Y)=X+Y+XY⟧ 作为标准原型，其形式对数与指数分别为 ⟪\\log_{\\widehat{\\mathbb{G}}_m}(T)=\\sum_{n\\ge 1}(-1)^{n-1}\\frac{T^n}{n},\\qquad \\exp_{\\widehat{\\mathbb{G}}_m}(T)=e^T-1=\\sum_{n\\ge 1}\\frac{T^n}{n!}.⟫",
+        "Using the multiplicative group ⟦\\widehat{\\mathbb{G}}_m:F(X,Y)=X+Y+XY⟧ as a concrete prototype gives ⟪\\log_{\\widehat{\\mathbb{G}}_m}(T)=\\sum_{n\\ge 1}(-1)^{n-1}\\frac{T^n}{n},\\qquad \\exp_{\\widehat{\\mathbb{G}}_m}(T)=e^T-1=\\sum_{n\\ge 1}\\frac{T^n}{n!}.⟫"
+      ],
+      [
+        "沿 Legendre 公式统计阶乘的 ⟦p⟧ 幂次 ⟦v_p(n!)=\\sum_{k\\ge 1}\\lfloor n/p^k\\rfloor=\\frac{n-s_p(n)}{p-1}⟧（⟦s_p(n)⟧ 为 ⟦p⟧ 进制各位和），得到第 ⟦n⟧ 项绝对值 ⟦|T^n/n!|_p=|T|_p^n\\,p^{v_p(n!)}⟧。",
+        "Legendre’s valuation formula ⟦v_p(n!)=\\frac{n-s_p(n)}{p-1}⟧ turns the ⟦p⟧-adic term size into ⟦|T^n/n!|_p=|T|_p^n\\,p^{v_p(n!)}⟧."
+      ],
+      [
+        "由此得精确分界：当 ⟦|T|_p<p^{-1/(p-1)}⟧ 时指数级数几何衰减收敛；同时乘以 ⟦p⟧ 倍算子 ⟦[p]_{\\widehat{E}}(T)=pT+\\cdots+uT^{p^h}+\\cdots⟧ 的首项系数决定了普通高度 ⟦h=1⟧（⟦p\\nmid a_p⟧）还是超奇异高度 ⟦h=2⟧（惰性素数）。",
+        "Consequently ⟦\\exp_{\\widehat{F}}(T)⟧ converges sharply on ⟦|T|_p<p^{-1/(p-1)}⟧, while the Newton polygon of ⟦[p]_{\\widehat{E}}(T)=pT+\\cdots⟧ distinguishes ordinary height-⟦1⟧ from supersingular height-⟦2⟧ reduction at inert primes."
+      ],
+      [
+        "在定理 A 与 `cm` 的局部计算中，沿着 CM theta 导数的形式幂级数展开，每次求导抵消一分母因子 ⟦m!⟧ 并借助超奇异/惰性素点的形式群同源高度，赢得远超普通 Taylor 导数的整除下界。",
+        "In Theorem A’s `cm` step, formal-group coordinates align theta derivatives with higher ⟦p⟧-divisibility slopes, harvesting inert-prime factors cleanly beyond naive ⟦m!⟧ normalization."
+      ]
+    ],
+    "example": [
+      [
+        "取 ⟦p=3⟧：对于 ⟦n=1,\\dots,9⟧，对数分母估值 ⟦v_3(n)=0,0,1,0,0,1,0,0,2⟧（只在 ⟦3^k⟧ 倍数处跳跃），因此在 ⟦|T|_3<1⟧ 均收敛；而阶乘分母估值 ⟦v_3(n!)=0,0,1,1,1,2,2,2,4⟧ 沿斜率 ⟦\\frac{n}{p-1}=\\frac{n}{2}⟧ 线性攀升，从而要求更严苛的半径 ⟦|T|_3<3^{-1/2}\\approx 0.57735⟧。同时 ⟦[3]_{\\widehat{\\mathbb{G}}_m}(T)=(1+T)^3-1=3T+3T^2+T^3⟧ 的系数估值 ⟦1,1,0⟧ 直接读出高度 ⟦1⟧ 的牛顿多边形。",
+        "At ⟦p=3⟧ across ⟦n=1,\\dots,9⟧, ⟦v_3(n)=[0,0,1,0,0,1,0,0,2]⟧ grows only logarithmically (converging on ⟦|T|_3<1⟧), whereas ⟦v_3(n!)=[0,0,1,1,1,2,2,2,4]⟧ climbs linearly along slope ⟦n/2⟧, contracting convergence to ⟦|T|_3<3^{-1/2}\\approx 0.57735⟧."
+      ]
+    ],
+    "figure": [
+      "左图在 ⟦p=3⟧ 下对比对数分母估值 ⟦v_3(n)⟧（青线阶梯状滞后）与指数分母估值 ⟦v_3(n!)⟧（金线贴近渐近斜率 ⟦n/2⟧）；右图展示 ⟦\\mathbb{C}_3⟧ 中的双同心收敛圆：对数在 ⟦|T|_3<1⟧ 收敛，而指数只收敛于 ⟦|T|_3<3^{-1/2}⟧。",
+      "Left: ⟦p=3⟧ valuation comparison of ⟦v_3(n)⟧ (logarithmic jumps) versus ⟦v_3(n!)⟧ tracking slope ⟦n/2⟧. Right: concentric ⟦3⟧-adic disks ⟦|T|_3<1⟧ for ⟦\\log_{\\widehat{\\mathbb{G}}_m}⟧ and ⟦|T|_3<3^{-1/2}⟧ for ⟦\\exp_{\\widehat{\\mathbb{G}}_m}⟧."
+    ],
+    "why": [
+      "没有形式群局部坐标与 ⟦p^{-1/(p-1)}⟧ 估值分析，定理 A 的高阶 CM 导数为何能在惰性素数上积累巨大幂次就会显得突兀；这是从经典 ⟦p⟧-adic 整数跃升到正式算术斜坡估值的关键桥梁。",
+      "Without formal-group coordinates and ⟦p^{-1/(p-1)}⟧ valuation growth, the inert-prime divisibility gain of high-order CM derivatives in `cm` and Theorem A would appear unmotivated."
+    ],
+    "check": {
+      "q": [
+        "为何同样是 ⟦p=3⟧ 处的级数，⟦\\sum (-1)^{n-1}T^n/n⟧ 能在整个 ⟦|T|_3<1⟧ 上收敛，而 ⟦\\sum T^n/n!⟧ 却不能在 ⟦|T|_3=3^{-1/2}⟧ 边界上收敛？",
+        "Why does ⟦\\sum (-1)^{n-1}T^n/n⟧ converge for all ⟦|T|_3<1⟧ while ⟦\\sum T^n/n!⟧ stops at ⟦|T|_3<3^{-1/2}⟧?"
+      ],
+      "a": [
+        "因为 ⟦|n|_3^{-1}=3^{v_3(n)}\\le n⟧ 只呈线性增长，被任意 ⟦|T|_3^n\\ (|T|_3<1)⟧ 的指数衰减压倒；而 ⟦|n!|_3^{-1}=3^{v_3(n!)}\\asymp (3^{1/2})^n⟧ 呈指数增长，正好在 ⟦|T|_3=3^{-1/2}⟧ 处抵消衰减。",
+        "Because ⟦|1/n|_3\\le n⟧ grows at most polynomially and is crushed by ⟦|T|_3^n⟧ whenever ⟦|T|_3<1⟧, whereas ⟦|1/n!|_3=3^{v_3(n!)}⟧ grows exponentially like ⟦3^{n/2}⟧ and cancels decay at radius ⟦3^{-1/2}⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["Rubinstein §12：导数斜坡、例外素数与估值", "Rubinstein §12: Ramps, exceptional primes and valuations"],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=36"
+      }
+    ]
+  },
+  "lattice-covolume": {
+    "lead": [
+      "同一条离散格 ⟦\\Lambda\\subset\\mathbb{R}^d⟧ 或 ⟦\\mathbb{C}^d⟧ 可以有很多长得完全不同的基：一组近乎正交、短小精悍，另一组极其倾斜细长。无论怎么用整幺模矩阵 ⟦U\\in\\mathrm{SL}_d(\\mathbb{Z})⟧ 换基，基本平行多面体的“余体积” ⟦\\operatorname{covol}(\\Lambda)=\\sqrt{\\det G}⟧ 却保持绝对不变；而当取指数为 ⟦N⟧ 的子格 ⟦\\Lambda'\\subset\\Lambda⟧ 时，余体积恰好膨胀为 ⟦N\\cdot\\operatorname{covol}(\\Lambda)⟧。",
+      "A single lattice ⟦\\Lambda\\subset\\mathbb{R}^d⟧ admits infinitely many bases—some nearly orthogonal, others severely skewed—yet every integral unimodular change of basis preserves the fundamental domain volume ⟦\\operatorname{covol}(\\Lambda)=\\sqrt{\\det G}⟧. Passing to a sublattice ⟦\\Lambda'\\subset\\Lambda⟧ of finite index ⟦N⟧ scales covolume cleanly by ⟦N⟧."
+    ],
+    "terms": [
+      [
+        ["格、生成矩阵与 Gram 矩阵", "Lattice, basis matrix & Gram matrix"],
+        ["若 ⟦\\Lambda=B\\mathbb{Z}^r\\subset\\mathbb{C}^d⟧（列向量构成基），则内积矩阵 ⟦G=B^*B\\in\\mathbb{C}^{r\\times r}⟧ 为正定 Hermitian 矩阵，记录各基向量的长度平方与夹角。", "When ⟦\\Lambda=B\\mathbb{Z}^r\\subset\\mathbb{C}^d⟧ has basis matrix ⟦B⟧, the Gram matrix ⟦G=B^*B⟧ is positive-definite Hermitian and encodes all basis inner products."]
+      ],
+      [
+        ["余体积 ⟦\\operatorname{covol}(\\Lambda)⟧", "Covolume ⟦\\operatorname{covol}(\\Lambda)⟧"],
+        ["基本多面体 ⟦B[0,1)^r⟧ 的体积平方等于 ⟦\\det G=|\\det B|^2⟧，即 ⟦\\operatorname{covol}(\\Lambda)=\\sqrt{\\det G}⟧，与所选格基完全无关。", "The volume of a fundamental parallelepiped ⟦B[0,1)^r⟧ equals ⟦\\operatorname{covol}(\\Lambda)=\\sqrt{\\det G}=|\\det B|⟧, invariant under any unimodular basis change."]
+      ],
+      [
+        ["子格指数与行列式乘积法则", "Sublattice index & determinant scaling"],
+        ["若整数变换 ⟦B'=BU⟧（⟦\\det U\\neq 0⟧）把 ⟦\\Lambda⟧ 映射到有限指数子格 ⟦\\Lambda'\\subset\\Lambda⟧，则指数 ⟦[\\Lambda:\\Lambda']=|\\det U|⟧，且 ⟦\\det G'=|\\det U|^2\\det G⟧。", "An integral sublattice ⟦B'=BU⟧ has finite index ⟦[\\Lambda:\\Lambda']=|\\det U|⟧ and scales the Gram determinant by ⟦\\det G'=|\\det U|^2\\det G⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "记格基为列矩阵 ⟦B=[v_1,\\dots,v_r]⟧，由内积定义 ⟦G_{ij}=\\langle v_i,v_j\\rangle⟧，即得 ⟦G=B^*B⟧。对斜基向量施以正幺模变换 ⟦B\\mapsto BU\\ (|\\det U|=1)⟧，有 ⟪\\det G'=\\det(U^*GU)=|\\det U|^2\\det G=\\det G.⟫",
+        "Form the Gram matrix ⟦G=B^*B⟧ from column vectors ⟦v_i⟧; any unimodular change ⟦B\\mapsto BU\\ (|\\det U|=1)⟧ leaves covolume strictly unchanged: ⟪\\det G'=\\det(U^*GU)=|\\det U|^2\\det G=\\det G.⟫"
+      ],
+      [
+        "由 Hadamard 不等式，实际体积恒不超过各向量长度之积 ⟦\\sqrt{\\det G}\\le\\prod_i\\|v_i\\|⟧；只有当所有基向量两两正交时取等，而倾斜基虽各自更长却不改变真体积。",
+        "By Hadamard’s bound ⟦\\sqrt{\\det G}\\le\\prod_i\\|v_i\\|⟧, equality holds only for orthogonal bases, whereas skewed bases inflate vector norms while preserving true covolume."
+      ],
+      [
+        "当取非幺模整数矩阵 ⟦U⟧（如分母清除或模条件限制后的子格）时，基本多面体 ⟦B'[0,1)^r⟧ 内精确包含 ⟦[\\Lambda:\\Lambda']=|\\det U|⟧ 个原格代表元（剩余类），体积放大 ⟦|\\det U|⟧ 倍。",
+        "For an integer matrix ⟦U⟧ with ⟦|\\det U|>1⟧, the enlarged fundamental parallelepiped encloses exactly ⟦[\\Lambda:\\Lambda']=|\\det U|⟧ coset points of ⟦\\Lambda⟧, multiplying covolume by ⟦|\\det U|⟧."
+      ],
+      [
+        "反过来按 Minkowski 凸体定理与 Hermite 常数 ⟦\\gamma_r⟧，已知真余体积受控就必能反推出短向量上界 ⟦\\lambda_1(\\Lambda)^2\\le\\gamma_r\\,(\\det G)^{1/r}⟧（二维情形 ⟦\\gamma_2=2/\\sqrt{3}⟧）。",
+        "Conversely, Minkowski’s convex-body theorem and Hermite’s constant guarantee short nonzero vectors inside any low-covolume lattice: ⟦\\lambda_1(\\Lambda)^2\\le\\gamma_r(\\det G)^{1/r}⟧ (⟦\\gamma_2=2/\\sqrt{3}⟧ in dimension ⟦2⟧)."
+      ],
+      [
+        "这正是证明核心账本 `index-budget`、`height` 与 `kronecker-epstein` 的几何底盘：一边通过 `product` 公式绑定有限素点指数 ⟦|\\det U|_p^{-1}⟧，另一边用无穷端余体积 ⟦\\log\\det G⟧ 控制总高度。",
+        "This invariance underpins `index-budget`, `height`, and `kronecker-epstein`: pairing finite-place basis-change denominators ⟦v_p(\\det U)⟧ with archimedean Gram covolumes ⟦\\tfrac12\\log\\det G⟧."
+      ]
+    ],
+    "example": [
+      [
+        "在 ⟦\\mathbb{Z}^2⟧ 中，倾斜基 ⟦B_1=\\begin{pmatrix}1&3\\\\0&1\\end{pmatrix}⟧（第二个基向量长度平方 ⟦10⟧）与标准正交基 ⟦B_2=I_2⟧ 通过 ⟦U=\\begin{pmatrix}1&-3\\\\0&1\\end{pmatrix}⟧（⟦\\det U=1⟧）互换，均有 ⟦\\det G_1=1\\cdot 10-3^2=1=\\det G_2⟧。而子格 ⟦B'=\\begin{pmatrix}2&1\\\\0&3\\end{pmatrix}⟧（⟦G'=\\begin{pmatrix}4&2\\\\2&10\\end{pmatrix}⟧）满足 ⟦\\det G'=40-4=36⟧，余体积为 ⟦\\sqrt{36}=6⟧，基本平行四边形内恰有 ⟦6⟧ 个整点 ⟦(0,0),(1,0),(1,1),(2,1),(1,2),(2,2)⟧，满足二维 Hermite 界 ⟦\\|(2,0)\\|^2=4\\le \\tfrac{2}{\\sqrt{3}}\\cdot 6\\approx 6.928⟧。",
+        "In ⟦\\mathbb{Z}^2⟧, the skewed basis ⟦B_1=\\begin{pmatrix}1&3\\\\0&1\\end{pmatrix}⟧ and ⟦I_2⟧ share ⟦\\det G_1=1\\cdot 10-9=1=\\det I_2⟧. For sublattice ⟦B'=\\begin{pmatrix}2&1\\\\0&3\\end{pmatrix}⟧, ⟦G'=\\begin{pmatrix}4&2\\\\2&10\\end{pmatrix}⟧ has ⟦\\det G'=36⟧ and covolume ⟦6⟧, enclosing 6 coset lattice points and obeying Minkowski’s bound ⟦4\\le \\frac{2}{\\sqrt{3}}\\cdot 6\\approx 6.928⟧."
+      ]
+    ],
+    "figure": [
+      "左图在同一整点格 ⟦\\mathbb{Z}^2⟧ 上并置正交单位正方形（青色，⟦\\det B_2=1⟧）与由 ⟦v_2=(3,1)^\\top⟧ 拉伸的斜平行四边形（金色，⟦\\det B_1=1⟧）；右图展示指数为 ⟦6⟧ 的子格 ⟦B'=\\begin{pmatrix}2&1\\\\0&3\\end{pmatrix}⟧（⟦\\det G'=36⟧），内部包含精确 ⟦6⟧ 个金点代表元。",
+      "Left: identical unit covolume ⟦1⟧ shared by the orthonormal square (mint, ⟦\\det B_2=1⟧) and the sheared parallelogram along ⟦v_2=(3,1)^\\top⟧ (gold, ⟦\\det B_1=1⟧). Right: index-6 sublattice ⟦B'=\\begin{pmatrix}2&1\\\\0&3\\end{pmatrix}⟧ (⟦\\det G'=36⟧) enclosing its 6 gold coset lattice points."
+    ],
+    "why": [
+      "如果没有格余体积不变性与指数缩放法则，根本无法将局部整性变换对基的畸变剥离出来，也就无法写下 `height` 和定理 C 的行列式下界。",
+      "Without covolume invariance and index scaling, basis distortion could masquerade as height change—making Theorem C’s determinant lower bound impossible."
+    ],
+    "check": {
+      "q": [
+        "为何一个极为细长的格基（Hadamard 乘积 ⟦\\prod\\|v_i\\|\\gg 1⟧）仍可能只张成体积为 ⟦1⟧ 的格？",
+        "Why can an arbitrarily skewed basis with ⟦\\prod\\|v_i\\|\\gg 1⟧ still generate a lattice of covolume ⟦1⟧?"
+      ],
+      "a": [
+        "因为各基向量之间的夹角高度接近 ⟦0^\\circ⟧ 或 ⟦180^\\circ⟧，导致垂直投影分量迅速变小；在 Gram 行列式 ⟦\\det(B^\\top B)=\\prod\\|v_i^{\\perp}\\|^2⟧ 中，切向投影（如 ⟦(3,1)⟧ 中的横分量 ⟦3⟧）在 Gram-Schmidt 正交化时被完全减掉。",
+        "Because near-collinear basis vectors project mostly onto prior vectors; Gram–Schmidt subtracts the parallel component (like ⟦3⟧ in ⟦(3,1)⟧), leaving perpendicular heights of product ⟦1⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["Rubinstein §§8 & 14：Gram 矩阵与基完备化", "Rubinstein §§8 & 14: Gram matrices and basis completion"],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=29"
+      }
+    ]
+  },
+  "kronecker-epstein": {
+    "lead": [
+      "把 Dirichlet 级数的一维分母 ⟦n^{-s}⟧ 换成一个二维格点向量长度的幂 ⟦|v|^{-2s}⟧，就得到 Epstein zeta 函数 ⟦E_\\Lambda(s)⟧。在极点 ⟦s=1⟧ 附近，它不仅留数恰由格余体积决定，展开式里的常数项还通过 Kronecker 第一极限公式与 Chowla–Selberg 公式直接说出神秘的 CM 周期常数 ⟦\\log\\Omega_K⟧——彻底打通几何体积与分析常数之间的桥梁。",
+      "Replacing one-dimensional integers in Dirichlet series by nonzero lattice vectors yields the Epstein zeta function ⟦E_\\Lambda(s)=\\sum_{v\\in\\Lambda\\setminus\\{0\\}}|v|^{-2s}⟧. Near ⟦s=1⟧, Kronecker’s first limit formula and the Chowla–Selberg identity convert the constant term directly into explicit CM Gamma-periods—bridging geometry and analytic size constants."
+    ],
+    "terms": [
+      [
+        ["Epstein zeta 函数 ⟦E_\\Lambda(s)⟧", "Epstein zeta function ⟦E_\\Lambda(s)⟧"],
+        ["对二维正定格 ⟦\\Lambda\\subset\\mathbb{C}⟧，定义 ⟦E_\\Lambda(s)=\\sum_{v\\in\\Lambda\\setminus\\{0\\}}|v|^{-2s}⟧（⟦\\Re s>1⟧）；当 ⟦\\Lambda=\\mathbb{Z}[i]⟧ 时因式分解为 ⟦4\\zeta(s)L(s,\\chi_{-4})⟧。", "For a rank-2 lattice ⟦\\Lambda\\subset\\mathbb{C}⟧, ⟦E_\\Lambda(s)=\\sum_{v\\in\\Lambda\\setminus\\{0\\}}|v|^{-2s}⟧ converges on ⟦\\Re s>1⟧; for ⟦\\Lambda=\\mathbb{Z}[i]⟧ it factors explicitly as ⟦4\\zeta(s)L(s,\\chi_{-4})⟧."]
+      ],
+      [
+        ["Kronecker 第一极限公式", "Kronecker’s first limit formula"],
+        ["当 ⟦s=1+u\\to 1^+⟧ 时，⟦E_{\\mathbb{Z}+\\mathbb{Z}\\tau}(s)⟧（带余体积因子 ⟦(\\Im\\tau)^s⟧）的极点留数为 ⟦\\pi/(\\Im\\tau)⟧（若无归一化因子），而常数项精确由 Dedekind ⟦\\eta(\\tau)⟧ 对数给定。", "As ⟦s\\to 1^+⟧, the Laurent constant term of the binary Epstein zeta function at ⟦s=1⟧ is explicitly evaluated via ⟦\\log|\\eta(\\tau)|⟧, the Dedekind eta function."]
+      ],
+      [
+        ["Chowla–Selberg 周期公式", "Chowla–Selberg CM period formula"],
+        ["当 ⟦\\tau⟧ 属于 CM 虚二次域（如 ⟦\\tau=i⟧）时，模形式 ⟦|\\eta(\\tau)|⟧ 退化为特殊点上的 ⟦\\Gamma⟧ 函数值乘积，如 ⟦|\\eta(i)|=\\Gamma(1/4)/(2\\pi^{3/4})⟧，把模常数转为算术周期。", "Whenever ⟦\\tau\\in K\\cap\\mathbb{H}⟧ is a CM point (such as ⟦\\tau=i⟧), ⟦|\\eta(\\tau)|⟧ collapses to special Gamma products—for ⟦\\tau=i⟧, ⟦|\\eta(i)|=\\Gamma(1/4)/(2\\pi^{3/4})⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "对于正定二维格 ⟦\\Lambda=\\mathbb{Z}[i]⟧，按半径 ⟦R⟧ 圆盘数格点近似于圆面积 ⟦\\pi R^2⟧，从而级数 ⟦E_{\\mathbb{Z}[i]}(s)=\\sum' (m^2+n^2)^{-s}⟧ 在 ⟦s=1⟧ 处有简单极点，其留数恰由基本区域余体积 ⟦1⟧ 确定为 ⟦\\pi⟧。",
+        "Counting integer points of ⟦\\mathbb{Z}[i]⟧ in a disk of radius ⟦R⟧ yields area ⟦\\pi R^2\\ (\\operatorname{covol}=1)⟧, forcing ⟦E_{\\mathbb{Z}[i]}(s)=\\sum'(m^2+n^2)^{-s}⟧ to have residue ⟦\\pi⟧ at ⟦s=1⟧."
+      ],
+      [
+        "同时用 theta 函数与 Mellin 变换对格子和做完备化与 Poisson 求和，得到精确解析延拓，并将 ⟦s=1+u\\to 1⟧ 的常数项 ⟦c_0⟧ 表示为实解析 Eisenstein 级数的极限。",
+        "Applying Poisson summation to the lattice theta function completes ⟦E_\\Lambda(s)⟧ analytically across ⟦\\mathbb{C}⟧ and isolates the constant term ⟦c_0=\\lim_{s\\to 1}\\bigl(E_\\Lambda(s)-\\frac{\\pi}{\\operatorname{covol}(\\Lambda)(s-1)}\\bigr)⟧."
+      ],
+      [
+        "利用 Dedekind ⟦\\eta(\\tau)=e^{\\pi i\\tau/12}\\prod_{n\\ge 1}(1-e^{2\\pi i n\\tau})⟧，Kronecker 第一极限公式于 ⟦\\Lambda=\\mathbb{Z}[i]⟧ 给出：⟪E_{\\mathbb{Z}[i]}(1+u)=\\frac{\\pi}{u}+2\\pi\\bigl(\\gamma-\\log 2-2\\log|\\eta(i)|\\bigr)+O(u).⟫",
+        "Using ⟦\\eta(\\tau)=q^{1/24}\\prod_{n\\ge 1}(1-q^n)⟧ (⟦q=e^{2\\pi i\\tau}⟧), Kronecker’s first limit formula at ⟦\\tau=i⟧ gives ⟪E_{\\mathbb{Z}[i]}(1+u)=\\frac{\\pi}{u}+2\\pi\\bigl(\\gamma-\\log 2-2\\log|\\eta(i)|\\bigr)+O(u).⟫"
+      ],
+      [
+        "由 ⟦E_{\\mathbb{Z}[i]}(s)=4\\zeta(s)L(s,\\chi_{-4})⟧ 与 Chowla–Selberg 恒等式 ⟦|\\eta(i)|=\\Gamma(1/4)/(2\\pi^{3/4})⟧，上述超越对数常数立刻变成明确周期表达式 ⟦c_0=2\\pi\\bigl(\\gamma+\\log 2+\\tfrac32\\log\\pi-2\\log\\Gamma(\\tfrac14)\\bigr)⟧。",
+        "Pairing ⟦E_{\\mathbb{Z}[i]}(s)=4\\zeta(s)L(s,\\chi_{-4})⟧ with the Chowla–Selberg identity ⟦|\\eta(i)|=\\frac{\\Gamma(1/4)}{2\\pi^{3/4}}⟧ turns ⟦c_0⟧ into the explicit Gamma-period expression ⟦2\\pi(\\gamma+\\log 2+\\tfrac32\\log\\pi-2\\log\\Gamma(\\tfrac14))⟧."
+      ],
+      [
+        "在下一步 `period` 中，证明需要把由 Gaussian 范数积分（⟦\\frac1\\pi\\int_{\\mathbb{C}}|z|^{2j}e^{-|z|^2}\\mathrm{d}A=j!⟧）决定的大小估计线性增长率与素数和中的类数/L 值常数对齐——这正是 Kronecker 与 Chowla–Selberg 提供的“常数翻译字典”。",
+        "In `period`, the proof aligns the linear size constant from Gaussian integrals with the prime-sum ⟦L(1,\\chi)⟧ constant; Kronecker–Epstein and Chowla–Selberg provide that exact bridge."
+      ]
+    ],
+    "example": [
+      [
+        "取 ⟦\\Lambda=\\mathbb{Z}[i]⟧（⟦q=e^{-2\\pi}\\approx 0.00186744⟧），只需乘前几项就得 ⟦|\\eta(i)|\\approx 0.76822542⟧，与 ⟦\\Gamma(1/4)/(2\\pi^{3/4})⟧ 吻合至机器精度（误差 ⟦<10^{-15}⟧）；代回 Kronecker 公式给出 ⟦c_0\\approx 2.58498176⟧，正好等于 ⟦\\pi\\gamma+4L'(1,\\chi_{-4})⟧。此外在 ⟦s=2⟧ 处可交叉验算 ⟦E_{\\mathbb{Z}[i]}(2)=4\\cdot\\frac{\\pi^2}{6}\\cdot G\\approx 6.02681204⟧（⟦G\\approx 0.91596559⟧ 为 Catalan 常数）。",
+        "At ⟦\\Lambda=\\mathbb{Z}[i]⟧ with ⟦q=e^{-2\\pi}⟧, just a few product terms give ⟦|\\eta(i)|\\approx 0.76822542\\approx\\Gamma(1/4)/(2\\pi^{3/4})⟧ to 15 digits, producing ⟦c_0\\approx 2.58498176=\\pi\\gamma+4L'(1,\\chi_{-4})⟧. At ⟦s=2⟧, ⟦E_{\\mathbb{Z}[i]}(2)=4\\zeta(2)L(2,\\chi_{-4})\\approx 6.02681204⟧."
+      ]
+    ],
+    "figure": [
+      "左图曲线显示 ⟦E_{\\mathbb{Z}[i]}(s)⟧（蓝）在 ⟦s\\to 1^+⟧ 时贴近简单极点 ⟦\\pi/(s-1)⟧（粉虚线），两者之差（青线）平滑收敛至金色常数极限点 ⟦c_0\\approx 2.5850⟧；右图列出 Kronecker 第一极限公式、Chowla–Selberg 恒等式与 ⟦s=2⟧ 交叉检验数值。",
+      "Left: ⟦E_{\\mathbb{Z}[i]}(s)⟧ (blue) tracks ⟦\\pi/(s-1)⟧ (pink dashed) near ⟦s=1^+⟧, while their difference (mint) converges smoothly to the Kronecker–Chowla–Selberg limit ⟦c_0\\approx 2.5850⟧ (gold dot). Right: summary identities connecting ⟦\\eta(i)⟧ and ⟦\\Gamma(1/4)⟧."
+    ],
+    "why": [
+      "没有 Kronecker 第一极限公式与 Chowla–Selberg 公式，读者看到 `period` 突然用复平面高斯范数与 CM 周期去匹配素数和常数时，就看不懂“几何度量”是如何自动翻译成“L-函数数值常数”的。",
+      "Without Kronecker’s limit formula and Chowla–Selberg, aligning Gaussian norm constants with prime-sum constants in `period` would look mysterious rather than canonical."
+    ],
+    "check": {
+      "q": [
+        "为何 ⟦\\eta(i)=q^{1/24}\\prod_{n\\ge 1}(1-q^n)⟧ 只需要算前四项就能达到 ⟦10^{-11}⟧ 以上精度？",
+        "Why do just the first 4 terms of ⟦\\eta(i)=q^{1/24}\\prod_{n\\ge 1}(1-q^n)⟧ yield over 11 digits of accuracy?"
+      ],
+      "a": [
+        "因为在 ⟦\\tau=i⟧ 处，nome 参数 ⟦q=e^{-2\\pi}\\approx 0.0018674⟧ 非常小，到第四项 ⟦q^4\\approx 1.2\\times 10^{-11}⟧ 已被指数级压到极小。",
+        "Because at ⟦\\tau=i⟧ the nome ⟦q=e^{-2\\pi}\\approx 0.0018674⟧ is already tiny, so by ⟦n=4⟧ we have ⟦q^4\\approx 1.2\\times 10^{-11}⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["NIST DLMF §23.15 · Dedekind η 函数", "NIST DLMF §23.15 · Dedekind η Function"],
+        "url": "https://dlmf.nist.gov/23.15"
+      },
+      {
+        "title": ["Rubinstein §7：Gaussian 范数、CM 周期与常数", "Rubinstein §7: Gaussian norm, CM period and the constant"],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=16"
+      }
+    ]
+  }
+}

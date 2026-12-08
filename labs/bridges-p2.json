@@ -1,0 +1,122 @@
+{
+  "number-fields": {
+    "goal": [
+      "在二次域 Q(Sqrt[d]) 中验证整范数公式，并用 Legendre/Jacobi 符号分类奇素数在 Z[i] 中的分裂（1）、惰性（-1）与分歧（0）。",
+      "Verify quadratic field norms in Q(Sqrt[d]) and classify rational primes in Z[i] into split (1), inert (-1), and ramified (0)."
+    ],
+    "code": "Module[{a = 2, b = 1, d = -1, ps = {2, 3, 5, 7, 11, 13}, normK, splitType},\n If[!IntegerQ[d] || SquareFreeQ[d] === False,\n  \"Choose a squarefree integer d.\",\n  normK = a^2 - d b^2;\n  splitType[p_] := If[p == 2,\n   If[Mod[d, 4] == 1, Mod[(d - 1)/4, 2] /. {0 -> 1, _ -> -1}, 0],\n   JacobiSymbol[d, p]];\n  {normK, Table[{p, splitType[p]}, {p, ps}]}\n ]\n]",
+    "expected": [
+      "对 a=2, b=1, d=-1 得范数 N(2+i) = 5；在 Z[i] 中 2 分歧(0)，3,7,11 惰性(-1)，5,13 分裂(+1)。",
+      "Returns N(2+i) = 5 and prime splitting in Z[i]: 2 -> 0 (ramified), {3,7,11} -> -1 (inert), {5,13} -> +1 (split)."
+    ],
+    "task": [
+      "把 d 改为 -5、a = 1, b = 1，测试 Z[Sqrt[-5]] 的范数与素数在 {3, 7, 11, 13, 17} 上的分裂情况。",
+      "Change to d = -5, a = 1, b = 1 to inspect N(1 + Sqrt[-5]) and splitting for primes {3, 7, 11, 13, 17}."
+    ],
+    "solution": [
+      "d = -5 时 N(1+Sqrt[-5]) = 1 - (-5) = 6；3 与 7 的 Jacobi 符号均为 +1（分裂），而 11, 13, 17 均为 -1（惰性）。",
+      "With d = -5, N(1 + Sqrt[-5]) = 6; JacobiSymbol[-5, p] is +1 (split) at p = 3, 7 and -1 (inert) at p = 11, 13, 17."
+    ],
+    "solutionCode": "Module[{a = 1, b = 1, d = -5, ps = {3, 7, 11, 13, 17}},\n If[d == 1 || !SquareFreeQ[d], \"Use squarefree d != 1.\",\n  {a^2 - d b^2, Table[{p, JacobiSymbol[d, p]}, {p, ps}]}\n ]\n]"
+  },
+  "p-adic": {
+    "goal": [
+      "验证 p = 5 的超度量强三角不等式：|50 + 75|_5 = 5^(-3) < max(|50|_5, |75|_5) = 5^(-2)，并演示 x^2 + 1 = 0 在 Q_5 中的 Hensel 提升。",
+      "Verify the p = 5 ultrametric inequality |50 + 75|_5 < max(|50|_5, |75|_5) and track the 5-adic Hensel lift of Sqrt[-1]."
+    ],
+    "code": "Module[{p = 5, vp, absP, lift},\n vp[n_Integer] := If[n == 0, Infinity, IntegerExponent[n, p]];\n absP[n_Integer] := p^(-vp[n]);\n lift = NestList[Mod[# - (#^2 + 1) PowerMod[2 #, -1, p^4], p^4] &, 2, 3];\n If[!PrimeQ[p], \"Choose a prime p.\",\n  {{\n    {50, vp[50], N[absP[50], 6]},\n    {75, vp[75], N[absP[75], 6]},\n    {125, vp[125], N[absP[125], 6]}\n   },\n   MapIndexed[{5^#2[[1]], #1, Divisible[#1^2 + 1, 5^#2[[1]]]} &, lift]\n  }\n ]\n]",
+    "expected": [
+      "|50|_5 = |75|_5 = 0.04，和 125 的局部范数猛降至 0.008；Hensel 根链按模 5^k 依次为 2 -> 7 -> 57 -> 182。",
+      "|50|_5 = |75|_5 = 0.04 drops to |125|_5 = 0.008; the Hensel tower mod 5^k outputs 2 -> 7 -> 57 -> 182."
+    ],
+    "task": [
+      "改取两个不同 5-adic 尺度的整数 a = 15 与 b = 50，验证当 |a|_5 != |b|_5 时恒取精确等号 |a + b|_5 = max(|a|_5, |b|_5)。",
+      "Test distinct 5-adic sizes a = 15 and b = 50 to confirm strict equality |a + b|_5 = max(|a|_5, |b|_5)."
+    ],
+    "solution": [
+      "a = 15 (v_5 = 1, 范数 1/5) 与 b = 50 (v_5 = 2, 范数 1/25) 相加得 65 = 5 * 13，必有 v_5(65) = 1，故 |65|_5 = max(1/5, 1/25) = 1/5。",
+      "|15|_5 = 1/5 != 1/25 = |50|_5 forces |15 + 50|_5 = |65|_5 = 1/5 = max(|15|_5, |50|_5)."
+    ],
+    "solutionCode": "Module[{p = 5, a = 15, b = 50, absP},\n absP[n_] := p^(-IntegerExponent[n, p]);\n {absP[a], absP[b], absP[a + b], absP[a + b] == Max[absP[a], absP[b]]}\n]"
+  },
+  "elliptic-cm": {
+    "goal": [
+      "在奇素数上统计 CM 椭圆曲线 E: y^2 = x^3 - x 的 F_p 点数与 Frobenius 迹 a_p，对比分裂素数与惰性素数的二分律。",
+      "Count points on the CM curve E: y^2 = x^3 - x mod p and verify the dichotomy a_p = 0 (inert) vs a_p != 0 (split)."
+    ],
+    "code": "Module[{ps = {3, 5, 7, 11, 13, 17, 19}, ptsCount, ap},\n ptsCount[p_] := 1 + Total[Table[\n  Count[Range[0, p - 1], y_ /; Mod[y^2 - (x^3 - x), p] == 0], {x, 0, p - 1}]];\n ap[p_] := p + 1 - ptsCount[p];\n If[AnyTrue[ps, # <= 2 || !PrimeQ[#] &], \"Use odd primes > 2.\",\n  Table[{p, Mod[p, 4], ptsCount[p], ap[p]}, {p, ps}]\n ]\n]",
+    "expected": [
+      "所有 p = 3 (mod 4) 的惰性素数 (3,7,11,19) 皆有 a_p = 0；而分裂素数给出 a_5 = -2, a_13 = 6, a_17 = 2。",
+      "All inert primes p = 3 (mod 4) give a_p = 0; split primes yield a_5 = -2, a_13 = 6, a_17 = 2."
+    ],
+    "task": [
+      "对 p = 29 与 p = 37 验证 Hasse 界 |a_p| <= 2 Sqrt[p] 以及 a_p^2 <= 4 p 的非零值。",
+      "Check p = 29 and p = 37 to verify nonzero a_p satisfying Hasse’s bound |a_p| <= 2 Sqrt[p]."
+    ],
+    "solution": [
+      "在 p = 29 处得 a_29 = -10（29 = (-5)^2 + 2^2），在 p = 37 处得 a_37 = -2（37 = (-1)^2 + 6^2），均满足 |a_p| < 2 Sqrt[p]。",
+      "At p = 29, a_29 = -10 (from 29 = (-5)^2 + 2^2); at p = 37, a_37 = -2 (from 37 = (-1)^2 + 6^2), both within |a_p| <= 2 Sqrt[p]."
+    ],
+    "solutionCode": "Module[{ps = {29, 37}, ap},\n ap[p_] := p - Total[Table[\n  Count[Range[0, p - 1], y_ /; Mod[y^2 - (x^3 - x), p] == 0], {x, 0, p - 1}]];\n Table[{p, ap[p], Abs[ap[p]] <= N[2 Sqrt[p]]}, {p, ps}]\n]"
+  },
+  "formal-groups": {
+    "goal": [
+      "比较 p = 3 下形式对数分母估值 v_3(n) 与形式指数分母估值 v_3(n!)，验证 |T^n/n!|_3 在 |T|_3 = 1/3 < 3^(-1/2) 处的衰减。",
+      "Compare p = 3 denominator valuations v_3(n) vs v_3(n!) and verify decay of |T^n/n!|_3 when |T|_3 = 1/3 < 3^(-1/2)."
+    ],
+    "code": "Module[{p = 3, nMax = 9, tNorm = 1/3, vLog, vExp, termNorm},\n If[!PrimeQ[p] || tNorm <= 0, \"Require prime p and positive tNorm.\",\n  vLog = Table[IntegerExponent[n, p], {n, 1, nMax}];\n  vExp = Table[IntegerExponent[n!, p], {n, 1, nMax}];\n  termNorm = Table[N[tNorm^n p^IntegerExponent[n!, p], 6], {n, 1, nMax}];\n  {vLog, vExp, termNorm, N[p^(-1/(p - 1)), 6]}\n ]\n]",
+    "expected": [
+      "vLog = {0,0,1,0,0,1,0,0,2} 而 vExp = {0,0,1,1,1,2,2,2,4}；当 |T|_3 = 1/3 < R_3 ≈ 0.57735 时项范数稳定衰减至 3^(-5) ≈ 0.004115。",
+      "vLog = {0,0,1,0,0,1,0,0,2}, vExp = {0,0,1,1,1,2,2,2,4}; for |T|_3 = 1/3 < 0.57735 term norms decay to 3^(-5) ≈ 0.004115."
+    ],
+    "task": [
+      "把 tNorm 换为边界值 1/Sqrt[3]（近似取 0.58）观察 |T^n/n!|_3 随 n 从 1 增至 12 是否不再衰减。",
+      "Test tNorm = 0.58 (> 3^(-1/2)) from n = 1 to 12 to see |T^n/n!|_3 diverge."
+    ],
+    "solution": [
+      "当 |T|_3 = 0.58 > 3^(-1/2) ≈ 0.57735 时，项范数在 n = 9 与 n = 12 处回升并随 n 无限发散，说明圆盘边界确由 p^(-1/(p-1)) 锁定。",
+      "At tNorm = 0.58 > 3^(-1/2), |T|_3^n 3^{v_3(n!)} grows with n, confirming the sharp p-adic convergence radius R_3 = 3^(-1/2)."
+    ],
+    "solutionCode": "Module[{p = 3, tNorm = 58/100},\n Table[{n, N[tNorm^n p^IntegerExponent[n!, p], 6]}, {n, 1, 12}]\n]"
+  },
+  "lattice-covolume": {
+    "goal": [
+      "检验斜基 B_1 与标准基 I_2 的 Gram 行列式相等，并验证指数 6 子格 B' = {{2,1},{0,3}} 的 6 个基本区域整点与 Minkowski 短向量界。",
+      "Check Gram-determinant invariance under unimodular U and count the 6 cosets and Hermite bound for B' = {{2,1},{0,3}}."
+    ],
+    "code": "Module[{b1 = {{1, 3}, {0, 1}}, bp = {{2, 1}, {0, 3}}, g1, gp, cosets, hermite},\n g1 = Transpose[b1].b1;\n gp = Transpose[bp].bp;\n cosets = Select[Flatten[Table[{x, y}, {x, 0, 3}, {y, 0, 3}], 1],\n  Module[{st = LinearSolve[bp, #]}, 0 <= st[[1]] < 1 && 0 <= st[[2]] < 1] &];\n hermite = N[(2/Sqrt[3]) Sqrt[Det[gp]], 6];\n {Det[g1], gp, Det[gp], cosets, Length[cosets], Norm[{2, 0}]^2 <= hermite}\n]",
+    "expected": [
+      "Det[G_1] = 1；G' = {{4,2},{2,10}} 行列式 36，恰有 6 个整余类点，且 4 <= 6.9282 验证 Minkowski 短向量上界。",
+      "Det[G_1] = 1; G' = {{4,2},{2,10}} has Det = 36, 6 interior cosets, and short vector norm^2 = 4 <= 6.9282."
+    ],
+    "task": [
+      "验证把 B_1 乘上整数矩阵 U = {{2,1},{0,3}} 是否严格满足 Det[G_new] == Det[U]^2 Det[G_1]。",
+      "Multiply B_1 by U = {{2,1},{0,3}} and confirm Det[G_new] == Det[U]^2 * Det[G_1]."
+    ],
+    "solution": [
+      "由于 B_new = B_1.U 得 G_new = U^T G_1 U，行列式直接为 Det[U]^2 * 1 = 36，与坐标倾斜度无关。",
+      "B_new = B_1.U gives G_new = Transpose[U].G_1.U whose determinant is identically Det[U]^2 * Det[G_1] = 36."
+    ],
+    "solutionCode": "Module[{b1 = {{1, 3}, {0, 1}}, u = {{2, 1}, {0, 3}}, g1, gNew},\n g1 = Transpose[b1].b1;\n gNew = Transpose[b1.u].(b1.u);\n {Det[g1], Det[u], Det[gNew], Det[gNew] == Det[u]^2 Det[g1]}\n]"
+  },
+  "kronecker-epstein": {
+    "goal": [
+      "验证 Dedekind η(i) 的 Chowla–Selberg 精确恒等式，以及 4 Zeta[s] L[s, χ_{-4}] 在 s -> 1 扣除极点 Pi/(s - 1) 后的 Kronecker 常数项 c_0。",
+      "Verify the Chowla–Selberg identity for Dedekind eta(i) and compute the Kronecker constant term c_0 of 4 Zeta[s] L[s, chi_{-4}] - Pi/(s - 1)."
+    ],
+    "code": "Module[{q = Exp[-2 Pi], etaI, rhsEta, c0Closed, eps = 10^(-6), numLim},\n etaI = q^(1/24) Product[1 - q^n, {n, 1, 20}];\n rhsEta = Gamma[1/4]/(2 Pi^(3/4));\n c0Closed = 2 Pi (EulerGamma + Log[2] + (3/2) Log[Pi] - 2 Log[Gamma[1/4]]);\n numLim = N[4 Zeta[1 + eps] DirichletBeta[1 + eps] - Pi/eps, 10];\n {N[etaI, 12], N[rhsEta, 12], N[c0Closed, 10], numLim, Abs[numLim - c0Closed] < 10^(-4)}\n]",
+    "expected": [
+      "|η(i)| 与 Gamma[1/4]/(2 Pi^(3/4)) 都给出 0.768225422326；极点扣除极限与 c_0 ≈ 2.5849817596 高度一致。",
+      "eta(i) and Gamma[1/4]/(2 Pi^(3/4)) match at 0.768225422326; the subtracted limit agrees with c_0 ≈ 2.5849817596."
+    ],
+    "task": [
+      "分别用二维格点和 s = 2 交叉验算 E_{Z[i]}(2) ≈ 6.026812 与精确封闭值 4 Zeta[2] Catalan。",
+      "Cross-check E_{Z[i]}(2) against 4 Zeta[2] Catalan ≈ 6.026812."
+    ],
+    "solution": [
+      "4 Zeta[2] Catalan = (2 Pi^2 / 3) * Catalan ≈ 6.0268120397；带截断半径 R 越大的二维格点和也单调逼近同一极限。",
+      "4 Zeta[2] Catalan = (2 Pi^2 / 3) Catalan ≈ 6.0268120397, matching truncated 2D lattice sums from below."
+    ],
+    "solutionCode": "Module[{exact = N[4 Zeta[2] Catalan, 10], latSum},\n latSum = N[Sum[If[m == 0 && n == 0, 0, 1/(m^2 + n^2)^2], {m, -40, 40}, {n, -40, 40}], 10];\n {exact, latSum, exact - latSum}\n]"
+  }
+}

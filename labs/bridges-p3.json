@@ -1,0 +1,122 @@
+{
+  "unitary-groups": {
+    "goal": [
+      "对比正定群 U(2)（保持 I_2）与不定群 U(1,1)（保持 J = Diag[{1,-1}]），验证双曲拉伸矩阵 B(t) 的度量不变性与特征值无界扩张。",
+      "Contrast compact U(2) (metric I_2) against indefinite U(1,1) (metric Diag[{1,-1}]), verifying B(t)^T J B(t) = J and unbounded eigenvalues."
+    ],
+    "code": "Module[{jPlus = IdentityMatrix[2], jIndef = DiagonalMatrix[{1, -1}], r, b, th = Pi/5, tVal},\n r = {{Cos[th], -Sin[th]}, {Sin[th], Cos[th]}};\n b[t_] := {{Cosh[t], Sinh[t]}, {Sinh[t], Cosh[t]}};\n tVal = Log[2];\n {{\n   Chop[Transpose[r].jPlus.r - jPlus] == {{0, 0}, {0, 0}},\n   N[Abs /@ Eigenvalues[r], 6]\n  },\n  {\n   Simplify[Transpose[b[tVal]].jIndef.b[tVal] == jIndef],\n   b[tVal],\n   Eigenvalues[b[tVal]],\n   Det[b[tVal]]\n  }}\n]",
+    "expected": [
+      "正交旋转 R 保持 I_2 且两个特征值模长皆为 1；双曲提升矩阵在 t = Log[2] 处为 {{5/4, 3/4}, {3/4, 5/4}}，严格保持 Diag[{1,-1}] 且特征值为 {2, 1/2}。",
+      "Rotation R preserves I_2 with unit eigenvalues; B[Log[2]] = {{5/4, 3/4}, {3/4, 5/4}} preserves Diag[{1,-1}] with eigenvalues {2, 1/2} and Det = 1."
+    ],
+    "task": [
+      "把 tVal 增大到 Log[10]，观察双曲矩阵特征值如何膨胀到 10 而依然保持行列式等于 1。",
+      "Increase tVal to Log[10] to observe unbounded eigenvalue growth while Det stays 1."
+    ],
+    "solution": [
+      "在 t = Log[10] 处 B = {{101/20, 99/20}, {99/20, 101/20}}，其特征值变为 {10, 1/10}，始终满足乘积为 1 且保存双曲形式 x_1^2 - x_2^2。",
+      "At t = Log[10], B = {{101/20, 99/20}, {99/20, 101/20}} has eigenvalues {10, 1/10} with Det = 1."
+    ],
+    "solutionCode": "Module[{j = DiagonalMatrix[{1, -1}], b, m},\n b[t_] := {{Cosh[t], Sinh[t]}, {Sinh[t], Cosh[t]}};\n m = Simplify[b[Log[10]]];\n {m, Simplify[Transpose[m].j.m == j], Eigenvalues[m], Det[m]}\n]"
+  },
+  "kernel-operators": {
+    "goal": [
+      "验证矩阵 K = {{2,1},{0,1}} 的 Hilbert-Schmidt 范数恒等式 ||K||_HS^2 = Sum[|K_ij|^2] = Tr[K^T.K] = Sum[sigma_k^2] = 6，并数值检验对称高斯核的特征值平方和。",
+      "Verify ||K||_HS^2 = Sum[|K_ij|^2] = Tr[K^T.K] = Sum[sigma_k^2] = 6 on K = {{2,1},{0,1}} and test a symmetric Gaussian kernel."
+    ],
+    "code": "Module[{k = {{2, 1}, {0, 1}}, gram, entrySq, trK, sVals, nGrid = 8, gMat},\n gram = Transpose[k].k;\n entrySq = Total[Flatten[Abs[k]^2]];\n trK = Tr[gram];\n sVals = SingularValueList[N[k, 12]];\n gMat = Table[N[Exp[-((i - j)/nGrid)^2]], {i, 1, nGrid}, {j, 1, nGrid}];\n {{\n   entrySq, trK, Total[sVals^2], Chop[Total[sVals^2] - entrySq]\n  },\n  {\n   N[Total[Flatten[gMat^2]], 8],\n   N[Tr[Transpose[gMat].gMat], 8],\n   N[Total[Eigenvalues[gMat]^2], 8]\n  }}\n]",
+    "expected": [
+      "对于 K，三者均精准给出 6；对于 8×8 对称高斯核矩阵，矩阵元平方和、Tr[G^T.G] 与特征值平方和也完全一致（约 49.038）。",
+      "For K all three quantities equal 6; for the 8x8 symmetric Gaussian kernel, entry squares, Tr[G^T.G], and eigenvalue squares match identically (~49.038)."
+    ],
+    "task": [
+      "用秩计算下界公式 Tr[G]^2 / Tr[G.G] 估计上述 8×8 对称高斯核矩阵的有效秩，并对比真实特征值个数的分布。",
+      "Estimate the effective rank Tr[G]^2 / Tr[G.G] of the 8x8 Gaussian kernel matrix and inspect its eigenvalue decay."
+    ],
+    "solution": [
+      "由对称高斯矩阵计算 Tr[G] = 8，而 Tr[G.G] ≈ 49.038，从而有效秩下界为 64/49.038 ≈ 1.305，说明强相关高斯核的能量集中在主特征模式上。",
+      "Tr[G] = 8 and Tr[G.G] ≈ 49.038 yield effective rank 64/49.038 ≈ 1.305, reflecting rapid spectral decay of smooth Gaussian kernels."
+    ],
+    "solutionCode": "Module[{nGrid = 8, gMat, eigs},\n gMat = Table[N[Exp[-((i - j)/nGrid)^2], 10], {i, 1, nGrid}, {j, 1, nGrid}];\n eigs = Eigenvalues[gMat];\n {Tr[gMat]^2/Tr[gMat.gMat], Count[eigs, x_ /; x > 0.1], Take[eigs, 4]}\n]"
+  },
+  "automorphic-forms": {
+    "goal": [
+      "实现 SL_2(Z) 基本区域约化算法（交替应用 T(z) = z + 1 与 S(z) = -1/z），在 z_0 = 1/4 + I/2 上追踪路径并验证双曲高度的递增。",
+      "Implement SL_2(Z) fundamental-domain reduction alternating T(z)=z+1 and S(z)=-1/z, tracing z_0 = 1/4 + I/2 into F."
+    ],
+    "code": "Module[{reduceStep, z0 = 1/4 + I/2, orbit},\n reduceStep[z_] := Module[{w = z - Round[Re[z]]},\n  If[Abs[w] < 1, -1/w, w]];\n If[Im[z0] <= 0, \"Require z0 in the upper half-plane Im[z0] > 0.\",\n  orbit = NestWhileList[reduceStep, z0, !(Abs[Re[#]] <= 1/2 && Abs[#] >= 1) &, 1, 20];\n  {orbit, {Abs[Re[Last[orbit]]] <= 1/2, Abs[Last[orbit]] >= 1}, Im /@ orbit}\n ]\n]",
+    "expected": [
+      "轨道从 1/4 + I/2 经 S 映射为 -4/5 + 8I/5，最后平移 T 落入基本区域 F 的 1/5 + 8I/5（模长约 1.612 >= 1），虚部严格递增。",
+      "Traces 1/4 + I/2 -> -4/5 + 8I/5 -> 1/5 + 8I/5 inside F (|z| ≈ 1.612 >= 1) with strictly increasing Im[z]."
+    ],
+    "task": [
+      "对更靠近实轴的点 z0 = 7/12 + I/20 跑同一算法，数一数需要多少次 S 反演才能进入 F。",
+      "Run the reduction algorithm on z0 = 7/12 + I/20 close to the real axis and count S-steps."
+    ],
+    "solution": [
+      "起始点实部四舍五入移至 -5/12 + I/20（模平方约 0.176），经过多次反演与平移后虚部快速抬升并收敛入基本区域 F。",
+      "Starting near the cusp at 7/12 + I/20 triggers a short chain of S inversions and translations until landing cleanly inside F."
+    ],
+    "solutionCode": "Module[{reduceStep, z0 = 7/12 + I/20, path},\n reduceStep[z_] := Module[{w = z - Round[Re[z]]}, If[Abs[w] < 1, -1/w, w]];\n path = NestWhileList[reduceStep, z0, !(Abs[Re[#]] <= 1/2 && Abs[#] >= 1) &, 1, 30];\n {Length[path] - 1, Last[path] - Round[Re[Last[path]]], N[Last[path] - Round[Re[Last[path]]], 6]}\n]"
+  },
+  "poincare-series": {
+    "goal": [
+      "通过验证基本区域 F 与反演像 S(F) 的双曲面积同为 Pi/3，并象征性积分展开式中的水平与垂直积分确认系数提取公式。",
+      "Verify hyperbolic areas Area[F] == Area[S(F)] == Pi/3 and evaluate the unfolded Fourier and Gamma integrals."
+    ],
+    "code": "Module[{k = 12, m = 1, n = 1, areaF, xInt, yInt},\n areaF = Integrate[1/y^2, {x, -1/2, 1/2}, {y, Sqrt[1 - x^2], Infinity}];\n xInt = Integrate[Exp[2 Pi I (m - n) x], {x, 0, 1}];\n yInt = Assuming[k >= 4 && m > 0, Integrate[Exp[-4 Pi m y] y^(k - 2), {y, 0, Infinity}]];\n {areaF, xInt, yInt, yInt == (k - 2)!/(4 Pi m)^(k - 1)}\n]",
+    "expected": [
+      "基本区域双曲面积精准为 Pi/3；水平积分对 n = m 给出 1（其余为零）；垂直积分与 Gamma[k-1]/(4 Pi m)^(k-1) 完全相等。",
+      "Area[F] evaluates exactly to Pi/3; horizontal integration gives KroneckerDelta[m,n]; vertical integral equals (k-2)!/(4 Pi m)^(k-1)."
+    ],
+    "task": [
+      "把测试索引改为 m = 1, n = 2 验证水平展开积分自动归零（正交过滤掉所有 n != m）。",
+      "Set m = 1, n = 2 to verify horizontal orthogonality annihilates off-diagonal Fourier terms."
+    ],
+    "solution": [
+      "当 m = 1, n = 2 时 Integrate[Exp[-2 Pi I x], {x, 0, 1}] = 0，说明 Poincaré 级数通过展开法精准投影出第 m 个 Fourier 系数。",
+      "For m = 1, n = 2, Integrate[Exp[-2 Pi I x], {x, 0, 1}] = 0, filtering every frequency except n = m."
+    ],
+    "solutionCode": "Module[{m = 1},\n Table[{n, Simplify[Integrate[Exp[2 Pi I (m - n) x], {x, 0, 1}]]}, {n, 1, 5}]\n]"
+  },
+  "hecke-L": {
+    "goal": [
+      "展开 Ramanujan 尖点形式 Delta(q) 检验 tau(1..6)，验证乘法公式 tau(6) == tau(2) tau(3)、递推式 tau(4) == tau(2)^2 - 2^11 及 Deligne 界。",
+      "Expand Ramanujan’s Delta(q) up to q^6, verify multiplicativity tau(6)==tau(2)tau(3), recursion tau(4)==tau(2)^2-2^11, and Deligne bounds."
+    ],
+    "code": "Module[{nMax = 8, ser, tau},\n ser = CoefficientList[Series[q Product[(1 - q^n)^24, {n, 1, nMax}], {q, 0, nMax}], q];\n tau[n_] := ser[[n + 1]];\n {{\n   Table[{n, tau[n]}, {n, 1, 6}],\n   tau[4] == tau[2]^2 - 2^11,\n   tau[6] == tau[2] tau[3]\n  },\n  Table[{p, Abs[tau[p]], N[2 p^(11/2), 6], N[Abs[tau[p]]/(2 p^(11/2)), 5]}, {p, {2, 3, 5}}]\n }\n]",
+    "expected": [
+      "展开得 tau(1..6) = {1, -24, 252, -1472, 4830, -6048}；递推与乘性恒等式全为 True；Deligne 比值依次为 0.2652, 0.2993, 0.3456。",
+      "Gives tau(1..6) = {1, -24, 252, -1472, 4830, -6048}; recursion/multiplicativity hold True; Deligne ratios are 0.2652, 0.2993, 0.3456."
+    ],
+    "task": [
+      "利用素幂递推计算 tau(8) 并与 Series 展开中的第 8 项直接比较，同时验证著名的 Ramanujan 同余 tau(p) == 1 + p^11 (mod 691)。",
+      "Check tau(8) via prime-power recursion vs Series expansion and test tau(p) == 1 + p^11 (mod 691)."
+    ],
+    "solution": [
+      "算得 tau(8) = 84480 与幂级数 q^8 系数一致；且在 p=2,3,5 上均满足 tau(p) ≡ 1 + p^11 (mod 691)。",
+      "Both methods give tau(8) = 84480, and tau(p) === 1 + p^11 (mod 691) holds across p = 2, 3, 5."
+    ],
+    "solutionCode": "Module[{ser, tau},\n ser = CoefficientList[Series[q Product[(1 - q^n)^24, {n, 1, 10}], {q, 0, 10}], q];\n tau[n_] := ser[[n + 1]];\n {\n  {tau[8], tau[2] tau[4] - 2^11 tau[2], tau[8] == tau[2] tau[4] - 2^11 tau[2]},\n  Table[{p, Mod[tau[p] - (1 + p^11), 691] == 0}, {p, {2, 3, 5, 7}}]\n }\n]"
+  },
+  "local-global-euler": {
+    "goal": [
+      "对全局有理比例因子 a = 180/49（对应 2^2 * 3^2 * 5 * 7^-2）验证全体素点局部绝对值乘积恒为 1，以及带符号对数之和严格归零。",
+      "Check the local-global product formula |a|_Infinity * Prod_p |a|_p == 1 and logarithmic zero balance for a = 180/49."
+    ],
+    "code": "Module[{a = 180/49, fac, infNorm, localNorms, prodVal, logSum},\n If[!NumericQ[a] || a == 0, \"Choose nonzero rational a.\",\n  fac = FactorInteger[Abs[a]];\n  infNorm = Abs[a];\n  localNorms = (#[[1]]^(-#[[2]])) & /@ fac;\n  prodVal = infNorm Times @@ localNorms;\n  logSum = N[Log[infNorm] + Total[Log /@ localNorms], 12];\n  {fac, infNorm, localNorms, prodVal, Chop[logSum]}\n ]\n]",
+    "expected": [
+      "分解给出 {2->2, 3->2, 5->1, 7->-2}；无穷范数 180/49 与各局部范数 {1/4, 1/9, 1/5, 49} 乘积精确等于 1，对数平衡和为 0。",
+      "Factors {2->2, 3->2, 5->1, 7->-2} with local norms {1/4, 1/9, 1/5, 49}; global product equals 1 and logSum is 0."
+    ],
+    "task": [
+      "测试一个 2×2 非幺模整数换基矩阵 U = {{6, 1}, {0, 5}}，检验 2 Sum_p IntegerExponent[Det[U], p] Log[p] 与 Log[Det[U^T.U]] 完全相同。",
+      "Test matrix U = {{6, 1}, {0, 5}} to verify 2 Sum_p v_p(Det[U]) Log[p] == Log[Det[U^T.U]]."
+    ],
+    "solution": [
+      "Det[U] = 30 = 2 * 3 * 5，有限素点加权对数 2(Log[2]+Log[3]+Log[5]) = 2 Log[30] 与无穷远端 Gram 行列式跃迁 Log[900] 精准一致。",
+      "Det[U] = 30 = 2 * 3 * 5 yields 2(Log[2]+Log[3]+Log[5]) = Log[900] = Log[Det[Transpose[U].U]]."
+    ],
+    "solutionCode": "Module[{u = {{6, 1}, {0, 5}}, d, gDet, finBudget},\n d = Abs[Det[u]];\n gDet = Det[Transpose[u].u];\n finBudget = 2 Total[(#[[2]] Log[#[[1]]]) & /@ FactorInteger[d]];\n {d, gDet, N[Log[gDet], 10], N[finBudget, 10], Simplify[Exp[finBudget] == gDet]}\n]"
+  }
+}

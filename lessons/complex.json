@@ -165,8 +165,8 @@
       ]
     ],
     "figure": [
-      "这不是带坐标轴的图。三张卡片从左到右依次记录标准基方向 ⟦e_1,e_2,e_3⟧ 的缩放 ⟦3,0,-2⟧；“active” 指在像里，“kernel” 指被压为零。",
-      "This is not a coordinate plot. The cards list the scales ⟦3,0,-2⟧ of the standard basis directions ⟦e_1,e_2,e_3⟧. “Active” means the direction belongs to the image; “kernel” means it is sent to zero."
+      "左图绘出 ⟦A=\\operatorname{diag}(3,0,-2)⟧ 沿正交基 ⟦e_1,e_2,e_3⟧ 的带符号特征值谱柱（⟦\\lambda_1=3,\\ \\lambda_3=-2⟧ 属像空间、空心点 ⟦\\lambda_2=0⟧ 属核空间）；右图汇总秩、核维数及迹比值 ⟦(\\operatorname{tr}A)^2/\\operatorname{tr}(A^2)=\\frac{1}{13}\\le 2⟧。",
+      "Left: signed eigenspectrum bars for ⟦A=\\operatorname{diag}(3,0,-2)⟧ along ⟦e_1,e_2,e_3⟧ showing active modes ⟦3,-2⟧ and kernel zero dot; right: rank, nullity, trace, and second-moment ratio ⟦\\frac{1}{13}\\le 2⟧."
     ],
     "why": [
       "后面的秩估计把算子压缩成特征值列表，再用 Cauchy–Schwarz 比较特征值的和与平方和。那一步不是从正交性直接猜出秩。",
@@ -789,8 +789,8 @@
       ]
     ],
     "figure": [
-      "横轴是 ⟦\\Re s⟧，纵轴是 ⟦\\Im s⟧，标出 ⟦-8,0,8⟧。蓝竖线在 ⟦\\Re s=0.5⟧，两条灰虚线在 0、1。四个金点是坐标 ⟦(0.7,8),(0.3,-8),(0.7,-8),(0.3,8)⟧ 的示意矩形，不是实际计算的 ζ 零点。⟦1-s⟧ 绕矩形中心 ⟦(0.5,0)⟧ 半转，共轭才是绕实轴镜像。",
-      "The horizontal axis is ⟦\\Re s⟧; the vertical axis is ⟦\\Im s⟧, marked at ⟦-8,0,8⟧. Blue marks ⟦\\Re s=0.5⟧ and gray dashed lines mark 0 and 1. The four gold points ⟦(0.7,8),(0.3,-8),(0.7,-8),(0.3,8)⟧ form a schematic rectangle, not computed zeta zeros. The map ⟦1-s⟧ makes a half-turn about ⟦(0.5,0)⟧; conjugation reflects across the real axis."
+      "左图在带坐标轴的临界带（⟦\\Re s=0,\\tfrac12,1⟧，⟦\\Im s=\\pm 8i,0⟧）标出假设非临界零点 ⟦\\rho=0.7+8i⟧ 在 ⟦1-s⟧ 与共轭下的四个金色对称点；右图列出反射、共轭与临界线退化条件。",
+      "Left: critical-strip coordinate plot (⟦\\Re s=0,\\tfrac12,1⟧, ⟦\\Im s=\\pm 8i⟧) marking the four schematic symmetry points of a hypothetical off-line zero ⟦\\rho=0.7+8i⟧; right: functional reflection and conjugation identities."
     ],
     "why": [
       "这一节只建立对称和右半带归约。Euler 乘积单独给 ⟦\\Re s>1⟧ 的无零点；两条事实合起来也不能把 ⟦1/2<\\Re s<1⟧ 排空。",
