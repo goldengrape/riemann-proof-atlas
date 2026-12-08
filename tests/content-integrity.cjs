@@ -13,7 +13,7 @@ require("../docs/lessons.js");
 require("../docs/wolfram-labs.js");
 
 const course = window.COURSE;
-assert.equal(course.length, 64, "Expected 64 course nodes after Batch P3");
+assert.equal(course.length, 66, "Expected 66 course nodes");
 for (const row of course) {
   assert.ok(row.length === 8 || row.length === 9, `Dead columns in data.js for ${row[0]}: len=${row.length}`);
 }
@@ -168,7 +168,7 @@ for (let i = 0; i < phaseOrder.length - 1; i++) {
   assert.ok(PHASE_RANK[phaseOrder[i + 1][1]] >= PHASE_RANK[phaseOrder[i][1]], "Phase regression detected");
 }
 
-// Verify docs/mindmap.js desktop title wrapping across all 64 nodes
+// Verify docs/mindmap.js desktop title wrapping across all 66 nodes
 const glyphW = str => Array.from(str).reduce((a, c) => a + (/[\u3000-\u9fff\uff00-\uffef]/.test(c) ? 1.04 : /[MW@mw]/.test(c) ? 0.90 : /[A-Z]/.test(c) ? 0.74 : /[ ilItj.,’'()1:]/.test(c) ? 0.36 : 0.65), 0);
 const tokZh = s => Array.from(s.matchAll(/[\p{Script=Latin}0-9_]+(?:[’'\-–—./][\p{Script=Latin}0-9_]+)*|\s+|[^\s]/gu), m => m[0]);
 const splitTwo = (units, joiner, cap, isZh) => {
@@ -204,7 +204,7 @@ for (const row of course) {
   assert.ok(enLines && enLines.every(l => glyphW(l) <= capDesktop), `EN desktop mindmap truncation on ${row[0]}: ${enFull} -> ${JSON.stringify(enLines)}`);
 }
 
-// Enforce bridge depth (>=6 steps, >=2 examples) and bilingual parity across all 64 lessons
+// Enforce bridge depth (>=6 steps, >=2 examples) and bilingual parity across all 66 lessons
 const bridgeFiles = ["bridges-p0.json", "bridges-p1.json", "bridges-p2.json", "bridges-p3.json"];
 const bridgeIds = new Set();
 for (const bf of bridgeFiles) {
@@ -262,7 +262,7 @@ for (const [id, lesson] of Object.entries(lessons)) {
   assert.ok(seStat.prose <= 2.1, `Lesson ${id} steps+example zhCjk/enProse=${seStat.prose.toFixed(2)} > 2.10`);
 }
 
-// Enforce 64/64 unified pure-notation figure coverage in manim/render_figures.py and docs/manim/*.webp
+// Enforce 66/66 unified pure-notation figure coverage in manim/render_figures.py and docs/manim/*.webp
 const figSrc = fs.readFileSync("manim/render_figures.py", "utf8");
 const scenesBlock = figSrc.match(/SCENES:\s*dict\[[^\]]+\]\s*=\s*\{([\s\S]*?)\n\}/);
 assert.ok(scenesBlock, "Could not parse SCENES dictionary in manim/render_figures.py");
@@ -282,4 +282,4 @@ execFileSync(process.execPath, ["tools/build-course.cjs"], { stdio: "pipe" });
 assert.equal(fs.readFileSync("docs/lessons.js", "utf8"), beforeLessons, "build-course.cjs not idempotent for lessons.js");
 assert.equal(fs.readFileSync("docs/wolfram-labs.js", "utf8"), beforeLabs, "build-course.cjs not idempotent for wolfram-labs.js");
 
-console.log(`Content integrity, terminology, math/Wolfram safety, ref dedup, 21-bridge depth/parity, 64/64 figures, mindmap wrapping, and build idempotency checks passed (${course.length} nodes).`);
+console.log(`Content integrity, terminology, math/Wolfram safety, ref dedup, 21-bridge depth/parity, 66/66 figures, mindmap wrapping, and build idempotency checks passed (${course.length} nodes).`);

@@ -1,0 +1,234 @@
+{
+  "divisor-sums": {
+    "lead": [
+      "假设每个正整数 ⟦d⟧ 都有一个数值 ⟦f(d)⟧。现在只给你约数总和 ⟦F(n)=\\sum_{d\\mid n}f(d)⟧。先练习怎样列出约数、算出总和，再试着从四个已知总和中找回 ⟦f(6)⟧。",
+      "Suppose each positive integer ⟦d⟧ has a value ⟦f(d)⟧. You are given only the divisor totals ⟦F(n)=\\sum_{d\\mid n}f(d)⟧. First list the divisors and build the totals, then use four of these totals to recover ⟦f(6)⟧."
+    ],
+    "terms": [
+      [
+        [
+          "正约数",
+          "Positive divisor"
+        ],
+        [
+          "若 ⟦n=dk⟧ 且 ⟦k⟧ 是正整数，就写 ⟦d\\mid n⟧。例如 4 是 12 的约数。",
+          "Write ⟦d\\mid n⟧ if ⟦n=dk⟧ for a positive integer ⟦k⟧. For example, 4 divides 12."
+        ]
+      ],
+      [
+        [
+          "算术函数",
+          "Arithmetic function"
+        ],
+        [
+          "给每个正整数分配一个数值的规则。⟦f(d)=d⟧ 和 ⟦f(d)=1⟧ 都可以作为约数求和的输入。",
+          "A rule assigning a number to every positive integer. Both ⟦f(d)=d⟧ and ⟦f(d)=1⟧ are possible inputs for a divisor sum."
+        ]
+      ],
+      [
+        [
+          "约数和",
+          "Divisor sum"
+        ],
+        [
+          "固定 ⟦n⟧，把每个正约数 ⟦d⟧ 对应的 ⟦f(d)⟧ 加一次。",
+          "Fix ⟦n⟧ and add ⟦f(d)⟧ once for each positive divisor ⟦d⟧ of that integer."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "分解 ⟦12=2^2\\cdot3⟧。每个约数都有形式 ⟦2^a3^b⟧，其中 ⟦a=0,1,2⟧，⟦b=0,1⟧。",
+        "Factor ⟦12=2^2\\cdot3⟧. Each divisor has the form ⟦2^a3^b⟧, where ⟦a=0,1,2⟧ and ⟦b=0,1⟧."
+      ],
+      [
+        "先取 ⟦b=0⟧，得到 1、2、4，再取 ⟦b=1⟧，得到 3、6、12。唯一分解保证每个约数恰好列出一次。",
+        "Take ⟦b=0⟧ to get 1, 2 and 4, then ⟦b=1⟧ to get 3, 6 and 12. Unique factorization ensures that each divisor appears exactly once."
+      ],
+      [
+        "若 ⟦f(d)=d⟧，便有 ⟦F(12)=1+2+4+3+6+12=28⟧。把 ⟦f(d)⟧ 换成 1，同一张约数表给出约数个数 6。",
+        "With ⟦f(d)=d⟧ the total is ⟦F(12)=1+2+4+3+6+12=28⟧. With ⟦f(d)=1⟧ the same list instead gives a divisor count of 6."
+      ],
+      [
+        "要找回 ⟦f(6)⟧，从 ⟦F(6)=f(1)+f(2)+f(3)+f(6)⟧ 开始。减去 ⟦F(2)=f(1)+f(2)⟧ 和 ⟦F(3)=f(1)+f(3)⟧ 后，还剩 ⟦f(6)-f(1)⟧。",
+        "To recover ⟦f(6)⟧, start with ⟦F(6)=f(1)+f(2)+f(3)+f(6)⟧. Subtract ⟦F(2)=f(1)+f(2)⟧ and ⟦F(3)=f(1)+f(3)⟧ to obtain ⟦f(6)-f(1)⟧."
+      ],
+      [
+        "两个减项都含 ⟦f(1)⟧。加回 ⟦F(1)=f(1)⟧，就得到 ⟦f(6)=F(6)-F(2)-F(3)+F(1)⟧。这个过程只用到了约数集合的重叠。",
+        "Both subtracted totals contain ⟦f(1)⟧. Add back ⟦F(1)=f(1)⟧ to get ⟦f(6)=F(6)-F(2)-F(3)+F(1)⟧. The overlap of the divisor sets determines the correction."
+      ]
+    ],
+    "example": [
+      [
+        "若只知道 ⟦F(1)=5,F(2)=7,F(3)=9,F(6)=21⟧，上述加减法直接给出 ⟦f(6)=21-7-9+5=10⟧。",
+        "Given only ⟦F(1)=5,F(2)=7,F(3)=9,F(6)=21⟧, the previous calculation gives ⟦f(6)=21-7-9+5=10⟧ directly."
+      ],
+      [
+        "8 的约数是 1、2、4、8，前三个都是 4 的约数，于是 ⟦f(8)=F(8)-F(4)⟧。这里只有一组要减的约数。",
+        "The divisors of 8 are 1, 2, 4 and 8. The first three are exactly the divisors of 4, so ⟦f(8)=F(8)-F(4)⟧. There is only one group to subtract."
+      ]
+    ],
+    "figure": [
+      "三行展示 12 的约数怎样按素因子指数列全，以及 ⟦f(d)=d⟧ 时对应的约数和。",
+      "The three rows list the divisors of 12 by prime exponents and evaluate their sum for ⟦f(d)=d⟧."
+    ],
+    "why": [
+      "容斥一课会解释为什么重叠项要加回，以及怎样按素因子的个数安排符号。",
+      "The inclusion–exclusion lesson explains why overlaps must be added back and how the number of prime factors determines the sign."
+    ],
+    "check": {
+      "q": [
+        "若 ⟦F(1)=2,F(2)=5,F(4)=9⟧，求 ⟦f(4)⟧。",
+        "If ⟦F(1)=2,F(2)=5,F(4)=9⟧, find ⟦f(4)⟧."
+      ],
+      "a": [
+        "4 的真约数恰好是 2 的约数，所以 ⟦f(4)=F(4)-F(2)=4⟧。",
+        "The proper divisors of 4 are precisely the divisors of 2, so ⟦f(4)=F(4)-F(2)=4⟧."
+      ]
+    },
+    "history": {
+      "who": [
+        "Leonhard Euler；Carl Friedrich Gauss",
+        "Leonhard Euler and Carl Friedrich Gauss"
+      ],
+      "when": [
+        "18 世纪至 1801 年",
+        "18th century to 1801"
+      ],
+      "context": [
+        "Euler 用小于给定整数且与它互素的正整数个数研究同余问题，这个计数后来通常记作 φ。Gauss 在《算术研究》中进一步研究了相关计数。把一个整数的所有约数对应的 φ 值相加，会恰好得到原整数，是约数求和的经典例子。",
+        "Euler studied congruences using the count of positive integers coprime to a given integer, now denoted phi. Gauss went on to study related counts in Disquisitiones Arithmeticae. Summing phi over all divisors of an integer gives the integer itself, a classical example of a divisor sum."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Number Theorem | Gauss' Theorem",
+        "url": "https://www.youtube.com/watch?v=b1nvaRnFKZU",
+        "channel": "Michael Penn",
+        "kind": "direct",
+        "summary": [
+          "用 Euler φ 函数演示一种具体的约数求和，并证明总和等于原整数。",
+          "Uses Euler’s totient function as a concrete example of a divisor sum and proves that the total equals the original integer."
+        ]
+      }
+    ]
+  },
+  "mobius-weights": {
+    "lead": [
+      "上一课从 ⟦F(6)⟧ 减去两个较小的约数和，再把重叠加回。这次用 ⟦12=2^2\\cdot3⟧ 看同样的方法怎样处理重复素因子，并把这套符号写成 Möbius 函数 ⟦\\mu⟧。",
+      "In the previous lesson we subtracted two smaller divisor totals from ⟦F(6)⟧ and restored the overlap. Now use ⟦12=2^2\\cdot3⟧ to see how the same rule handles repeated prime factors and how the signs define the Möbius function ⟦\\mu⟧."
+    ],
+    "terms": [
+      [
+        [
+          "容斥",
+          "Inclusion–exclusion"
+        ],
+        [
+          "从总量中减掉两组时，交集被减了两次。把交集加回一次，使其中每一项最终恰好被减去一次。",
+          "When subtracting two groups from a total, the overlap is subtracted twice. Add it back once so that each term in the overlap is removed exactly once."
+        ]
+      ],
+      [
+        [
+          "不含平方因子的整数",
+          "Squarefree integer"
+        ],
+        [
+          "每个素因子的指数至多为 1 的正整数。例如 6 满足条件，12 含有因子 ⟦2^2⟧。",
+          "A positive integer with no prime exponent greater than 1. For example, 6 meets the condition, whereas 12 contains the factor ⟦2^2⟧."
+        ]
+      ],
+      [
+        [
+          "Möbius 函数",
+          "Möbius function"
+        ],
+        [
+          "⟦\\mu(1)=1⟧。若 ⟦d⟧ 有 ⟦k⟧ 个互异素因子且不含平方因子，取 ⟦\\mu(d)=(-1)^k⟧。若有平方素因子，取 ⟦\\mu(d)=0⟧。",
+          "Set ⟦\\mu(1)=1⟧. If ⟦d⟧ is squarefree with ⟦k⟧ distinct prime factors, set ⟦\\mu(d)=(-1)^k⟧. If a prime square divides ⟦d⟧, set ⟦\\mu(d)=0⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "固定 ⟦n=12⟧。真约数少了至少一个 2 或至少一个 3，因此分别落在 6 的约数集合和 4 的约数集合里。",
+        "Fix ⟦n=12⟧. Every proper divisor drops at least one factor of 2 or at least one factor of 3. It therefore divides 6 or 4, or both."
+      ],
+      [
+        "同时少一个 2 和一个 3 的约数都整除 ⟦12/(2\\cdot3)=2⟧。两组都减去后，把交集对应的 ⟦F(2)⟧ 加回，得到 ⟦f(12)=F(12)-F(6)-F(4)+F(2)⟧。",
+        "The divisors that drop both factors divide ⟦12/(2\\cdot3)=2⟧. After subtracting both groups, restore the overlap ⟦F(2)⟧ to get ⟦f(12)=F(12)-F(6)-F(4)+F(2)⟧."
+      ],
+      [
+        "按 ⟦F(12/d)⟧ 的下标记录这四项，⟦d=1,2,3,6⟧ 对应的系数是 ⟦+1,-1,-1,+1⟧。每个素数只对应一次选取：加入一组就多一个负号。",
+        "Index the four terms as ⟦F(12/d)⟧. Their coefficients for ⟦d=1,2,3,6⟧ are ⟦+1,-1,-1,+1⟧. Each prime corresponds to one choice, and selecting one more group changes the sign."
+      ],
+      [
+        "在这个索引里，⟦d=4,12⟧ 都要求同一个素数被选两次。容斥只对不同的集合取交集，所以给这两个索引权重 0。",
+        "In this indexing, ⟦d=4,12⟧ would require choosing the same prime twice. Inclusion–exclusion intersects distinct groups, so both indices receive weight zero."
+      ],
+      [
+        "一般地，若 ⟦n>1⟧，固定一个整除 ⟦n⟧ 的素数 ⟦p⟧。把每个不含 ⟦p⟧且不含平方因子的约数 ⟦d⟧ 与 ⟦pd⟧ 配对。两者的 ⟦\\mu⟧ 值符号相反，全部抵消。",
+        "For any ⟦n>1⟧, fix a prime ⟦p⟧ dividing ⟦n⟧. Pair each squarefree divisor ⟦d⟧ that omits ⟦p⟧ with ⟦pd⟧. Their Möbius values have opposite signs and cancel."
+      ],
+      [
+        "含平方因子的约数贡献为 0，因此 ⟦n>1⟧ 时所有约数的权重和为 0。⟦n=1⟧ 只有约数 1，权重和为 1。",
+        "Divisors with a squared prime contribute zero. Thus the weights sum to zero for ⟦n>1⟧. For ⟦n=1⟧ the only divisor is 1 and the sum is 1."
+      ]
+    ],
+    "example": [
+      [
+        "取 ⟦f(d)=d⟧，则 ⟦F(12)=28,F(6)=12,F(4)=7,F(2)=3⟧。代入得到 ⟦28-12-7+3=12⟧。",
+        "Take ⟦f(d)=d⟧. Then ⟦F(12)=28,F(6)=12,F(4)=7,F(2)=3⟧, and the inclusion–exclusion calculation gives ⟦28-12-7+3=12⟧."
+      ],
+      [
+        "⟦18=2\\cdot3^2⟧。数 18 的约数中，只有 1、2、3、6 的权重非零。按顺序相加得到 ⟦1-1-1+1=0⟧。",
+        "For ⟦18=2\\cdot3^2⟧, only the divisors 1, 2, 3 and 6 get nonzero weights. In that order they sum to ⟦1-1-1+1=0⟧."
+      ]
+    ],
+    "figure": [
+      "上行用 ⟦F(12),F(6),F(4),F(2)⟧ 恢复 ⟦f(12)⟧。下行列出 12 的各约数对应的 Möbius 权重。",
+      "The top row uses ⟦F(12),F(6),F(4),F(2)⟧ to recover ⟦f(12)⟧. The bottom row lists the Möbius weights of the divisors of 12."
+    ],
+    "why": [
+      "把这些权重用于任意约数和，就能逐项抵消所有较小约数的贡献。下一课用有限求和写出证明。",
+      "Applying these weights to a general divisor sum cancels the contributions from smaller divisors. The next lesson proves this using finite sums."
+    ],
+    "check": {
+      "q": [
+        "求 ⟦\\mu(9),\\mu(15),\\mu(30)⟧。",
+        "Find ⟦\\mu(9),\\mu(15),\\mu(30)⟧."
+      ],
+      "a": [
+        "9 含素数平方，权重是 0。15 和 30 分别含两个和三个互异素因子，权重分别是 1 和 −1。",
+        "The number 9 contains a prime square, so its weight is zero. The integers 15 and 30 have two and three distinct prime factors, giving weights 1 and −1."
+      ]
+    },
+    "history": {
+      "who": [
+        "August Ferdinand Möbius",
+        "August Ferdinand Möbius"
+      ],
+      "when": [
+        "1832 年",
+        "1832"
+      ],
+      "context": [
+        "Möbius 在研究级数关系时使用了后来以他命名的整数权重。用容斥来看，素数是否被选入决定符号。重复的素因子仍只对应同一组约数，因此带平方的索引在权重表中记为零。",
+        "Möbius used the integer weights that now bear his name while studying relations between series. Inclusion–exclusion explains the signs by tracking which primes are selected. A repeated prime still defines just one group of divisors, so indices containing a prime square receive weight zero."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Lecture 3: Inclusion-Exclusion",
+        "url": "https://www.youtube.com/watch?v=cqPcQ3QqYnE",
+        "channel": "MIT OpenCourseWare",
+        "kind": "background",
+        "summary": [
+          "Ankur Moitra 从集合交集讲解容斥原理，为本课给约数集合加减权重做准备。",
+          "Ankur Moitra explains inclusion–exclusion through set intersections, providing the background for the signed sum over divisor sets."
+        ]
+      }
+    ]
+  }
+}

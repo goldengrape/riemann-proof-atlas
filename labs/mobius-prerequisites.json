@@ -1,0 +1,40 @@
+{
+  "divisor-sums": {
+    "goal": [
+      "列出约数并用同一张表算总和。",
+      "List the divisors and sum the entries in the same list."
+    ],
+    "code": "Module[{n = 12, ds},\n ds = Divisors[n];\n {ds, Total[ds]}\n]",
+    "expected": [
+      "约数依次为 1、2、3、4、6、12，总和是 28。",
+      "The divisors are 1, 2, 3, 4, 6 and 12, with sum 28."
+    ],
+    "task": [
+      "把 ⟦n⟧ 改成 18，核对约数表和总和。",
+      "Change ⟦n⟧ to 18 and check the list and its sum."
+    ],
+    "solution": [
+      "得到 1、2、3、6、9、18，总和是 39。",
+      "The divisors are 1, 2, 3, 6, 9 and 18, with sum 39."
+    ]
+  },
+  "mobius-weights": {
+    "goal": [
+      "展示每个约数的 Möbius 权重，并核对权重之和。",
+      "Display each Möbius weight and check the total."
+    ],
+    "code": "Module[{n = 12, ds, weights},\n ds = Divisors[n];\n weights = MoebiusMu /@ ds;\n {Transpose[{ds, weights}], Total[weights]}\n]",
+    "expected": [
+      "按约数 1、2、3、4、6、12 的顺序得到 1、−1、−1、0、1、0，总和为 0。",
+      "For the divisors 1, 2, 3, 4, 6 and 12 the weights are 1, −1, −1, 0, 1 and 0. They sum to zero."
+    ],
+    "task": [
+      "把 ⟦n⟧ 改成 30。有哪些权重为零？",
+      "Change ⟦n⟧ to 30. Which weights are zero?"
+    ],
+    "solution": [
+      "⟦30=2\\cdot3\\cdot5⟧，所有约数都不含平方素因子，权重均为 1 或 −1。总和仍为 0。",
+      "Since ⟦30=2\\cdot3\\cdot5⟧, all divisors are squarefree. Each weight is 1 or −1 and their total is still zero."
+    ]
+  }
+}

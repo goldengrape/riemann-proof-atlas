@@ -1626,6 +1626,33 @@ def scene_product() -> Canvas:
     return cv
 
 
+def scene_divisor_sums() -> Canvas:
+    cv = Canvas(r"12=2^2\cdot 3")
+    cv.rect(76, 112, 904, 324, fill=PANEL, stroke=EDGE, stroke_width=1.4, rx=14)
+    for exponent, y in enumerate((190, 262)):
+        divisors = [2**a * 3**exponent for a in range(3)]
+        cv.text(f"b = {exponent}", 220, y, color=BLUE, size=28)
+        for x, divisor in zip((420, 594, 768), divisors):
+            cv.rect(x - 52, y - 27, 104, 54, fill=BG, stroke=EDGE, rx=8)
+            cv.text(str(divisor), x, y, color=WHITE, size=28)
+    cv.line(142, 315, 914, 315, stroke=EDGE, stroke_width=1.4)
+    cv.text("F(12) = 1 + 2 + 4 + 3 + 6 + 12 = 28", 528, 374, color=MINT, size=27)
+    return cv
+
+
+def scene_mobius_weights() -> Canvas:
+    cv = Canvas(r"12=2^2\cdot 3")
+    cv.rect(76, 112, 904, 324, fill=PANEL, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.text("f(12) = F(12) − F(6) − F(4) + F(2)", 528, 176, color=MINT, size=28)
+    cv.line(142, 224, 914, 224, stroke=EDGE, stroke_width=1.4)
+    cv.text("d", 208, 282, color=BLUE, size=27)
+    cv.text("μ(d)", 208, 362, color=BLUE, size=27)
+    for x, divisor, weight in zip(range(332, 848, 100), (1, 2, 3, 4, 6, 12), (1, -1, -1, 0, 1, 0)):
+        cv.text(str(divisor), x, 282, color=WHITE, size=27)
+        cv.text(str(weight), x, 362, color={1: GOLD, -1: PINK, 0: SUB}[weight], size=27)
+    return cv
+
+
 def scene_mobius() -> Canvas:
     assert 1 - 1 - 1 + 1 == 0
     cv = Canvas(
@@ -2674,6 +2701,8 @@ SCENES: dict[str, callable] = {
     "no-cancel": scene_no_cancel,
     "hensel": scene_hensel,
     "product": scene_product,
+    "divisor-sums": scene_divisor_sums,
+    "mobius-weights": scene_mobius_weights,
     "mobius": scene_mobius,
     "mod": scene_mod,
     "inert": scene_inert,

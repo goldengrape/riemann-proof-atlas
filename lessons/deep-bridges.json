@@ -33,8 +33,8 @@
       }
     ],
     "lead": [
-      "设想每只编号盒子里都放着某个数量，但汇报时只报出“这个盒子连同所有能整除它编号的盒子里的总数”，例如 6 号盒报的是 1、2、3、6 号四盒的总和。如果只知道这些累加后的报告值，怎样把 6 号盒原本自己的数量还原出来？办法正是按素因子个数逐项加减，把被重复算入的小盒子恰好抵消。",
-      "Suppose each numbered box holds an unknown quantity, yet reports only the sum over itself and every box whose label divides its own: box 6 reports the combined contents of boxes 1, 2, 3, and 6. Given only these reported totals, how can you recover the individual value in box 6? Alternating signed weights on square-free divisors cancel all contributions from smaller boxes."
+      "用上一课的办法，⟦f(12)=F(12)-F(6)-F(4)+F(2)⟧。现在把那四个权重写成一条对任意 ⟦n⟧ 都成立的公式。证明时，我们会展开各个约数和，再追踪每一个 ⟦f(e)⟧ 的系数。",
+      "The previous lesson gave ⟦f(12)=F(12)-F(6)-F(4)+F(2)⟧. We now turn those four weights into a formula for any ⟦n⟧. To prove it, we expand the divisor totals and track the coefficient of each ⟦f(e)⟧."
     ],
     "terms": [
       [
@@ -70,12 +70,12 @@
     ],
     "steps": [
       [
-        "先证明一条关键的抵消恒等式：当 ⟦m>1⟧ 时，写出 ⟦m⟧ 的全部互异素因子 ⟦p_1,\\ldots,p_k⟧。由于含平方素因子的因子权值为 ⟦0⟧，求和时只需保留从这 ⟦k⟧ 个素因子中任取若干个（每个至多取一次）组成的因子。",
-        "First establish a cancellation identity for ⟦m>1⟧ by listing its distinct prime factors ⟦p_1,\\ldots,p_k⟧. Divisors divisible by a prime square carry weight ⟦0⟧, so only divisors built by selecting each distinct prime at most once survive."
+        "上一课已经证明，⟦\\sum_{d\\mid m}\\mu(d)⟧ 在 ⟦m=1⟧ 时等于 1，在 ⟦m>1⟧ 时等于 0。我们用这条恒等式分辨哪一项该留下。",
+        "The preceding lesson showed that ⟦\\sum_{d\\mid m}\\mu(d)⟧ is 1 for ⟦m=1⟧ and zero for ⟦m>1⟧. We use this identity to distinguish the one term that survives."
       ],
       [
-        "对每个素因子 ⟦p_j⟧，不选入对应权重 ⟦1⟧，选入则对应权重 ⟦-1⟧。展开乘积 ⟦\\prod_{j=1}^k(1-1)⟧ 时，从每个括号各取一项恰好把每个不含平方素因子的因子 ⟦d\\mid m⟧ 计入一次，因此 ⟦\\sum_{d\\mid m}\\mu(d)=\\prod_{j=1}^k(1-1)=0⟧；若 ⟦m=1⟧，则只有因子 ⟦1⟧，总和为 ⟦1⟧。",
-        "Skipping ⟦p_j⟧ contributes ⟦1⟧ and selecting it contributes ⟦-1⟧. Expanding ⟦\\prod_{j=1}^k(1-1)⟧ generates each square-free divisor of ⟦m⟧ once with weight ⟦\\mu(d)⟧, giving ⟦\\sum_{d\\mid m}\\mu(d)=\\prod_{j=1}^k(1-1)=0⟧ for ⟦m>1⟧; when ⟦m=1⟧, only ⟦d=1⟧ occurs and the sum is ⟦1⟧."
+        "先观察 ⟦n=12⟧ 时的 ⟦f(2)⟧。四个约数和都含它，所以加权后它的系数是 ⟦1-1-1+1=0⟧。只有 ⟦F(12)⟧ 含 ⟦f(12)⟧，它的系数是 1。",
+        "For ⟦n=12⟧, all four divisor totals contain ⟦f(2)⟧, so its coefficient is ⟦1-1-1+1=0⟧. Only ⟦F(12)⟧ contains ⟦f(12)⟧, which therefore has coefficient 1."
       ],
       [
         "考察反演候选和式 ⟦\\sum_{d\\mid n}\\mu(d)F(n/d)⟧，把报告值 ⟦F(n/d)=\\sum_{e\\mid n/d}f(e)⟧ 逐项代回。因为这是一个有限项双重和，交换求和次序时不存在收敛性障碍。",
@@ -92,8 +92,8 @@
     ],
     "example": [
       [
-        "将 ⟦n=6⟧ 的四个正因子 ⟦1,2,3,6⟧ 代入公式，展开即得 ⟦f(6)=F(6)-F(3)-F(2)+F(1)⟧。",
-        "For ⟦n=6⟧, substituting its four divisors ⟦1,2,3,6⟧ into the inversion formula yields ⟦f(6)=F(6)-F(3)-F(2)+F(1)⟧."
+        "把 ⟦n=6⟧ 的四个正约数 ⟦1,2,3,6⟧ 代入，四项权重依次是 ⟦1,-1,-1,1⟧，于是得到 ⟦f(6)=F(6)-F(3)-F(2)+F(1)⟧。",
+        "Substitute the four divisors ⟦1,2,3,6⟧ of ⟦n=6⟧. Their weights are ⟦1,-1,-1,1⟧ in order, giving ⟦f(6)=F(6)-F(3)-F(2)+F(1)⟧."
       ],
       [
         "取 ⟦f(d)=d⟧ 验证：四个汇报和依次为 ⟦F(6)=1+2+3+6=12⟧、⟦F(3)=1+3=4⟧、⟦F(2)=1+2=3⟧、⟦F(1)=1⟧；按公式加减得到 ⟦12-4-3+1=6⟧，恰等于 ⟦f(6)⟧。",
