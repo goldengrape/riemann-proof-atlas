@@ -1,101 +1,101 @@
 {
   "analytic-cont": {
     "goal": [
-      "验证几何级数 Sum[z^n]（仅在 |z| < 1 收敛）在重叠点 z = -0.4 与延拓级数一致，并在原收敛圆外的 z = -1.5 处收敛到 2/5。",
-      "Verify that recentering the geometric series around z_0 = -1 matches Sum[z^n] on the overlap (z = -0.4) and extends it to z = -1.5."
+      "将几何级数在 z_0 = -1 处重新展开（收敛圆变为 |z + 1| < 2），验证它在两圆重叠点 z = -0.4 处与原级数 Sum[z^k] 吻合，并在原收敛圆外的 z = -1.5 处收敛至 1/(1 - z) = 2/5。",
+      "Recenter the geometric series around z_0 = -1 (with disk |z + 1| < 2), verify that it matches Sum[z^k] on the overlap point z = -0.4, and check that it converges to 1/(1 - z) = 2/5 at z = -1.5 outside the unit disk."
     ],
     "code": "Module[{zIn = -4/10, zOut = -3/2, kMax = 50, f1, f2In, f2Out},\n If[Abs[zIn] >= 1 || Abs[zOut + 1] >= 2, \"Choose zIn in |z|<1 and zOut in |z+1|<2.\",\n  f1 = Sum[zIn^k, {k, 0, kMax}];\n  f2In = (1/2) Sum[((zIn + 1)/2)^k, {k, 0, kMax}];\n  f2Out = (1/2) Sum[((zOut + 1)/2)^k, {k, 0, kMax}];\n  {N[f1, 10], N[f2In, 10], N[f2Out, 10], N[1/(1 - zOut), 10]}\n ]\n]",
     "expected": [
-      "在 z = -0.4 处 f1 与 f2 皆接近 5/7 ≈ 0.714285714；在圆外 z = -1.5 处 f2Out 与 1/(1 - zOut) = 0.4 一致。",
-      "At z = -0.4 both f1 and f2 approach 5/7 ≈ 0.714285714; outside the unit disk at z = -1.5, f2Out agrees with 1/(1 - zOut) = 0.4."
+      "在重叠点 z = -0.4 处，原级数 f1 与重展开级数 f2In 均趋近 5/7 ≈ 0.714285714；在原单位圆外的 z = -1.5 处，f2Out 与精确延拓值 1/(1 - zOut) = 0.4 一致。",
+      "At the overlap z = -0.4, both f1 and f2In evaluate near 5/7 ≈ 0.714285714; outside the unit disk at z = -1.5, f2Out matches 1/(1 - zOut) = 0.4."
     ],
     "task": [
-      "试把 zOut 设为 2（位于新收敛圆之外）观察边界提示，再把 zOut 改为 -5/2 预判极限值。",
-      "Test zOut = 2 to see the domain check fire, then set zOut = -5/2 and predict its analytic continuation value."
+      "先将 zOut 改为 2（超出新收敛圆 |z + 1| < 2）观察边界检查提示，再把 zOut 设为 -5/2 并推算其解析延拓极限值。",
+      "First test zOut = 2 (outside |z + 1| < 2) to trigger the domain check, then set zOut = -5/2 and predict the limiting value."
     ],
     "solution": [
-      "zOut = 2 因 |2 + 1| = 3 >= 2 触发检查；zOut = -5/2 满足 |-5/2 + 1| = 3/2 < 2，精确延拓值为 1/(1 - (-5/2)) = 2/7 ≈ 0.285714。",
-      "zOut = 2 fails |z + 1| < 2; zOut = -5/2 lies inside the second disk and converges to 1/(1 - (-5/2)) = 2/7 ≈ 0.285714."
+      "当 zOut = 2 时，|2 + 1| = 3 >= 2 触发边界提示；当 zOut = -5/2 时，|-5/2 + 1| = 3/2 < 2 位于新收敛圆内，级数收敛至 1/(1 - (-5/2)) = 2/7 ≈ 0.285714。",
+      "For zOut = 2, |2 + 1| = 3 >= 2 triggers the domain guard; for zOut = -5/2, |-5/2 + 1| = 3/2 < 2 lies inside the second disk and the series converges to 1/(1 - (-5/2)) = 2/7 ≈ 0.285714."
     ],
     "solutionCode": "Module[{zOut = -5/2, kMax = 60},\n If[Abs[zOut + 1] >= 2, \"Outside |z+1|<2.\",\n  {N[(1/2) Sum[((zOut + 1)/2)^k, {k, 0, kMax}], 10], N[1/(1 - zOut), 10]}\n ]\n]"
   },
   "dirichlet-series": {
     "goal": [
-      "比较 Dirichlet η(s) 部分和在条件收敛线 Re s = 1（应接近 Log[2]）与绝对收敛区 s = 2（应接近 Pi^2 / 12）的收敛速度。",
-      "Compare partial sums of Dirichlet eta(s) on the absolute-convergence boundary s = 1 (limit Log[2]) versus inside s = 2 (limit Pi^2/12)."
+      "对比 Dirichlet η(s) 级数部分和在条件收敛点 s = 1（极限为 Log[2]）与绝对收敛区 s = 2（极限为 Pi^2/12）处的收敛快慢。",
+      "Compare the convergence speed of partial sums of the Dirichlet eta series at the conditional-convergence point s = 1 (limit Log[2]) versus inside the absolute-convergence region s = 2 (limit Pi^2/12)."
     ],
     "code": "Module[{eta},\n eta[s_, nMax_] := Sum[(-1)^(n - 1) n^(-s), {n, 1, nMax}];\n If[!NumericQ[eta[1, 10]], \"Unexpected input.\",\n  {{\n    1, N[eta[1, 50], 8], N[eta[1, 500], 8], N[Log[2], 8]},\n   {2, N[eta[2, 50], 8], N[eta[2, 500], 8], N[Pi^2/12, 8]\n  }}\n ]\n]",
     "expected": [
-      "s = 1 在 500 项时逼近 Log[2] ≈ 0.693147（尚有约 1e-3 摆动）；s = 2 在 500 项时已稳定贴近 Pi²/12 ≈ 0.822467。",
-      "At s = 1, 500 terms approach Log[2] ≈ 0.693147 slowly; at s = 2 they converge tightly to Pi^2/12 ≈ 0.822467."
+      "在 s = 1 处，取到 500 项时部分和仍以约 10^(-3) 的振幅在 Log[2] ≈ 0.693147 附近缓慢逼近；而在 s = 2 处，500 项已紧密收敛于 Pi^2/12 ≈ 0.822467。",
+      "At s = 1, 500 terms still oscillate within roughly 10^(-3) of Log[2] ≈ 0.693147; at s = 2, 500 terms already agree closely with Pi^2/12 ≈ 0.822467."
     ],
     "task": [
-      "计算绝对值和 Sum[1/n^s] 在 s = 1 与 s = 2 处的前 500 项和，对比 η(1) 发生“条件收敛”的原因。",
-      "Compute the 500-term sums of |(-1)^(n-1)/n^s| at s = 1 and s = 2 to see why s = 1 is only conditionally convergent."
+      "计算各项绝对值的部分和 Sum[1/n^s] 在 s = 1 与 s = 2 处的前 500 项和，据此说明为何 η(1) 仅条件收敛而 η(2) 绝对收敛。",
+      "Compute the 500-term sums of absolute values Sum[1/n^s] at s = 1 and s = 2 to verify why η(1) converges only conditionally while η(2) converges absolutely."
     ],
     "solution": [
-      "Sum[1/n, {n, 1, 500}] ≈ 6.79282 且随 N 发散至无穷；而 s = 2 时绝对值部分和在 1.64294 附近收敛至 Pi²/6。",
-      "The uncancelled harmonic sum reaches ~6.79282 and diverges, whereas at s = 2 absolute values converge rapidly to Pi^2/6."
+      "在 s = 1 处，调和级数 Sum[1/n, {n, 1, 500}] ≈ 6.79282 并随项数对数发散，因此 η(1) 依赖正负交错抵消才收敛；在 s = 2 处，绝对值和已收敛至 1.64294（趋近 Pi^2/6）。",
+      "At s = 1, the harmonic sum Sum[1/n, {n, 1, 500}] reaches about 6.79282 and diverges logarithmically, so η(1) depends on alternating cancellation; at s = 2, the absolute sum already reaches 1.64294 toward Pi^2/6."
     ],
     "solutionCode": "Module[{nMax = 500},\n {{1, N[Sum[1/n, {n, 1, nMax}], 8]}, {2, N[Sum[1/n^2, {n, 1, nMax}], 8]}}\n]"
   },
   "dirichlet-L": {
     "goal": [
-      "比较模 4 非平凡特征 χ_4 的截断级数和有限素数 Euler 乘积在 s = 2 处的逼近值。",
-      "Compare the truncated Dirichlet series and finite Euler product of L(s, chi_4) at s = 2 (Catalan’s constant)."
+      "在 s = 2 处比较模 4 非平凡特征 Dirichlet L 函数 L(s, χ_4) 的截断级数和、有限素数 Euler 乘积与精确极限 Catalan 常数。",
+      "Compare the truncated Dirichlet series and finite Euler product of L(s, χ_4) against Catalan's constant at s = 2."
     ],
     "code": "Module[{chi4, s = 2, nMax = 100, pMax = 100, dirSum, eulerProd, ps},\n chi4[n_] := Mod[n, 4] /. {1 -> 1, 3 -> -1, _ -> 0};\n dirSum = Sum[chi4[n]/n^s, {n, 1, nMax}];\n ps = Select[Range[2, pMax], PrimeQ];\n eulerProd = Product[1/(1 - chi4[p]/p^s), {p, ps}];\n {N[dirSum, 8], N[eulerProd, 8], N[Catalan, 8]}\n]",
     "expected": [
-      "级数和与有限 Euler 乘积都贴近 Catalan 常数 ≈ 0.91596559，说明 L(s, χ) 在 Re s > 1 上相等。",
-      "Both the partial sum and finite Euler product converge toward Catalan’s constant ≈ 0.91596559."
+      "截断级数和与有限 Euler 乘积均逼近 Catalan 常数 ≈ 0.91596559，体现 Re s > 1 区域内 Dirichlet 级数与 Euler 乘积的一致性。",
+      "Both the truncated sum and the finite Euler product converge toward Catalan's constant ≈ 0.91596559, matching the Euler product identity for Re s > 1."
     ],
     "task": [
-      "把 s 改成 1 计算前 200 项的 dirSum 与 eulerProd，并与 Pi/4 比较。",
-      "Set s = 1 with nMax = pMax = 200 and compare dirSum and eulerProd against Pi/4."
+      "将 s 改为 1，取 nMax = pMax = 200 计算 dirSum 与 eulerProd，并与精确极限 L(1, χ_4) = Pi/4 对照。",
+      "Set s = 1 with nMax = pMax = 200, evaluate dirSum and eulerProd, and compare both with L(1, χ_4) = Pi/4."
     ],
     "solution": [
-      "两者都在 Pi/4 ≈ 0.785398 附近振荡收敛（前 200 项级数误差约 5×10⁻³，有限乘积同样收敛）。",
-      "Both hover near Pi/4 ≈ 0.785398, with the 200-term sum accurate to roughly 5e-3."
+      "在 s = 1 处，截断级数与有限乘积都围绕 Pi/4 ≈ 0.785398 缓慢振荡收敛，其中 200 项级数和的误差约为 0.0025，200 以内素数有限乘积的误差约为 0.0076。",
+      "At s = 1, both the partial sum and the finite Euler product oscillate toward Pi/4 ≈ 0.785398, with truncation error around 0.0025 for the 200-term sum and 0.0076 for the finite Euler product."
     ],
     "solutionCode": "Module[{chi4, s = 1, nMax = 200, ps, dirSum, eulerProd},\n chi4[n_] := Mod[n, 4] /. {1 -> 1, 3 -> -1, _ -> 0};\n dirSum = Sum[chi4[n]/n^s, {n, 1, nMax}];\n ps = Select[Range[2, nMax], PrimeQ];\n eulerProd = Product[1/(1 - chi4[p]/p^s), {p, ps}];\n {N[dirSum, 8], N[eulerProd, 8], N[Pi/4, 8]}\n]"
   },
   "perron": {
     "goal": [
-      "对 y > 1 与 0 < y < 1 数值积分平滑 Perron 核，检验它只在 y > 1 时输出斜坡（或阶跃）而 y <= 1 时归零。",
-      "Numerically integrate the smoothed Mellin/Perron kernel for y > 1 versus 0 < y < 1 to observe the cutoff switch."
+      "对平滑 Perron 积分核 1/(z(z+1)) 沿竖线 c + i t 数值积分，检验其在 y <= 1 时归零、在 y > 1 时还原斜坡权重 1 - 1/y。",
+      "Numerically integrate the smoothed Perron kernel 1/(z(z+1)) along c + i t for y <= 1 and y > 1, verifying that it vanishes below 1 and reproduces the ramp weight 1 - 1/y above 1."
     ],
     "code": "Module[{c = 1/2, tMax = 40, ys = {1/2, 1, 2, 4}, kernel},\n kernel[y_] := If[y <= 0, 0,\n  (1/(2 Pi)) NIntegrate[y^(c + I t)/((c + I t) (c + I t + 1)), {t, -tMax, tMax}, MaxRecursion -> 12]\n ];\n Table[{y, Chop[kernel[y]], Max[0, 1 - 1/y] // N}, {y, ys}]\n]",
     "expected": [
-      "y = 1/2, 1 时积分接近 0；y = 2, 4 时平滑核与精确权重 1 - 1/y = 0.5, 0.75 相吻合。",
-      "For y = 1/2, 1 the integral stays near 0; for y = 2, 4 it matches the smoothed weight 1 - 1/y = 0.5, 0.75."
+      "当 y = 1/2, 1 时积分数值接近 0；当 y = 2, 4 时平滑积分结果分别与精确权重 1 - 1/y = 0.5, 0.75 吻合。",
+      "At y = 1/2 and y = 1 the integral is nearly 0; at y = 2 and y = 4 it matches the exact smoothed weights 1 - 1/y = 0.5 and 0.75."
     ],
     "task": [
-      "把分母改成一次方 (c + I t) 看看 y = 1 附近截断振荡是否显著增大。",
-      "Replace the quadratic denominator with (c + I t) and observe the larger truncation oscillation near y = 1."
+      "将分母换为一次形式 (c + I t)（对应未平滑的阶跃 Perron 核），在 y = 9/10, 1, 11/10 处观察截断振荡如何放大。",
+      "Replace the quadratic denominator with the linear factor (c + I t) (the unsmoothed step kernel) and examine the truncation oscillations at y = 9/10, 1, 11/10."
     ],
     "solution": [
-      "一次分母的整数阶跃核衰减仅 1/t，在 y = 1 附近出现接近 1/2 ± 0.09 的 Gibbs 过冲；平方分母 (z(z+1)) 将边界误差压到 < 10⁻³。",
-      "A single power (c + I t) decays only as 1/t and creates Gibbs ringing near y = 1; the smoothed kernel 1/(z(z+1)) keeps truncation error below 1e-3."
+      "一次分母仅以 1/t 缓慢衰减，使截断积分在 y = 1 处取约 0.5，且在两侧 y = 0.9, 1.1 出现约 -0.04 与 1.07 的 Gibbs 过冲；改用二次分母 z(z+1) 后被积函数按 1/t^2 衰减，在 y = 1 处的截断偏差仅约 0.008，远离转折点则降至 10^(-3) 以下。",
+      "With the linear denominator (c + I t), the integrand decays only as 1/t, evaluating near 0.5 at y = 1 with Gibbs overshoots near -0.04 at y = 0.9 and 1.07 at y = 1.1. The quadratic kernel z(z + 1) decays as 1/t^2, reducing the error at y = 1 to about 0.008 and below 10^(-3) away from y = 1."
     ],
     "solutionCode": "Module[{c = 1/2, tMax = 40, ys = {9/10, 1, 11/10}},\n Table[\n  {y, Chop[(1/(2 Pi)) NIntegrate[y^(c + I t)/(c + I t), {t, -tMax, tMax}, MaxRecursion -> 12]]},\n  {y, ys}\n ]\n]"
   },
   "zero-free": {
     "goal": [
-      "检验三角不等式 3 + 4 Cos[θ] + Cos[2 θ] ≥ 0 以及在第二截点 x_1 = Exp[x^(ε/6)] 上经典对数节省如何转化为 x 的超幂次衰减。",
-      "Verify 3 + 4 Cos[θ] + Cos[2 θ] >= 0 and check how classical PNT savings at x_1 = Exp[x^(eps/6)] decay faster than any fixed power of x."
+      "核对三角非负恒等式 3 + 4 Cos[θ] + Cos[2 θ] = 2(1 + Cos[θ])^2 >= 0，并比较第二截点 x_1 = Exp[x^(ε/6)] 处经典素数定理误差因子 Exp[-c1 Sqrt[Log[x_1]]] 与 x^(-1/2) 的量级变化。",
+      "Verify the trigonometric identity 3 + 4 Cos[θ] + Cos[2 θ] = 2(1 + Cos[θ])^2 >= 0 and compare the classical PNT decay factor Exp[-c1 Sqrt[Log[x_1]]] at x_1 = Exp[x^(eps/6)] against x^(-1/2)."
     ],
     "code": "Module[{angles = Range[0, 2 Pi, Pi/3], poly, x = 10^12, eps = 1/2, c1 = 1/10, x1},\n poly = Table[{th, Simplify[3 + 4 Cos[th] + Cos[2 th]], Simplify[2 (1 + Cos[th])^2]}, {th, angles}];\n x1 = Exp[N[x^(eps/6)]];\n {poly, {x1Log -> Log[x1], pntDecay -> Exp[-c1 Sqrt[Log[x1]]], targetPower -> N[x^(-1/2), 6]}}\n]",
     "expected": [
-      "每个采样角都给出非负值（0 到 8）；且在 x = 10¹²、ε = 1/2 时，log x₁ = 10，Exp[-0.1 Sqrt[10]] ≈ 0.729；当 x 增大使 log x₁ ≫ (log x)² 时经典误差压过幂次。",
-      "All sampled angles give nonnegative values in [0, 8], and growth of x_1 = Exp[x^(eps/6)] eventually makes Exp[-c1 Sqrt[Log[x_1]]] outstrip any fixed power of x."
+      "所有采样角均给出位于 [0, 8] 内的非负值；在 x = 10^12, ε = 1/2 时，log x_1 = 10 且 pntDecay ≈ 0.729，但随着 x 增大并满足 log x_1 >> (log x)^2，经典因子最终会压过任意固定幂次 x^(-A)。",
+      "Every sampled angle evaluates in [0, 8]. At x = 10^12 and eps = 1/2, log x_1 = 10 gives pntDecay ≈ 0.729, whereas for large x satisfying log x_1 >> (log x)^2, Exp[-c1 Sqrt[Log[x_1]]] eventually drops below any fixed power of x."
     ],
     "task": [
-      "把 x 从 10¹² 增加到 10³⁶（ε = 1/2，c1 = 1/10），比较 pntDecay 与 x^(-1/2) 的大小关系。",
-      "Increase x from 10^12 to 10^36 (eps = 1/2, c1 = 1/10) and compare pntDecay against x^(-1/2)."
+      "在 ε = 1/2, c1 = 1/10 下将 x 由 10^12 增至 10^36（乃至 10^120），比较 pntDecay 与目标幂次 x^(-1/2) 的相对大小。",
+      "Increase x from 10^12 to 10^36 (and then 10^120) with eps = 1/2 and c1 = 1/10, and compare pntDecay with x^(-1/2)."
     ],
     "solution": [
-      "x = 10³⁶ 时 log x₁ = 10³ = 1000，Exp[-0.1 Sqrt[1000]] ≈ 0.042；继续增至 x = 10¹²⁰ 时 log x₁ = 10¹⁰，Exp[-0.1 × 10⁵] 远小于任何多项式倒数。",
-      "At x = 10^36, log x_1 = 1000 gives ~0.042; by x = 10^120, log x_1 = 10^10 pushes Exp[-10^4] vastly below every power of x."
+      "当 x = 10^36 时，log x_1 = 1000 使 pntDecay ≈ 0.042，此时仍大于 10^(-18)；继续增至 x = 10^120 时，log x_1 = 10^10，pntDecay = Exp[-10^4] 已远小于 x^(-1/2) = 10^(-60) 乃至任意幂次倒数。",
+      "At x = 10^36, log x_1 = 1000 yields pntDecay ≈ 0.042, still above x^(-1/2) = 10^(-18); once x reaches 10^120, log x_1 = 10^10 makes pntDecay = Exp[-10^4], far smaller than x^(-1/2) = 10^(-60) and any fixed power of x."
     ],
     "solutionCode": "Module[{x = 10^120, eps = 1/2, c1 = 1/10, logX1},\n logX1 = N[x^(eps/6)];\n {logX1, N[Exp[-c1 Sqrt[logX1]], 6]}\n]"
   }

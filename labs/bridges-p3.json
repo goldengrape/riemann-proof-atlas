@@ -1,121 +1,121 @@
 {
   "unitary-groups": {
     "goal": [
-      "对比正定群 U(2)（保持 I_2）与不定群 U(1,1)（保持 J = Diag[{1,-1}]），验证双曲拉伸矩阵 B(t) 的度量不变性与特征值无界扩张。",
-      "Contrast compact U(2) (metric I_2) against indefinite U(1,1) (metric Diag[{1,-1}]), verifying B(t)^T J B(t) = J and unbounded eigenvalues."
+      "对比保持正定度量 I_2 的紧致旋转矩阵 R 与保持不定度量 J = Diag[{1, -1}] 的双曲变换矩阵 B(t)，检验度量不变性 B(t)^T J B(t) = J 及特征值模长的不同表现。",
+      "Contrast compact rotations R preserving I_2 with hyperbolic boosts B(t) preserving the indefinite form J = Diag[{1, -1}], verifying B(t)^T J B(t) = J and comparing their eigenvalue moduli."
     ],
     "code": "Module[{jPlus = IdentityMatrix[2], jIndef = DiagonalMatrix[{1, -1}], r, b, th = Pi/5, tVal},\n r = {{Cos[th], -Sin[th]}, {Sin[th], Cos[th]}};\n b[t_] := {{Cosh[t], Sinh[t]}, {Sinh[t], Cosh[t]}};\n tVal = Log[2];\n {{\n   Chop[Transpose[r].jPlus.r - jPlus] == {{0, 0}, {0, 0}},\n   N[Abs /@ Eigenvalues[r], 6]\n  },\n  {\n   Simplify[Transpose[b[tVal]].jIndef.b[tVal] == jIndef],\n   b[tVal],\n   Eigenvalues[b[tVal]],\n   Det[b[tVal]]\n  }}\n]",
     "expected": [
-      "正交旋转 R 保持 I_2 且两个特征值模长皆为 1；双曲提升矩阵在 t = Log[2] 处为 {{5/4, 3/4}, {3/4, 5/4}}，严格保持 Diag[{1,-1}] 且特征值为 {2, 1/2}。",
-      "Rotation R preserves I_2 with unit eigenvalues; B[Log[2]] = {{5/4, 3/4}, {3/4, 5/4}} preserves Diag[{1,-1}] with eigenvalues {2, 1/2} and Det = 1."
+      "旋转矩阵 R 保持 I_2 不变且特征值模长均为 1；在 t = Log[2] 处，双曲矩阵 B = {{5/4, 3/4}, {3/4, 5/4}} 保持不定度量 Diag[{1, -1}]，行列式为 1，特征值为互倒对 {2, 1/2}。",
+      "The rotation R preserves I_2 with unit-modulus eigenvalues; at t = Log[2], B = {{5/4, 3/4}, {3/4, 5/4}} preserves Diag[{1, -1}] with Det = 1 and reciprocal eigenvalues {2, 1/2}."
     ],
     "task": [
-      "把 tVal 增大到 Log[10]，观察双曲矩阵特征值如何膨胀到 10 而依然保持行列式等于 1。",
-      "Increase tVal to Log[10] to observe unbounded eigenvalue growth while Det stays 1."
+      "将参数 tVal 增大至 Log[10]，计算此时双曲矩阵的元素、特征值及行列式。",
+      "Increase tVal to Log[10], then evaluate the resulting matrix entries, eigenvalues, and determinant."
     ],
     "solution": [
-      "在 t = Log[10] 处 B = {{101/20, 99/20}, {99/20, 101/20}}，其特征值变为 {10, 1/10}，始终满足乘积为 1 且保存双曲形式 x_1^2 - x_2^2。",
-      "At t = Log[10], B = {{101/20, 99/20}, {99/20, 101/20}} has eigenvalues {10, 1/10} with Det = 1."
+      "当 t = Log[10] 时，矩阵变为 B = {{101/20, 99/20}, {99/20, 101/20}}，特征值扩展为 {10, 1/10}，同时仍保持不定二次型 x_1^2 - x_2^2 不变且 Det[B] = 1。",
+      "At t = Log[10], B = {{101/20, 99/20}, {99/20, 101/20}} has eigenvalues {10, 1/10}, while still preserving x_1^2 - x_2^2 and keeping Det[B] = 1."
     ],
     "solutionCode": "Module[{j = DiagonalMatrix[{1, -1}], b, m},\n b[t_] := {{Cosh[t], Sinh[t]}, {Sinh[t], Cosh[t]}};\n m = Simplify[b[Log[10]]];\n {m, Simplify[Transpose[m].j.m == j], Eigenvalues[m], Det[m]}\n]"
   },
   "kernel-operators": {
     "goal": [
-      "验证矩阵 K = {{2,1},{0,1}} 的 Hilbert-Schmidt 范数恒等式 ||K||_HS^2 = Sum[|K_ij|^2] = Tr[K^T.K] = Sum[sigma_k^2] = 6，并数值检验对称高斯核的特征值平方和。",
-      "Verify ||K||_HS^2 = Sum[|K_ij|^2] = Tr[K^T.K] = Sum[sigma_k^2] = 6 on K = {{2,1},{0,1}} and test a symmetric Gaussian kernel."
+      "在非对称矩阵 K = {{2, 1}, {0, 1}} 上检验 Hilbert–Schmidt 范数恒等式 Sum[|K_ij|^2] = Tr[K^T.K] = Sum[sigma_k^2] = 6，并在 8×8 对称高斯核矩阵上验证矩阵元平方和与特征值平方和相等。",
+      "Verify the Hilbert–Schmidt norm identity Sum[|K_ij|^2] = Tr[K^T.K] = Sum[sigma_k^2] = 6 on K = {{2, 1}, {0, 1}}, and check that entry squares and eigenvalue squares agree on an 8x8 symmetric Gaussian kernel matrix."
     ],
     "code": "Module[{k = {{2, 1}, {0, 1}}, gram, entrySq, trK, sVals, nGrid = 8, gMat},\n gram = Transpose[k].k;\n entrySq = Total[Flatten[Abs[k]^2]];\n trK = Tr[gram];\n sVals = SingularValueList[N[k, 12]];\n gMat = Table[N[Exp[-((i - j)/nGrid)^2]], {i, 1, nGrid}, {j, 1, nGrid}];\n {{\n   entrySq, trK, Total[sVals^2], Chop[Total[sVals^2] - entrySq]\n  },\n  {\n   N[Total[Flatten[gMat^2]], 8],\n   N[Tr[Transpose[gMat].gMat], 8],\n   N[Total[Eigenvalues[gMat]^2], 8]\n  }}\n]",
     "expected": [
-      "对于 K，三者均精准给出 6；对于 8×8 对称高斯核矩阵，矩阵元平方和、Tr[G^T.G] 与特征值平方和也完全一致（约 49.038）。",
-      "For K all three quantities equal 6; for the 8x8 symmetric Gaussian kernel, entry squares, Tr[G^T.G], and eigenvalue squares match identically (~49.038)."
+      "对矩阵 K，三种计算方式均得到 6；对 8×8 对称高斯核矩阵，矩阵元平方和、Tr[G^T.G] 与特征值平方和三者一致，均约为 49.038。",
+      "For K, all three expressions equal 6; for the 8x8 symmetric Gaussian kernel matrix, the sum of squared entries, Tr[G^T.G], and the sum of squared eigenvalues all equal about 49.038."
     ],
     "task": [
-      "用秩计算下界公式 Tr[G]^2 / Tr[G.G] 估计上述 8×8 对称高斯核矩阵的有效秩，并对比真实特征值个数的分布。",
-      "Estimate the effective rank Tr[G]^2 / Tr[G.G] of the 8x8 Gaussian kernel matrix and inspect its eigenvalue decay."
+      "用二阶矩公式 Tr[G]^2 / Tr[G.G] 估算该 8×8 对称高斯核矩阵的有效秩下界，并查看前几个主特征值的衰减情况。",
+      "Compute the second-moment rank lower bound Tr[G]^2 / Tr[G.G] for the 8x8 Gaussian kernel matrix and inspect the size of its leading eigenvalues."
     ],
     "solution": [
-      "由对称高斯矩阵计算 Tr[G] = 8，而 Tr[G.G] ≈ 49.038，从而有效秩下界为 64/49.038 ≈ 1.305，说明强相关高斯核的能量集中在主特征模式上。",
-      "Tr[G] = 8 and Tr[G.G] ≈ 49.038 yield effective rank 64/49.038 ≈ 1.305, reflecting rapid spectral decay of smooth Gaussian kernels."
+      "高斯核对角元全为 1 故 Tr[G] = 8，而 Tr[G.G] ≈ 49.038，由此得到有效秩下界 64/49.038 ≈ 1.305，反映出光滑高斯核的谱能量主要集中于首个主特征方向。",
+      "Since the diagonal entries of the Gaussian matrix are 1, Tr[G] = 8 while Tr[G.G] ≈ 49.038, giving an effective rank lower bound of 64/49.038 ≈ 1.305 and showing that most spectral weight sits in the leading mode."
     ],
     "solutionCode": "Module[{nGrid = 8, gMat, eigs},\n gMat = Table[N[Exp[-((i - j)/nGrid)^2], 10], {i, 1, nGrid}, {j, 1, nGrid}];\n eigs = Eigenvalues[gMat];\n {Tr[gMat]^2/Tr[gMat.gMat], Count[eigs, x_ /; x > 0.1], Take[eigs, 4]}\n]"
   },
   "automorphic-forms": {
     "goal": [
-      "实现 SL_2(Z) 基本区域约化算法（交替应用 T(z) = z + 1 与 S(z) = -1/z），在 z_0 = 1/4 + I/2 上追踪路径并验证双曲高度的递增。",
-      "Implement SL_2(Z) fundamental-domain reduction alternating T(z)=z+1 and S(z)=-1/z, tracing z_0 = 1/4 + I/2 into F."
+      "实现 SL_2(Z) 基本区域约化迭代：先水平平移至 |Re w| <= 1/2，若 |w| < 1 再施以反演 -1/w；在 z_0 = 1/4 + I/2 上追踪迭代轨道直至落入基本区域 F，并检验虚部高度抬升。",
+      "Implement SL_2(Z) fundamental-domain reduction (shifting horizontally into |Re w| <= 1/2 and applying -1/w whenever |w| < 1), trace the orbit of z_0 = 1/4 + I/2 into F, and verify that Im[z] increases."
     ],
     "code": "Module[{reduceStep, z0 = 1/4 + I/2, orbit},\n reduceStep[z_] := Module[{w = z - Round[Re[z]]},\n  If[Abs[w] < 1, -1/w, w]];\n If[Im[z0] <= 0, \"Require z0 in the upper half-plane Im[z0] > 0.\",\n  orbit = NestWhileList[reduceStep, z0, !(Abs[Re[#]] <= 1/2 && Abs[#] >= 1) &, 1, 20];\n  {orbit, {Abs[Re[Last[orbit]]] <= 1/2, Abs[Last[orbit]] >= 1}, Im /@ orbit}\n ]\n]",
     "expected": [
-      "轨道从 1/4 + I/2 经 S 映射为 -4/5 + 8I/5，最后平移 T 落入基本区域 F 的 1/5 + 8I/5（模长约 1.612 >= 1），虚部严格递增。",
-      "Traces 1/4 + I/2 -> -4/5 + 8I/5 -> 1/5 + 8I/5 inside F (|z| ≈ 1.612 >= 1) with strictly increasing Im[z]."
+      "轨道依次经过 1/4 + I/2 -> -4/5 + 8I/5 -> 1/5 + 8I/5，最终落入基本区域 F（模长约 1.612 >= 1），虚部由 1/2 抬升至 8/5 并在最后一步平移中保持不变。",
+      "The orbit traces 1/4 + I/2 -> -4/5 + 8I/5 -> 1/5 + 8I/5 into F (modulus ≈ 1.612 >= 1); the S-inversion lifts Im[z] from 1/2 to 8/5, and the final translation preserves it."
     ],
     "task": [
-      "对更靠近实轴的点 z0 = 7/12 + I/20 跑同一算法，数一数需要多少次 S 反演才能进入 F。",
-      "Run the reduction algorithm on z0 = 7/12 + I/20 close to the real axis and count S-steps."
+      "从靠近实轴的点 z_0 = 7/12 + I/20 出发，追踪它在基本区域约化中的变换步数与落入 F 后的终点坐标。",
+      "Run the reduction algorithm from z_0 = 7/12 + I/20 near the real axis, counting the reduction steps and finding the final point inside F."
     ],
     "solution": [
-      "起始点实部四舍五入移至 -5/12 + I/20（模平方约 0.176），经过多次反演与平移后虚部快速抬升并收敛入基本区域 F。",
-      "Starting near the cusp at 7/12 + I/20 triggers a short chain of S inversions and translations until landing cleanly inside F."
+      "起始点先平移至 -5/12 + I/20（模平方约 0.176），经两次 S 反演与一次末尾平移（共 3 步 reduceStep）后落入基本区域 F，终点为 5/17 + 45I/34 ≈ 0.294118 + 1.32353 I。",
+      "Shifting z_0 gives -5/12 + I/20 (norm squared ≈ 0.176); two S-inversions and a final translation (3 steps of reduceStep) place the orbit in F at 5/17 + 45I/34 ≈ 0.294118 + 1.32353 I."
     ],
     "solutionCode": "Module[{reduceStep, z0 = 7/12 + I/20, path},\n reduceStep[z_] := Module[{w = z - Round[Re[z]]}, If[Abs[w] < 1, -1/w, w]];\n path = NestWhileList[reduceStep, z0, !(Abs[Re[#]] <= 1/2 && Abs[#] >= 1) &, 1, 30];\n {Length[path] - 1, Last[path] - Round[Re[Last[path]]], N[Last[path] - Round[Re[Last[path]]], 6]}\n]"
   },
   "poincare-series": {
     "goal": [
-      "通过验证基本区域 F 与反演像 S(F) 的双曲面积同为 Pi/3，并象征性积分展开式中的水平与垂直积分确认系数提取公式。",
-      "Verify hyperbolic areas Area[F] == Area[S(F)] == Pi/3 and evaluate the unfolded Fourier and Gamma integrals."
+      "精确积分计算 SL_2(Z) 基本区域 F 的双曲面积 Pi/3，并对 Poincaré 级数展开法中的水平 Fourier 积分与垂直 Gamma 积分进行符号验证。",
+      "Compute the hyperbolic area Pi/3 of the SL_2(Z) fundamental domain F, and symbolically evaluate the horizontal Fourier and vertical Gamma integrals from Poincaré-series unfolding."
     ],
     "code": "Module[{k = 12, m = 1, n = 1, areaF, xInt, yInt},\n areaF = Integrate[1/y^2, {x, -1/2, 1/2}, {y, Sqrt[1 - x^2], Infinity}];\n xInt = Integrate[Exp[2 Pi I (m - n) x], {x, 0, 1}];\n yInt = Assuming[k >= 4 && m > 0, Integrate[Exp[-4 Pi m y] y^(k - 2), {y, 0, Infinity}]];\n {areaF, xInt, yInt, yInt == (k - 2)!/(4 Pi m)^(k - 1)}\n]",
     "expected": [
-      "基本区域双曲面积精准为 Pi/3；水平积分对 n = m 给出 1（其余为零）；垂直积分与 Gamma[k-1]/(4 Pi m)^(k-1) 完全相等。",
-      "Area[F] evaluates exactly to Pi/3; horizontal integration gives KroneckerDelta[m,n]; vertical integral equals (k-2)!/(4 Pi m)^(k-1)."
+      "基本区域 F 的双曲面积为 Pi/3；在 m = n = 1 时水平积分为 1，垂直积分等于 10!/(4 Pi)^11，与公式 (k - 2)!/(4 Pi m)^(k - 1) 相等。",
+      "Area[F] evaluates to Pi/3; at m = n = 1 the horizontal integral gives 1 and the vertical integral equals 10!/(4 Pi)^11, matching (k - 2)!/(4 Pi m)^(k - 1)."
     ],
     "task": [
-      "把测试索引改为 m = 1, n = 2 验证水平展开积分自动归零（正交过滤掉所有 n != m）。",
-      "Set m = 1, n = 2 to verify horizontal orthogonality annihilates off-diagonal Fourier terms."
+      "保持 m = 1，将 n 改为 2（或对 n = 1..5 批量测试），检验水平积分如何按正交性消去全部 n != m 的非对角模式。",
+      "Set m = 1 and n = 2 (or loop over n = 1..5) to verify how horizontal orthogonality cancels every Fourier mode with n != m."
     ],
     "solution": [
-      "当 m = 1, n = 2 时 Integrate[Exp[-2 Pi I x], {x, 0, 1}] = 0，说明 Poincaré 级数通过展开法精准投影出第 m 个 Fourier 系数。",
-      "For m = 1, n = 2, Integrate[Exp[-2 Pi I x], {x, 0, 1}] = 0, filtering every frequency except n = m."
+      "当 m = 1, n = 2 时，Integrate[Exp[-2 Pi I x], {x, 0, 1}] = 0；在 n = 1..5 上仅 n = 1 处积分得 1，其余皆为零，从而从 Petersson 内积中只保留第 m 个 Fourier 系数。",
+      "For m = 1 and n = 2, Integrate[Exp[-2 Pi I x], {x, 0, 1}] = 0; across n = 1..5 only n = 1 evaluates to 1, isolating the m-th Fourier coefficient under unfolding."
     ],
     "solutionCode": "Module[{m = 1},\n Table[{n, Simplify[Integrate[Exp[2 Pi I (m - n) x], {x, 0, 1}]]}, {n, 1, 5}]\n]"
   },
   "hecke-L": {
     "goal": [
-      "展开 Ramanujan 尖点形式 Delta(q) 检验 tau(1..6)，验证乘法公式 tau(6) == tau(2) tau(3)、递推式 tau(4) == tau(2)^2 - 2^11 及 Deligne 界。",
-      "Expand Ramanujan’s Delta(q) up to q^6, verify multiplicativity tau(6)==tau(2)tau(3), recursion tau(4)==tau(2)^2-2^11, and Deligne bounds."
+      "展开 Ramanujan 尖点形式 Delta(q) 的前几项系数 tau(1..6)，检验乘性关系 tau(6) == tau(2) tau(3)、素数幂递推 tau(4) == tau(2)^2 - 2^11 以及 p = 2, 3, 5 处的 Deligne 界。",
+      "Expand Ramanujan's Delta(q) to obtain tau(1..6), verify multiplicativity tau(6) == tau(2) tau(3) and the prime-power recursion tau(4) == tau(2)^2 - 2^11, and check Deligne's bound at p = 2, 3, 5."
     ],
     "code": "Module[{nMax = 8, ser, tau},\n ser = CoefficientList[Series[q Product[(1 - q^n)^24, {n, 1, nMax}], {q, 0, nMax}], q];\n tau[n_] := ser[[n + 1]];\n {{\n   Table[{n, tau[n]}, {n, 1, 6}],\n   tau[4] == tau[2]^2 - 2^11,\n   tau[6] == tau[2] tau[3]\n  },\n  Table[{p, Abs[tau[p]], N[2 p^(11/2), 6], N[Abs[tau[p]]/(2 p^(11/2)), 5]}, {p, {2, 3, 5}}]\n }\n]",
     "expected": [
-      "展开得 tau(1..6) = {1, -24, 252, -1472, 4830, -6048}；递推与乘性恒等式全为 True；Deligne 比值依次为 0.2652, 0.2993, 0.3456。",
-      "Gives tau(1..6) = {1, -24, 252, -1472, 4830, -6048}; recursion/multiplicativity hold True; Deligne ratios are 0.2652, 0.2993, 0.3456."
+      "系数 tau(1..6) 依次为 {1, -24, 252, -1472, 4830, -6048}，递推与乘性校验均返回 True；三处 Deligne 比值 |tau(p)| / (2 p^(11/2)) 分别约为 0.2652, 0.2993 与 0.3456，均严格小于 1。",
+      "The coefficients tau(1..6) are {1, -24, 252, -1472, 4830, -6048}, both identities return True, and the Deligne ratios |tau(p)| / (2 p^(11/2)) at p = 2, 3, 5 are roughly 0.2652, 0.2993, and 0.3456."
     ],
     "task": [
-      "利用素幂递推计算 tau(8) 并与 Series 展开中的第 8 项直接比较，同时验证著名的 Ramanujan 同余 tau(p) == 1 + p^11 (mod 691)。",
-      "Check tau(8) via prime-power recursion vs Series expansion and test tau(p) == 1 + p^11 (mod 691)."
+      "用素数幂递推公式 tau(2) tau(4) - 2^11 tau(2) 计算 tau(8)，并与幂级数展开的 q^8 系数对比；同时在素数 {2, 3, 5, 7} 上验证 Ramanujan 同余式 tau(p) ≡ 1 + p^11 (mod 691)。",
+      "Compute tau(8) from the recursion tau(2) tau(4) - 2^11 tau(2) and compare it with the q^8 series coefficient, then verify tau(p) ≡ 1 + p^11 (mod 691) at p = 2, 3, 5, 7."
     ],
     "solution": [
-      "算得 tau(8) = 84480 与幂级数 q^8 系数一致；且在 p=2,3,5 上均满足 tau(p) ≡ 1 + p^11 (mod 691)。",
-      "Both methods give tau(8) = 84480, and tau(p) === 1 + p^11 (mod 691) holds across p = 2, 3, 5."
+      "两种方法都得到 tau(8) = (-24)(-1472) - 2048(-24) = 84480；并且在 p = 2, 3, 5, 7 处均满足 tau(p) ≡ 1 + p^11 (mod 691)。",
+      "Both computations yield tau(8) = (-24)(-1472) - 2048(-24) = 84480, and tau(p) ≡ 1 + p^11 (mod 691) holds at p = 2, 3, 5, 7."
     ],
     "solutionCode": "Module[{ser, tau},\n ser = CoefficientList[Series[q Product[(1 - q^n)^24, {n, 1, 10}], {q, 0, 10}], q];\n tau[n_] := ser[[n + 1]];\n {\n  {tau[8], tau[2] tau[4] - 2^11 tau[2], tau[8] == tau[2] tau[4] - 2^11 tau[2]},\n  Table[{p, Mod[tau[p] - (1 + p^11), 691] == 0}, {p, {2, 3, 5, 7}}]\n }\n]"
   },
   "local-global-euler": {
     "goal": [
-      "对换基矩阵 U = {{6, 1}, {0, 5}} 与正定 Gram 矩阵 G = {{2, 1}, {1, 3}}，联合检验有限坏素点集合 S = {2, 3, 5} 的对数指数预算、无穷端行列式跃迁以及扣除 S 后的去局部化 Hecke 欧拉乘积。",
-      "Given basis transform U = {{6, 1}, {0, 5}} and Gram matrix G = {{2, 1}, {1, 3}}, track finite denominator primes S = {2, 3, 5}, match archimedean determinant growth, and compute the S-depleted Ramanujan Euler product."
+      "对换基矩阵 U = {{6, 1}, {0, 5}}（|Det[U]| = 30 = 2×3×5）与 Gram 矩阵 G = {{2, 1}, {1, 3}}，核对坏素数集合 S = {2, 3, 5} 上的对数指数和是否等于无穷端比值 Log[Det[gp]/Det[g]]，并计算从 Euler 乘积中剔除集合 S 后的局部截断。",
+      "For basis transform U = {{6, 1}, {0, 5}} (|Det[U]| = 30) and Gram matrix G = {{2, 1}, {1, 3}}, verify that the logarithmic index budget over S = {2, 3, 5} matches Log[Det[gp]/Det[g]], and evaluate the S-depleted Ramanujan Euler product."
     ],
     "code": "Module[{u = {{6, 1}, {0, 5}}, g = {{2, 1}, {1, 3}}, detU, gp, sPrimes, ledger, euler, tau, s = 7},\n detU = Det[u];\n If[!MatrixQ[u, IntegerQ] || detU == 0, \"Use a nonsingular integer matrix U.\",\n  gp = Transpose[u].g.u;\n  sPrimes = First /@ Select[FactorInteger[Abs[detU]], First[#] > 1 &];\n  ledger = Table[{p, IntegerExponent[Abs[detU], p],\n   2 IntegerExponent[Abs[detU], p] Log[p]}, {p, DeleteDuplicates[Join[sPrimes, {7}]]}];\n  tau = <|2 -> -24, 3 -> 252, 5 -> 4830, 7 -> -16744|>;\n  euler[ps_] := Product[1/(1 - tau[p] p^(-s) + p^(11 - 2 s)), {p, ps}];\n  {\n   sPrimes,\n   ledger,\n   Simplify[Log[Det[gp]/Det[g]] == Total[ledger[[All, 3]]]],\n   N[{euler[{2, 3, 5, 7}], euler[Complement[{2, 3, 5, 7}, sPrimes]], euler[{7}]}, 8]\n  }\n ]\n]",
     "expected": [
-      "坏素点集 S = {2, 3, 5} 各自记账 2 Log[p]（而未分歧素数 7 记 0），对数和等于 Log[900]；从 {2, 3, 5, 7} 乘积 0.85370237 中剔除 S 后恰好只剩 p = 7 局部因子 0.97728103。",
-      "Bad set S = {2, 3, 5} logs 2 Log[p] each (0 at p = 7), matching Log[Det[gp]/Det[g]] = Log[900] (True), while the S-depleted product matches the unramified p = 7 Euler factor 0.97728103."
+      "坏素数集合 S = {2, 3, 5} 上每个素数各记账 2 Log[p]（不在 S 中的素数 7 记 0），总和等于 Log[Det[gp]/Det[g]] = Log[900]（返回 True）；从 {2, 3, 5, 7} 的 Euler 乘积 0.85370237 中剔除 S 后，只余下 p = 7 处的局部因子 0.97728103。",
+      "Each prime in S = {2, 3, 5} contributes 2 Log[p] (and 7 outside S contributes 0), summing to Log[Det[gp]/Det[g]] = Log[900] (True), while removing S from the 4-prime Euler product 0.85370237 leaves the single p = 7 factor 0.97728103."
     ],
     "task": [
-      "将换基矩阵改成整幺模剪切矩阵 U = {{1, 4}, {0, 1}}（|Det[U]| = 1），验证为何没有素数落入 S，且局部-整体净缩放与去 S 乘积都归结为平凡情形。",
-      "Change U to the unimodular shear {{1, 4}, {0, 1}} (|Det[U]| = 1) and check why S becomes empty while the Gram determinant and full Euler product remain intact."
+      "将换基矩阵改为整幺模剪切矩阵 U = {{1, 4}, {0, 1}}（Det[U] = 1），检验为何此时集合 S 为空，而 Gram 行列式与完整的 4 素数 Euler 乘积都保持不变。",
+      "Replace U with the unimodular shear {{1, 4}, {0, 1}} (Det[U] = 1), and verify why S becomes empty while both the Gram determinant and the full 4-prime Euler product stay unchanged."
     ],
     "solution": [
-      "对幺模矩阵 U，Abs[Det[U]] = 1 没有素因子（FactorInteger 仅返回 {1, 1} 并被 First[#] > 1 滤空），故 S = {}、Det[gp] == Det[g] == 5，且四个素数乘积 0.85370237 原封不动保留。",
-      "For unimodular U, Select[..., First[#] > 1 &] filters out {1, 1} so S = {}, Det[gp] == Det[g] == 5, and the full 4-prime product 0.85370237 survives untouched."
+      "当 U 为幺模矩阵时，|Det[U]| = 1 不含任何素因子（FactorInteger[1] 仅给出 {{1, 1}}，被 First[#] > 1 过滤为空），因此坏素数集合 S = {}，Det[gp] == Det[g] == 5，且 {2, 3, 5, 7} 上的 Euler 乘积 0.85370237 完整保留。",
+      "For unimodular U, |Det[U]| = 1 has no prime factors (FactorInteger[1] returns {{1, 1}}, which First[#] > 1 filters out), leaving S = {}, Det[gp] == Det[g] == 5, and the full 4-prime Euler product 0.85370237 unchanged."
     ],
     "solutionCode": "Module[{u = {{1, 4}, {0, 1}}, g = {{2, 1}, {1, 3}}, detU, gp, sPrimes, tau, s = 7},\n detU = Det[u];\n If[!MatrixQ[u, IntegerQ] || detU == 0, \"Use a nonsingular integer matrix U.\",\n  gp = Transpose[u].g.u;\n  sPrimes = First /@ Select[FactorInteger[Abs[detU]], First[#] > 1 &];\n  tau = <|2 -> -24, 3 -> 252, 5 -> 4830, 7 -> -16744|>;\n  {\n   detU, sPrimes, Det[gp] == Det[g],\n   N[Product[1/(1 - tau[p] p^(-s) + p^(11 - 2 s)), {p, Complement[{2, 3, 5, 7}, sPrimes]}], 8]\n  }\n ]\n]"
   }

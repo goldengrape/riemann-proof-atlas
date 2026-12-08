@@ -1,8 +1,8 @@
 {
   "mobius": {
     "lead": [
-      "想像有人把每盒东西的数量报成“这个盒子和它所有能整除的编号盒子的总和”。例如编号 6 报了 1、2、3、6 号盒子的总和。只有这些总和，怎样把 6 号自己的数量找回来？把被重复算进去的小盒子逐项抵消。",
-      "Imagine that each numbered box reports the total in itself and in all boxes whose labels divide its own. Box 6 includes 1, 2, 3 and 6. How do you recover the contents of box 6 alone? Cancel repeated contributions one at a time."
+      "设想每只编号盒子里都放着某个数量，但汇报时只报出“这个盒子连同所有能整除它编号的盒子里的总数”，例如 6 号盒报的是 1、2、3、6 号四盒的总和。如果只知道这些累加后的报告值，怎样把 6 号盒原本自己的数量还原出来？办法正是按素因子个数逐项加减，把被重复算入的小盒子恰好抵消。",
+      "Suppose each numbered box holds an unknown quantity, yet reports only the sum over itself and every box whose label divides its own: box 6 reports the combined contents of boxes 1, 2, 3, and 6. Given only these reported totals, how can you recover the individual value in box 6? Alternating signed weights on square-free divisors cancel all contributions from smaller boxes."
     ],
     "terms": [
       [
@@ -11,8 +11,8 @@
           "positive divisor, divisibility"
         ],
         [
-          "⟦d\\mid n⟧ 指正整数 ⟦d⟧ 整除 ⟦n⟧，也就是商 ⟦n/d⟧ 是整数。",
-          "⟦d\\mid n⟧ means the positive integer ⟦d⟧ divides ⟦n⟧, so ⟦n/d⟧ is an integer."
+          "⟦d\\mid n⟧ 表示正整数 ⟦d⟧ 整除 ⟦n⟧，即商 ⟦n/d⟧ 仍为整数。",
+          "⟦d\\mid n⟧ means that the positive integer ⟦d⟧ divides ⟦n⟧, so the quotient ⟦n/d⟧ is an integer."
         ]
       ],
       [
@@ -21,8 +21,8 @@
           "unknowns and reported totals"
         ],
         [
-          "⟦f(d)⟧ 是编号 ⟦d⟧ 的量，⟦F(n)⟧ 是 ⟦n⟧ 的所有正因子的量之和。⟦f⟧ 可为任意数值函数，不必是整数或乘法函数。",
-          "⟦f(d)⟧ is the value at ⟦d⟧ and ⟦F(n)⟧ aggregates over all positive divisors of ⟦n⟧. The underlying function need not be integer-valued or multiplicative."
+          "⟦f(d)⟧ 是编号 ⟦d⟧ 处的原始数值，⟦F(n)⟧ 是 ⟦n⟧ 的全体正因子上 ⟦f⟧ 值的总和。这里 ⟦f⟧ 可以是任意数值函数，不必限制为整数值或乘性函数。",
+          "⟦f(d)⟧ is the original value at ⟦d⟧ and ⟦F(n)⟧ is the sum of ⟦f(d)⟧ over all positive divisors of ⟦n⟧. The function ⟦f⟧ can be any numerical function, without assuming integrality or multiplicativity."
         ]
       ],
       [
@@ -31,59 +31,59 @@
           "the Möbius function"
         ],
         [
-          "⟦\\mu(1)=1⟧。若 ⟦n⟧ 含某个 ⟦p^2⟧ 因子，⟦\\mu(n)=0⟧；否则若有 ⟦k⟧ 个不同的素因子，则 ⟦\\mu(n)=(-1)^k⟧。",
-          "⟦\\mu(1)=1⟧. If a square prime factor ⟦p^2⟧ divides ⟦n⟧ then ⟦\\mu(n)=0⟧; otherwise with ⟦k⟧ distinct prime factors, ⟦\\mu(n)=(-1)^k⟧."
+          "规定 ⟦\\mu(1)=1⟧；若 ⟦n⟧ 含有某个素数平方因子 ⟦p^2⟧，则 ⟦\\mu(n)=0⟧；若 ⟦n⟧ 分解为 ⟦k⟧ 个互异素数之积，则 ⟦\\mu(n)=(-1)^k⟧。",
+          "Defined by ⟦\\mu(1)=1⟧, ⟦\\mu(n)=0⟧ whenever a prime square ⟦p^2⟧ divides ⟦n⟧, and ⟦\\mu(n)=(-1)^k⟧ when ⟦n⟧ is a product of ⟦k⟧ distinct primes."
         ]
       ]
     ],
     "steps": [
       [
-        "先证一个抵消公式。对 ⟦m>1⟧，写出不同的素因子 ⟦p_1,\\ldots,p_k⟧。因为含平方素因子的项的权重为零，只需要考虑从这些素因子里挑若干个、每个最多挑一次的因子。",
-        "First prove a cancellation identity. For ⟦m>1⟧ list the distinct primes ⟦p_1,\\ldots,p_k⟧. Divisors containing a prime square have weight zero, so only choices of distinct primes remain."
+        "先证明一条关键的抵消恒等式：当 ⟦m>1⟧ 时，写出 ⟦m⟧ 的全部互异素因子 ⟦p_1,\\ldots,p_k⟧。由于含平方素因子的因子权值为 ⟦0⟧，求和时只需保留从这 ⟦k⟧ 个素因子中任取若干个（每个至多取一次）组成的因子。",
+        "First establish a cancellation identity for ⟦m>1⟧ by listing its distinct prime factors ⟦p_1,\\ldots,p_k⟧. Divisors divisible by a prime square carry weight ⟦0⟧, so only divisors built by selecting each distinct prime at most once survive."
       ],
       [
-        "对每个素因子，不挑的权重是 ⟦1⟧，挑的权重是 ⟦-1⟧。展开乘积时，从每个括号选择一项，恰好对应一个无平方因子的因子；于是 ⟦\\sum_{d\\mid m}\\mu(d)=\\prod_{j=1}^k (1-1)=0⟧。若 ⟦m=1⟧，只有因子 ⟦1⟧，总和是 ⟦1⟧。",
-        "Skipping a prime contributes ⟦1⟧; choosing it contributes ⟦-1⟧. Picking one term from each bracket counts each square-free divisor exactly once, so ⟦\\sum_{d\\mid m}\\mu(d)=\\prod_{j=1}^k(1-1)=0⟧. If ⟦m=1⟧, only the divisor ⟦1⟧ occurs and the sum is ⟦1⟧."
+        "对每个素因子 ⟦p_j⟧，不选入对应权重 ⟦1⟧，选入则对应权重 ⟦-1⟧。展开乘积 ⟦\\prod_{j=1}^k(1-1)⟧ 时，从每个括号各取一项恰好把每个不含平方素因子的因子 ⟦d\\mid m⟧ 计入一次，因此 ⟦\\sum_{d\\mid m}\\mu(d)=\\prod_{j=1}^k(1-1)=0⟧；若 ⟦m=1⟧，则只有因子 ⟦1⟧，总和为 ⟦1⟧。",
+        "Skipping ⟦p_j⟧ contributes ⟦1⟧ and selecting it contributes ⟦-1⟧. Expanding ⟦\\prod_{j=1}^k(1-1)⟧ generates each square-free divisor of ⟦m⟧ once with weight ⟦\\mu(d)⟧, giving ⟦\\sum_{d\\mid m}\\mu(d)=\\prod_{j=1}^k(1-1)=0⟧ for ⟦m>1⟧; when ⟦m=1⟧, only ⟦d=1⟧ occurs and the sum is ⟦1⟧."
       ],
       [
-        "在候选反演式 ⟦\\sum_{d\\mid n}\\mu(d)F(n/d)⟧ 里，用 ⟦F(n/d)=\\sum_{e\\mid n/d}f(e)⟧ 替掉每个报告值。这是有限双重和，不存在交换次序的收敛问题。",
-        "In the candidate inversion ⟦\\sum_{d\\mid n}\\mu(d)F(n/d)⟧, substitute ⟦F(n/d)=\\sum_{e\\mid n/d}f(e)⟧. The resulting double sum is finite, so changing the order needs no convergence assumption."
+        "考察反演候选和式 ⟦\\sum_{d\\mid n}\\mu(d)F(n/d)⟧，把报告值 ⟦F(n/d)=\\sum_{e\\mid n/d}f(e)⟧ 逐项代回。因为这是一个有限项双重和，交换求和次序时不存在收敛性障碍。",
+        "Now take the candidate sum ⟦\\sum_{d\\mid n}\\mu(d)F(n/d)⟧ and substitute ⟦F(n/d)=\\sum_{e\\mid n/d}f(e)⟧. Because this double sum has only finitely many terms, reversing the order of summation holds algebraically without convergence subtleties."
       ],
       [
-        "先固定一个 ⟦e\\mid n⟧。它在哪些报告里出现？条件 ⟦e\\mid n/d⟧ 就是 ⟦de\\mid n⟧，即 ⟦d\\mid n/e⟧。所以 ⟦f(e)⟧ 的总系数是 ⟦\\sum_{d\\mid n/e}\\mu(d)⟧。",
-        "Fix ⟦e\\mid n⟧. Which reports contain it? The condition ⟦e\\mid n/d⟧ means ⟦de\\mid n⟧, equivalently ⟦d\\mid n/e⟧. Hence the coefficient of ⟦f(e)⟧ is ⟦\\sum_{d\\mid n/e}\\mu(d)⟧."
+        "先固定一个因子 ⟦e\\mid n⟧，追踪 ⟦f(e)⟧ 会出现在哪些项里。条件 ⟦e\\mid n/d⟧ 等价于 ⟦de\\mid n⟧，也就是 ⟦d\\mid n/e⟧，所以收集起来后 ⟦f(e)⟧ 的总系数恰为 ⟦\\sum_{d\\mid n/e}\\mu(d)⟧。",
+        "Fix a divisor ⟦e\\mid n⟧ and identify which terms contain ⟦f(e)⟧. The condition ⟦e\\mid n/d⟧ is equivalent to ⟦de\\mid n⟧, or ⟦d\\mid n/e⟧, so collecting terms gives ⟦f(e)⟧ the total coefficient ⟦\\sum_{d\\mid n/e}\\mu(d)⟧."
       ],
       [
-        "刚才的抵消公式告诉我们：该系数除了 ⟦n/e=1⟧ 时是 1，其余都是 0。而 ⟦n/e=1⟧ 就是 ⟦e=n⟧；剩下的唯一项等于 ⟦f(n)⟧。",
-        "The cancellation identity makes that coefficient zero apart from ⟦n/e=1⟧, when it is one. That happens exactly for ⟦e=n⟧, leaving just ⟦f(n)⟧."
+        "由前面的抵消恒等式可知，当 ⟦n/e>1⟧ 时该系数恒等于 0，唯独当 ⟦n/e=1⟧ 即 ⟦e=n⟧ 时等于 1；因此整个和式只剩下唯一一项 ⟦f(n)⟧。",
+        "By the cancellation identity, this coefficient vanishes whenever ⟦n/e>1⟧ and equals 1 solely when ⟦n/e=1⟧, that is ⟦e=n⟧; hence the entire sum reduces to ⟦f(n)⟧."
       ]
     ],
     "example": [
       [
-        "把 ⟦n=6⟧ 的四个数代入，得到 ⟦f(6)=F(6)-F(3)-F(2)+F(1)⟧。",
-        "For ⟦n=6⟧, insert the four coefficients to get ⟦f(6)=F(6)-F(3)-F(2)+F(1)⟧."
+        "将 ⟦n=6⟧ 的四个正因子 ⟦1,2,3,6⟧ 代入公式，展开即得 ⟦f(6)=F(6)-F(3)-F(2)+F(1)⟧。",
+        "For ⟦n=6⟧, substituting its four divisors ⟦1,2,3,6⟧ into the inversion formula yields ⟦f(6)=F(6)-F(3)-F(2)+F(1)⟧."
       ],
       [
-        "取 ⟦f(d)=d⟧。四个报告依次是 ⟦1+2+3+6=12⟧、⟦1+3=4⟧、⟦1+2=3⟧、⟦1⟧；合起来 ⟦12-4-3+1=6⟧。",
-        "Take ⟦f(d)=d⟧. The four reports are ⟦1+2+3+6=12⟧, ⟦1+3=4⟧, ⟦1+2=3⟧ and ⟦1⟧. Combining them gives ⟦12-4-3+1=6⟧."
+        "取 ⟦f(d)=d⟧ 验证：四个汇报和依次为 ⟦F(6)=1+2+3+6=12⟧、⟦F(3)=1+3=4⟧、⟦F(2)=1+2=3⟧、⟦F(1)=1⟧；按公式加减得到 ⟦12-4-3+1=6⟧，恰等于 ⟦f(6)⟧。",
+        "Check with ⟦f(d)=d⟧: the four reported totals are ⟦F(6)=12⟧, ⟦F(3)=4⟧, ⟦F(2)=3⟧, and ⟦F(1)=1⟧, and combining them gives ⟦12-4-3+1=6⟧."
       ]
     ],
     "figure": [
-      "左图绘制 ⟦n=6⟧ 的正因子 Hasse 偏序菱形格（底层 ⟦1:+1⟧ 经 ⟦2:-1,\\ 3:-1⟧ 汇至顶层 ⟦6:+1⟧）；右图以正负柱形在零线上下直观呈现 ⟦+1-1-1+1=0⟧。",
-      "Left: Hasse divisor diamond for ⟦n=6⟧ labeling ⟦\\mu(1)=+1,\\mu(2)=-1,\\mu(3)=-1,\\mu(6)=+1⟧; right: signed bar weights around zero showing cancellation ⟦+1-1-1+1=0⟧."
+      "左图绘制 ⟦n=6⟧ 的正因子 Hasse 偏序菱形格，底层的 ⟦1:+1⟧ 经中间的 ⟦2:-1⟧ 与 ⟦3:-1⟧ 汇至顶层的 ⟦6:+1⟧；右图以零线上下对称的金色与粉色柱形呈现四个权重的抵消式 ⟦+1-1-1+1=0⟧。",
+      "Left: Hasse divisor diamond for ⟦n=6⟧ labeling ⟦\\mu(1)=+1,\\mu(2)=-1,\\mu(3)=-1,\\mu(6)=+1⟧. Right: signed gold and pink bars above and below zero illustrating the cancellation ⟦+1-1-1+1=0⟧."
     ],
     "why": [
-      "证明里的“倒过来”也是卷积。若 ⟦\\chi⟧ 是 Dirichlet 特征，满足 ⟦\\chi(d)\\chi(n/d)=\\chi(n)⟧，则 ⟦L(s,\\chi)⟧ 与系数为 ⟦\\mu(n)\\chi(n)⟧ 的 Dirichlet 级数相乘时，第 ⟦n⟧ 项的系数是 ⟦\\chi(n)\\sum_{d\\mid n}\\mu(d)⟧，只留下 ⟦n=1⟧。这个计算在绝对收敛区域合法；零密度课中的截断近似并不是临界带处处成立的倒数等式。",
-      "In the proof the reciprocal uses the same convolution. For a Dirichlet character ⟦\\chi⟧, complete multiplicativity gives ⟦\\chi(d)\\chi(n/d)=\\chi(n)⟧. Multiplying ⟦L(s,\\chi)⟧ by the series with coefficients ⟦\\mu(n)\\chi(n)⟧ yields coefficient ⟦\\chi(n)\\sum_{d\\mid n}\\mu(d)⟧, so only ⟦n=1⟧ survives. The series calculation is justified in the region of absolute convergence; the truncated approximation in zero density is not a reciprocal identity throughout the critical strip."
+      "解析数论里构造 L 函数的倒数同样用到这一卷积机制。对 Dirichlet 特征 ⟦\\chi⟧，由完全乘性 ⟦\\chi(d)\\chi(n/d)=\\chi(n)⟧，将 ⟦L(s,\\chi)⟧ 与系数为 ⟦\\mu(n)\\chi(n)⟧ 的级数相乘，第 ⟦n⟧ 项系数成为 ⟦\\chi(n)\\sum_{d\\mid n}\\mu(d)⟧，只留下 ⟦n=1⟧ 这一项；在绝对收敛区 ⟦\\Re s>1⟧ 这是精确的倒数恒等式，而在临界带内的零密度论证里，则将截断和用作近似平滑逆因子。",
+      "In analytic number theory, reciprocals of L-functions use the same convolution mechanism. Because a Dirichlet character ⟦\\chi⟧ is completely multiplicative, multiplying ⟦L(s,\\chi)⟧ by the series with coefficients ⟦\\mu(n)\\chi(n)⟧ produces the nth coefficient ⟦\\chi(n)\\sum_{d\\mid n}\\mu(d)⟧, leaving only ⟦n=1⟧. This holds identically in the region of absolute convergence ⟦\\Re s>1⟧, while truncated partial sums act as mollifiers inside the critical strip."
     ],
     "check": {
       "q": [
-        "⟦\\mu(4)⟧ 是多少？为什么？",
-        "What is ⟦\\mu(4)⟧ and why?"
+        "⟦\\mu(4)⟧ 等于多少？为什么？",
+        "What is ⟦\\mu(4)⟧, and why?"
       ],
       "a": [
-        "是 ⟦0⟧，因为 ⟦4=2^2⟧ 含平方因子。",
-        "It is ⟦0⟧ because ⟦4=2^2⟧ has a square prime factor."
+        "等于 ⟦0⟧，因为 ⟦4=2^2⟧ 含有素数平方因子 ⟦2^2⟧。",
+        "It equals ⟦0⟧ because ⟦4=2^2⟧ is divisible by the prime square ⟦2^2⟧."
       ]
     },
     "history": {
@@ -96,15 +96,15 @@
         "1832 (Crelle's Journal Vol. 9, on a special inversion of series)"
       ],
       "context": [
-        "莱比锡天文学家与几何学家莫比乌斯（后来更因单侧曲面“莫比乌斯带”家喻户晓）在 1832 年研究三角级数与幂级数的系数反演问题时，引入了依无平方因子与素因子个数奇偶取 ⟦\\pm 1,0⟧ 的权重函数。一旦把整除求和视为一种离散卷积，他的反演公式便成数论中从合成和式反解单点值与近似 ⟦1/L(s,\\chi)⟧ 的万能起子。",
-        "Working in Leipzig in 1832—years before describing his famous one-sided surface—astronomer and geometer August Ferdinand Möbius introduced the signed square-free divisor weight ⟦\\mu(n)⟧ in Crelle's Journal to invert general trigonometric and power series (Leonhard Euler had met its reciprocal role in 1748). Treating divisor sums as Dirichlet convolutions immediately turns Möbius inversion into the universal key for recovering local values and forming truncated ⟦1/L(s,\\chi)⟧ mollifiers."
+        "1832 年，莱比锡天文学家与几何学家莫比乌斯（后来也因单侧曲面“莫比乌斯带”留名于世）在《克雷勒杂志》研究三角级数与幂级数的系数反演问题时，系统定义了依无平方素因子及素因子个数奇偶取 ⟦\\pm 1,0⟧ 的函数 ⟦\\mu(n)⟧（欧拉在 1748 年已遇到过其倒数作用）。把整除求和看作 Dirichlet 卷积后，莫比乌斯反演成为从和式反推单项值以及构造 ⟦1/L(s,\\chi)⟧ 截断平滑因子的基本工具。",
+        "Working in Leipzig in 1832, years before describing the one-sided Möbius strip, astronomer and geometer August Ferdinand Möbius defined the signed divisor function ⟦\\mu(n)⟧ in Crelle's Journal to invert general trigonometric and power series, building on Leonhard Euler's 1748 encounter with its reciprocal role. Viewing divisor sums as Dirichlet convolutions turns Möbius inversion into a standard arithmetic tool for recovering individual terms from cumulative sums and constructing truncated ⟦1/L(s,\\chi)⟧ mollifiers."
       ]
     }
   },
   "moment": {
     "lead": [
-      "只知道光打在屏幕上的总亮度，无法判断光覆盖了多少个方向：一盏聚光灯和多盏均匀灯可以一样亮。再测每个方向亮度的平方和，就有办法限制究竟能把光集中到多少个方向。",
-      "Total brightness alone does not tell you how many directions light reaches. A spotlight can have the same total as many equal lamps. A second measurement, adding the squared brightnesses, detects how concentrated the light is."
+      "只知道打在屏幕上的总亮度，无法判断光线分散到了多少个方向：一盏聚光灯与许多盏均匀亮灯的总亮度可以完全相同。若再测量各方向亮度的平方和（即二阶矩），就能用两者的比值限制光线究竟集中到多窄的范围，从而下界有效维数。",
+      "Total brightness alone cannot tell how many directions a beam covers, because a single spotlight and many dim lamps can share the same total. Adding a second measurement, the sum of squared brightnesses, detects how concentrated the energy is and bounds the effective rank from below."
     ],
     "terms": [
       [
@@ -113,8 +113,8 @@
           "positive semidefinite matrix T"
         ],
         [
-          "有限维的厄米矩阵 ⟦T=T^*⟧，且每个向量满足 ⟦v^*Tv\\ge0⟧。星号表示共轭转置。谱定理给出实、非负的特征值。",
-          "A finite Hermitian matrix ⟦T=T^*⟧ with ⟦v^*Tv\\ge0⟧ for every vector, where * means conjugate transpose. The spectral theorem gives real, nonnegative eigenvalues."
+          "有限维的 Hermitian 矩阵 ⟦T=T^*⟧，对一切向量 ⟦v⟧ 都满足 ⟦v^*Tv\\ge0⟧（其中星号表示共轭转置）。由谱定理可知，⟦T⟧ 可以酉对角化，且所有特征值均为非负实数。",
+          "A finite Hermitian matrix ⟦T=T^*⟧ satisfying ⟦v^*Tv\\ge0⟧ for every vector ⟦v⟧, where the star denotes conjugate transpose. By the spectral theorem, ⟦T⟧ has an orthonormal eigenbasis with real, nonnegative eigenvalues."
         ]
       ],
       [
@@ -123,8 +123,8 @@
           "rank and trace"
         ],
         [
-          "秩是像空间的维数；对角化后是非零特征值的个数。迹 ⟦\\operatorname{tr}T⟧ 是对角线元素之和，在酉换基下不变。",
-          "Rank is the dimension of the image, or the number of nonzero eigenvalues after diagonalizing. Trace ⟦\\operatorname{tr}T⟧ is the sum of diagonal entries and is unchanged by a unitary change of basis."
+          "秩是矩阵像空间的维数；在特征基下，秩恰好是非零特征值的个数。迹 ⟦\\operatorname{tr}T⟧ 是主对角元之和，在酉换基下保持不变，等于全体特征值之和。",
+          "Rank is the dimension of the image space, which equals the number of nonzero eigenvalues after diagonalizing. The trace ⟦\\operatorname{tr}T⟧ is the sum of diagonal entries, invariant under unitary basis changes and equal to the sum of all eigenvalues."
         ]
       ],
       [
@@ -133,63 +133,63 @@
           "second moment"
         ],
         [
-          "这里是 ⟦\\operatorname{tr}(T^2)=\\sum_i\\lambda_i^2⟧。与 ⟦(\\operatorname{tr}T)^2⟧ 不同：后者先相加再平方，有交叉项。",
-          "Here it is ⟦\\operatorname{tr}(T^2)=\\sum_i\\lambda_i^2⟧, not ⟦(\\operatorname{tr}T)^2⟧. The latter squares after summing and contains cross terms."
+          "在矩阵里二阶矩指平方的迹 ⟦\\operatorname{tr}(T^2)=\\sum_i\\lambda_i^2⟧，区别于先求迹再平方的 ⟦(\\operatorname{tr}T)^2⟧（后者展开后带有交叉乘积项）。",
+          "Here the second moment is ⟦\\operatorname{tr}(T^2)=\\sum_i\\lambda_i^2⟧, distinct from ⟦(\\operatorname{tr}T)^2⟧, which squares after summing and includes cross terms."
         ]
       ]
     ],
     "steps": [
       [
-        "令 ⟦r=\\operatorname{rank}T⟧。在特征向量基底中，只列出非零的 ⟦r⟧ 个特征值 ⟦\\lambda_1,\\ldots,\\lambda_r⟧。去掉零不改变两种迹。",
-        "Set ⟦r=\\operatorname{rank}T⟧. In an eigenbasis list only the ⟦r⟧ nonzero eigenvalues ⟦\\lambda_1,\\ldots,\\lambda_r⟧. Omitting zeros changes neither trace."
+        "记 ⟦r=\\operatorname{rank}T⟧。在 ⟦T⟧ 的标准正交特征基下，仅把那 ⟦r⟧ 个非零特征值记为 ⟦\\lambda_1,\\ldots,\\lambda_r⟧；其余为 0 的特征值对 ⟦\\operatorname{tr}T⟧ 与 ⟦\\operatorname{tr}(T^2)⟧ 都不产生贡献。",
+        "Let ⟦r=\\operatorname{rank}T⟧. In an orthonormal eigenbasis, list only the ⟦r⟧ nonzero eigenvalues ⟦\\lambda_1,\\ldots,\\lambda_r⟧, since zero eigenvalues affect neither ⟦\\operatorname{tr}T⟧ nor ⟦\\operatorname{tr}(T^2)⟧."
       ],
       [
-        "在该基底，⟦T⟧ 的对角线是这些值，⟦T^2⟧ 的对角线则是它们的平方，因为对角矩阵相乘时每个坐标自己相乘。",
-        "The diagonal of ⟦T⟧ in this basis lists the eigenvalues, and the diagonal of ⟦T^2⟧ lists their squares, since multiplying diagonal matrices multiplies entries coordinate by coordinate."
+        "在该特征基下，对角矩阵 ⟦T⟧ 的对角元是 ⟦\\lambda_1,\\ldots,\\lambda_r⟧，而 ⟦T^2⟧ 的对角元则是它们的平方 ⟦\\lambda_1^2,\\ldots,\\lambda_r^2⟧，因为对角矩阵相乘时每个位置各自平方。",
+        "In this basis, the diagonal of ⟦T⟧ lists these eigenvalues and the diagonal of ⟦T^2⟧ lists their squares, because diagonal matrices multiply entry by entry."
       ],
       [
-        "在 ⟦\\mathbb R^r⟧ 中取向量 ⟦u=(1,\\ldots,1)⟧ 和 ⟦v=(\\lambda_1,\\ldots,\\lambda_r)⟧。它们的点积是 ⟦\\sum_i\\lambda_i⟧；两个长度的平方分别是 ⟦r⟧ 和 ⟦\\sum_i\\lambda_i^2⟧。",
-        "In ⟦\\mathbb R^r⟧ take ⟦u=(1,\\ldots,1)⟧ and ⟦v=(\\lambda_1,\\ldots,\\lambda_r)⟧. Their dot product is ⟦\\sum_i\\lambda_i⟧, and their squared lengths are ⟦r⟧ and ⟦\\sum_i\\lambda_i^2⟧."
+        "在实空间 ⟦\\mathbb R^r⟧ 中取向量 ⟦u=(1,\\ldots,1)⟧ 与 ⟦v=(\\lambda_1,\\ldots,\\lambda_r)⟧。两者的内积为 ⟦\\sum_i\\lambda_i⟧，平方长度分别为 ⟦r⟧ 与 ⟦\\sum_i\\lambda_i^2⟧。",
+        "Take the two vectors ⟦u=(1,\\ldots,1)⟧ and ⟦v=(\\lambda_1,\\ldots,\\lambda_r)⟧ in ⟦\\mathbb R^r⟧. Their dot product is ⟦\\sum_i\\lambda_i⟧, and their squared Euclidean lengths are ⟦r⟧ and ⟦\\sum_i\\lambda_i^2⟧."
       ],
       [
-        "代入 Cauchy–Schwarz：⟪\\left(\\sum_i\\lambda_i\\right)^2\\le r\\,\\sum_i\\lambda_i^2.⟫",
-        "Apply Cauchy–Schwarz: ⟪\\left(\\sum_i\\lambda_i\\right)^2\\le r\\,\\sum_i\\lambda_i^2.⟫"
+        "对 ⟦u,v⟧ 应用 Cauchy–Schwarz 不等式，立得 ⟪\\left(\\sum_i\\lambda_i\\right)^2\\le r\\,\\sum_i\\lambda_i^2.⟫",
+        "Applying Cauchy–Schwarz to ⟦u⟧ and ⟦v⟧ gives ⟪\\left(\\sum_i\\lambda_i\\right)^2\\le r\\,\\sum_i\\lambda_i^2.⟫"
       ],
       [
-        "因为 ⟦T\\ne0⟧，至少有一个非零特征值，所以平方和严格为正。两边同除它，得到 ⟦r\\ge(\\operatorname{tr}T)^2/\\operatorname{tr}(T^2)⟧。若 ⟦T=0⟧，这个比值是 ⟦0/0⟧，不能用。",
-        "Since ⟦T\\ne0⟧, there is a nonzero eigenvalue and the sum of squares is strictly positive. Divide to obtain ⟦r\\ge(\\operatorname{tr}T)^2/\\operatorname{tr}(T^2)⟧. For ⟦T=0⟧ the quotient is ⟦0/0⟧ and is not used."
+        "因为 ⟦T\\ne0⟧，至少存在一个正特征值，故平方和 ⟦\\operatorname{tr}(T^2)>0⟧。两边同除以它，即得秩下界 ⟦r\\ge(\\operatorname{tr}T)^2/\\operatorname{tr}(T^2)⟧（而 ⟦T=0⟧ 时分母为零，不在公式适用范围）。",
+        "Because ⟦T\\ne0⟧, at least one eigenvalue is strictly positive and ⟦\\operatorname{tr}(T^2)>0⟧. Dividing by ⟦\\operatorname{tr}(T^2)⟧ gives ⟦r\\ge(\\operatorname{tr}T)^2/\\operatorname{tr}(T^2)⟧ (the zero matrix ⟦T=0⟧ is excluded)."
       ],
       [
-        "等号的条件是两个向量平行；因为第一个向量每项都是 1，这意味着所有非零特征值都相等。若只有一个值特别大，比值会降下来；大迹本身不保证高秩。",
-        "Equality means the two vectors are proportional. Since the first has all entries one, the nonzero eigenvalues must all agree. A single very large entry can make the ratio small, so a large trace alone does not force high rank."
+        "不等式取等号当且仅当 ⟦v⟧ 与 ⟦u=(1,\\ldots,1)⟧ 成比例，也就是所有非零特征值全部相等。若能量高度集中到少数特征值（例如单个特征值远大于其余各项），分母的平方和就会拉低比值；由此可见，单凭迹很大并不能自动保证高秩。",
+        "Equality holds exactly when ⟦v⟧ is proportional to ⟦u=(1,\\ldots,1)⟧, meaning all nonzero eigenvalues agree. If a single eigenvalue dominates the rest, the sum of squared eigenvalues grows disproportionately compared with the squared sum and depresses the ratio, showing that a large trace alone does not force high rank."
       ]
     ],
     "example": [
       [
-        "把 ⟦(2,1,0)⟧ 相加得到迹 ⟦2+1+0=3⟧；平方再相加得二阶矩 ⟦4+1+0=5⟧。",
-        "For ⟦(2,1,0)⟧ the trace is ⟦2+1+0=3⟧, while adding squares gives the second moment ⟦4+1+0=5⟧."
+        "取特征值为 ⟦(2,1,0)⟧，其迹为 ⟦2+1+0=3⟧，二阶矩为 ⟦2^2+1^2+0^2=5⟧。",
+        "For eigenvalues ⟦(2,1,0)⟧, the trace is ⟦2+1+0=3⟧ and the second moment is ⟦2^2+1^2+0^2=5⟧."
       ],
       [
-        "比值 ⟦3^2/5=9/5=1.8⟧。秩只能为整数，于是秩至少为 2；我们也可直接数出恰有两个非零值，所以秩就是 2。",
-        "The ratio is ⟦3^2/5=9/5=1.8⟧. Integer rank is therefore at least 2; direct counting shows that it is exactly 2."
+        "迹比值为 ⟦3^2/5=9/5=1.8⟧。因为矩阵的秩必为整数，所以至少为 ⟦\\lceil 1.8\\rceil=2⟧；直接数非零特征值个数也恰好是 2。",
+        "The ratio is ⟦3^2/5=9/5=1.8⟧. Since rank must be an integer, it is at least ⟦\\lceil 1.8\\rceil=2⟧, matching the two nonzero eigenvalues directly."
       ]
     ],
     "figure": [
-      "横轴 i 是特征值的编号，不代表时间或矩阵的大小；纵轴是特征值。绿柱的高度为 2、1，第三个零值只在基准线上留一点。黄字中的分子先相加再平方，分母分别平方再加。",
-      "The horizontal axis i numbers the eigenvalues, not a time or matrix size. Height encodes their values. The mint bars reach 2 and 1; the third value is a point at zero. The amber numerator squares a sum, and the denominator sums squares."
+      "左图绘制三个特征值 ⟦\\lambda_1=2,\\ \\lambda_2=1,\\ \\lambda_3=0⟧：前两项画成青绿柱，第三项 0 以金色圆点标在横轴上。右图汇总 ⟦\\operatorname{tr}T=3⟧、⟦\\operatorname{tr}(T^2)=5⟧、比值 ⟦9/5=1.8⟧ 以及推得的整数下界 ⟦\\operatorname{rank}T\\ge\\lceil 1.8\\rceil=2⟧。",
+      "Left: eigenvalues ⟦\\lambda_1=2,\\ \\lambda_2=1,\\ \\lambda_3=0⟧ plotted as mint bars at 2 and 1 and a gold dot at zero. Right: summary displaying ⟦\\operatorname{tr}T=3⟧, ⟦\\operatorname{tr}(T^2)=5⟧, the ratio ⟦9/5=1.8⟧, and the resulting bound ⟦\\operatorname{rank}T\\ge\\lceil 1.8\\rceil=2⟧."
     ],
     "why": [
-      "定理 B 需要找到许多真正不同的方向。把若干平移后的像写成线性映射 ⟦T_j⟧，令 ⟦A=\\sum_j T_jT_j^*⟧。若 ⟦Av=0⟧，则 ⟦0=v^*Av=\\sum_j\\|T_j^*v\\|^2⟧，故 ⟦v⟧ 与所有像都正交；反之也成立。于是 ⟦A⟧ 的秩数出了这些像合起来的方向。Rubinstein §13 实际用的是平移间平均重叠的 Hilbert–Schmidt 范数估计与逐次增加方向的论证；本课的商只是模型，不代替那个估计。Hilbert–Schmidt 范数的平方是在正交基下矩阵条目模平方之和。",
-      "Theorem B needs many genuinely different directions. Write translated image maps as ⟦T_j⟧ and set ⟦A=\\sum_j T_jT_j^*⟧. If ⟦Av=0⟧ then ⟦0=v^*Av=\\sum_j\\|T_j^*v\\|^2⟧, so ⟦v⟧ is orthogonal to every image; the converse also holds. The rank of ⟦A⟧ counts the combined directions. Rubinstein §13 uses an average Hilbert–Schmidt overlap estimate and a greedy increase of directions; the quotient here only models the mechanism. The squared Hilbert–Schmidt norm is the sum of squared moduli of the matrix entries in orthonormal bases."
+      "定理 B 需要在目标空间中找到足够多真正线性无关的方向。把若干平移像算子记为 ⟦T_j⟧ 并令 ⟦A=\\sum_j T_jT_j^*⟧：若 ⟦Av=0⟧，则 ⟦0=v^*Av=\\sum_j\\|T_j^*v\\|^2⟧，表明 ⟦v⟧ 与所有平移像正交（反之亦然），因此 ⟦A⟧ 的秩恰好数出这些像合并张成的维数。本节用有限维迹比说明二阶矩支撑维数的机制；Rubinstein §13 在实际证明中则进一步对平移平均重叠作 Hilbert–Schmidt 范数估计并结合逐次增加方向的论证。",
+      "Theorem B requires many genuinely independent target directions. Writing the translated map operators as ⟦T_j⟧ and setting ⟦A=\\sum_j T_jT_j^*⟧, we see that ⟦Av=0\\iff\\sum_j\\|T_j^*v\\|^2=0⟧, so ⟦v⟧ is orthogonal to every image and ⟦\\operatorname{rank}A⟧ counts the spanned dimension. This lesson models the trace-ratio mechanism in finite dimensions, while Rubinstein §13 carries out the full Hilbert–Schmidt overlap estimate and greedy step-by-step argument."
     ],
     "check": {
       "q": [
-        "四个特征值为 1、1、0、0 时，该比值是多少？",
-        "What is the ratio for eigenvalues 1, 1, 0, 0?"
+        "当特征值为 ⟦1,1,0,0⟧ 时，迹比 ⟦(\\operatorname{tr}T)^2/\\operatorname{tr}(T^2)⟧ 等于多少？",
+        "What is the trace ratio ⟦(\\operatorname{tr}T)^2/\\operatorname{tr}(T^2)⟧ for eigenvalues ⟦1,1,0,0⟧?"
       ],
       "a": [
-        "⟦(1+1)^2/(1^2+1^2)=4/2=2⟧，恰等于秩。",
-        "⟦(1+1)^2/(1^2+1^2)=4/2=2⟧, exactly the rank."
+        "等于 ⟦(1+1)^2/(1^2+1^2)=4/2=2⟧，恰等于矩阵的秩。",
+        "It is ⟦(1+1)^2/(1^2+1^2)=4/2=2⟧, matching the rank."
       ]
     },
     "refs": [
@@ -211,15 +211,15 @@
         "1821 (Cauchy); 1932 (Paley–Zygmund); November 2026 (Theorem B spectral rank bound)"
       ],
       "context": [
-        "一个正变量的平均值若相当大而波动（二阶矩）不太离谱，它就不可能只在极窄的角落取非零值——这一“二阶矩支撑法则”由剑桥的佩利与华沙的齐格蒙德在 1932 年研究随机傅里叶级数时清晰立稳。将其改写到正半定矩阵的特征值上（利用柯西–施瓦茨配对迹与平方迹），2026 年证明便无需逐个检验维数就一举推出定理 B 近满秩下界（Rubinstein §13）。",
-        "Whenever a nonnegative random quantity carries a substantial mean alongside a moderate second moment, it cannot collapse onto a tiny subset—a principle formalized by Cambridge analyst Raymond Paley and Polish mathematician Antoni Zygmund in 1932 while investigating random Fourier series. Applying Cauchy–Schwarz to the positive eigenvalues of a semidefinite Gram operator turns trace ratios directly into Theorem B's near-full rank floor in the November 2026 proof (Rubinstein §13)."
+        "一个非负随机变量如果均值较大而二阶矩受控，它的取值就不可能全部缩在一个极小集合里。1932 年，剑桥的佩利与华沙的齐格蒙德在研究随机傅里叶级数时确立了这一二阶矩下界方法。将同一想法借助柯西–施瓦茨不等式写到正半定矩阵的非零特征值上，就能用迹与平方迹之比直接给出 2026 年 11 月证明中定理 B 所需的近满秩下界（Rubinstein §13）。",
+        "Whenever a nonnegative random quantity has a substantial mean and a controlled second moment, its support cannot collapse onto a tiny subset. Raymond Paley and Antoni Zygmund formalized this second-moment method in 1932 while studying random Fourier series. Applying Cauchy–Schwarz to the nonzero eigenvalues of a positive semidefinite Gram operator translates the trace ratio directly into Theorem B's near-full rank floor in the November 2026 proof (Rubinstein §13)."
       ]
     }
   },
   "reciprocity": {
     "lead": [
-      "判断 3 在模 7 下是不是一个平方，看上去和判断 7 在模 3 下是不是一个平方无关。二次互反律说，它们的答案有精确关系；诀窍是把两个问题换成数同一条斜线两侧的格点。",
-      "Deciding whether 3 is a square modulo 7 seems unrelated to deciding whether 7 is a square modulo 3. Quadratic reciprocity gives the exact relationship. The trick is to count lattice points on opposite sides of the same line."
+      "判断 3 在模 7 下是不是平方，表面上看与判断 7 在模 3 下是不是平方毫无关联。二次互反律指出，这两个问题的答案之间存在着精确的符号关系；证明的关键做法是把两个判断都改写成数同一条斜线上下两侧的整数格点个数。",
+      "Whether 3 is a square modulo 7 appears unrelated to whether 7 is a square modulo 3, yet quadratic reciprocity ties the two answers together by an exact sign law. The proof turns both congruence tests into counting integer lattice points on opposite sides of one straight line."
     ],
     "terms": [
       [
@@ -228,8 +228,8 @@
           "modulo p"
         ],
         [
-          "⟦x\\equiv y\\pmod p⟧ 意为 ⟦p⟧ 整除 ⟦x-y⟧，即除以 ⟦p⟧ 余数相同。模素数的非零类可乘可除。",
-          "⟦x\\equiv y\\pmod p⟧ means ⟦p⟧ divides ⟦x-y⟧, so their remainders agree. Nonzero classes modulo a prime can be multiplied and divided."
+          "⟦x\\equiv y\\pmod p⟧ 表示 ⟦p\\mid(x-y)⟧，即两数除以 ⟦p⟧ 的余数相同。模素数 ⟦p⟧ 的非零剩余类既可相乘，也可求逆相除。",
+          "⟦x\\equiv y\\pmod p⟧ means ⟦p\\mid(x-y)⟧, so ⟦x⟧ and ⟦y⟧ leave the same remainder upon division by ⟦p⟧. Nonzero classes modulo a prime ⟦p⟧ can be both multiplied and divided."
         ]
       ],
       [
@@ -238,8 +238,8 @@
           "Legendre symbol"
         ],
         [
-          "⟦\\left(\\frac ap\\right)⟧ 不是分数，表示模奇素数 ⟦p⟧ 下：若 ⟦p\\mid a⟧ 则为 0；若 ⟦a⟧ 是非零平方则为 1；其余为 −1。",
-          "⟦\\left(\\frac ap\\right)⟧ is not a fraction. For odd prime ⟦p⟧ it is 0 when ⟦p\\mid a⟧, 1 for nonzero square classes, and −1 otherwise."
+          "记号 ⟦\\left(\\frac ap\\right)⟧ 并非分数，而是针对奇素数 ⟦p⟧ 定义的符号：当 ⟦p\\mid a⟧ 时为 0；当 ⟦a⟧ 模 ⟦p⟧ 为非零平方时为 1；否则为 −1。",
+          "For an odd prime ⟦p⟧, the symbol ⟦\\left(\\frac ap\\right)⟧ is not a fraction: it takes value 0 if ⟦p\\mid a⟧, value 1 if ⟦a⟧ is a nonzero square modulo ⟦p⟧, and −1 otherwise."
         ]
       ],
       [
@@ -248,67 +248,67 @@
           "floor"
         ],
         [
-          "⟦\\lfloor x\\rfloor⟧ 是不大于 ⟦x⟧ 的最大整数；例如 ⟦\\lfloor 9/7\\rfloor=1⟧。",
-          "⟦\\lfloor x\\rfloor⟧ is the largest integer at most ⟦x⟧; for example ⟦\\lfloor 9/7\\rfloor=1⟧."
+          "⟦\\lfloor x\\rfloor⟧ 表示不超过实数 ⟦x⟧ 的最大整数，例如 ⟦\\lfloor 9/7\\rfloor=1⟧。",
+          "⟦\\lfloor x\\rfloor⟧ denotes the greatest integer less than or equal to ⟦x⟧; for example, ⟦\\lfloor 9/7\\rfloor=1⟧."
         ]
       ]
     ],
     "steps": [
       [
-        "先证明 Euler 判别法。设 ⟦m=(p-1)/2⟧。对模 ⟦p⟧ 的非零数 ⟦a⟧，乘 ⟦a⟧ 会重排 ⟦1,\\ldots,p-1⟧ 这些非零余数。所有余数相乘，左右消去可逆的 ⟦(p-1)!⟧，得 ⟦a^{p-1}\\equiv1\\pmod p⟧。",
-        "Start with Euler’s criterion. Set ⟦m=(p-1)/2⟧. Multiplying all nonzero residues ⟦1,\\ldots,p-1⟧ by nonzero ⟦a⟧ permutes them. Multiply the residues and cancel invertible ⟦(p-1)!⟧ to get ⟦a^{p-1}\\equiv1\\pmod p⟧."
+        "首先证明 Euler 判别法。记 ⟦m=(p-1)/2⟧。对模 ⟦p⟧ 的非零整数 ⟦a⟧，用 ⟦a⟧ 分别乘遍 ⟦1,\\ldots,p-1⟧ 只会重排这组非零余数。将所有乘积相乘并消去可逆的 ⟦(p-1)!⟧，便得 Fermat 小定理 ⟦a^{p-1}\\equiv1\\pmod p⟧。",
+        "Begin with Euler's criterion by setting ⟦m=(p-1)/2⟧. Multiplying the nonzero residues ⟦1,\\ldots,p-1⟧ by any nonzero ⟦a\\bmod p⟧ permutes them; taking the product of all residues and canceling invertible ⟦(p-1)!⟧ yields ⟦a^{p-1}\\equiv1\\pmod p⟧."
       ],
       [
-        "因此 ⟦(a^m)^2\\equiv1⟧，分解 ⟦(a^m-1)(a^m+1)\\equiv0⟧，所以 ⟦a^m⟧ 是 ±1。若 ⟦a=b^2⟧，则 ⟦a^m=b^{p-1}\\equiv1⟧。恰有 ⟦m⟧ 个非零平方，因为 ⟦b^2=c^2⟧ 等价于 ⟦b=\\pm c⟧；而次数为 ⟦m⟧ 的多项式 ⟦X^m-1⟧ 最多有 ⟦m⟧ 个根（每个根都能拆出一个线性因子）。故非平方必对应 −1。",
-        "Then ⟦(a^m)^2\\equiv1⟧, so factoring ⟦(a^m-1)(a^m+1)\\equiv0⟧ gives ±1. A square ⟦a=b^2⟧ yields ⟦a^m=b^{p-1}\\equiv1⟧. There are exactly ⟦m⟧ nonzero squares because ⟦b^2=c^2⟧ is equivalent to ⟦b=\\pm c⟧. A degree-⟦m⟧ polynomial ⟦X^m-1⟧ has at most ⟦m⟧ roots, since each root supplies a linear factor. Hence nonsquares give −1."
+        "将 ⟦a^{p-1}\\equiv1⟧ 改写并分解为 ⟦(a^m-1)(a^m+1)\\equiv0\\pmod p⟧，可知 ⟦a^m\\equiv\\pm1\\pmod p⟧。若 ⟦a=b^2⟧ 是平方，则 ⟦a^m\\equiv b^{p-1}\\equiv1⟧。由于 ⟦b^2\\equiv c^2\\pmod p⟧ 当且仅当 ⟦b\\equiv\\pm c⟧，模 ⟦p⟧ 恰有 ⟦m⟧ 个不同的非零平方；而域 ⟦\\mathbb F_p⟧ 上的 ⟦m⟧ 次多项式 ⟦X^m-1⟧ 至多有 ⟦m⟧ 个根，因此这 ⟦m⟧ 个平方占满了全部根，所有非平方必然给出 ⟦a^m\\equiv-1\\pmod p⟧。",
+        "Factoring ⟦(a^m)^2-1=(a^m-1)(a^m+1)\\equiv0\\pmod p⟧ forces ⟦a^m\\equiv\\pm1\\pmod p⟧. Every square ⟦a=b^2⟧ satisfies ⟦a^m=b^{p-1}\\equiv1\\pmod p⟧. Since ⟦b^2\\equiv c^2\\pmod p\\iff b\\equiv\\pm c\\pmod p⟧, there are exactly ⟦m⟧ distinct nonzero squares; because the degree-⟦m⟧ polynomial ⟦X^m-1⟧ has at most ⟦m⟧ roots over ⟦\\mathbb F_p⟧, those squares account for every root, and all nonsquares evaluate to −1."
       ],
       [
-        "现在把 ⟦q,2q,\\ldots,mq⟧ 逐项除以 ⟦p⟧，取余数 ⟦r_i\\in\\{1,\\ldots,p-1\\}⟧。若 ⟦r_i>m⟧，把它替为 ⟦p-r_i⟧，相当于在模 ⟦p⟧ 下变一次符号；否则保留。记变号次数为 ⟦\\nu⟧，替换后的数为 ⟦s_i⟧。",
-        "Now reduce ⟦q,2q,\\ldots,mq⟧ modulo ⟦p⟧ to positive residues ⟦r_i\\in\\{1,\\ldots,p-1\\}⟧. Replace a residue above ⟦m⟧ by ⟦p-r_i⟧, which reverses its sign modulo ⟦p⟧. Leave other residues alone. Write ⟦\\nu⟧ for the number reversed and ⟦s_i⟧ for the resulting positive values."
+        "接着把序列 ⟦q,2q,\\ldots,mq⟧ 逐项取模 ⟦p⟧ 的正余数 ⟦r_i\\in\\{1,\\ldots,p-1\\}⟧。若某个 ⟦r_i>m⟧，就把它替换为 ⟦p-r_i⟧，这相当于模 ⟦p⟧ 下变了一次符号；其余余数保持不动。记变号的次数为 ⟦\\nu⟧，调整后的数为 ⟦s_i\\in\\{1,\\ldots,m\\}⟧。",
+        "Next reduce ⟦q,2q,\\ldots,mq⟧ modulo ⟦p⟧ to positive residues ⟦r_i\\in\\{1,\\ldots,p-1\\}⟧. Replace each residue exceeding ⟦m⟧ by ⟦p-r_i\\equiv -r_i\\pmod p⟧, which flips its sign, and keep the rest unchanged. Let ⟦\\nu⟧ count the sign flips and denote the resulting values in ⟦\\{1,\\ldots,m\\}⟧ by ⟦s_i⟧."
       ],
       [
-        "处理后的 ⟦s_i⟧ 是 ⟦1,\\ldots,m⟧ 的重排：若两个相等，则 ⟦qi\\equiv\\pm qj\\pmod p⟧，消去 ⟦q⟧ 后要么 ⟦i=j⟧，要么 ⟦p\\mid i+j⟧，后者不可能，因为 ⟦2\\le i+j\\le p-1⟧。于是比较乘积：⟦q^m m!\\equiv(-1)^\\nu m!\\pmod p⟧，消去 ⟦m!⟧，按 Euler 判别法得到 ⟦\\left(\\frac qp\\right)=(-1)^\\nu⟧。这一步叫 Gauss 引理。",
-        "The ⟦s_i⟧ permute ⟦1,\\ldots,m⟧: equality of two would give ⟦qi\\equiv\\pm qj\\pmod p⟧. After cancelling ⟦q⟧ we have ⟦i=j⟧ or ⟦p\\mid i+j⟧, which is impossible since ⟦2\\le i+j\\le p-1⟧. Multiply to get ⟦q^m m!\\equiv(-1)^\\nu m!\\pmod p⟧. Cancelling ⟦m!⟧ and applying Euler’s criterion gives ⟦\\left(\\frac qp\\right)=(-1)^\\nu⟧, Gauss’s lemma."
+        "这 ⟦m⟧ 个数 ⟦s_i⟧ 恰好是 ⟦1,\\ldots,m⟧ 的一个重排：若有两项相等，则 ⟦qi\\equiv\\pm qj\\pmod p⟧，消去 ⟦q⟧ 后要么 ⟦i=j⟧，要么 ⟦p\\mid i+j⟧，但 ⟦2\\le i+j\\le p-1⟧ 使后者不能成立。将 ⟦m⟧ 个同余式相乘得 ⟦q^m m!\\equiv(-1)^\\nu m!\\pmod p⟧，消去 ⟦m!⟧ 并结合 Euler 判别法即得 Gauss 引理 ⟦\\left(\\frac qp\\right)=(-1)^\\nu⟧。",
+        "The values ⟦s_i⟧ form a permutation of ⟦\\{1,\\ldots,m\\}⟧: if two agreed, ⟦qi\\equiv\\pm qj\\pmod p⟧ would cancel ⟦q⟧ to give ⟦i=j⟧ or ⟦p\\mid i+j⟧, contradicting ⟦2\\le i+j\\le p-1⟧. Multiplying the ⟦m⟧ congruences gives ⟦q^m m!\\equiv(-1)^\\nu m!\\pmod p⟧; canceling ⟦m!⟧ and applying Euler's criterion yields Gauss's lemma, ⟦\\left(\\frac qp\\right)=(-1)^\\nu⟧."
       ],
       [
-        "把变号次数改写为取整和：令 ⟦k_i=\\lfloor iq/p\\rfloor⟧，则 ⟦r_i=iq-pk_i⟧。由于 ⟦p,q⟧ 都奇，模 2 有 ⟦r_i\\equiv i-k_i⟧。每次用 ⟦p-r_i⟧ 替换也会改变奇偶性（因为 ⟦p⟧ 奇），所以 ⟦\\sum_i s_i\\equiv\\sum_i(i-k_i)+\\nu\\pmod2⟧。左边又等于 ⟦\\sum_i i⟧，于是 ⟦\\nu\\equiv\\sum_i k_i\\pmod2⟧。",
-        "Turn the sign count into a floor sum. Put ⟦k_i=\\lfloor iq/p\\rfloor⟧; then ⟦r_i=iq-pk_i⟧. Both primes are odd, so ⟦r_i\\equiv i-k_i\\pmod2⟧. Replacing ⟦r_i⟧ by ⟦p-r_i⟧ also flips its parity. Hence ⟦\\sum_i s_i\\equiv\\sum_i(i-k_i)+\\nu\\pmod2⟧. The left side equals ⟦\\sum_i i⟧, so ⟦\\nu\\equiv\\sum_i k_i\\pmod2⟧."
+        "把变号次数 ⟦\\nu⟧ 改写成取整和：记 ⟦k_i=\\lfloor iq/p\\rfloor⟧，则有 ⟦r_i=iq-pk_i⟧。因奇素数 ⟦p,q⟧ 模 2 都同余 1，故 ⟦r_i\\equiv i-k_i\\pmod2⟧。每次把 ⟦r_i⟧ 换成 ⟦p-r_i⟧ 也会翻转奇偶性，于是 ⟦\\sum_i s_i\\equiv\\sum_i(i-k_i)+\\nu\\pmod2⟧。因 ⟦s_i⟧ 重排了 ⟦1,\\ldots,m⟧，左端等于 ⟦\\sum_i i⟧，两相抵消便得 ⟦\\nu\\equiv\\sum_{i=1}^m \\lfloor iq/p\\rfloor\\pmod2⟧。",
+        "Convert ⟦\\nu⟧ into a floor sum by writing ⟦k_i=\\lfloor iq/p\\rfloor⟧ and ⟦r_i=iq-pk_i⟧. Since both primes are odd, ⟦r_i\\equiv i-k_i\\pmod2⟧, and replacing ⟦r_i⟧ by ⟦p-r_i⟧ flips parity once more, so ⟦\\sum_i s_i\\equiv\\sum_i(i-k_i)+\\nu\\pmod2⟧. Because the ⟦s_i⟧ permute ⟦\\{1,\\ldots,m\\}⟧, the left sum cancels ⟦\\sum_i i⟧, leaving ⟦\\nu\\equiv\\sum_{i=1}^m \\lfloor iq/p\\rfloor\\pmod2⟧."
       ],
       [
-        "令 ⟦n=(q-1)/2⟧，考察 ⟦1\\le i\\le m,\\ 1\\le j\\le n⟧ 的整数点。线 ⟦j=iq/p⟧ 不经过任何这些点：若在上面，则 ⟦pj=iq⟧，从而 ⟦p\\mid i⟧，矛盾。每列在线下共有 ⟦\\lfloor iq/p\\rfloor⟧ 点；这个取整不超过 ⟦n⟧，因为 ⟦i<p/2⟧。",
-        "Set ⟦n=(q-1)/2⟧ and look at integer points with ⟦1\\le i\\le m,\\ 1\\le j\\le n⟧. None lies on ⟦j=iq/p⟧, since ⟦pj=iq⟧ would force ⟦p\\mid i⟧. Below the line column ⟦i⟧ contains ⟦\\lfloor iq/p\\rfloor⟧ points; that floor is at most ⟦n⟧ since ⟦i<p/2⟧."
+        "再设 ⟦n=(q-1)/2⟧，考察矩形格点 ⟦1\\le i\\le m,\\ 1\\le j\\le n⟧。直线 ⟦j=iq/p⟧ 不经过矩形内任何整点，因为 ⟦pj=iq⟧ 会迫使 ⟦p\\mid i⟧，与 ⟦1\\le i<p/2⟧ 矛盾。在第 ⟦i⟧ 列上，位于直线下方的整点共有 ⟦\\lfloor iq/p\\rfloor\\le n⟧ 个。",
+        "Now set ⟦n=(q-1)/2⟧ and examine the lattice rectangle ⟦1\\le i\\le m,\\ 1\\le j\\le n⟧. The diagonal line ⟦j=iq/p⟧ hits no lattice point inside the rectangle, since ⟦pj=iq⟧ would force ⟦p\\mid i⟧ against ⟦1\\le i<p/2⟧. In column ⟦i⟧, the number of lattice points below the line is ⟦\\lfloor iq/p\\rfloor\\le n⟧."
       ],
       [
-        "在线上方，条件等价于 ⟦i<jp/q⟧，所以第 ⟦j⟧ 行有 ⟦\\lfloor jp/q\\rfloor⟧ 点。同一矩形共 ⟦mn⟧ 个点，故两取整和相加为 ⟦mn⟧；这两和恰分别给两个 Legendre 符号的指数奇偶性。相乘即得 ⟦(-1)^{mn}⟧。",
-        "Above the line is equivalent to ⟦i<jp/q⟧, so row ⟦j⟧ has ⟦\\lfloor jp/q\\rfloor⟧ such points. The two floor sums partition all ⟦mn⟧ points. These sums are the two Legendre sign exponents, and their product sign is ⟦(-1)^{mn}⟧."
+        "同样地，直线 ⟦j=iq/p⟧ 上方的条件等价于 ⟦i<jp/q⟧，故第 ⟦j⟧ 行在直线上方共有 ⟦\\lfloor jp/q\\rfloor⟧ 个整点。矩形内的全部 ⟦mn⟧ 个整点被该直线分为上下两半，因此两取整和相加恰好等于 ⟦mn⟧；由于这两和分别决定两个 Legendre 符号的奇偶性，乘积即为 ⟦(-1)^{mn}=(-1)^{(p-1)(q-1)/4}⟧。",
+        "Above the line, the condition ⟦j>iq/p⟧ rearranges to ⟦i<jp/q⟧, giving ⟦\\lfloor jp/q\\rfloor⟧ points in row ⟦j⟧. Because the line partitions all ⟦mn⟧ lattice points into points below and points above, the two floor sums add up to ⟦mn⟧. Since these two sums give the sign parities of ⟦\\left(\\frac qp\\right)⟧ and ⟦\\left(\\frac pq\\right)⟧, their product is ⟦(-1)^{mn}=(-1)^{(p-1)(q-1)/4}⟧."
       ]
     ],
     "example": [
       [
-        "取 ⟦p=7,q=3⟧，则 ⟦m=3,n=1⟧。三列的线上高度是 ⟦3/7,6/7,9/7⟧；下方点数 ⟦0+0+1=1⟧。上方两点，因此 ⟦\\left(\\frac37\\right)=-1,\\quad\\left(\\frac73\\right)=1⟧。",
-        "For ⟦p=7,q=3⟧ we have ⟦m=3,n=1⟧. The three heights are ⟦3/7,6/7,9/7⟧. There are ⟦0+0+1=1⟧ points below and two above. Thus ⟦\\left(\\frac37\\right)=-1,\\quad\\left(\\frac73\\right)=1⟧."
+        "取 ⟦p=7,q=3⟧，于是 ⟦m=3,n=1⟧。直线上三列对应的高度为 ⟦3/7,6/7,9/7⟧，直线下方有 ⟦0+0+1=1⟧ 个整点，上方有 2 个整点，因此 ⟦\\left(\\frac37\\right)=-1,\\quad\\left(\\frac73\\right)=1⟧。",
+        "Take ⟦p=7,q=3⟧, so ⟦m=3,n=1⟧. The heights along the three columns are ⟦3/7,6/7,9/7⟧, leaving ⟦0+0+1=1⟧ point below the line and two points above, so ⟦\\left(\\frac37\\right)=-1,\\quad\\left(\\frac73\\right)=1⟧."
       ],
       [
-        "直接核对：模 7 的非零平方是 1、2、4，没有 3；7 除以 3 余 1，而 1 是平方。",
-        "Direct check: the nonzero squares mod 7 are 1, 2 and 4, not 3. Reducing 7 mod 3 gives 1, which is a square."
+        "直接验证余数：模 7 的非零平方只有 ⟦1,2,4⟧，不含 3；而 ⟦7\\equiv1\\pmod3⟧，1 本身是平方，与互反律给出的符号完全一致。",
+        "Direct verification confirms both signs: the nonzero squares modulo 7 are ⟦1,2,4⟧ (excluding 3), whereas ⟦7\\equiv1\\pmod3⟧ is a square."
       ]
     ],
     "figure": [
-      "横轴是整数列号 ⟦i⟧，纵轴是行号 ⟦j⟧。金线画 ⟦j=3i/7⟧。三个点的纵坐标都为 1；两个蓝点在上，唯一的绿点 ⟦(3,1)⟧ 在下。",
-      "The horizontal axis is column ⟦i⟧ and the vertical coordinate is row ⟦j⟧. The gold line is ⟦j=3i/7⟧. All three dots have height 1. The blue points are above and the mint point ⟦(3,1)⟧ below."
+      "左图画出 ⟦1\\le i\\le 3,\\ j=1⟧ 的格点与金色斜线 ⟦j=3i/7⟧：三个纵坐标为 1 的点中，蓝点 ⟦(1,1),(2,1)⟧ 在斜线上方，青点 ⟦(3,1)⟧ 在斜线下方。右图核对计数 ⟦2+1=\\tfrac{7-1}{2}\\cdot\\tfrac{3-1}{2}=3⟧ 与符号乘积 ⟦\\left(\\tfrac73\\right)\\left(\\tfrac37\\right)=(-1)^3=-1⟧。",
+      "Left: lattice points at ⟦j=1,\\ 1\\le i\\le 3⟧ separated by the gold line ⟦j=3i/7⟧, with blue dots ⟦(1,1),(2,1)⟧ above and mint dot ⟦(3,1)⟧ below. Right: counts ⟦2+1=\\tfrac{7-1}{2}\\cdot\\tfrac{3-1}{2}=3⟧ and reciprocity sign ⟦\\left(\\tfrac73\\right)\\left(\\tfrac37\\right)=(-1)^3=-1⟧."
     ],
     "why": [
-      "惰性素数课需要把随素数 ⟦p⟧ 变化的“判别式是不是平方”改写成固定模数下的特征。这里给出两个不同奇素数间交换的符号；分母含 2、分子含 −1 或分歧的情形需额外公式或直接处理，不能无条件套本式。",
-      "The inert-prime lesson needs to turn a square test varying with prime ⟦p⟧ into a character modulo a fixed modulus. This lesson gives the interchange sign for distinct odd primes; factors of 2, −1, and ramified primes require supplementary laws or separate treatment."
+      "前文的惰性素数课需要把随素数 ⟦p⟧ 变化的“判别式是否为平方”条件，改写成关于固定模数的 Dirichlet 特征。本节给出了两个互异奇素数交换的符号法则；遇到分母含 2、分子含 −1 或分歧素数时，再配合二次互反律的补充公式与直接检验即可。",
+      "The inert-prime lesson needs to rewrite the square test of a fixed discriminant as a Dirichlet character evaluated at varying primes ⟦p⟧. This lesson supplies the interchange law for distinct odd primes, which is paired with the supplementary laws for 2 and −1 and direct checks at ramified primes."
     ],
     "check": {
       "q": [
-        "为什么金线不碰到这个半矩形里的任何整数点？",
-        "Why does the gold line not hit a lattice point of the half-rectangle?"
+        "为什么金色斜线 ⟦j=iq/p⟧ 不会穿过半矩形 ⟦1\\le i\\le(p-1)/2,\\ 1\\le j\\le(q-1)/2⟧ 里的任何整数格点？",
+        "Why does the line ⟦j=iq/p⟧ miss every integer lattice point inside the half-rectangle ⟦1\\le i\\le(p-1)/2,\\ 1\\le j\\le(q-1)/2⟧?"
       ],
       "a": [
-        "若 ⟦pj=iq⟧，因 ⟦p\\ne q⟧ 且两者为素数，必有 ⟦p\\mid i⟧；但 ⟦1\\le i<p⟧。",
-        "If ⟦pj=iq⟧, the distinct primes imply ⟦p\\mid i⟧, contradicting ⟦1\\le i<p⟧."
+        "若存在格点满足 ⟦pj=iq⟧，由于 ⟦p,q⟧ 是互异素数，必有 ⟦p\\mid i⟧，这与 ⟦1\\le i<p⟧ 矛盾。",
+        "If a lattice point satisfied ⟦pj=iq⟧, distinctness of the primes ⟦p,q⟧ would force ⟦p\\mid i⟧, contradicting ⟦1\\le i<p⟧."
       ]
     },
     "history": {
@@ -321,15 +321,15 @@
         "8 April 1796 (mathematical diary proof); 1801 (Disquisitiones Arithmeticae)"
       ],
       "context": [
-        "18 世纪欧拉和勒让德在计算同余方程 ⟦x^2\\equiv p\\pmod q⟧ 是否有解时，通过大量数值归纳猜出了两个奇素数互为模数时的神奇互换律，却屡试不证。1796 年 4 月 8 日（正值高斯的 19 岁生日月），他在笔记本里完成第一份严谨证明，称其为“算术中的黄金定理（theorema aureum）”，一生共给出八种不同证法，成为代数数论诞生的序曲。",
-        "Studying prime tables in the eighteenth century, Leonhard Euler and Adrien-Marie Legendre uncovered the striking parity symmetry relating quadratic solvability of ⟦x^2\\equiv p\\pmod q⟧ and ⟦x^2\\equiv q\\pmod p⟧, yet a valid proof resisted every attempt. On 8 April 1796—just weeks before his nineteenth birthday—Carl Friedrich Gauss entered his first complete proof in his diary and published it in 1801, treasuring it as his 'golden theorem' with eight different proofs."
+        "18 世纪时，欧拉与勒让德在计算同余方程 ⟦x^2\\equiv p\\pmod q⟧ 的可解性时，由数值表归纳出了两个奇素数互为模数时的符号互反规律，但始终未能补全证明。1796 年 4 月 8 日，高斯在日记中写下该定理的第一份完整证明，称之为“算术中的黄金定理（theorema aureum）”；该证明于 1801 年正式发表在《算术研究》中，高斯一生共给出八种不同证法。",
+        "While studying prime tables in the eighteenth century, Leonhard Euler and Adrien-Marie Legendre formulated the parity law relating the solvability of ⟦x^2\\equiv p\\pmod q⟧ and ⟦x^2\\equiv q\\pmod p⟧, though a complete proof eluded them. On 8 April 1796, shortly before turning nineteen, Carl Friedrich Gauss entered the first full proof in his mathematical diary and published it in his 1801 Disquisitiones Arithmeticae, calling it his \"golden theorem\" and eventually supplying eight distinct proofs."
       ]
     }
   },
   "three-lines": {
     "lead": [
-      "左墙的函数模最大为 1，右墙最大为 9。若在中间，3 比 5 更自然吗？证明把 1 和 9 都缩放到 1，在每个大矩形上用最大模原理，然后还原缩放。乘法缩放让结果按几何平均变化。",
-      "If the modulus is bounded by 1 on the left wall and by 9 on the right wall, why does the middle bound come out as 3 rather than 5? Normalize both walls to one, use the maximum-modulus principle on a large rectangle, then undo the scaling. Multiplicative normalization produces a geometric mean."
+      "假设一个解析函数在竖带左边界上模长不超过 1，在右边界上不超过 9；为什么条带中线上的上界是几何平均 3，而不是算术平均 5？证明通过指数归一化把两条边界同时压成 1，在大矩形上应用最大模原理后再还原缩放；乘法层面的缩放决定了中线处按几何平均变化。",
+      "If a holomorphic function has modulus at most 1 on the left boundary of a strip and at most 9 on the right, why is the midpoint bound the geometric mean 3 rather than the arithmetic mean 5? Normalizing both edges to 1 with an exponential factor, applying the maximum-modulus principle on a tall rectangle, and undoing the normalization explains why multiplicative scaling yields a geometric mean."
     ],
     "terms": [
       [
@@ -338,8 +338,8 @@
           "strip and vertical line"
         ],
         [
-          "写 ⟦z=t+iy⟧，其中 ⟦t,y⟧ 为实数，⟦i^2=-1⟧。固定实部 ⟦t⟧，让 ⟦y⟧ 遍历实数得到一条竖线；⟦0\\le t\\le1⟧ 是条带。",
-          "Write ⟦z=t+iy⟧ with real ⟦t,y⟧ and ⟦i^2=-1⟧. A vertical line fixes ⟦t⟧ and allows all real ⟦y⟧. The strip has ⟦0\\le t\\le1⟧."
+          "记复变量 ⟦z=t+iy⟧，其中 ⟦t,y\\in\\mathbb R⟧。固定实部 ⟦t⟧ 而让虚部 ⟦y⟧ 取遍实数得到一条竖直线，由 ⟦0\\le t\\le1⟧ 界出的区域则是闭竖带。",
+          "Write ⟦z=t+iy⟧ with real coordinates ⟦t,y⟧. Fixing ⟦t⟧ while letting ⟦y\\in\\mathbb R⟧ vary traces a vertical line, and ⟦0\\le t\\le1⟧ defines the closed vertical strip."
         ]
       ],
       [
@@ -348,8 +348,8 @@
           "boundary bounds M₀ and M₁"
         ],
         [
-          "假设 ⟦F⟧ 在开条带内解析、闭条带上连续而且有界。⟦M_0,M_1⟧ 分别是两条边界线上对 ⟦|F|⟧ 的上界；不必在某个点上取到。",
-          "Assume ⟦F⟧ is holomorphic in the open strip and continuous and bounded on the closed strip. ⟦M_0,M_1⟧ bound ⟦|F|⟧ on the two boundary lines; the bounds need not be attained."
+          "设 ⟦F⟧ 在开竖带内解析、在闭竖带上连续且整体有界。⟦M_0,M_1⟧ 分别是左边界 ⟦t=0⟧ 与右边界 ⟦t=1⟧ 上 ⟦|F|⟧ 的上界，函数不必在边界某点上实际取到这些值。",
+          "Assume ⟦F⟧ is holomorphic on the open strip and continuous and bounded on the closed strip. The constants ⟦M_0,M_1⟧ bound ⟦|F|⟧ along the lines ⟦t=0⟧ and ⟦t=1⟧, without needing to be attained."
         ]
       ],
       [
@@ -358,63 +358,63 @@
           "supremum"
         ],
         [
-          "⟦M(t)=\\sup_{y\\in\\mathbb R}|F(t+iy)|⟧ 是这条线上全部模值的最小上界。",
-          "⟦M(t)=\\sup_{y\\in\\mathbb R}|F(t+iy)|⟧ is the least upper bound of all the moduli on that line."
+          "⟦M(t)=\\sup_{y\\in\\mathbb R}|F(t+iy)|⟧ 表示竖直线 ⟦\\Re z=t⟧ 上全部模长的最小上界。",
+          "⟦M(t)=\\sup_{y\\in\\mathbb R}|F(t+iy)|⟧ is the least upper bound of ⟦|F(z)|⟧ along the vertical line ⟦\\Re z=t⟧."
         ]
       ]
     ],
     "steps": [
       [
-        "先说明所用的最大模原理。若解析函数在内部点达到最大模，取一个以它为中心的小圆。Cauchy 公式说圆心值等于圆周值的平均。把圆心值乘单位复数旋到正实轴，则圆周实部均不超过圆心值；平均要等于圆心值，每一点实部都必须相等（由连续性），模的限制又迫使虚部为零。于是函数在小圆周上恒定，Cauchy 公式使圆盘内也恒定。解析函数若在一片开邻域内恒定，则在连通区域内恒定（由 Taylor 展开逐块延续）。所以在闭矩形上，最大模总可在边界找到。",
-        "Here is the maximum-modulus principle being used. If a holomorphic function attains its maximum modulus at an interior point, take a small circle centered there. Cauchy’s formula makes the center value the average of the circle values. Rotate the center value to the positive real axis. All circle real parts are at most that value. For their average to equal it, continuity forces all real parts to coincide; the modulus bound then forces the imaginary parts to vanish. Cauchy’s formula makes the function constant throughout the disk. A holomorphic function constant on an open piece is constant on the connected domain by continuing Taylor expansions. Thus a maximum on a closed rectangle can be found on its boundary."
+        "先回忆所用到的最大模原理。若解析函数在区域内部一点达到局部最大模，取以该点为圆心的小圆盘；由 Cauchy 积分公式，圆心值等于圆周值的平均。将圆心值旋转到正实轴后，圆周各点实部均不超过圆心值，而连续性迫使圆周每点实部都与之相等、虚部为零，从而函数在整个圆盘上为常数；沿连通区域逐块延拓 Taylor 展开可知函数在全连通区域恒定。因此闭矩形上的最大模必能在边界取到。",
+        "First recall the maximum-modulus principle. If a holomorphic function attained its maximum modulus at an interior point, Cauchy's formula would express that center value as the average over a small centered circle. Rotating the center value onto the positive real axis makes all real parts on the circle at most that value; continuity then forces every real part to match and every imaginary part to vanish, making the function constant on the disk and, by continuing Taylor series, on the connected domain. Thus a maximum on a closed rectangle must occur on its boundary."
       ],
       [
-        "先取正的 ⟦M_0,M_1⟧，以实对数定义归一化：⟪G(z)=F(z)\\exp\\bigl(-(1-z)\\log M_0-z\\log M_1\\bigr).⟫ 指数永不为零，且括号对 ⟦z⟧ 是线性的，所以 ⟦G⟧ 仍解析。",
-        "First take positive ⟦M_0,M_1⟧ and use their real logarithms to normalize: ⟪G(z)=F(z)\\exp\\bigl(-(1-z)\\log M_0-z\\log M_1\\bigr).⟫ The exponential never vanishes and its argument is linear in ⟦z⟧, so ⟦G⟧ remains holomorphic."
+        "先考虑正边界上界 ⟦M_0,M_1>0⟧，利用它们的实对数作指数归一化：⟪G(z)=F(z)\\exp\\bigl(-(1-z)\\log M_0-z\\log M_1\\bigr).⟫ 因为指数函数永不为零且括号内对 ⟦z⟧ 线性，新函数 ⟦G⟧ 在条带内依然解析有界。",
+        "First assume ⟦M_0,M_1>0⟧ and normalize using their real logarithms: ⟪G(z)=F(z)\\exp\\bigl(-(1-z)\\log M_0-z\\log M_1\\bigr).⟫ Because the exponential factor is entire and linear in its exponent, ⟦G⟧ remains holomorphic on the open strip and continuous on the closed strip."
       ],
       [
-        "对复数 ⟦u+iv⟧，指数的模是 ⟦e^u⟧，因为 ⟦e^{iv}=\\cos v+i\\sin v⟧ 的模是 1。代入 ⟦z=t+iy⟧ 得 ⟦|G(z)|=|F(z)|/(M_0^{1-t}M_1^t)⟧；左、右边界分别除以 ⟦M_0⟧、⟦M_1⟧，都不超过 1。分母在闭条带上至少为 ⟦\\min(M_0,M_1)>0⟧，所以整个 ⟦G⟧ 仍有界，记上界 ⟦C⟧。",
-        "For ⟦u+iv⟧ the modulus of its exponential is ⟦e^u⟧, since ⟦e^{iv}=\\cos v+i\\sin v⟧ has modulus 1. With ⟦z=t+iy⟧ this gives ⟦|G(z)|=|F(z)|/(M_0^{1-t}M_1^t)⟧. Dividing by ⟦M_0⟧ or ⟦M_1⟧ on the left and right walls bounds both by 1. The denominator on the strip stays above ⟦\\min(M_0,M_1)>0⟧, so ⟦G⟧ is bounded everywhere by some ⟦C⟧."
+        "由于 ⟦|e^{u+iv}|=e^u|e^{iv}|=e^u⟧，代入 ⟦z=t+iy⟧ 立得 ⟦|G(z)|=|F(z)|/(M_0^{1-t}M_1^t)⟧。于是在左右两条竖边界 ⟦t=0,1⟧ 上，⟦|G|⟧ 分别除以 ⟦M_0,M_1⟧ 而都不超过 1；又因分母在闭条带上至少为 ⟦\\min(M_0,M_1)>0⟧，所以整个 ⟦G⟧ 在闭条带上仍有某全局上界 ⟦C⟧。",
+        "Since ⟦|e^{u+iv}|=e^u⟧, setting ⟦z=t+iy⟧ yields ⟦|G(z)|=|F(z)|/(M_0^{1-t}M_1^t)⟧. Hence ⟦|G|\\le1⟧ on both vertical edges ⟦t=0⟧ and ⟦t=1⟧. Because the denominator stays at least ⟦\\min(M_0,M_1)>0⟧ across the strip, ⟦|G|⟧ remains bounded throughout by some constant ⟦C⟧."
       ],
       [
-        "为了控制矩形上下两条边，取任意 ⟦\\varepsilon>0⟧，令 ⟦H(z)=G(z)e^{\\varepsilon(z^2-1)}⟧。将 ⟦z^2=(t^2-y^2)+2ity⟧ 代入，附加因子的模是 ⟦e^{\\varepsilon(t^2-y^2-1)}\\le e^{-\\varepsilon y^2}⟧（因为 ⟦t^2\\le1⟧）。所以左右边界仍不超过 1。",
-        "To control the horizontal edges, take any ⟦\\varepsilon>0⟧ and put ⟦H(z)=G(z)e^{\\varepsilon(z^2-1)}⟧. Since ⟦z^2=(t^2-y^2)+2ity⟧, the added factor has modulus ⟦e^{\\varepsilon(t^2-y^2-1)}\\le e^{-\\varepsilon y^2}⟧ because ⟦t^2\\le1⟧. The left and right edges still have modulus at most 1."
+        "为给矩形上下两条横边提供衰减，任取 ⟦\\varepsilon>0⟧ 并构造 ⟦H(z)=G(z)e^{\\varepsilon(z^2-1)}⟧。将 ⟦z^2=(t^2-y^2)+2ity⟧ 代入后，附加因子的模为 ⟦e^{\\varepsilon(t^2-y^2-1)}\\le e^{-\\varepsilon y^2}⟧（利用 ⟦t^2\\le1⟧），所以左右两条竖边上的模依然不超过 1。",
+        "To damp the horizontal edges of a tall rectangle, choose any ⟦\\varepsilon>0⟧ and set ⟦H(z)=G(z)e^{\\varepsilon(z^2-1)}⟧. Writing ⟦z^2=(t^2-y^2)+2ity⟧ and using ⟦t^2\\le1⟧ gives the damping modulus ⟦e^{\\varepsilon(t^2-y^2-1)}\\le e^{-\\varepsilon y^2}⟧, which keeps ⟦|H|\\le1⟧ on both vertical edges."
       ],
       [
-        "对给定的内部点，取矩形上下边在 ⟦y=\\pm Y⟧，选 ⟦Y⟧ 够大，既包住该点又使 ⟦Ce^{-\\varepsilon Y^2}\\le1⟧。现在四条边都不超过 1，最大模原理给内部同样的界。",
-        "For any given interior point, choose the top and bottom edges at ⟦y=\\pm Y⟧. Take ⟦Y⟧ large enough both to enclose the point and to make ⟦Ce^{-\\varepsilon Y^2}\\le1⟧. All four edges are bounded by 1, so the maximum-modulus principle gives the same bound inside."
+        "对条带内部任意指定点，取上下底边为 ⟦y=\\pm Y⟧ 的闭矩形，选取足够大的 ⟦Y⟧ 使该点落在矩形内且满足 ⟦Ce^{-\\varepsilon Y^2}\\le1⟧。此时四条边上都有 ⟦|H|\\le1⟧，由最大模原理便得到矩形内部（包括该指定点）同样满足 ⟦|H(z)|\\le1⟧。",
+        "Given an interior point, enclose it inside the rectangle with horizontal edges ⟦y=\\pm Y⟧ chosen large enough that ⟦Ce^{-\\varepsilon Y^2}\\le1⟧. Because ⟦|H|\\le1⟧ on all four boundary sides, the maximum-modulus principle forces ⟦|H(z)|\\le1⟧ at the interior point as well."
       ],
       [
-        "固定该点再让 ⟦\\varepsilon\\downarrow0⟧，附加因子趋近 1，故 ⟦|G(z)|\\le1⟧。还原除法，得到 ⟦|F(t+iy)|\\le M_0^{1-t}M_1^t⟧，对 ⟦y⟧ 取上确界就是结论。如果某个边界上界恰为 0，先把两界加上任意 ⟦\\delta>0⟧ 再令 ⟦\\delta\\downarrow0⟧，避免取 ⟦\\log0⟧。",
-        "Now hold that point fixed and let ⟦\\varepsilon\\downarrow0⟧. The damping factor tends to 1, hence ⟦|G(z)|\\le1⟧. Undoing normalization gives ⟦|F(t+iy)|\\le M_0^{1-t}M_1^t⟧, and taking the supremum over ⟦y⟧ proves the claim. If a boundary bound is zero, first add any ⟦\\delta>0⟧ to both bounds and then let it decrease to zero, so no ⟦\\log0⟧ is needed."
+        "固定该内部点再令 ⟦\\varepsilon\\downarrow0⟧，附加因子趋近于 1，因此 ⟦|G(z)|\\le1⟧。还原分母即得 ⟦|F(t+iy)|\\le M_0^{1-t}M_1^t⟧，对 ⟦y\\in\\mathbb R⟧ 取上确界即证 ⟦M(t)\\le M_0^{1-t}M_1^t⟧。若某侧边界上界为 0，只需先将两界都加上任意 ⟦\\delta>0⟧ 再令 ⟦\\delta\\downarrow0⟧，即可避免取 ⟦\\log0⟧。",
+        "Hold the interior point fixed and let ⟦\\varepsilon\\downarrow0⟧; the damping factor converges to 1, giving ⟦|G(z)|\\le1⟧. Multiplying back by ⟦M_0^{1-t}M_1^t⟧ and taking the supremum over ⟦y⟧ proves ⟦M(t)\\le M_0^{1-t}M_1^t⟧. If either boundary bound is zero, apply the argument with ⟦M_0+\\delta⟧ and ⟦M_1+\\delta⟧ for ⟦\\delta>0⟧ and send ⟦\\delta\\downarrow0⟧."
       ]
     ],
     "example": [
       [
-        "令 ⟦F(z)=e^{z\\log9}⟧，则 ⟦F(t+iy)=9^t e^{iy\\log9}⟧；第二个因子模为 1，所以每条竖线上模恒等于 ⟦9^t⟧。",
-        "Let ⟦F(z)=e^{z\\log9}⟧. Then ⟦F(t+iy)=9^t e^{iy\\log9}⟧, with second factor of modulus 1. The modulus is exactly ⟦9^t⟧ everywhere on that vertical line."
+        "取函数 ⟦F(z)=e^{z\\log9}⟧，写成实虚部形式为 ⟦F(t+iy)=9^t e^{iy\\log9}⟧；因复指数因子模恒为 1，它在竖直线 ⟦\\Re z=t⟧ 上的模处处等于 ⟦9^t⟧。",
+        "Take ⟦F(z)=e^{z\\log9}⟧, so ⟦F(t+iy)=9^t e^{iy\\log9}⟧. Since the complex phase factor has modulus 1, ⟦|F(t+iy)|=9^t⟧ constantly along each vertical line."
       ],
       [
-        "三处代入：⟦9^0=1⟧，⟦9^{1/2}=3⟧，⟦9^1=9⟧。这个函数使不等式取等号，说明一般不能把 3 换成一个更小数。",
-        "Substitute the three values: ⟦9^0=1⟧, ⟦9^{1/2}=3⟧, and ⟦9^1=9⟧. This function attains the bound, so 3 cannot be generally lowered."
+        "在 ⟦t=0,1/2,1⟧ 三处代入，依次得到 ⟦9^0=1⟧、⟦9^{1/2}=3⟧ 与 ⟦9^1=9⟧。这一例子恰好让三线不等式全程取等号，说明中线上的上界 3 无法在一般情形下继续缩小。",
+        "Evaluating at ⟦t=0,1/2,1⟧ gives ⟦9^0=1⟧, ⟦9^{1/2}=3⟧, and ⟦9^1=9⟧. Because this function attains equality throughout, the midpoint bound 3 is sharp."
       ]
     ],
     "figure": [
-      "横轴 t 是竖线的实部，不是复数的虚部；纵轴给整条竖线上的模。绿线是实函数 9 的 t 次方，三个黄点是左右边界及中点的精确值。",
-      "Horizontal t is the real coordinate of the vertical line, not the imaginary part. The vertical axis gives the modulus, equal at every point on each vertical line in this example. The mint curve is 9 to the power t; amber dots mark the two boundary values and the exact midpoint."
+      "横轴 ⟦t⟧ 为竖直线的实部坐标，纵轴为函数沿竖直线的模 ⟦M(t)⟧。青绿曲线绘出 ⟦M(t)=9^t⟧，三个金色圆点分别标出边界与中线处的精确取值 ⟦(0,1)⟧、⟦(\\tfrac12,3)⟧ 与 ⟦(1,9)⟧。",
+      "The horizontal axis ⟦t⟧ marks the real part of the vertical line, and the vertical axis shows the line supremum ⟦M(t)⟧. The mint curve plots ⟦9^t⟧ while gold dots mark ⟦(0,1)⟧, ⟦(\\tfrac12,3)⟧, and ⟦(1,9)⟧."
     ],
     "why": [
-      "零密度论证需要把两条边界线上不同来源的估计移到内部。一边的界主要来自绝对收敛，另一边的界来自平滑特征和；本定理给出怎样插值。条带换成其他有限宽度时，把实坐标平移、除以宽度即可归一化。",
-      "Zero density uses estimates from two different vertical boundaries to control the intervening points. Absolute convergence supplies one type of bound, smoothed character sums another; this theorem describes how to interpolate. For a different finite strip, translate the real coordinate and divide by its width."
+      "零密度论证需要把两条不同竖线上的估计插值传递到条带内部：一侧竖线的估计主要来自绝对收敛，另一侧来自平滑特征和与函数方程，三线定理恰提供连接两端的指数凸插值法则。当条带变为其他有限宽度 ⟦[a,b]⟧ 时，只需对实坐标作平移并除以宽度 ⟦b-a⟧ 即可化归到单位条带。",
+      "Zero-density arguments interpolate bounds between two vertical lines of a strip, one governed by absolute convergence and the other by smoothed character sums and the functional equation. For any other finite strip ⟦a\\le\\Re z\\le b⟧, shifting and rescaling by the width ⟦b-a⟧ reduces directly to the unit strip."
     ],
     "check": {
       "q": [
-        "只知道边界上界为 4 和 25，中线能保证什么？",
-        "What is the guaranteed midpoint bound if the wall bounds are 4 and 25?"
+        "若只知道左右边界上的模长上界分别为 4 和 25，条带正中线能保证什么上界？",
+        "If the modulus is bounded by 4 on the left edge and 25 on the right edge, what bound holds on the center line?"
       ],
       "a": [
-        "⟦4^{1/2}25^{1/2}=2\\cdot5=10⟧，不是它们的算术平均。",
-        "⟦4^{1/2}25^{1/2}=2\\cdot5=10⟧, not the arithmetic mean."
+        "几何平均 ⟦4^{1/2}25^{1/2}=2\\cdot5=10⟧，而非算术平均。",
+        "The geometric mean ⟦4^{1/2}25^{1/2}=2\\cdot5=10⟧, rather than the arithmetic mean."
       ]
     },
     "history": {
@@ -427,15 +427,15 @@
         "1896 (three circles); 1908 (Phragmén–Lindelöf strip convexity)"
       ],
       "context": [
-        "1896 年阿达马在攻克素数定理和整函数最大模生长研究中发表了“三圆定理”，指出最大模的对数是半径对数的凸函数。1908 年瑞典与芬兰数学家弗拉格门和林德勒夫通过指数变换 ⟦w=e^z⟧ 将其映射到临界带式的无界竖直条带，使其变成在边界 ⟦\\Re s=0,1⟧ 控住 L 函数增长就能立即内插出临界线 ⟦\\Re s=1/2⟧ 上界的标配工具。",
-        "While sharpening growth estimates for entire functions alongside his 1896 Prime Number Theorem proof, Jacques Hadamard stated the three-circles theorem showing log-suprema vary convexly with log-radius. In 1908 Scandinavian analysts Ernst Phragmén and Ernst Lindelöf mapped that result through ⟦w=e^z⟧ onto unbounded vertical strips of finite order—creating the indispensable convexity engine bounding ⟦L⟧-functions along the critical line ⟦\\Re s=1/2⟧ from strip boundaries."
+        "1896 年，阿达马在证明素数定理及研究整函数最大模增长时发表了“三圆定理”，指出最大模的对数是半径对数的凸函数。1908 年，弗拉格门与林德勒夫通过指数变换 ⟦w=e^z⟧ 将其推广到无界竖直条带，形成了在边界 ⟦\\Re s=0,1⟧ 控住 ⟦L⟧ 函数增长后即可内插得出临界线 ⟦\\Re s=1/2⟧ 上界的常用解析工具。",
+        "Alongside his 1896 proof of the Prime Number Theorem, Jacques Hadamard stated the three-circles theorem, showing that the logarithm of the maximum modulus is a convex function of log-radius. In 1908 Ernst Phragmén and Ernst Lindelöf mapped that convexity via ⟦w=e^z⟧ onto unbounded vertical strips of finite order, establishing a standard convexity method for bounding ⟦L⟧-functions along the critical line ⟦\\Re s=1/2⟧ from strip edges."
       ]
     }
   },
   "height": {
     "lead": [
-      "一个格子有两张账单。第一张问格子的基本砖块有多大，第二张问坐标到底有多少分母。放大坐标可能同时改变两张账单。我们先把这件事在二维算清，再看证明为什么要管分母。",
-      "A lattice has two bills. One asks how large its basic tile is; the other asks what denominators its coordinates have. Scaling a coordinate can affect both. We calculate this in two dimensions before asking why the proof tracks denominators."
+      "一个整数格同时挂着两张账单：第一张计量基本平行多面体的几何体积，第二张计量坐标所带的分母代价，而缩放坐标基往往会同时改写这两张账单。先在二维平面上算清这种缩放关系，再看证明为何必须联立跟踪几何余体积与有限素点分母。",
+      "A lattice carries two ledgers: one records the geometric volume of its fundamental tile, and the other tracks the denominators in its coordinates. Rescaling basis vectors alters both ledgers at once. Working out a two-dimensional example shows how those two ledgers pair up in the proof."
     ],
     "terms": [
       [
@@ -444,8 +444,8 @@
           "lattice, sublattice, index"
         ],
         [
-          "格就是若干独立向量的整数倍之和。若格 ⟦L'⟧ 包含在格 ⟦L⟧ 中且同维，指数是 ⟦L⟧ 被分成多少个 ⟦L'⟧ 的平移等价类。例：⟦3\\mathbb Z\\subset\\mathbb Z⟧ 有余数 0、1、2 三类。",
-          "A lattice consists of integer combinations of independent vectors. For a same-dimensional sublattice ⟦L'\\subset L⟧ the index counts its translation classes in ⟦L⟧. For example ⟦3\\mathbb Z\\subset\\mathbb Z⟧ has classes 0, 1 and 2."
+          "格是由若干线性无关向量的全部整系数线性组合构成的集合。若同维子格 ⟦L'\\subset L⟧，则指数 ⟦[L:L']⟧ 是 ⟦L⟧ 分解成 ⟦L'⟧ 平移等价类的个数；例如 ⟦3\\mathbb Z\\subset\\mathbb Z⟧ 按模 3 余 0、1、2 分为 3 类，指数为 3。",
+          "A lattice consists of all integer combinations of linearly independent vectors. For a full-rank sublattice ⟦L'\\subset L⟧, the index counts the translation cosets of ⟦L'⟧ inside ⟦L⟧; for instance, ⟦3\\mathbb Z\\subset\\mathbb Z⟧ has cosets 0, 1, and 2, so its index is 3."
         ]
       ],
       [
@@ -454,8 +454,8 @@
           "Hermitian and the star"
         ],
         [
-          "Hermitian 表示复内积下的度量：⟦G_{ij}=\\langle v_i,v_j\\rangle⟧。取内积为对第一项共轭线性、对第二项线性。⟦U^*=\\overline U^{\\,\\mathsf T}⟧ 先把每个元素取复共轭，再交换行列。",
-          "Hermitian refers to the complex inner-product metric with entries ⟦G_{ij}=\\langle v_i,v_j\\rangle⟧, conjugate-linear in the first argument. The star is the conjugate transpose: conjugate every entry, then exchange rows and columns."
+          "Hermitian 度量指复向量空间上的内积矩阵 ⟦G_{ij}=\\langle v_i,v_j\\rangle⟧，约定内积对第一变元共轭线性、对第二变元线性。星号 ⟦U^*=\\overline U^{\\,\\mathsf T}⟧ 表示共轭转置，即先逐项取复共轭再交换行列。",
+          "A Hermitian metric is given by an inner-product matrix ⟦G_{ij}=\\langle v_i,v_j\\rangle⟧, taken conjugate-linear in the first entry and linear in the second. The star ⟦U^*=\\overline U^{\\,\\mathsf T}⟧ denotes the conjugate transpose: conjugate every entry and swap rows with columns."
         ]
       ],
       [
@@ -464,8 +464,8 @@
           "covolume / Gram determinant"
         ],
         [
-          "格在其实张成空间中的基本平行多面体的体积称余体积；本课以实向量为例，其平方为 ⟦\\det G⟧。对 ⟦D⟧ 维复杂的度量，跟踪的是相应复 Gram 行列式，不要随意把平方约去。",
-          "The covolume of a real lattice is the volume of a fundamental parallelepiped in its real span; its square is ⟦\\det G⟧ in this real example. The proof tracks the appropriate complex Hermitian Gram determinant, retaining its squared-volume normalization."
+          "格在其实张成空间中基本平行多面体的体积称为余体积，在实数算例中其平方等于 ⟦\\det G⟧。对于证明中出现的 ⟦D⟧ 维复向量空间，账本始终保留平方体积归一化，跟踪对应的 Hermitian Gram 行列式。",
+          "The covolume of a real lattice is the volume of its fundamental parallelepiped, whose square is ⟦\\det G⟧ in a real example. In the ⟦D⟧-dimensional complex spaces of the proof, the ledger retains this squared-volume normalization by tracking the Hermitian Gram determinant."
         ]
       ],
       [
@@ -474,63 +474,63 @@
           "finite and infinite places"
         ],
         [
-          "在有理数上，素数 ⟦p⟧ 的赋值 ⟦v_p(a)⟧ 数分子里的 ⟦p⟧ 次数减去分母次数。无穷远的大小是普通绝对值。数域允许多种嵌入（保持加法和乘法的映射）和位于素数上方的素理想，细节见乘积公式课。",
-          "For a rational number, ⟦v_p(a)⟧ counts powers of prime ⟦p⟧ in the numerator minus those in the denominator. The infinite size is the ordinary absolute value. Number fields have embeddings (operations-preserving maps) and prime ideals above a prime; see Product formula."
+          "在有理数上，素数 ⟦p⟧ 处的赋值 ⟦v_p(a)⟧ 统计分子中 ⟦p⟧ 的幂次减去分母中 ⟦p⟧ 的幂次，而无穷远处的绝对值是普通绝对值。一般数域还包含多个实或复嵌入以及素数上方的素理想，具体细节见乘积公式一节。",
+          "For a rational number, the valuation ⟦v_p(a)⟧ counts powers of prime ⟦p⟧ in the numerator minus those in the denominator, while the infinite place uses the ordinary absolute value. Number fields incorporate multiple archimedean embeddings and prime ideals above primes, as detailed in the Product formula lesson."
         ]
       ]
     ],
     "steps": [
       [
-        "把新向量 ⟦w_j⟧ 写成老基的线性组合 ⟦w_j=\\sum_i v_iU_{ij}⟧。第 ⟦j⟧ 列的系数就是第 ⟦j⟧ 个新向量的坐标。假设 ⟦U⟧ 可逆，即仍是基；否则得到的 Gram 行列式可能为 0，不能取对数。",
-        "Write the new vectors as ⟦w_j=\\sum_i v_iU_{ij}⟧. Column ⟦j⟧ gives the coordinates of the ⟦j⟧th new vector. Assume ⟦U⟧ is invertible, so these remain a basis; otherwise the Gram determinant can vanish and the logarithm is unavailable."
+        "设新基底 ⟦w_j⟧ 按旧基底 ⟦v_i⟧ 展开为 ⟦w_j=\\sum_i v_iU_{ij}⟧，矩阵 ⟦U⟧ 的第 ⟦j⟧ 列即第 ⟦j⟧ 个新向量的坐标。假设 ⟦U⟧ 可逆以保证新族仍是基底；若 ⟦U⟧ 退化，Gram 行列式将为 0 而无法取对数。",
+        "Express the new vectors in the old basis as ⟦w_j=\\sum_i v_iU_{ij}⟧, so column ⟦j⟧ of ⟦U⟧ holds the coordinates of ⟦w_j⟧. Requiring ⟦U⟧ to be invertible preserves basis independence and keeps the Gram determinant positive so its logarithm is defined."
       ],
       [
-        "将两个和代入内积。第一项系数取共轭，第二项不取：⟦\\langle w_j,w_k\\rangle=\\sum_{i,l}\\overline{U_{ij}}G_{il}U_{lk}⟧。右边正是 ⟦U^*GU⟧ 的第 ⟦j,k⟧ 项。",
-        "Substitute both sums into the inner product. Conjugate the first coefficients and not the second: ⟦\\langle w_j,w_k\\rangle=\\sum_{i,l}\\overline{U_{ij}}G_{il}U_{lk}⟧. The right side is exactly entry ⟦j,k⟧ of ⟦U^*GU⟧."
+        "将展开式代入复内积，第一变元系数取复共轭而第二变元不取，得到 ⟦\\langle w_j,w_k\\rangle=\\sum_{i,l}\\overline{U_{ij}}G_{il}U_{lk}⟧，右侧恰好是矩阵乘积 ⟦U^*GU⟧ 的第 ⟦(j,k)⟧ 项。",
+        "Substituting into the inner product conjugates the coefficients from the first slot and leaves the second unchanged: ⟦\\langle w_j,w_k\\rangle=\\sum_{i,l}\\overline{U_{ij}}G_{il}U_{lk}⟧, which is precisely entry ⟦(j,k)⟧ of ⟦U^*GU⟧."
       ],
       [
-        "对矩阵乘积取行列式，相应因子相乘；⟦\\det U^*=\\overline{\\det U}⟧，因为转置不改行列式而共轭逐项取。故 ⟦\\det(U^*GU)=|\\det U|^2\\det G⟧。两边都是正数，取对数时增加 ⟦2\\log|\\det U|⟧。",
-        "Determinants multiply on products. Also ⟦\\det U^*=\\overline{\\det U}⟧: transpose preserves the determinant, while conjugation applies term by term. Thus ⟦\\det(U^*GU)=|\\det U|^2\\det G⟧. Both Gram determinants are positive, and the logarithm increases by ⟦2\\log|\\det U|⟧."
+        "对乘积取行列式并利用转置保行列式、共轭逐项传递，有 ⟦\\det U^*=\\overline{\\det U}⟧，从而 ⟦\\det(U^*GU)=|\\det U|^2\\det G⟧。两边皆为正实数，取对数后增量恰好为 ⟦2\\log|\\det U|⟧。",
+        "Because determinants are multiplicative and transposition leaves them unchanged while conjugation acts entrywise, ⟦\\det U^*=\\overline{\\det U}⟧ and ⟦\\det(U^*GU)=|\\det U|^2\\det G⟧. Both determinants are positive, so taking logarithms shifts the log determinant by ⟦2\\log|\\det U|⟧."
       ],
       [
-        "放大到子格的指数是有限正整数；反向用含分母的坐标缩小面积却可能无下界。若每个分母都能由某个确定的整数清掉，就可把原向量乘以该整数，然后用“非零整数的模至少 1”去下界。一般数域中，普通绝对值下的代数整数可以小于 1，因此要连同所有无穷远嵌入一起记账，不能只看一个。",
-        "Passing to a sublattice has a finite positive integer index. In the opposite direction, coordinates with uncontrolled denominators can shrink area without a positive lower bound. If a specified integer clears all denominators, multiply first and apply the floor of one for a nonzero integer. In a number field an algebraic integer can be smaller than one in one embedding, so all the archimedean embeddings must enter the ledger."
+        "取整系数子格时，指数是有限正整数，基本区域面积按整数倍扩大；反过来，若允许坐标中带有不受控的分母，面积便会被任意缩小而丧失正下界。只有当一个已知整数能清掉所有分母时，才能先乘以该整数再用“非零整数绝对值至少为 1”去托底。而在一般数域中，某个代数整数在单个嵌入下仍可小于 1，因此必须把全部无穷远嵌入一并计入总账。",
+        "Passing to a sublattice has a finite positive integer index, whereas coordinates with uncontrolled denominators can shrink covolume arbitrarily close to zero. Clearing all denominators with a known integer restores the integer floor of 1; over a number field, an algebraic integer can still be smaller than 1 in a single embedding, so all archimedean embeddings must appear together in the ledger."
       ],
       [
-        "用一个有理数说明乘积公式。⟦3^2=9⟧ 的普通绝对值是 9；唯一非平凡的有限大小是 ⟦|9|_3=3^{-2}=1/9⟧。相乘是 1。换成 ⟦1/9⟧ 时，普通大小变成 ⟦1/9⟧，有限大小变成 9。平方后的分母损失与平方后的几何大小必须使用同一归一化。",
-        "For a rational example the ordinary size of ⟦3^2=9⟧ is 9, while the only nontrivial finite size is ⟦|9|_3=3^{-2}=1/9⟧. Their product is one. Replacing 9 by ⟦1/9⟧ reverses these two factors. Squared denominator costs and squared geometric sizes must use compatible normalizations."
+        "用有理数观察这一对偶缩放：对 ⟦3^2=9⟧，普通绝对值为 9，唯一的非平凡有限素点绝对值为 ⟦|9|_3=3^{-2}=1/9⟧，乘积恒为 1；若换作 ⟦1/9⟧，无穷远大小缩为 ⟦1/9⟧，而有限素点大小反增为 9。由此可见，平方后的分母代价与平方后的几何余体积必须采用一致的归一化。",
+        "In ⟦\\mathbb Q⟧, the number ⟦3^2=9⟧ has ordinary absolute value 9 and finite absolute value ⟦|9|_3=3^{-2}=1/9⟧, multiplying to 1; replacing 9 by ⟦1/9⟧ swaps those two factors. Squared denominator costs and squared covolumes must therefore share matching normalizations."
       ],
       [
-        "实际 C 比这个模型深：用少数新形式补足所选向量，考察补齐后的未扭转提升行列式；指数假设控制扭转后的分母，再用比较式将信息传回固定的未扭转行列式。某个行列式的共轭不总等于共轭向量的 Gram 行列式，Rubinstein §8 使用行列式版 Cauchy–Schwarz 来比较。因此不能把本课的模型当作拥有同一个度量的简单换基。",
-        "Actual Theorem C is deeper: complete the selected vectors by a few forms, and study the completed untwisted lift determinant. The index hypothesis controls denominators after twisting, and a comparison transfers that information to the same untwisted determinant. Conjugating a determinant need not give the Gram determinant of the conjugated vectors; Rubinstein §8 compares these by determinant Cauchy–Schwarz. The toy calculation is not a basis change in one unchanged proof metric."
+        "在定理 C 的完整论证中，结构比上述二维单一换基更丰富：证明先用少数新形式补齐选定向量，再考察补全后的未扭转提升行列式，并以指数假设控制扭转后的分母，然后通过比较式把有限素点信息传回固定不变的未扭转行列式。由于把某个行列式取复共轭未必直接等于共轭向量的 Gram 行列式，Rubinstein §8 还借行列式形式的 Cauchy–Schwarz 不等式完成跨度量比较。",
+        "Theorem C extends beyond a single fixed-metric basis change in two dimensions: it completes the chosen family with a few forms, applies the index hypothesis to control denominators after twisting, and transfers those local bounds back to one fixed untwisted determinant. Because conjugating a determinant need not match the Gram determinant of the conjugated vectors, Rubinstein §8 bridges them with a determinant form of Cauchy–Schwarz."
       ]
     ],
     "example": [
       [
-        "从 ⟦(1,0),(0,1)⟧ 变成 ⟦(3,0),(0,1)⟧。新格只包含横坐标为 3 的倍数的整数点；按横坐标余 0、1、2 分成三个平移类。",
-        "Change ⟦(1,0),(0,1)⟧ to ⟦(3,0),(0,1)⟧. The new lattice has first coordinate a multiple of 3; translating it to each first-coordinate residue 0, 1 or 2 fills the original, so its index is 3."
+        "将二维正方格基底 ⟦(1,0),(0,1)⟧ 替换为 ⟦(3,0),(0,1)⟧，新格只含横坐标为 3 的倍数的整点；按横坐标模 3 的余数 0、1、2 可将原格划分为 3 个平移等价类，故子格指数为 3。",
+        "Replace the basis ⟦(1,0),(0,1)⟧ with ⟦(3,0),(0,1)⟧. The new lattice consists of integer points whose first coordinate is divisible by 3, partitioning the original lattice into three cosets modulo 3, so the index is 3."
       ],
       [
-        "新地砖宽 3、高 1、面积 3。新向量仍垂直，长度平方为 9 和 1，故新 Gram 行列式为 ⟦9\\cdot 1=9⟧，恰好等于面积的平方。",
-        "The new tile has width 3 and height 1, hence area 3. The basis remains orthogonal, with squared lengths 9 and 1, so the Gram determinant is ⟦9\\cdot 1=9⟧, exactly the squared area."
+        "新基本矩形宽 3、高 1、面积为 3。两根基向量依然垂直，长度平方分别为 9 与 1，所以新 Gram 行列式为 ⟦9\\cdot 1=9⟧，恰好等于面积的平方。",
+        "The new fundamental rectangle has width 3, height 1, and area 3. Because the vectors stay orthogonal with squared lengths 9 and 1, the Gram determinant is ⟦9\\cdot 1=9⟧, the square of the area."
       ]
     ],
     "figure": [
-      "蓝色正方形代表旧基的地砖，金色长方形只把宽度变成三倍，纵向不变。标注 area 指面积，det G 指 Gram 行列式；1→3 是面积变化，1→9 是平方变化。",
-      "The blue square is the original fundamental tile. The amber rectangle triples the width and leaves the height unchanged. The labels area and det G distinguish the factor 3 in area from the factor 9 in squared area."
+      "左图以 ⟦1:1⟧ 等距绘出旧基的单位蓝正方形（面积 ⟦1⟧，⟦\\det G=1⟧）；右图绘出横向拉长三倍的金色长方形，内部以虚线标出三块单位方格（面积 ⟦3⟧，⟦\\det G'=9⟧），以此对照面积按 3 倍增长而 Gram 行列式按 ⟦3^2=9⟧ 倍增长。",
+      "Left: unit blue square of the original basis with ⟦\\operatorname{area}=1,\\ \\det G=1⟧. Right: gold rectangle tripled in width and subdivided by dashed lines into three unit squares, showing ⟦\\operatorname{area}'=3,\\ \\det G'=9⟧."
     ],
     "why": [
-      "定理 C 要证明的远不只是“行列式非零”：通过局部估计和指数预算，它把无穷远的大小下限推到 A、B 能比较的同一个尺度。本课有用的是变化量如何平方、分母为什么会伤害下界。将这些统一记录的高度方法常称 Arakelov 观点；并不意味着任何特定斜率不等式已在这段证明中用过。",
-      "Theorem C asks for more than nonvanishing: local estimates and the index budget force an archimedean lower bound on the same scale as A and B. This lesson explains why the change is squared and why denominators hurt the lower bound. Packaging metrics and arithmetic together is an Arakelov viewpoint; that label alone does not identify any particular slope inequality as an input."
+      "定理 C 要建立的远不止“行列式非零”，而是结合局部估计与指数预算，把无穷远体积下界推到与定理 A、B 同等的尺度 ⟦D(h-3E)⟧。本节阐明为何换基变化按平方进入对数账本，以及分母为何削弱下界；这种将无穷远埃尔米特度量与有限素点分母统一记账的思路体现了 Arakelov 高度观点，具体下界则通过证明中的局部比较与乘积公式直接得出。",
+      "Theorem C requires far more than nonvanishing of a determinant: local bounds and the index budget must push the archimedean volume floor up to the same scale ⟦D(h-3E)⟧ as Theorems A and B. This lesson shows why the basis factor enters squared and why denominators erode lower bounds; balancing archimedean Hermitian metrics against finite-place valuations follows an Arakelov viewpoint, implemented directly through local comparisons and the product formula."
     ],
     "check": {
       "q": [
-        "把一个基向量乘以 1/2 时，Gram 行列式变成原来的多少？分母至少牵涉什么素数？",
-        "If one basis vector is halved, by what factor does the Gram determinant change? Which prime is involved in the denominator?"
+        "把平面标准基中的一个基向量乘以 ⟦1/2⟧ 时，Gram 行列式变为原来的几分之几？分母至少牵涉哪个素数？",
+        "If one basis vector is multiplied by ⟦1/2⟧, by what factor does the Gram determinant change, and which prime enters the denominator?"
       ],
       "a": [
-        "乘以 ⟦(1/2)^2=1/4⟧；分母牵涉素数 2。",
-        "Multiply by ⟦(1/2)^2=1/4⟧; the denominator involves prime 2."
+        "乘以 ⟦(1/2)^2=1/4⟧，分母牵涉素数 2。",
+        "It multiplies by ⟦(1/2)^2=1/4⟧, introducing prime 2 in the denominator."
       ]
     },
     "refs": [
@@ -559,15 +559,15 @@
         "1974 (Arakelov); 1983–1990s (Faltings & Bost); November 2026 (2026 height ledger)"
       ],
       "context": [
-        "为了把紧致黎曼面上的精妙相交理论完整搬到整数环 ⟦\\mathrm{Spec}\\,\\mathbb{Z}⟧，苏联数学家阿拉克洛夫于 1974 年开创性地给有限素点代数结构配上一端无穷远的埃尔米特度量；法尔廷斯（1983 年攻克莫德尔猜想、1984 年建立算术曲面微积分）与博斯特发展埃尔米特格斜率理论又将其发扬光大。2026 年证明（Rubinstein §§8, 14；Robin Zhang §5）正用这种埃尔米特格高度视角把无穷远余体积与有限分母预算统合为同一条下界。",
-        "To port algebraic intersection theory from compact Riemann surfaces over to arithmetic curves on ⟦\\mathrm{Spec}\\,\\mathbb{Z}⟧, Soviet mathematician Suren Arakelov augmented finite-place schemes with archimedean Hermitian metrics in 1974—a formalism extended by Gerd Faltings (proving the Mordell conjecture in 1983 and developing arithmetic-surface calculus in 1984) and by Jean-Benoît Bost via Hermitian lattice slopes. In the November 2026 proof (Rubinstein §§8, 14; Robin Zhang §5), this Arakelov ledger balances covolumes against denominators in Theorem C."
+        "为了将紧致黎曼面上的相交理论推广到整数环 ⟦\\mathrm{Spec}\\,\\mathbb{Z}⟧ 这类算术曲面上，阿拉克洛夫于 1974 年将有限素点上的代数结构与无穷远处的埃尔米特度量结合起来；法尔廷斯（1983 年证明莫德尔猜想、1984 年建立算术曲面微积分）与博斯特进一步发展了埃尔米特格斜率理论。2026 年 11 月的证明（Rubinstein §§8, 14；Robin Zhang §5）正是依托这种统一高度视角，把无穷远余体积与有限分母预算并入定理 C 的下界。",
+        "To extend algebraic intersection theory from compact Riemann surfaces to arithmetic curves over ⟦\\mathrm{Spec}\\,\\mathbb{Z}⟧, Suren Arakelov augmented finite-place schemes with archimedean Hermitian metrics in 1974. Gerd Faltings (who proved the Mordell conjecture in 1983 and developed arithmetic-surface calculus in 1984) and Jean-Benoît Bost extended this framework through Hermitian lattice slopes. In the November 2026 proof (Rubinstein §§8, 14; Robin Zhang §5), this unified Arakelov height ledger balances archimedean covolumes against finite-place denominators in Theorem C."
       ]
     }
   },
   "euler-systems": {
     "lead": [
-      "你可以用不同的放大镜去检查同一个数：用 2 进的放大镜检查分母里的 2，用 3 进的放大镜检查分母里的 3。放大镜可换，那个被检查的数不能换，否则没法把所有检查合成一张账。定理 C 的局部扭转正是不同的放大镜。",
-      "Use different magnifying glasses to inspect the same number: a 2-adic lens for its factor of 2, a 3-adic one for its factor of 3. The lens can change, but the number cannot, or there is no single ledger to combine. Local twists in Theorem C play the role of these lenses."
+      "要检查同一个整数的分母，须针对不同素数选用不同的局部检验尺：用 2 进尺读出分母里的因子 2，用 3 进尺读出分母里的因子 3。检验尺可以随素数更换，而被检验的对象本身必须固定不变，才能把各地的结果合并成同一张乘积账本。定理 C 中的局部扭转正起着这种逐素点检验尺的作用。",
+      "Inspecting the denominator of a number prime by prime calls for different local probes: a 2-adic probe isolates powers of 2, while a 3-adic probe isolates powers of 3. The probe may change from prime to prime, provided the underlying number stays fixed so every local valuation combines in one product-formula ledger. Local twists in Theorem C serve as these prime-by-prime probes."
     ],
     "terms": [
       [
@@ -576,8 +576,8 @@
           "lift and Gram determinant"
         ],
         [
-          "提升 ⟦\\Theta_\\xi⟧ 是带参数的线性映射，从一种自守形式（带对称条件的函数）送到另一种。⟦Z(\\xi)=\\det(\\Theta_\\xi^*\\Theta_\\xi)⟧ 记全空间提升后的体积平方相对原来的倍率；⟦\\Theta_\\xi^*⟧ 是度量下把内积移到另一项的伴随映射。证明中的行列式有适用的非退化条件。",
-          "A lift ⟦\\Theta_\\xi⟧ is a parameterized linear map from one space of automorphic forms (functions with symmetry conditions) into another. ⟦Z(\\xi)=\\det(\\Theta_\\xi^*\\Theta_\\xi)⟧ measures the squared volume scale of the lift on the whole space. The adjoint ⟦\\Theta_\\xi^*⟧ transfers the linear map to the other slot of the inner product. The proof has hypotheses ensuring the determinants used are nondegenerate."
+          "提升 ⟦\\Theta_\\xi⟧ 是带参数特征 ⟦\\xi⟧ 的线性映射，把一类自守形式送到另一类自守形式。⟦Z(\\xi)=\\det(\\Theta_\\xi^*\\Theta_\\xi)⟧ 计量全空间提升后的体积平方倍率，其中 ⟦\\Theta_\\xi^*⟧ 是度量下的伴随映射；证明里的构造条件保证了这些行列式均非退化。",
+          "A lift ⟦\\Theta_\\xi⟧ is a parameterized linear map between spaces of automorphic forms. The quantity ⟦Z(\\xi)=\\det(\\Theta_\\xi^*\\Theta_\\xi)⟧ measures its squared volume scale on the ambient space, with ⟦\\Theta_\\xi^*⟧ denoting the Hilbert-space adjoint; the hypotheses in the proof ensure these determinants remain nondegenerate."
         ]
       ],
       [
@@ -586,8 +586,8 @@
           "twist and conductor"
         ],
         [
-          "扭转以特征 ⟦\\xi⟧ 调整提升。特征是取复数值、与群乘法兼容的函数；导子记录它在哪些有限素点有局部复杂性及其程度。此处允许的辅助扭转导子不能被正在检查的素数 ⟦\\ell⟧ 整除。",
-          "A twist adjusts the lift by a character ⟦\\xi⟧, a complex-valued function compatible with the group multiplication. Its conductor records where and how strongly it is ramified, meaning locally nontrivial in the relevant sense. Here auxiliary twists have conductor prime to the prime ⟦\\ell⟧ being tested."
+          "扭转即用特征 ⟦\\xi⟧ 调整提升算子。特征是保持群乘法的复值函数，导子则记录特征在哪些有限素点有局部非平凡行为及其分歧深度。在此辅助扭转的导子必须与正在检查的素数 ⟦\\ell⟧ 互素。",
+          "Twisting modifies the lift by a character ⟦\\xi⟧, a complex-valued multiplicative homomorphism. Its conductor records the primes and depths of local ramification; auxiliary twists here are required to have conductor coprime to the prime ⟦\\ell⟧ under inspection."
         ]
       ],
       [
@@ -596,8 +596,8 @@
           "Hecke characters and L-values"
         ],
         [
-          "Hecke 特征可将 Dirichlet 特征推广到数域。其 L 函数可在收敛区写成局部因子的乘积，再延到其他合适的点；在指定点求值称 L 值。“部分”指去掉若干局部因子。此处用某些辅助特征的值，并没有逐个计算任意 Hecke 特征形式自己的 L 函数。",
-          "A Hecke character generalizes the character idea to number fields. Its L-function is a product of local factors where convergent and is continued to other suitable arguments; evaluating it gives an L-value. A partial L-function omits some local factors. The proof uses values of certain auxiliary characters, not an evaluation of the L-function of each arbitrary Hecke eigenform."
+          "Hecke 特征将 Dirichlet 特征推广到一般数域；其 L 函数在收敛右半平面写成局部素因子的乘积并解析延拓，在指定点处的取值称为 L 值。“部分 L 函数”指略去若干有限素因子的乘积。证明中取用的是这些辅助特征的特殊 L 值，而非逐个计算一般特征形式自己的 L 函数。",
+          "A Hecke character extends Dirichlet characters to number fields; its L-function is defined by an Euler product where convergent and analytically continued to special points, yielding L-values, while a partial L-function omits finitely many local factors. The proof evaluates L-values of auxiliary characters rather than those of arbitrary eigenforms."
         ]
       ],
       [
@@ -606,63 +606,63 @@
           "congruences, Selmer groups and Euler systems"
         ],
         [
-          "同余是两个对象的数值在给定素数或其幂下无法区分。Galois 表示让域的对称变换在线性空间上作用。Selmer 群用这些表示记录满足局部条件的相容数据；Euler 系统是一族在数域上下层有范数相容性的算术类，可用来界某些这类数据。这里引用的是有限层的具体控制，不是名词本身给出大小。",
-          "A congruence means quantities agree modulo a prime or prime power. A Galois representation makes field symmetries act linearly. Selmer groups package compatible data with prescribed local conditions. An Euler system is a family of arithmetic classes with norm compatibilities between fields that can bound certain such groups. A specific finite-level bound is used here, not a conclusion obtained from the name."
+          "同余指两个算术对象在模某个素数幂下表现一致。Galois 表示让域对称群在线性空间上作用，Selmer 群则把满足指定局部相容条件的表示上同调数据归档；Euler 系统是一族跨越不同数域层且满足范数相容性的算术类，在有限层下提供控制 Selmer 群规模的定量上界。",
+          "A congruence means two quantities match modulo a prime or prime power. Galois representations let field automorphisms act linearly, Selmer groups package cohomology classes obeying prescribed local conditions, and an Euler system is a norm-compatible family of arithmetic classes across field extensions supplying finite-level quantitative bounds on Selmer groups."
         ]
       ]
     ],
     "steps": [
       [
-        "先把已有的 ⟦n⟧ 个独立目标形式补成整个 ⟦D⟧ 维空间的一组基。为什么要补？若 ⟦\\Theta_1=\\operatorname{diag}(2,1)⟧，而只看方向 ⟦(0,1)⟧，你只能看到倍率 1，完全漏掉另一个方向平方后的倍率 4。补的方向必须少，才不会让误差把下界吞掉。",
-        "First complete the chosen ⟦n⟧ independent target forms to a basis of the whole ⟦D⟧-dimensional space. Why complete? For ⟦\\Theta_1=\\operatorname{diag}(2,1)⟧, using only direction ⟦(0,1)⟧ sees scale 1 and misses the squared factor 4 in the other direction. Few added directions are permitted so their costs do not swamp the lower bound."
+        "先把选出的 ⟦n⟧ 个独立目标形式补齐为整个 ⟦D⟧ 维空间的一组基。若以对角映射 ⟦\\Theta_1=\\operatorname{diag}(2,1)⟧ 作类比，仅测量方向 ⟦(0,1)⟧ 只能看见倍率 1，会完全漏掉另一方向的平方倍率 4；同时补入的维数必须很少，以免补基误差吞掉下界。",
+        "First complete the chosen ⟦n⟧ independent target forms to a full basis of the ambient ⟦D⟧-dimensional space. In the diagonal matrix analogy ⟦\\Theta_1=\\operatorname{diag}(2,1)⟧, testing only the direction ⟦(0,1)⟧ detects a scaling factor of 1 and misses the squared factor 4 along the other direction; at the same time, the number of added directions must stay small so that completion errors do not overwhelm the lower bound."
       ],
       [
-        "用未扭转的全基行列式作为固定待测量。对某个 ⟦\\ell⟧ 进嵌入，选择可用的 ⟦\\xi⟧。既有指数条件控制扭转行列式的分母；若知道比例 ⟦Z(1)/Z(\\xi)⟧ 在这里的赋值，就能借 ⟦v(ab)=v(a)+v(b)⟧ 把结论传回同一个未扭转行列式。换一个地方可以换 ⟦\\xi⟧，但不换 ⟦Z(1)⟧。",
-        "Use the completed untwisted determinant as the fixed object. At a chosen ⟦\\ell⟧-adic embedding, select an admissible ⟦\\xi⟧. The index hypothesis controls denominators of the twisted determinant. If we bound the valuation of ⟦Z(1)/Z(\\xi)⟧ here, the rule ⟦v(ab)=v(a)+v(b)⟧ transfers the estimate back to the same untwisted one. Another place may choose another ⟦\\xi⟧ without changing ⟦Z(1)⟧."
+        "以补全后的未扭转行列式 ⟦Z(1)⟧ 作为固定待测对象。在每个 ⟦\\ell⟧ 进嵌入处挑选合用的辅助特征 ⟦\\xi⟧：一方面已知局部指数预算控制扭转行列式 ⟦Z(\\xi)⟧ 的分母，另一方面只要控制住比值 ⟦Z(1)/Z(\\xi)⟧ 在该处的赋值，便可利用对数赋值可加性 ⟦v(ab)=v(a)+v(b)⟧ 将下界传递回同一个 ⟦Z(1)⟧。因此不同素点可以更换 ⟦\\xi⟧，而待测的 ⟦Z(1)⟧ 始终不变。",
+        "Take the completed untwisted determinant ⟦Z(1)⟧ as the single fixed object to be bounded. At each ⟦\\ell⟧-adic embedding, choose an admissible auxiliary character ⟦\\xi⟧: the index hypothesis bounds the denominators of the twisted determinant ⟦Z(\\xi)⟧, and once the valuation of the ratio ⟦Z(1)/Z(\\xi)⟧ is controlled, additivity ⟦v(ab)=v(a)+v(b)⟧ transfers that bound back to the same untwisted determinant ⟦Z(1)⟧. Thus different places may switch ⟦\\xi⟧ while holding ⟦Z(1)⟧ fixed."
       ],
       [
-        "比例仍太复杂，所以利用交换恒等式，将整条链的比较换成许多辅助的一步比较，再显式记录换位因子。这个恒等式来自对两种 theta 积分的比较；原链各层维数未必相等，不能用“分别取行列式再相乘”来证明这步。",
-        "The chain ratio is still complicated. An exchange identity transfers it to many auxiliary one-step comparisons and explicit exchange factors by comparing theta integrals. The original spaces need not have equal dimensions; taking the determinant of each arrow and multiplying would not establish this step."
+        "直接处理整条提升链的比值仍然过重，于是利用 theta 积分的交换恒等式，将整链比较拆解成许多步辅助的一阶提升比较，并显式记录每次换位产生的因子。由于原链各层的空间维数未必相等，这一步依托的是积分恒等式，而非按各步矩阵分别取行列式相乘。",
+        "Because comparing the entire lift chain directly remains unwieldy, an exchange identity for theta integrals decomposes the chain ratio into many auxiliary one-step comparisons together with explicit exchange factors. Since consecutive spaces along the original chain need not have the same dimension, this reduction relies on the integral identity rather than multiplying determinants of individual steps."
       ],
       [
-        "在一步比较里，算子恒等式把 Gram 行列式比例分为比较算子的行列式比例与部分 Hecke L 值的比例。前者需要大小、分母两个界，后者需要定量控制，不仅仅需要非零。Rubinstein §14 区分了这里辅助的一维酉群提升的范数公式与一般特征形式：不要把前者泛化成对所有形式的值公式。",
-        "At one step an operator identity splits the Gram ratio into comparison-determinant ratios and ratios of partial Hecke L-values. The first require both size and denominator bounds; the second need quantitative control, beyond nonvanishing. Rubinstein §14 distinguishes norm formulas for auxiliary lifts from a one-dimensional unitary group from formulas for arbitrary eigenforms."
+        "进入每一步一阶比较后，算子恒等式把 Gram 行列式比值拆分为比较算子的行列式比值与部分 Hecke L 值比值两部分。前者同时需要复大小与分母双侧控制，后者则要求定量的赋值界而不仅仅是非零性。Rubinstein §14 指出，此处用到的辅助一维酉群提升范数公式只适用于该特定构造，并不推广为一般特征形式的求值公式。",
+        "In each one-step comparison, an operator identity splits the Gram ratio into ratios of comparison determinants and ratios of partial Hecke L-values. The former require both archimedean size and denominator bounds, while the latter demand quantitative valuation control beyond mere nonvanishing. Rubinstein §14 emphasizes that these norm formulas apply specifically to auxiliary lifts from a one-dimensional unitary group rather than arbitrary eigenforms."
       ],
       [
-        "分母为何和同余有关？投影到提升像时，另一个形式即使在复数度量中正交，也可能在模 ⟦\\ell⟧ 的数据上和这个像太相近，不能用整系数干净分开。Galois 表示把这种同余变成相应 Selmer 群的大小问题。Rubinstein §14 把奇类的界归于有限层 Euler 系统，并另外处理偶类及未扭转情形；这是本课引用而不证明的算术输入。",
-        "Why congruences? A form orthogonal to the lift over the complex numbers can still look almost identical to it modulo powers of ⟦\\ell⟧, making projection difficult over integral coordinates. Galois representations connect these congruences to lengths of Selmer groups. Rubinstein §14 uses a finite-level Euler-system bound for odd classes, with different arguments for even classes and the untwisted case. These are imported arithmetic results, not proved here."
+        "分母问题之所以牵涉模同余，是因为另一个形式即使在复数内积下与提升像正交，在模 ⟦\\ell⟧ 幂次下仍可能与像十分接近，从而在整系数投影时产生大分子或大分母。Galois 表示把这类模同余转化为相应 Selmer 群的长度问题：Rubinstein §14 对奇类引入有限层 Euler 系统上界，对偶类与未扭转情形则采用专门论证，这些算术定理均作为已知输入直接引用。",
+        "Denominators connect to congruences because a form orthogonal to the lift over the complex numbers can still nearly agree with it modulo powers of ⟦\\ell⟧, preventing direct separation in integral coordinates. Galois representations translate such congruences into the lengths of Selmer groups: Rubinstein §14 imports a finite-level Euler-system bound for odd classes and handles even classes and the untwisted case by separate arguments."
       ],
       [
-        "把各个局部界积起来，乘积公式把它们送到无穷远的度量比较。一阶比较的估计归还原论证里未用于检测素数项的那些方向的规模，形成 C 的主项 ⟦Dh⟧（⟦D⟧ 是目标空间的维数，⟦h⟧ 是每维共同的主尺度）。这就是深层输入与上界 A、B 能接上的地方，不是乘积公式自身生成的项。",
-        "Combine the local bounds through the product formula to recover a comparison of archimedean sizes. The one-step estimates recover the contribution of directions not used to detect the prime-sum remainder, giving the main ⟦Dh⟧ in C (ambient dimension ⟦D⟧ times the common per-dimension scale ⟦h⟧). That is how the imported results meet A and B; the product formula does not produce it by itself."
+        "最后将各素点处积累的局部界汇总，借助乘积公式传递为无穷远度量上的总体积比较。其中一阶比较的估计恰恰折算出原论证中未用来检测素数余项的那些方向，给出定理 C 的主项 ⟦Dh⟧（即环境维数 ⟦D⟧ 乘以每维共同尺度 ⟦h⟧）。这就是深层局部输入通过乘积公式与上界定理 A、B 汇合之处。",
+        "Combining all local bounds through the product formula yields a comparison of archimedean covolumes. The one-step estimates recover the scale of the directions not spent on prime-remainder detection, producing the main term ⟦Dh⟧ in Theorem C (ambient dimension ⟦D⟧ times the shared per-dimension scale ⟦h⟧). Through the product formula, these deep arithmetic inputs meet Theorems A and B on the same scale."
       ]
     ],
     "example": [
       [
-        "纯算术模型：把同一个待测数设为 ⟦A=6⟧。查素数 2 时任选辅助数 ⟦B_2=3⟧，则 ⟦v_2(A/B_2)+v_2(B_2)=v_2(2)+v_2(3)=1+0=1⟧。",
-        "Toy arithmetic only: hold ⟦A=6⟧ fixed. For prime 2 use auxiliary ⟦B_2=3⟧; then ⟦v_2(A/B_2)+v_2(B_2)=v_2(2)+v_2(3)=1+0=1⟧."
+        "用纯整数算例模拟“固定待测数、按素数切换参照数”：设待测数为 ⟦A=6⟧。检查素数 2 时选取辅助数 ⟦B_2=3⟧，于是 ⟦v_2(A/B_2)+v_2(B_2)=v_2(2)+v_2(3)=1+0=1⟧。",
+        "Illustrate the fixed-target, variable-probe pattern with integers: hold ⟦A=6⟧ fixed. At prime 2, select auxiliary ⟦B_2=3⟧ so that ⟦v_2(A/B_2)+v_2(B_2)=v_2(2)+v_2(3)=1+0=1⟧."
       ],
       [
-        "查素数 3 时改用 ⟦B_3=2⟧，同理 ⟦v_3(A/B_3)+v_3(B_3)=v_3(3)+v_3(2)=1+0=1⟧。这两次得到的都是同一个 ⟦A⟧ 的局部账，所以可合并成 ⟦|A|_\\infty|A|_2|A|_3=6(1/2)(1/3)=1⟧。辅助数不是 Hecke 扭转，只演示“待测数固定、比较数可变”。",
-        "For prime 3 switch to ⟦B_3=2⟧; then ⟦v_3(A/B_3)+v_3(B_3)=v_3(3)+v_3(2)=1+0=1⟧. Both ledgers concern the same ⟦A⟧, so ⟦|A|_\\infty|A|_2|A|_3=6(1/2)(1/3)=1⟧. The auxiliary numbers are not Hecke twists; they only illustrate the fixed object and changing comparisons."
+        "检查素数 3 时改取辅助数 ⟦B_3=2⟧，同理得到 ⟦v_3(A/B_3)+v_3(B_3)=v_3(3)+v_3(2)=1+0=1⟧。两次记下的都是同一个 ⟦A⟧ 的局部赋值，因此可以一并代入乘积公式 ⟦|A|_\\infty|A|_2|A|_3=6\\cdot(1/2)\\cdot(1/3)=1⟧，形象展示定理 C 中切换扭转却锁定同一未扭转对象的记账结构。",
+        "At prime 3, switch to ⟦B_3=2⟧ to obtain ⟦v_3(A/B_3)+v_3(B_3)=v_3(3)+v_3(2)=1+0=1⟧. Because both valuations belong to the same ⟦A⟧, they combine into ⟦|A|_\\infty|A|_2|A|_3=6\\cdot(1/2)\\cdot(1/3)=1⟧, reflecting how varying twists probe one fixed untwisted determinant."
       ]
     ],
     "figure": [
-      "左图并排展示各有限素点分母 ⟦\\delta_p\\ll E⟧ 与无穷端高度均受统一上限 ⟦c_{\\max}⟧ 约束；右图列出三步归约链：选合规局部扭转、对比格分母 ⟦v_p(\\det U)\\le\\delta_p⟧、按乘积公式合成为 ⟦D(h-3E)\\le c+2\\delta⟧。",
-      "Left: local place denominator budgets ⟦\\delta_p\\ll E⟧ and archimedean height held below ceiling ⟦c_{\\max}⟧; right: three-step reduction chain linking local twists, lattice indices, and the global inequality ⟦D(h-3E)\\le c+2\\delta⟧."
+      "左图将各有限素点分母预算 ⟦\\delta_{p_1},\\delta_{p_2},\\delta_{p_k}⟧ 与无穷远高度并列，均低于统一上限 ⟦c_{\\max}⟧（粉色虚线）。右图列出三步归约链：先由局部合规扭转确保 ⟦L(s_0,\\chi_v)\\ne 0⟧，再将子格指数化为分母上界 ⟦v_p(\\det U)\\le\\delta_p⟧，最后按乘积公式合成为 ⟦D(h-3E)\\le c+2\\delta⟧。",
+      "Left: bar gauges comparing local finite-place budgets ⟦\\delta_{p_1},\\delta_{p_2},\\delta_{p_k}⟧ and the archimedean height against a common ceiling ⟦c_{\\max}⟧ (pink dashed line). Right: three-step reduction chain from ⟦L(s_0,\\chi_v)\\ne 0⟧ through ⟦v_p(\\det U)\\le\\delta_p⟧ to the global inequality ⟦D(h-3E)\\le c+2\\delta⟧."
     ],
     "why": [
-      "如果只说“这个 L 值非零”，它依然可以有很大的分母，或者比例的局部赋值非常不利。能把小空间拼成足够大的行列式，并定量地限制每一步的损失，才足以进入真正的 Theorem C。",
-      "Saying an L-value is nonzero leaves room for large denominators or a very unfavorable local ratio. A sufficiently large determinant and quantitative control at every step are what make the actual Theorem C possible."
+      "仅仅知道某个 ⟦L⟧ 值非零还远远不够，因为非零的代数数仍可能携带很大的分母或极不利的素点比值。只有把各小步比较组装成足够大的行列式，并在每一步定量压住分母损失，才能撑起定理 C 的体积下界。",
+      "Knowing merely that an L-value is nonzero still leaves room for large denominators or an unfavorable local valuation ratio. Assembling one-step comparisons into a full determinant with quantitative denominator bounds at each stage is what makes Theorem C hold."
     ],
     "check": {
       "q": [
-        "各种地方都换辅助扭转，会不会拼成几个不同的未扭转行列式？",
-        "Does choosing different auxiliary twists at different places create several different untwisted determinants?"
+        "在不同素点分别更换不同的辅助扭转 ⟦\\xi⟧，会不会导致算出好几个不同的未扭转行列式？",
+        "Does picking different auxiliary twists ⟦\\xi⟧ at different primes change the untwisted determinant being bounded?"
       ],
       "a": [
-        "不会。始终从一个固定的未扭转行列式出发；只有用来估计其某个局部大小的对照改变。",
-        "No. The untwisted determinant remains fixed; only the comparison used to estimate a local size changes."
+        "不会。整个过程始终围绕同一个固定的未扭转行列式 ⟦Z(1)⟧ 展开，随素点更换的只是用来读取其局部赋值的比较对照。",
+        "No. One fixed untwisted determinant ⟦Z(1)⟧ remains the target throughout; only the auxiliary twist used as a local comparison changes from prime to prime."
       ]
     },
     "refs": [
@@ -691,8 +691,8 @@
         "1988–1990 (Kolyvagin & Thaine); 1989–2000 (Rubin); 2004 (Kato Euler system; Nov 2026 note)"
       ],
       "context": [
-        "为用赫克与椭圆曲线 L 函数的特殊值直接锁住算术塞尔默群的大小并推动 BSD 猜想，苏联数学家科利瓦金（1988–1990）与泰恩独立发明了跨素数兼容的上同调类链条，随后由鲁宾系统公理化；2004 年加藤和也为模形式构造了著名的欧拉系统。据 Robin Zhang 2026 年 11 月 22 日源码史考证笔记（§5），2026 证明正借助这类塞尔默群消没与局部控制技术兜住定理 C 中的分母预算。",
-        "To bridge special ⟦L⟧-values directly to finiteness of Selmer groups toward the Birch and Swinnerton-Dyer conjecture, Victor Kolyvagin (1988–1990) and Francisco Thaine independently constructed norm-compatible families of Galois cohomology classes later axiomatized by Karl Rubin (1989/2000), while Kazuya Kato built his celebrated modular-form Euler system in 2004. Robin Zhang's 22 Nov 2026 provenance note (§5) documents how Kato-type Selmer vanishing pins down Theorem C's denominators."
+        "为了把 Hecke 与椭圆曲线 ⟦L⟧ 函数的特殊值直接联系到算术 Selmer 群的有限性并推进 BSD 猜想，苏联数学家科利瓦金（1988–1990）与泰恩各自构造了跨素数兼容的上同调类链条，随后由鲁宾建立公理化框架；2004 年加藤和也为模形式构造了相应的欧拉系统。据 Robin Zhang 在 2026 年 11 月 22 日源码考证笔记（§5）中的梳理，2026 年证明正是利用这类 Selmer 群消没与局部控制技术来约束定理 C 的分母预算。",
+        "To link special ⟦L⟧-values of elliptic curves and modular forms directly to finiteness of Selmer groups toward the Birch and Swinnerton-Dyer conjecture, Victor Kolyvagin (1988–1990) and Francisco Thaine independently constructed norm-compatible families of Galois cohomology classes later axiomatized by Karl Rubin (1989, 2000). In 2004 Kazuya Kato built an Euler system for modular forms, and Robin Zhang's 22 November 2026 provenance note (§5) documents how Kato-type Selmer bounds control Theorem C's denominators."
       ]
     }
   }
