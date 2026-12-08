@@ -19,13 +19,14 @@ All checks run from repository root and must exit `0`:
 | --- | --- | --- | --- |
 | `PO-CORR-01` | 64-node 5-phase DAG (`grh-extension -> rh`, `balance` isolated, `0` redundant edges, `max fan-in <= 5`, `0 F->D`) | `node tests/course-graph.cjs` & `tests/content-integrity.cjs` (`validateGraph`) | PROVEN |
 | `PO-CORR-02` | Unfabricated figure/lesson math (`sandwich.webp` `nm rem`, `cm.webp` exact ODE, `abc-blueprint.webp` downward deduction) | `manim/render_figures.py` Python assertions + visual WebP audit | PROVEN |
-| `PO-CORR-03` | Zero KaTeX errors, zero prose `\text{...}`, balanced delimiters | `node tools/build-course.cjs` (`8117 strict KaTeX checks`) + `tests/content-integrity.cjs` | PROVEN |
+| `PO-CORR-03` | Zero KaTeX errors, zero prose `\text{...}`, balanced delimiters | `node tools/build-course.cjs` (`9427 strict KaTeX checks`) + `tests/content-integrity.cjs` | PROVEN |
 | `PO-CORR-04` | 64/64 Wolfram labs valid syntax, domain guards, verified `p-adic` & `local-global-euler` outputs | `node tests/wolfram-delimiters.cjs` + `tests/content-integrity.cjs` | PROVEN |
 | `PO-CORR-05` | Build & export determinism (`docs/lessons.js`, `docs/wolfram-labs.js`, `docs/wolfram/*.wl`) | Consecutive `node tools/build-course.cjs` + idempotency check in `tests/content-integrity.cjs` | PROVEN |
 | `PO-CORR-06` | Reference integrity & unified `64/64` pure-notation WebP generation | `tests/content-integrity.cjs` (`SCENES` 64/64 + `docs/manim/*.webp` non-empty) | PROVEN |
 | `PO-CLAR-01` | 21 bridges `steps >= 6, example >= 2` & 64-lesson EN/ZH parity (`raw <= 4.5, prose <= 2.10`) | `tests/content-integrity.cjs` | PROVEN |
 | `PO-CLAR-02` | Legible L→R mindmap (`aspect=1.6717`, `zoom=0.4889`, `0` overlap, `two`/`step` progressive disclosure, `#mm-cor-arrow`) | `python3 tests/ui-audit.py` (126 cross-edges, EN/ZH sweeps) | PROVEN |
 | `PO-HIST-01` | 64/64 historical provenance (`who`, `when`, `context`), bilingual parity, archival UI card & author/year search | `tools/build-course.cjs`, `tests/content-integrity.cjs`, `tests/ui-audit.py` | PROVEN |
+| `PO-STYLE-01` | v1.9.3 nonfiction prose rewrite (`bannedZh` includes `值得`, 0 defensive/hype/preaching/em-dash hits, 64/64 Wolfram code invariance, EN/ZH parity) | `tests/content-integrity.cjs`, corpus regex audit (`AUTHOR_HITS_AFTER=0`), `git diff 766f8ee -- labs/`, `AGENT_TEXTUAL_REVIEW` | PROVEN |
 | `PO-UI-01..04` | `64 × 2 × 2` zero mobile overflow, WCAG AA contrast, 3-branch `showGraph()`, visual screenshot audit | `python3 tests/ui-audit.py` + inspected screenshot suite | PROVEN |
 
 | URD Requirement | Primary Implementation | Verification Oracle (`tests/`) |

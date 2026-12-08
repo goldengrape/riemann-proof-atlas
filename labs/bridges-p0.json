@@ -1,81 +1,81 @@
 {
   "abc-blueprint": {
     "goal": [
-      "在参数 h 极大时验证主不等式消去：改变 h 不会改变移项后的误差上界。这演示代数消元，不验证 A、B、C 前提。",
-      "Verify that canceling the shared baseline h leaves the remainder bound independent of h. This tests only the algebraic cancellation, not Theorems A, B, or C."
+      "随着共同基线参数 h 跨越数量级增长，验证当 n <= d 时主不等式相减消去 h 后得到的余项上界始终不随 h 增大。",
+      "Verify across orders of magnitude of the shared baseline h that when n <= d, subtracting the bounds eliminates h and leaves an h-independent remainder upper bound."
     ],
     "code": "Module[{n = 9, d = 10, err = 2, delta = 1, m = 3, hs = {10, 1000, 10^12}},\n Table[\n  {h, ((n - d) h + (3 d + n) err + 2 delta)/(n m), ((3 d + n) err + 2 delta)/(n m)},\n  {h, hs}\n ]\n]",
     "expected": [
-      "对于任意增大的 h，第二项始终严格小于或等于第三项常数 80/27，且差距随 (d - n)h/(nm) 严格为负。",
-      "As h grows across orders of magnitude, the exact bound stays strictly below the constant third column 80/27."
+      "对于任意增大的 h，第二列精确界始终严格小于第三列常数 80/27，两列之差 (n - d) h / (n m) = -h / 27 为负且随 h 线性下降。",
+      "As h grows across orders of magnitude, the exact bound in column two stays strictly below the constant third column 80/27, differing by (n - d) h / (n m) = -h / 27."
     ],
     "task": [
-      "把 n 改成 d = 10。此时第二项与第三项完全相等吗？为什么？",
-      "Set n equal to d = 10. Do the second and third columns agree? Why?"
+      "将 n 改为 d = 10，此时第二列与第三列是否完全相等？原因是什么？",
+      "Set n equal to d = 10. Do the second and third columns now agree identically, and why?"
     ],
     "solution": [
-      "是的，两者都等于 82/30 = 41/15：因为 n = d 时 (n - d)h 恰好为零。",
-      "Yes, both equal 82/30 = 41/15 because the baseline coefficient (n - d) vanishes identically."
+      "完全相等，两列同为 82/30 = 41/15，因为 n = d 时基线项的系数 (n - d) 恒为零。",
+      "Yes, both columns equal 82/30 = 41/15 for all h, because setting n = d makes the baseline coefficient (n - d) vanish."
     ],
     "solutionCode": "Module[{n = 10, d = 10, err = 2, delta = 1, m = 3, hs = {10, 1000, 10^12}},\n Table[\n  {h, ((n - d) h + (3 d + n) err + 2 delta)/(n m), ((3 d + n) err + 2 delta)/(n m)},\n  {h, hs}\n ]\n]"
   },
   "index-budget": {
     "goal": [
-      "用整矩阵 U 改变二维基格并比较 Gram 行列式的乘法变化与 3 进赋值预算。",
-      "Transform a 2D lattice basis by an integral matrix U and verify the Gram determinant scaling and p-adic index budget."
+      "以非奇异整数矩阵 U 变换二维格基，核对 Gram 行列式的乘法缩放 |Det[U]|^2 与有限素点处的指数分解预算。",
+      "Transform a 2D lattice basis by a nonsingular integer matrix U and verify both the Gram determinant scaling |Det[U]|^2 and the prime-factor index budget."
     ],
     "code": "Module[{v = {{1, 0}, {0, 1}}, u = {{1, 2}, {0, 3}}, g, gp, detU},\n If[!MatrixQ[u, IntegerQ] || Det[u] == 0, \"Use a nonsingular integer matrix U.\",\n  detU = Det[u];\n  g = ConjugateTranspose[v].v;\n  gp = ConjugateTranspose[u].g.u;\n  {detU, Det[g], Det[gp], Det[gp] == Abs[detU]^2 Det[g],\n   Select[FactorInteger[Abs[detU]], First[#] > 1 &]}\n ]\n]",
     "expected": [
-      "{3, 1, 9, True, {{3, 1}}}：行列式缩放 |det U|² = 9，有限素点 p = 3 贡献单次指数因子 3。",
-      "{3, 1, 9, True, {{3, 1}}}: the Gram determinant scales by |det U|^2 = 9, matched by a single factor of 3 at p = 3."
+      "输出 {3, 1, 9, True, {{3, 1}}}：Gram 行列式按 |Det[U]|^2 = 9 从 1 缩放至 9，而有限素点仅在 p = 3 处贡献指数 1。",
+      "The output is {3, 1, 9, True, {{3, 1}}}: the Gram determinant scales by |Det[U]|^2 = 9 from 1 to 9, while the finite-place budget records a single factor of 3 at p = 3."
     ],
     "task": [
-      "把 u 改成奇异矩阵 {{1, 2}, {2, 4}} 观察边界提示，再改成 {{2, 1}, {1, 3}} 预判 Det[gp]。",
-      "First set u to the singular matrix {{1, 2}, {2, 4}} to verify the domain guard, then try {{2, 1}, {1, 3}} and predict Det[gp]."
+      "先将 u 改为奇异矩阵 {{1, 2}, {2, 4}} 触发输入检查，再改设为 {{2, 1}, {1, 3}} 并预判变换后的 Gram 行列式 Det[gp] 与素因子分解。",
+      "First set u to the singular matrix {{1, 2}, {2, 4}} to see the domain check fire, then set u to {{2, 1}, {1, 3}} and predict Det[gp] and its prime factorization."
     ],
     "solution": [
-      "奇异矩阵触发提示；对 {{2, 1}, {1, 3}}，detU = 5，所以 Det[gp] = 25，FactorInteger 为 {{5, 1}}。",
-      "The singular matrix triggers the guard; for {{2, 1}, {1, 3}}, detU = 5 so Det[gp] = 25 and FactorInteger gives {{5, 1}}."
+      "奇异矩阵会返回边界提示信息；当 u = {{2, 1}, {1, 3}} 时，Det[u] = 2×3 - 1×1 = 5，故 Det[gp] = 25，素因子指数为 {{5, 1}}。",
+      "The singular matrix returns the guard message. For {{2, 1}, {1, 3}}, Det[u] = 5 gives Det[gp] = 25 and prime factorization {{5, 1}}."
     ],
     "solutionCode": "Module[{v = {{1, 0}, {0, 1}}, u = {{2, 1}, {1, 3}}, g, gp, detU},\n If[!MatrixQ[u, IntegerQ] || Det[u] == 0, \"Use a nonsingular integer matrix U.\",\n  detU = Det[u];\n  g = ConjugateTranspose[v].v;\n  gp = ConjugateTranspose[u].g.u;\n  {detU, Det[gp], Select[FactorInteger[Abs[detU]], First[#] > 1 &]}\n ]\n]"
   },
   "mollifier": {
     "goal": [
-      "计算部分和 ζ_N(s) 与光滑 Möbius 平滑逆因子 M_X(s) 乘积的振幅收缩（以 s = 1.08 + I t 为例）。",
-      "Measure how multiplying partial sums of ζ(s) by a smoothed Möbius mollifier M_X(s) contracts fluctuations near 1."
+      "在竖线 Re s = 1.08 上，计算截断和 ζ_N(s) 乘以光滑 Möbius 平滑逆因子 M_X(s) 后，其模长如何趋近常数 1。",
+      "Along the line Re s = 1.08, evaluate partial sums ζ_N(s) multiplied by a smoothed Möbius mollifier M_X(s) and check how closely the product modulus tracks 1."
     ],
     "code": "Module[{nMax = 60, xMax = 20, sigma = 1.08, ts = Range[1.0, 15.0, 2.0], z, m},\n z[t_] := Sum[n^(-sigma - I t), {n, 1, nMax}];\n m[t_] := Sum[MoebiusMu[n] (1 - Log[n]/Log[xMax]) n^(-sigma - I t), {n, 1, xMax}];\n Map[{#, N[Abs[z[#]], 4], N[Abs[z[#] m[#]], 4]} &, ts]\n]",
     "expected": [
-      "输出 {t, |ζ_N|, |ζ_N * M_X|} 列表，乘积模长相比原始振幅显著向 1 收敛。",
-      "A list of {t, |zeta_N|, |zeta_N * M_X|} rows where the mollified amplitudes stay markedly closer to 1."
+      "输出 {t, |ζ_N|, |ζ_N * M_X|} 列表：与原始部分和 |ζ_N| 相比，乘上光滑逆因子后的振幅 |ζ_N * M_X| 在整个区间上更集中地靠近 1。",
+      "A list of {t, |ζ_N|, |ζ_N * M_X|} rows in which the mollified modulus |ζ_N * M_X| clusters closer to 1 overall than the unmollified partial sum |ζ_N|."
     ],
     "task": [
-      "把 xMax 由 20 提高到 40，比较 |ζ_N * M_X| 与 1 的偏离是否进一步减小。",
-      "Increase xMax from 20 to 40 and check whether |zeta_N * M_X| hugs 1 even more closely."
+      "将截断长度 xMax 从 20 提高到 40，计算平均复偏离 Mean[Abs[z - 1]] 与 Mean[Abs[z*m - 1]]，观察均值偏离是否进一步减小。",
+      "Increase xMax from 20 to 40, and check whether the mean complex deviation Mean[Abs[z*m - 1]] decreases further."
     ],
     "solution": [
-      "随着截断长度 xMax 增大到 40，M_X 对高次素数倒数项的抵消更完全，均值偏离明显进一步下降。",
-      "With xMax = 40, the mollifier cancels more Euler factors, pulling the product values even closer to 1."
+      "当 xMax 增至 40 时，M_X 抵消了更多高次素数项的振荡，使复均值偏离从 xMax = 20 时的约 0.29 进一步下降到约 0.26（低于未平滑的约 0.57）。",
+      "At xMax = 40, the mollifier cancels more prime-power oscillations, lowering the mean complex deviation from roughly 0.29 (at xMax = 20) to about 0.26, compared with 0.57 without mollification."
     ],
     "solutionCode": "Module[{nMax = 60, xMax = 40, sigma = 1.08, ts = Range[1.0, 15.0, 2.0], z, m},\n z[t_] := Sum[n^(-sigma - I t), {n, 1, nMax}];\n m[t_] := Sum[MoebiusMu[n] (1 - Log[n]/Log[xMax]) n^(-sigma - I t), {n, 1, xMax}];\n {Mean[Abs[z[#] - 1] & /@ ts], Mean[Abs[z[#] m[#] - 1] & /@ ts]} // N\n]"
   },
   "grh-extension": {
     "goal": [
-      "计算将目标模 q 嵌入基底模 Q = 18480 后的合模 Q' 与允许剩余类总数 EulerPhi[Q']。",
-      "Compute the lifted modulus Q' = LCM[18480, q] and the number of residue classes EulerPhi[Q'] for different Dirichlet moduli q."
+      "计算将目标模 q 并入基底模 Q = 18480 后得到的最小公倍合模 Q' = LCM[18480, q]，以及对应的互素剩余类总数 EulerPhi[Q'] 与素因子分解。",
+      "Compute the combined modulus Q' = LCM[18480, q], the coprime residue-class count EulerPhi[Q'], and the prime factorization across target moduli q."
     ],
     "code": "Module[{qBase = 18480, qs = {1, 4, 7, 13, 25}},\n Table[\n  If[!IntegerQ[q] || q < 1, \"Use positive integers.\",\n   Module[{qLift = LCM[qBase, q]},\n    {q, qLift, EulerPhi[qLift], FactorInteger[qLift]}\n   ]\n  ],\n  {q, qs}\n ]\n]",
     "expected": [
-      "q = 1, 4, 7 整除 18480 时 Q' 不变（EulerPhi = 3840）；q = 13 时升为 240240（EulerPhi = 46080），q = 25 时升为 92400（EulerPhi = 19200）。",
-      "For q = 1, 4, 7 (dividing 18480), Q' stays 18480 with EulerPhi = 3840; q = 13 lifts to 240240 (EulerPhi = 46080) and q = 25 lifts to 92400 (EulerPhi = 19200)."
+      "因 1, 4, 7 皆整除 18480，合模保持 Q' = 18480 且 EulerPhi = 3840；q = 13 使 Q' 升为 240240（EulerPhi = 46080），q = 25 因含有第二个因子 5 而使 Q' 升为 92400（EulerPhi = 19200）。",
+      "Since 1, 4, and 7 divide 18480, Q' stays 18480 with EulerPhi = 3840; q = 13 lifts Q' to 240240 (EulerPhi = 46080), and q = 25 adds a second factor of 5 to give 92400 (EulerPhi = 19200)."
     ],
     "task": [
-      "检验 q = 11 与 q = 17 时的合模因子分解有什么不同，并理解为何 11 不增大 Q'。",
-      "Compare q = 11 and q = 17, and explain why q = 11 leaves Q' equal to 18480."
+      "分别计算 q = 11 与 q = 17 对应的合模 Q' 与 EulerPhi[Q']，并结合 18480 的素因子分解说明为何 q = 11 不改变 Q'。",
+      "Compute Q' and EulerPhi[Q'] for q = 11 and q = 17, and explain from the factorization of 18480 why q = 11 leaves Q' unchanged."
     ],
     "solution": [
-      "因为 18480 = 2⁴ × 3 × 5 × 7 × 11 已经包含 11 作为因子，而 17 互素，所以 q = 17 时 Q' 扩大 17 倍成为 314160。",
-      "Since 11 divides 18480 = 2^4 * 3 * 5 * 7 * 11, q = 11 keeps Q' = 18480, whereas gcd(17, 18480) = 1 multiplies Q' by 17 to 314160."
+      "18480 = 2^4 × 3 × 5 × 7 × 11 已含因子 11，故 q = 11 时 Q' 仍为 18480（EulerPhi = 3840）；17 与 18480 互素，因此 q = 17 时 Q' 放大 17 倍成为 314160（EulerPhi = 61440）。",
+      "Because 18480 = 2^4 × 3 × 5 × 7 × 11 already contains 11, q = 11 gives Q' = 18480 (EulerPhi = 3840). Since gcd(17, 18480) = 1, q = 17 multiplies Q' by 17 to 314160 (EulerPhi = 61440)."
     ],
     "solutionCode": "Module[{qBase = 18480, qs = {11, 17}},\n Table[{q, LCM[qBase, q], EulerPhi[LCM[qBase, q]]}, {q, qs}]\n]"
   }

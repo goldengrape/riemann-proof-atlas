@@ -1,292 +1,292 @@
 {
   "period": {
     "goal": [
-      "在极坐标下计算复高斯范数。角度积分给出 2π；乘上归一化因子 1/π 后，径向积分前剩下 2。这只演示高斯积分，不计算 Chowla–Selberg 周期。",
-      "Compute complex Gaussian norms in polar coordinates. The angle gives 2π; normalization by 1/π leaves a factor 2 before the radial integral. This illustrates the Gaussian calculation, not the Chowla–Selberg period."
+      "在极坐标下计算复平面归一化高斯积分 (1/π) ∫ |z|^(2k) exp(-|z|^2) dA：角度积分的 2π 与归一化因子 1/π 约去后，径向积分前余下系数 2，以此验证 ||z^k||^2 = k!。",
+      "Evaluate the normalized complex Gaussian norms (1/π) ∫ |z|^(2k) exp(-|z|^2) dA in polar coordinates, where integrating over angle cancels 1/π down to the factor 2 in front of the radial integral, yielding ||z^k||^2 = k!."
     ],
     "code": "Module[{r},\n Table[Integrate[2 r^(2 k + 1) Exp[-r^2], {r, 0, Infinity}], {k, 0, 4}]\n]",
     "expected": [
-      "{1, 1, 2, 6, 24}，从 0! 到 4!。",
-      "{1, 1, 2, 6, 24}, from 0! through 4!."
+      "输出 {1, 1, 2, 6, 24}，依次对应 0!, 1!, 2!, 3!, 4!。",
+      "The output is {1, 1, 2, 6, 24}, matching 0! through 4!."
     ],
     "task": [
-      "把积分里的高斯因子改为 Exp[-2 r^2]，不改前面的 2。预测第四项。",
-      "Change the Gaussian factor to Exp[-2 r^2] and leave the leading 2 unchanged. Predict the fourth entry."
+      "保持积分前系数 2 不变，仅把高斯因子改为 Exp[-2 r^2]，先推算第四项（k = 3）的积分值。",
+      "Keep the leading factor 2 unchanged and replace Exp[-r^2] with Exp[-2 r^2]. Predict the fourth entry (k = 3)."
     ],
     "solution": [
-      "第四项是 k=3。令 u=2r²，则 2r dr=du/2，r⁶=u³/8。积分变成 3!/16=3/8。",
-      "The fourth entry is k=3. With u=2r², 2r dr=du/2 and r⁶=u³/8. The integral becomes 3!/16=3/8."
+      "第四项对应 k = 3，被积函数为 2 r^7 Exp[-2 r^2]。作换元 u = 2 r^2，则 2 r dr = du/2 且 r^6 = u^3/8，积分化为 (1/16) ∫_0^∞ u^3 e^(-u) du = 3!/16 = 3/8。",
+      "The fourth entry corresponds to k = 3, with integrand 2 r^7 Exp[-2 r^2]. Substituting u = 2 r^2 gives 2 r dr = du/2 and r^6 = u^3/8, reducing the integral to (1/16) ∫_0^∞ u^3 e^(-u) du = 3!/16 = 3/8."
     ],
     "solutionCode": "Module[{r},\n Integrate[2 r^7 Exp[-2 r^2], {r, 0, Infinity}]\n]"
   },
   "seesaw": {
     "goal": [
-      "用有限矩阵检验改变求和次序：分别先算 K.v、先算 u.K。这是跷跷板恒等式的类比，不建立 theta 核对应或正规化常数。",
-      "Check a change of summation order with a finite matrix: compute K.v first or u.K first. This only models seesaw bookkeeping; it does not establish matching theta kernels or normalization."
+      "在有限维矩阵双线性配对 u.(K.v) = (u.K).v 中检验交换求和次序的代数机制，对比先作用右侧向量 K.v 与先作用左侧向量 u.K 的两条计算路径。",
+      "Verify the finite-dimensional bilinear pairing u.(K.v) = (u.K).v to compare computing the right action K.v first against computing the left action u.K first."
     ],
     "code": "Module[{u = {1, 2}, k = {{1, 2, 0}, {3, 1, 4}}, v = {2, 1, 3}},\n {k.v, u.k, u.(k.v), (u.k).v}\n]",
     "expected": [
-      "{{4,19},{7,4,8},42,42}。",
-      "{{4,19},{7,4,8},42,42}."
+      "输出 {{4, 19}, {7, 4, 8}, 42, 42}，显示 K.v = {4, 19} 与 u.K = {7, 4, 8}，两种结合次序最终都得到标量 42。",
+      "The output is {{4, 19}, {7, 4, 8}, 42, 42}, showing K.v = {4, 19}, u.K = {7, 4, 8}, and the matching scalar total 42 in both orders."
     ],
     "task": [
-      "只把 v 的最后一项由 3 改为 0。两个总和还一样吗？",
-      "Change only the last entry of v from 3 to 0. Do the totals still agree?"
+      "仅将向量 v 的最后一个分量由 3 改为 0，两条路径得到的总和分别是多少？是否仍然相等？",
+      "Change only the last entry of v from 3 to 0. What do the two orders evaluate to, and do they still agree?"
     ],
     "solution": [
-      "两者都是 18：42 中消失的项是 8×3=24；直接计算也得到 1×4+2×7=18。",
-      "Both are 18. The removed term is 8×3=24, leaving 18; directly the other order gives 1×4+2×7=18."
+      "两条路径都得到 18。按 (u.K).v 计算时，原先贡献的 8×3 = 24 归零，故 42 - 24 = 18；按 u.(K.v) 直接计算则得 1×4 + 2×7 = 18。",
+      "Both orders yield 18. In (u.K).v, zeroing the last entry removes 8×3 = 24 from 42 to leave 18; in u.(K.v), K.v becomes {4, 7}, giving 1×4 + 2×7 = 18."
     ],
     "solutionCode": "Module[{u = {1, 2}, k = {{1, 2, 0}, {3, 1, 4}}, v = {2, 1, 0}},\n {u.(k.v), (u.k).v}\n]"
   },
   "product": {
     "goal": [
-      "精确分解有理数分子、分母。把分母中的质因数指数记成负值；质数 p 的局部因子是 p 的负指数次幂。",
-      "Factor the numerator and denominator exactly. Give denominator exponents a negative sign; each prime factor contributes p raised to the negative of its signed exponent."
+      "对非零有理数精确分解分子与分母，将分母素因子的指数记为负值，并验证实绝对值与全体局部因子 p^(-v_p(a)) 的乘积恒等于 1。",
+      "Factor the numerator and denominator of a nonzero rational number, record denominator exponents with minus signs, and verify that |a|_∞ times the product of all p-adic absolute values p^(-v_p(a)) equals 1."
     ],
     "code": "Module[{a=12/5, q, num, den, factors, local},\n If[!MatchQ[a, _Integer | _Rational] || a == 0, \"Use a nonzero exact rational number.\",\n q = Abs[a];\n num = Select[FactorInteger[Numerator[q]], First[#] > 1 &];\n den = Select[FactorInteger[Denominator[q]], First[#] > 1 &];\n factors = SortBy[Join[num, ({#[[1]], -#[[2]]} & /@ den)], First];\n local = (#[[1]]^(-#[[2]]) & /@ factors);\n {factors, local, q (Times @@ local)}\n ]\n]",
     "expected": [
-      "{{{2,2},{3,1},{5,-1}},{1/4,1/3,5},1}。",
-      "{{{2,2},{3,1},{5,-1}},{1/4,1/3,5},1}."
+      "输出 {{{2, 2}, {3, 1}, {5, -1}}, {1/4, 1/3, 5}, 1}，分别列出各素因子带符号的指数、对应的局部因子与乘积检验结果 1。",
+      "The output is {{{2, 2}, {3, 1}, {5, -1}}, {1/4, 1/3, 5}, 1}, listing the signed prime exponents, the local factors, and the product check 1."
     ],
     "task": [
-      "先把 a 改成 18/25，再试 -12、1 和 0。哪些产生素因子？什么时候没有局部因子，什么时候不适用公式？",
-      "First set a to 18/25. Then try -12, 1, and 0. Which inputs produce prime factors? When are there no local factors, and when does the formula not apply?"
+      "依次将 a 改为 18/25、-12、1 与 0。哪些输入会产生非平凡局部因子？什么情形得到空列表，什么输入会触发边界提示？",
+      "Test a = 18/25, -12, 1, and 0 in turn. Which inputs yield prime factors, which leaves the local factor list empty, and which triggers the domain guard?"
     ],
     "solution": [
-      "18/25 的局部因子依次为 1/2、1/9、25；乘以 18/25 得 1。-12 只分解绝对值 12，局部因子为 1/4、1/3。1 没有素因子，空乘积等于 1。0 不是非零有理数，程序给出提示。",
-      "The local factors for 18/25 are 1/2, 1/9, and 25; their product times 18/25 is 1. For -12, factor only its absolute value 12, giving 1/4 and 1/3. For 1 there are no prime factors and the empty product equals 1. Zero is outside the nonzero-rational domain and produces a message."
+      "对 18/25，局部因子为 {1/2, 1/9, 25}，乘以 18/25 仍得 1；对 -12，取绝对值 12 分解得到 {1/4, 1/3}；对 1，没有大于 1 的素因子，空列表乘积按约定取 1；输入 0 不满足非零有理数条件，返回提示信息。",
+      "For 18/25, the local factors are {1/2, 1/9, 25}, whose product times 18/25 is 1. For -12, factoring Abs[-12] = 12 gives {1/4, 1/3}. For 1, there are no prime factors and the empty product evaluates to 1. Input 0 violates the nonzero-rational check and returns the domain message."
     ]
   },
   "moment": {
     "goal": [
-      "比较正半定对角矩阵的实际秩与二阶矩给出的下界。矩是对角特征值的和及平方和。这不计算定理 B 所用的自守形式矩。",
-      "Compare the actual rank of a positive semidefinite diagonal matrix with its second-moment lower bound. The moments sum the diagonal eigenvalues and their squares. This does not compute Theorem B’s automorphic moments."
+      "对正半定对角矩阵计算一阶矩 Tr[T] 与二阶矩 Tr[T.T]，比较有效秩下界 Tr[T]^2/Tr[T.T]（及其向上取整）与矩阵实际秩。",
+      "Compute the first moment Tr[T] and second moment Tr[T.T] of a positive semidefinite diagonal matrix, and compare the lower bound Tr[T]^2/Tr[T.T] (and its ceiling) with the matrix rank."
     ],
     "code": "Module[{t = DiagonalMatrix[{2, 1, 0}], bound},\n If[Tr[t.t] == 0, \"Requires a nonzero positive semidefinite matrix.\",\n  bound = Tr[t]^2/Tr[t.t];\n  {bound, Ceiling[bound], MatrixRank[t]}\n ]\n]",
     "expected": [
-      "{9/5, 2, 2}：秩是整数，所以下界可以向上取整。",
-      "{9/5, 2, 2}: the rank is an integer, so round its lower bound up."
+      "输出 {9/5, 2, 2}：因矩阵的秩必为整数，大于等于 9/5 的下界向上取整后恰与真实秩 2 一致。",
+      "The output is {9/5, 2, 2}: since rank is an integer, taking the ceiling of 9/5 gives 2, matching the actual rank."
     ],
     "task": [
-      "把对角线改成 {2,2,0}。为什么现在原本的分数下界就等于秩？",
-      "Change the diagonal to {2,2,0}. Why does the original bound now equal the rank?"
+      "将对角元改为 {2, 2, 0}，为什么此时无须向上取整，比值 Tr[T]^2/Tr[T.T] 就直接等于矩阵的秩？",
+      "Change the diagonal entries to {2, 2, 0}. Why does Tr[T]^2/Tr[T.T] already equal the rank without taking Ceiling?"
     ],
     "solution": [
-      "特征值和是 4，平方和是 8，所以 16/8=2。两个非零特征值相等，Cauchy–Schwarz 取等。",
-      "The eigenvalues sum to 4 and their squares sum to 8, so 16/8=2. The nonzero eigenvalues are equal, giving equality in Cauchy–Schwarz."
+      "此时一阶矩为 4，二阶矩为 8，于是 4^2/8 = 2。由于两个非零特征值完全相等，Cauchy–Schwarz 不等式取得等号，矩下界直接等于非零特征值个数 2。",
+      "The first moment is 4 and the second is 8, giving 4^2/8 = 2. Because all nonzero eigenvalues are equal, Cauchy–Schwarz holds with equality and the moment ratio equals the rank 2 directly."
     ]
   },
   "height": {
     "goal": [
-      "用二维格检验基变换前后 Gram 行列式和体积的关系。矩阵列是基向量，Gram 矩阵记录两两内积。",
-      "Check how a two-dimensional lattice’s Gram determinant and volume change when the basis columns are transformed. A Gram matrix records their pairwise inner products."
+      "对二维格的列向量基施加变换矩阵 U，检验变换前后 Gram 行列式与格区域面积的缩放关系。",
+      "Transform the column basis of a two-dimensional lattice by U, and verify how the Gram determinant and fundamental area scale."
     ],
     "code": "Module[{v = {{1, 1}, {0, 2}}, u = DiagonalMatrix[{3, 1}], g, gp},\n g = ConjugateTranspose[v].v;\n gp = ConjugateTranspose[u].g.u;\n {Det[g], Det[gp], Sqrt[Det[gp]/Det[g]]}\n]",
     "expected": [
-      "{4, 36, 3}：平方体积乘 9，体积乘 3。",
-      "{4, 36, 3}: squared area is multiplied by 9, area by 3."
+      "输出 {4, 36, 3}：Gram 行列式（即基本面积的平方）由 4 乘以 |Det[U]|^2 = 9 变为 36，从而面积变为原来的 3 倍。",
+      "The output is {4, 36, 3}: the Gram determinant (squared area) scales by |Det[U]|^2 = 9 from 4 to 36, so the lattice covolume grows by a factor of 3."
     ],
     "task": [
-      "把 u 改成剪切矩阵 {{1,3},{0,1}}。预判最后一项。",
-      "Replace u by the shear {{1,3},{0,1}}. Predict the last entry."
+      "将 u 替换为剪切矩阵 {{1, 3}, {0, 1}}，预判变换后的体积比值（第三项输出）。",
+      "Replace u with the shear matrix {{1, 3}, {0, 1}}, and predict the area ratio in the third entry."
     ],
     "solution": [
-      "剪切的行列式是 1×1−3×0=1，Gram 行列式不变，面积比是 1。",
-      "The shear determinant is 1×1−3×0=1. The Gram determinant is unchanged and the area ratio is 1."
+      "剪切矩阵的行列式为 1×1 - 3×0 = 1，因此 Gram 行列式保持 4 不变，面积比值为 1。",
+      "The shear matrix has determinant 1×1 - 3×0 = 1, leaving the Gram determinant at 4 and yielding an area ratio of 1."
     ]
   },
   "euler-systems": {
     "goal": [
-      "对同一个数 72 用两种分解分别读取质数 2 和 3 的赋值。这个玩具只演示如何对固定对象选不同的局部尺子，不给出任何 Hecke L 值或欧拉系统结论。",
-      "Read the valuations at 2 and 3 of the same integer 72 using different decompositions. The toy only models using different local probes on one fixed object; it says nothing about Hecke L-values or Euler systems."
+      "对固定整数 72 分别在素数 p = 2 与 p = 3 处抽离其最大幂次与互素余因子，检验局部赋值读取与余数非零判别。",
+      "Factor the fixed integer 72 locally at p = 2 and p = 3 into prime powers and coprime cofactors, verifying the valuations and nonzero remainder checks."
     ],
     "code": "Module[{a = 72, p2 = 2, p3 = 3, u2 = 9, u3 = 8},\n {\n  a == p2^3 u2, a == p3^2 u3,\n  {Mod[u2, p2], Mod[u3, p3]},\n  {IntegerExponent[a, p2], IntegerExponent[a, p3]}\n }\n]",
     "expected": [
-      "{True, True, {1,2}, {3,2}}。余数非零确认商不再含对应的质因数。",
-      "{True, True, {1,2}, {3,2}}. The nonzero remainders confirm that the quotients contain no more of the corresponding primes."
+      "输出 {True, True, {1, 2}, {3, 2}}：余因子 9 模 2 余 1、8 模 3 余 2，确认已提取出全部 2 与 3 幂次，赋值分别为 3 与 2。",
+      "The output is {True, True, {1, 2}, {3, 2}}: nonzero remainders 9 mod 2 = 1 and 8 mod 3 = 2 confirm that the maximal powers 2^3 and 3^2 have been extracted."
     ],
     "task": [
-      "把 a 改成 216。更新两种分解中的指数和剩余因子。",
-      "Change a to 216. Update the exponents and the leftover factors in both decompositions."
+      "将 a 改为 216，分别求出素数 2 与 3 处的赋值指数及对应的互素余因子。",
+      "Change a to 216, and find the p-adic valuations and coprime cofactors at both p = 2 and p = 3."
     ],
     "solution": [
-      "216=2³×27=3³×8。27 模 2 余 1、8 模 3 余 2，所以赋值都是 3。",
-      "216=2³×27=3³×8. The remainders are 1 mod 2 and 2 mod 3, so both valuations are 3."
+      "分解为 216 = 2^3 × 27 = 3^3 × 8：27 模 2 余 1，8 模 3 余 2，因此 2 与 3 处的赋值均为 3，互素余因子分别为 27 与 8。",
+      "Factoring gives 216 = 2^3 × 27 = 3^3 × 8: since 27 ≡ 1 (mod 2) and 8 ≡ 2 (mod 3), both valuations equal 3 with cofactors 27 and 8."
     ],
     "solutionCode": "Module[{a = 216},\n Table[{p, IntegerExponent[a, p], a/p^IntegerExponent[a, p]}, {p, {2, 3}}]\n]"
   },
   "A": {
     "goal": [
-      "用整数除法模拟每步相同的局部贡献：每步移除因子 4，在以 2 为底的对数里相当于减 2。这里假设整除，不能证明定理 A 的整除性和范数估计。",
-      "Model an identical local contribution at each step: removing a factor of 4 subtracts 2 in a base-2 log. The toy assumes divisibility; it does not prove Theorem A’s divisibility or norm bounds."
+      "模拟 m 步迭代中每步扣除相同素因子幂 4 = 2^2 的过程，对照整除后剩余指数与扣除总指数 m · v_2(4) 的对账关系。",
+      "Model m iterative steps that each remove a fixed prime power 4 = 2^2, checking how the remaining 2-adic valuation equals the initial valuation minus m · v_2(4)."
     ],
     "code": "Module[{a = 2^13, m = 5, factor = 4},\n {\n  a/factor^m,\n  IntegerExponent[a, 2],\n  IntegerExponent[a/factor^m, 2],\n  m IntegerExponent[factor, 2]\n }\n]",
     "expected": [
-      "{8,13,3,10}：13−5×2=3。",
-      "{8,13,3,10}: 13−5×2=3."
+      "输出 {8, 13, 3, 10}：原数 2^13 的指数为 13，扣除 5 步共 10 个因子 2 后剩余 8 = 2^3（剩余指数 3 = 13 - 5×2）。",
+      "The output is {8, 13, 3, 10}: starting from valuation 13, removing 5 × 2 = 10 factors of 2 leaves quotient 8 = 2^3 with valuation 3."
     ],
     "task": [
-      "把步数 m 从 5 改成 6，其他不变。剩余整数是多少？",
-      "Change the number of steps m from 5 to 6. What integer remains?"
+      "其余参数不变，仅将步数 m 从 5 改为 6，除法后剩余的整数与 2 进指数各是多少？",
+      "Keep all other inputs fixed and increase the step count m from 5 to 6. What integer and 2-adic valuation remain?"
     ],
     "solution": [
-      "移除 4⁶=2¹²。2¹³÷2¹²=2，剩余指数为 1。",
-      "Remove 4⁶=2¹². Then 2¹³ divided by 2¹² is 2, leaving exponent 1."
+      "6 步共移除 4^6 = 2^12，商为 2^13 / 2^12 = 2，剩余 2 进指数为 13 - 6×2 = 1。",
+      "Six steps remove 4^6 = 2^12, leaving 2^13 / 2^12 = 2 with remaining valuation 13 - 6×2 = 1."
     ]
   },
   "B": {
     "goal": [
-      "用循环平移逐次增加线性张成的维数。列向量的坐标只是玩具参数；循环移位不等于自守群平移，实验不建立定理 B 的定量覆盖。",
-      "Grow a linear span by cyclic shifts. The vector’s coordinates are just toy parameters; these shifts are not automorphic translations and do not establish Theorem B’s quantitative coverage."
+      "对四维向量 v 逐次施加循环移位，观察每一步新增轨道向量后张成子空间的秩（维数）何时增长、何时饱和。",
+      "Apply cyclic shifts successively to a 4-vector v and track how the rank (dimension) of the spanned subspace grows and saturates."
     ],
     "code": "Module[{v = {1, 1, 0, 0}, orbit},\n orbit = Table[RotateRight[v, k], {k, 0, 3}];\n Table[MatrixRank[Take[orbit, k]], {k, 1, 4}]\n]",
     "expected": [
-      "{1,2,3,3}：第四次没有增加维数。",
-      "{1,2,3,3}: the fourth vector adds no dimension."
+      "输出 {1, 2, 3, 3}：前三次移位依次使维数增至 3，第四个向量落入前三个的线性组合中，秩停留在 3。",
+      "The output is {1, 2, 3, 3}: the first three vectors span a 3-dimensional subspace, while the fourth is a linear combination of them and leaves the rank at 3."
     ],
     "task": [
-      "把 v 改为 {1,0,0,0}。此时维数序列如何变化？",
-      "Change v to {1,0,0,0}. How does the rank sequence change?"
+      "将初始向量 v 改为 {1, 0, 0, 0}，张成维数序列会变成什么？",
+      "Change v to {1, 0, 0, 0}. How does the sequence of ranks change?"
     ],
     "solution": [
-      "四次取到不同位置的标准坐标向量，任何一个都不能由前面的线性组合得到，所以是 {1,2,3,4}。",
-      "The four vectors have a lone 1 in different positions. None is a combination of the earlier ones, so the sequence is {1,2,3,4}."
+      "循环移位依次生成四个标准基向量，彼此线性无关，因此秩严格递增为 {1, 2, 3, 4}，张满整个四维空间。",
+      "Cyclic shifts now generate all four standard basis vectors, which are linearly independent, so the rank sequence becomes {1, 2, 3, 4}, spanning all four dimensions."
     ]
   },
   "C": {
     "goal": [
-      "把一列补成整矩阵，分别看被张成的面积、Gram 行列式和 2 处赋值。数值只说明整性账本的原型，不产生定理 C 的共同基准。",
-      "Complete a column to a square integer matrix. Read the enclosed area, Gram determinant, and valuation at 2. This is a prototype of the integrality ledger, not the shared baseline in Theorem C."
+      "将一列整数向量补全为方阵 U，同时读取行列式（有向面积）、Gram 行列式、p = 2 处的局部赋值以及扣除 2 幂次后的剩余整数因子。",
+      "Complete a column vector to a square integer matrix U and read off its determinant, Gram determinant, 2-adic valuation, and the remaining cofactor after dividing out powers of 2."
     ],
     "code": "Module[{u = {{2, 1}, {0, 3}}, d},\n d = Det[u];\n {\n  d,\n  Det[Transpose[u].u],\n  IntegerExponent[d, 2],\n  Abs[d] 2^(-IntegerExponent[d, 2])\n }\n]",
     "expected": [
-      "{6,36,1,3}：局部扣掉一个 2 后，还剩因子 3。",
-      "{6,36,1,3}: removing one factor of 2 locally leaves a factor of 3."
+      "输出 {6, 36, 1, 3}：行列式为 6，Gram 行列式为 36；2 进赋值为 1，在局部扣除 2^1 后余下素因子 3。",
+      "The output is {6, 36, 1, 3}: the determinant is 6, the Gram determinant is 36, the 2-adic valuation is 1, and dividing out 2^1 leaves factor 3."
     ],
     "task": [
-      "只把补进来的列从 {1,3} 改成 {1,6}。重新计算四项。",
-      "Change only the added column from {1,3} to {1,6}. Recompute all four entries."
+      "仅把第二列由 {1, 3} 改为 {1, 6}，重新计算输出的四项数值。",
+      "Change only the second column from {1, 3} to {1, 6}, and recompute all four entries."
     ],
     "solution": [
-      "面积是 2×6=12，平方是 144。12=2²×3，2 处赋值是 2；缩去 4 后同样剩 3。",
-      "The area is 2×6=12 and its square is 144. Since 12=2²×3 the valuation at 2 is 2; dividing by 4 again leaves 3."
+      "行列式翻倍为 2×6 = 12，Gram 行列式升至 144；因为 12 = 2^2 × 3，所以 2 进赋值为 2，扣除 2^2 = 4 后仍余下因子 3，输出为 {12, 144, 2, 3}。",
+      "The determinant becomes 2×6 = 12 and the Gram determinant 144. Since 12 = 2^2 × 3, the 2-adic valuation increases to 2, and dividing out 4 still leaves cofactor 3, giving {12, 144, 2, 3}."
     ]
   },
   "sandwich": {
     "goal": [
-      "从相同的假设基准 h 中消去中间量 c。我们直接给不等式的部件赋数值，只检验代数，不证明 A、B、C 的前提。",
-      "Eliminate the intermediate c between bounds with a shared baseline h. We assign toy values to the components; the experiment verifies the algebra, not the hypotheses of A, B, or C."
+      "代入一组满足 n <= d 的整数参数，检验消去共同基准 h 与中间量 c 后精确上界与放宽上界之间的代数差值。",
+      "Evaluate the algebraic elimination of the shared baseline h and intermediate c for parameters satisfying n <= d, comparing the exact and relaxed remainder bounds."
     ],
     "code": "Module[{n = 9, d = 10, h = 4, err = 2, delta = 1, m = 3, exact, relaxed},\n exact = ((n - d) h + (3 d + n) err + 2 delta)/(n m);\n relaxed = ((3 d + n) err + 2 delta)/(n m);\n {exact, relaxed, relaxed - exact}\n]",
     "expected": [
-      "{76/27,80/27,4/27}：最后一项是丢掉非正项所放宽的量。",
-      "{76/27,80/27,4/27}: the last entry is the slack introduced by dropping the nonpositive term."
+      "输出 {76/27, 80/27, 4/27}：第三项 4/27 即丢弃非正项 (n - d)h/(nm) = -4/27 后放宽的余量。",
+      "The output is {76/27, 80/27, 4/27}: the third entry 4/27 is the slack gained by dropping the nonpositive term (n - d)h/(nm) = -4/27."
     ],
     "task": [
-      "把 n 改为 10，也就是刚好张满。两种界一样吗？算出它们。",
-      "Change n to 10, giving full span. Are the bounds the same? Compute them."
+      "将 n 改为 10（对应满维情形 n = d），两种上界是否相等？算出具体分数。",
+      "Set n to 10 (full dimension n = d). Do the exact and relaxed bounds coincide, and what fraction do they equal?"
     ],
     "solution": [
-      "n−d=0，分子都是 (30+10)×2+2=82，分母是 10×3=30，所以两者都是 41/15，差为 0。",
-      "Now n−d=0. Both numerators are (30+10)×2+2=82 and both denominators 10×3=30, giving 41/15 and zero slack."
+      "此时 n - d = 0，两式分子同为 (30 + 10)×2 + 2 = 82，分母同为 10×3 = 30，因此两者均等于 41/15，差值为 0。",
+      "With n - d = 0, both numerators simplify to (30 + 10)×2 + 2 = 82 over denominator 10×3 = 30, so both bounds equal 41/15 with zero slack."
     ]
   },
   "square-root": {
     "goal": [
-      "隔离双截断误差里与 1/m 成比例的项，固定乘数为 32，取平方数 x 以避开取整。完整论证还要处理第二截断处的误差及参数限制。",
-      "Isolate a term proportional to 1/m in the two-cutoff error. Fix its multiplier at 32 and use square inputs x to avoid rounding. The full argument also bounds second-cutoff errors and checks parameter constraints."
+      "取常数乘子 32 与完全平方数 x，观察双截断主误差项 32/m（取 m = √x）随尺度 x 增大而呈现的平方根衰减；正式证明还需同时控制第二截断余项并核验参数范围。",
+      "Examine how the leading two-cutoff error term 32/m (with m = √x and square inputs x to avoid rounding) shrinks proportionally to x^(-1/2), alongside which the full proof controls second-cutoff remainders."
     ],
     "code": "Table[\n {x, Sqrt[x], 32/Sqrt[x]},\n {x, {16, 64, 256}}\n]",
     "expected": [
-      "{{16,4,8},{64,8,4},{256,16,2}}：x 每乘 4 时这个单项减半。",
-      "{{16,4,8},{64,8,4},{256,16,2}}: multiplying x by 4 halves this term."
+      "输出 {{16, 4, 8}, {64, 8, 4}, {256, 16, 2}}：每当 x 扩大为原来的 4 倍，该主误差项就减小一半。",
+      "The output is {{16, 4, 8}, {64, 8, 4}, {256, 16, 2}}: each fourfold increase in x halves the error term."
     ],
     "task": [
-      "换成非平方数 x=50，并用 Ceiling[Sqrt[x]] 选整数 m。得到的误差项是否超过 32/Sqrt[50]？",
-      "Use a nonsquare x=50, and pick m=Ceiling[Sqrt[x]]. Does the resulting term exceed 32/Sqrt[50]?"
+      "改取非平方数 x = 50，按 m = Ceiling[Sqrt[x]] 向上取整。这样得到的误差项 32/m 是否会大于 32/Sqrt[50]？",
+      "Test a nonsquare input x = 50 with the integer choice m = Ceiling[Sqrt[x]]. Is 32/m larger or smaller than 32/Sqrt[50]?"
     ],
     "solution": [
-      "7²=49<50<64=8²，所以 m=8，项值为 4。因为 8>√50，4<32/√50。",
-      "Since 7²=49<50<64=8², m=8 and the term is 4. Because 8>√50, 4<32/√50."
+      "因 7^2 = 49 < 50 < 64 = 8^2，向上取整得 m = 8，对应误差项为 32/8 = 4；由于 m = 8 > √50，倒数反而更小，故 4 < 32/√50。",
+      "Since 7^2 = 49 < 50 < 64 = 8^2, Ceiling[Sqrt[50]] gives m = 8 and 32/8 = 4; because m > √50, the reciprocal bound is strictly smaller: 4 < 32/√50."
     ],
     "solutionCode": "With[{x = 50},\n {Ceiling[Sqrt[x]], 32/Ceiling[Sqrt[x]], 32/Ceiling[Sqrt[x]] < 32/Sqrt[x]}\n]"
   },
   "rh": {
     "goal": [
-      "把 Wolfram 的第一个 ZetaZero 数值化，再查看该点的 |ζ|。若运行器没有此内置，代码改用公开已知的舍入候选值（并标记）。这不验证所有零点，也不独立证明第一个零点的位置。",
-      "Evaluate Wolfram’s first ZetaZero numerically and inspect |ζ| there. If the built-in is unavailable, the code uses a known rounded candidate and labels the fallback. This checks neither all zeros nor the first zero independently."
+      "对首个非平凡零点 ZetaZero[1] 做高精度数值计算，并读取该处 |ζ(z)| 的残差（若运行环境不支持内置 ZetaZero，代码将自动回退到已知舍入坐标并加以标记）。",
+      "Evaluate Wolfram's first nontrivial zero ZetaZero[1] numerically and inspect |ζ(z)| there, falling back to a labeled rounded coordinate when the built-in ZetaZero function is unavailable."
     ],
     "code": "Module[{z, source = \"ZetaZero\"},\n z = Quiet[Check[N[ZetaZero[1], 30], $Failed]];\n If[!NumberQ[z],\n  z = N[1/2 + I (141347251417347/10^13), 25];\n  source = \"rounded candidate\"\n ];\n {source, N[z, 15], N[Abs[Zeta[z]], 6]}\n]",
     "expected": [
-      "复数约为 0.5+14.1347251417347 i，|ζ| 很小。内置报告的残差受精度影响；使用舍入候选时通常约为 5×10⁻¹⁵。",
-      "The complex number is about 0.5+14.1347251417347 i, and |ζ| is small. The built-in’s residual depends on precision; the rounded candidate gives about 5×10⁻¹⁵."
+      "零点坐标约为 0.5 + 14.1347251417347 i，|ζ(z)| 接近零：调用内置 ZetaZero 时残差由 30 位精度决定，采用舍入坐标时残差约为 5×10^(-15)。",
+      "The zero lies near 0.5 + 14.1347251417347 i, with |ζ(z)| tiny: around 10^(-30) from the 30-digit built-in or roughly 5×10^(-15) when using the rounded fallback."
     ],
     "task": [
-      "保留同一个虚部，把实部从 1/2 改为 3/5。在这两个点比较 |ζ|。这能否排除实部为 3/5 的所有零点？",
-      "Keep the same imaginary part but change the real part from 1/2 to 3/5. Compare |ζ| at those two points. Does this exclude all zeros with real part 3/5?"
+      "保持同一虚部 t ≈ 14.1347251417347，比较实部 σ = 1/2 与 σ = 3/5 处的 |ζ(σ + i t)|。据此单点计算，能否排除整条竖线 σ = 3/5 上的其他零点？",
+      "Keep t ≈ 14.1347251417347 fixed and compare |ζ(σ + i t)| at σ = 1/2 and σ = 3/5. Does this single-point comparison rule out zeros elsewhere on σ = 3/5?"
     ],
     "solution": [
-      "舍入候选处的残差约为 5×10⁻¹⁵；平移后的残差约为 0.08。不能排除这条线上的其他点有零点，也不能把浮点近似当严格证明。",
-      "The rounded candidate’s residual is about 5×10⁻¹⁵; shifting the real part gives about 0.08. This cannot exclude zeros elsewhere on the line or turn floating-point checks into proofs."
+      "在 1/2 + i t 处残差约为 5×10^(-15)，右移到 3/5 + i t 后 |ζ| 升至约 0.08。这只排除 3/5 + i t 这单个坐标是零点；要排除竖线 σ = 3/5 上的全部潜在零点，仍需依靠主线中的全局解析证明。",
+      "At 1/2 + i t the fallback residual is about 5×10^(-15), whereas shifting to 3/5 + i t raises |ζ| to about 0.08. This rules out a zero only at that single point; excluding zeros along the entire line σ = 3/5 requires the global analytic argument."
     ],
     "solutionCode": "Module[{t = 141347251417347/10^13},\n Table[N[Abs[Zeta[N[s + I t, 30]]], 6], {s, {1/2, 3/5}}]\n]"
   },
   "mobius": {
     "goal": [
-      "先正向求约数和，再用 Möbius 函数把输入恢复。这里用 f(n)=n，三个输出依次是约数、正向结果和恢复值。",
-      "Take a divisor sum and then recover the input using the Möbius function. Use f(n)=n; the three outputs are divisors, forward result, and recovered value."
+      "先计算 f(k) = k 在 n = 12 处的全部约数求和 s(12)，再用 Möbius 反演从各约数的 s(12/d) 还原出 f(12)；输出依次为约数列表、正向和与反演还原值。",
+      "Compute the divisor sum s(n) for f(k) = k at n = 12 and recover f(12) by Möbius inversion; the three outputs are the divisors, the forward sum s(12), and the inverted value."
     ],
     "code": "Module[{n = 12, f, s},\n f[k_] := k;\n s[k_] := Total[f /@ Divisors[k]];\n {Divisors[n], s[n], Total[(MoebiusMu[#] s[n/#]) & /@ Divisors[n]]}\n]",
     "expected": [
-      "{{1,2,3,4,6,12},28,12}。",
-      "{{1,2,3,4,6,12},28,12}."
+      "输出 {{1, 2, 3, 4, 6, 12}, 28, 12}，约数和为 28，Möbius 反演精确还原出 f(12) = 12。",
+      "The output is {{1, 2, 3, 4, 6, 12}, 28, 12}: the divisor sum is 28, and Möbius inversion recovers f(12) = 12."
     ],
     "task": [
-      "只把 f(k) 改成 k²。保持 n=12，求新的正向和与恢复值。",
-      "Change only f(k) to k². Keep n=12 and predict the new forward and recovered values."
+      "保持 n = 12 不变，仅将 f(k) 改为 k^2，求新的约数和 s(12) 与反演还原值。",
+      "Keep n = 12 and change only f(k) to k^2. Predict the new divisor sum s(12) and the inverted value."
     ],
     "solution": [
-      "正向和是 1+4+9+16+36+144=210。反演为 210−50−21+5=144；约数 4 和 12 含平方因子，权重为零。",
-      "The forward sum is 1+4+9+16+36+144=210. Inversion gives 210−50−21+5=144; divisors 4 and 12 have weight zero because of their square factor."
+      "正向约数和为 1 + 4 + 9 + 16 + 36 + 144 = 210。按反演公式计算得 1·s(12) - 1·s(6) - 1·s(4) + 1·s(2) = 210 - 50 - 21 + 5 = 144，精确还原 f(12) = 12^2；含平方因子的约数 4 与 12 对应的 μ 权重为零。",
+      "The divisor sum is 1 + 4 + 9 + 16 + 36 + 144 = 210. Inversion gives s(12) - s(6) - s(4) + s(2) = 210 - 50 - 21 + 5 = 144 = 12^2, while divisors 4 and 12 carry Möbius weight zero because they have square factors."
     ]
   },
   "reciprocity": {
     "goal": [
-      "枚举平方余数并核对二次互反律。对于不同奇质数 p、q，KroneckerSymbol[p,q] 就是勒让德符号。",
-      "Enumerate square residues and check quadratic reciprocity. For distinct odd primes p,q, KroneckerSymbol[p,q] is the Legendre symbol."
+      "枚举模奇素数 p, q 的非零二次剩余，并直接核对两个 Legendre 符号（对不同奇素数由 KroneckerSymbol[p, q] 给出）与互反符号 (-1)^((p-1)(q-1)/4) 的乘积关系。",
+      "List the nonzero quadratic residues modulo odd primes p and q, and check quadratic reciprocity between KroneckerSymbol[p, q] and KroneckerSymbol[q, p] (the Legendre symbols for distinct odd primes)."
     ],
     "code": "Module[{p = 3, q = 7, squares},\n squares[r_] := Union[Table[Mod[k^2, r], {k, 1, r - 1}]];\n {squares[q], squares[p], KroneckerSymbol[p, q], KroneckerSymbol[q, p], (-1)^((p - 1) (q - 1)/4)}\n]",
     "expected": [
-      "{{1,2,4},{1},-1,1,-1}：两个符号异号。",
-      "{{1,2,4},{1},-1,1,-1}: the symbols have opposite signs."
+      "输出 {{1, 2, 4}, {1}, -1, 1, -1}：3 不是模 7 的二次剩余（符号 -1），7 ≡ 1 (mod 3) 是模 3 的二次剩余（符号 +1），两者异号，与乘积公式给出的 -1 一致。",
+      "The output is {{1, 2, 4}, {1}, -1, 1, -1}: 3 is not a quadratic residue mod 7 (symbol -1) whereas 7 ≡ 1 (mod 3) is a square mod 3 (symbol +1), so the two symbols have opposite signs and multiply to -1."
     ],
     "task": [
-      "把 p 从 3 换成 5，q 仍是 7。新符号预期相同还是相反？",
-      "Replace p=3 with p=5, keeping q=7. Should the new symbols agree or disagree?"
+      "保持 q = 7，将 p 从 3 改为 5，两个 Legendre 符号应当同号还是异号？",
+      "Replace p = 3 with p = 5 while keeping q = 7. Should the two Legendre symbols now agree or disagree in sign?"
     ],
     "solution": [
-      "指数为 (5−1)(7−1)/4=6，是偶数，符号相同。5 不在模 7 的平方余数 {1,2,4} 中，7 模 5 等于 2，也不在 {1,4} 中，两者都是 −1。",
-      "The exponent is (5−1)(7−1)/4=6, even, so the signs agree. 5 is not in {1,2,4} mod 7; 7 reduces to 2 mod 5, outside {1,4}. Both signs are −1."
+      "指数 (5 - 1)(7 - 1)/4 = 6 为偶数，故两符号同号。5 不在模 7 的二次剩余 {1, 2, 4} 中，而 7 ≡ 2 (mod 5) 也不在模 5 的二次剩余 {1, 4} 中，因此两个符号均为 -1。",
+      "The exponent (5 - 1)(7 - 1)/4 = 6 is even, so the signs agree. Neither 5 in {1, 2, 4} mod 7 nor 7 ≡ 2 in {1, 4} mod 5 is a quadratic residue, making both symbols equal to -1."
     ]
   },
   "three-lines": {
     "goal": [
-      "选 f(z)=Exp[Log[9] z]。由 e 的复指数公式，其模长只依赖实部 x，是 9^x。实验用精确实数幂计算模长，不需要对整条虚轴采样。",
-      "Take f(z)=Exp[Log[9] z]. The complex exponential identity makes its modulus depend only on the real part x: it equals 9^x. We evaluate that exact real power rather than sampling the imaginary axis."
+      "取指数函数 f(z) = Exp[Log[9] z]，其模长 |f(x + i y)| = 9^x 仅依赖实部 x；计算竖条边界 x = 0, 1 与内线 x = t 处的实际模长，并与 Hadamard 几何插值上界 M0^(1-t) M1^t 对照。",
+      "For f(z) = Exp[Log[9] z], whose modulus |f(x + i y)| = 9^x depends only on the real part x, compare the exact modulus at x = t against the Hadamard geometric interpolation bound M0^(1-t) M1^t."
     ],
     "code": "Module[{t = 1/2, m0 = 1, m1 = 9},\n {9^0, 9^1, 9^t, m0^(1 - t) m1^t}\n]",
     "expected": [
-      "{1,9,3,3}：第三项是实际模长，第四项是定理上界，恰好取等。",
-      "{1,9,3,3}: the actual modulus and the theorem’s upper bound coincide."
+      "输出 {1, 9, 3, 3}：两边界高度为 1 与 9，中间线 t = 1/2 处的实际模长 3 恰好达到定理的几何插值上界 √(1×9) = 3。",
+      "The output is {1, 9, 3, 3}: between boundary heights 1 and 9, the modulus 3 at t = 1/2 exactly attains the geometric interpolation bound √(1×9) = 3."
     ],
     "task": [
-      "把 t 改成 1/4。模长是多少？它比两条边高度的线性插值更大还是更小？",
-      "Change t to 1/4. What is the modulus, and is it above or below linear interpolation of the two boundary heights?"
+      "将 t 改为 1/4，此时内线模长是多少？它与两边界高度的算术线性插值相比更大还是更小？",
+      "Change t to 1/4. What is the modulus there, and is it smaller or larger than linear interpolation between the boundary heights?"
     ],
     "solution": [
-      "模长为 9^(1/4)=√3；线性插值为 (3/4)×1+(1/4)×9=3。√3 小于 3，体现定理的上界是几何插值。",
-      "The modulus is 9^(1/4)=√3. Linear interpolation instead gives (3/4)×1+(1/4)×9=3. √3 is smaller than 3; the theorem interpolates geometrically."
+      "此时实际模长与几何插值上界均为 9^(1/4) = √3 ≈ 1.732，严格小于线性插值 (3/4)×1 + (1/4)×9 = 3，体现三线定理的凸性源自对数模长而非线性模长。",
+      "The modulus and geometric bound both equal 9^(1/4) = √3 ≈ 1.732, strictly below the linear interpolation (3/4)×1 + (1/4)×9 = 3, reflecting convexity in log |f|."
     ]
   }
 }

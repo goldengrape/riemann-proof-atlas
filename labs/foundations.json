@@ -1,268 +1,268 @@
 {
   "geo": {
     "goal": [
-      "看有限和离极限还有多远，并逐行核对恰好等于几何余项。",
-      "Measure the gap from each finite sum to its limit and check the exact geometric remainder."
+      "计算几何级数有限部分和与极限之间的差值，并逐行核对它恰好等于余项公式。",
+      "Compute the gap between each finite partial sum of a geometric series and its limit, and check row by row that it matches the remainder formula."
     ],
     "code": "Module[{r = 1/2, limit, partial},\n If[!NumericQ[r] || Abs[r] >= 1, \"Requires |r| < 1 for convergence.\",\n  limit = 1/(1 - r);\n  Grid[Prepend[Table[\n    partial = Total[Table[r^k, {k, 0, n}]];\n    {n, partial, limit - partial, r^(n + 1)/(1 - r)},\n    {n, 0, 4}], {\"N\", \"partial sum\", \"gap\", \"formula for gap\"}], Frame -> All]\n ]\n]",
     "expected": [
-      "最后一行 ⟦N=4⟧ 的和为 ⟦31/16⟧，后两列都为 ⟦1/16⟧。",
-      "In the last row, ⟦N=4⟧, the sum is ⟦31/16⟧ and the last two columns both equal ⟦1/16⟧."
+      "最后一行 ⟦N=4⟧ 的部分和为 ⟦31/16⟧，后两列的差值与余项公式均为 ⟦1/16⟧。",
+      "In the final row ⟦N=4⟧, the partial sum is ⟦31/16⟧, and both the computed gap and remainder formula equal ⟦1/16⟧."
     ],
     "task": [
-      "只把 ⟦r⟧ 改为 ⟦-1/2⟧。看第一、第二行：部分和在极限的哪边？",
-      "Change only ⟦r⟧ to ⟦-1/2⟧. In rows one and two, on which side of the limit is the partial sum?"
+      "仅将 ⟦r⟧ 改为 ⟦-1/2⟧。运行后观察前两行：部分和分别落在极限的哪一侧？",
+      "Change only ⟦r⟧ to ⟦-1/2⟧, then inspect the first two rows: on which side of the limit does each partial sum lie?"
     ],
     "solution": [
-      "极限为 ⟦2/3⟧；第一行 ⟦1⟧ 在上方，差 ⟦-1/3⟧；第二行 ⟦1/2⟧ 在下方，差 ⟦1/6⟧。往后仍交替。",
-      "The limit is ⟦2/3⟧. The first row, ⟦1⟧, is above it with signed gap ⟦-1/3⟧. The second, ⟦1/2⟧, is below with gap ⟦1/6⟧. The alternation continues."
+      "级数极限为 ⟦2/3⟧。第一行部分和为 ⟦1⟧，高于极限，差值为 ⟦-1/3⟧；第二行部分和为 ⟦1/2⟧，低于极限，差值为 ⟦1/6⟧，之后继续在极限两侧交替逼近。",
+      "The limit is ⟦2/3⟧. The first partial sum is ⟦1⟧, above the limit with signed gap ⟦-1/3⟧; the second is ⟦1/2⟧, below it with gap ⟦1/6⟧, and the alternation continues in later rows."
     ]
   },
   "calculus": {
     "goal": [
-      "以同一权重分别计算直接和与贴着阶梯函数的分部求和。",
-      "Compute the same weighted sum by direct addition and by summation by parts along the staircase."
+      "取同一权重函数，分别用直接相加与沿阶梯分部求和两种方式计算总和。",
+      "Evaluate the same weighted sum both directly and by summation by parts along the step function."
     ],
     "code": "Module[{upper = 3, weight, direct, endpoint, pieces},\n weight[t_] := 1/t;\n direct = Total[Table[weight[k], {k, 1, upper}]];\n endpoint = upper weight[upper];\n pieces = Table[k (weight[k] - weight[k + 1]), {k, 1, upper - 1}];\n <|\"Direct\" -> direct, \"Endpoint\" -> endpoint,\n   \"Integral contributions\" -> pieces, \"By parts\" -> endpoint + Total[pieces]|>\n]",
     "expected": [
-      "直接和与分部求和均为 ⟦11/6⟧；端点 ⟦1⟧，积分贡献依次为 ⟦1/2,1/3⟧。",
-      "Both sums are ⟦11/6⟧. The endpoint is ⟦1⟧ and the integral contributions are ⟦1/2,1/3⟧."
+      "直接和与分部求和的结果均为 ⟦11/6⟧；端点项为 ⟦1⟧，各段积分贡献为 ⟦1/2,1/3⟧。",
+      "Direct addition and summation by parts both yield ⟦11/6⟧, with endpoint ⟦1⟧ and integral contributions ⟦1/2,1/3⟧."
     ],
     "task": [
-      "把 upper 从 3 改为 4：新增的积分贡献是什么？总和是多少？",
-      "Change upper from 3 to 4. What is the new integral contribution, and what is the resulting total?"
+      "将 upper 从 3 改为 4，新增加的积分贡献项与新的总和分别是多少？",
+      "Change upper from 3 to 4. What new integral contribution appears, and what is the new total?"
     ],
     "solution": [
-      "新增 ⟦3(1/3-1/4)=1/4⟧；端点仍是 ⟦1⟧。总和 ⟦1+1/2+1/3+1/4=25/12⟧。",
-      "The new term is ⟦3(1/3-1/4)=1/4⟧, and the endpoint is still ⟦1⟧. The total is ⟦1+1/2+1/3+1/4=25/12⟧."
+      "新增的积分贡献为 ⟦3(1/3-1/4)=1/4⟧，端点项仍为 ⟦1⟧，因此总和变为 ⟦1+1/2+1/3+1/4=25/12⟧。",
+      "The new integral contribution is ⟦3(1/3-1/4)=1/4⟧, and the endpoint term stays ⟦1⟧, bringing the total to ⟦1+1/2+1/3+1/4=25/12⟧."
     ]
   },
   "polar": {
     "goal": [
-      "将截断圆盘的实际径向面积，与整平面的面积比较，读出圆盘外漏掉的部分。",
-      "Compare the radial integral over a disk with that over the whole plane and recover the omitted tail."
+      "计算截断圆盘上的高斯径向积分，并与全平面积分比较，求出圆盘外部遗漏的尾项。",
+      "Compare the radial Gaussian integral over a finite disk with that over the whole plane, and compute the omitted tail outside the disk."
     ],
     "code": "Module[{radius = 1, r, disk, all},\n disk = Integrate[2 Pi r Exp[-Pi r^2], {r, 0, radius}];\n all = Integrate[2 Pi r Exp[-Pi r^2], {r, 0, Infinity}];\n <|\"Disk\" -> disk, \"Whole plane\" -> all,\n   \"Omitted (exact)\" -> FullSimplify[all - disk], \"Omitted (numeric)\" -> N[all - disk]|>\n]",
     "expected": [
-      "圆盘 ⟦1-e^{-\\pi}⟧、全平面 ⟦1⟧，漏掉 ⟦e^{-\\pi}\\approx0.043214⟧。",
-      "Disk: ⟦1-e^{-\\pi}⟧; whole plane: ⟦1⟧; omitted: ⟦e^{-\\pi}\\approx0.043214⟧."
+      "圆盘积分为 ⟦1-e^{-\\pi}⟧，全平面积分为 ⟦1⟧，圆盘外遗漏的尾项为 ⟦e^{-\\pi}\\approx0.043214⟧。",
+      "The disk integral is ⟦1-e^{-\\pi}⟧ and the whole-plane integral is ⟦1⟧, leaving an omitted tail of ⟦e^{-\\pi}\\approx0.043214⟧."
     ],
     "task": [
-      "把 radius 改为 2。漏掉的部分是否仅减少一半？",
-      "Set radius to 2. Is exactly half as much area omitted?"
+      "将 radius 改为 2，圆盘外遗漏的尾项是否只是减半？",
+      "Set radius to 2. Does the omitted tail merely drop by half?"
     ],
     "solution": [
-      "不是。漏项变成 ⟦e^{-4\\pi}\\approx0.00000348734⟧，因为半径出现在指数中的平方里。",
-      "No. It is now ⟦e^{-4\\pi}\\approx0.00000348734⟧, because radius is squared in the exponential."
+      "不是。尾项会减小到 ⟦e^{-4\\pi}\\approx0.00000348734⟧，因为半径在指数中以平方形式出现。",
+      "No. The omitted tail drops to ⟦e^{-4\\pi}\\approx0.00000348734⟧, because the radius enters the exponent quadratically."
     ]
   },
   "fta": {
     "goal": [
-      "把一个整数写成素数指数账本，再从账本乘回原数。",
-      "Turn an integer into a prime-exponent ledger and multiply the entries to reconstruct it."
+      "把一个整数分解为素数与指数账本，再按账本乘回原数。",
+      "Factor an integer into a table of primes and exponents, then multiply the prime powers back together to recover it."
     ],
     "code": "Module[{number = 84, ledger, reconstruction},\n If[!IntegerQ[number] || number <= 1, \"Use an integer greater than 1.\",\n  ledger = FactorInteger[number];\n  reconstruction = Times @@ (#[[1]]^#[[2]] & /@ ledger);\n  <|\"Prime-exponent pairs\" -> ledger, \"Reconstruction\" -> reconstruction,\n    \"Reconstructs exactly\" -> (reconstruction === number)|>\n ]\n]",
     "expected": [
-      "素数—指数对依次为 ⟦(2,2),(3,1),(7,1)⟧；乘回 ⟦84⟧，结果为 True。",
-      "The pairs are ⟦(2,2),(3,1),(7,1)⟧; reconstruction gives ⟦84⟧ and True."
+      "素因子与指数对依次为 ⟦(2,2),(3,1),(7,1)⟧；相乘还原为 ⟦84⟧，精确检验返回 True。",
+      "The prime-exponent pairs are ⟦(2,2),(3,1),(7,1)⟧; multiplying them back recovers ⟦84⟧ and returns True."
     ],
     "task": [
-      "把 number 改为 7056，也就是 ⟦84^2⟧。哪几个指数改变？是否冒出新素数？",
-      "Set number to 7056, which is ⟦84^2⟧. Which exponents change? Does a new prime appear?"
+      "将 number 改为 7056（即 ⟦84^2⟧）。哪些指数会发生变化？是否会出现新的素因子？",
+      "Set number to 7056, which equals ⟦84^2⟧. Which exponents change, and does any new prime factor appear?"
     ],
     "solution": [
-      "得到 ⟦(2,4),(3,2),(7,2)⟧。指数都加倍，素因子不变。",
-      "It gives ⟦(2,4),(3,2),(7,2)⟧. All exponents double and no new prime appears."
+      "分解结果为 ⟦(2,4),(3,2),(7,2)⟧：所有素因子的指数都加倍，素因子集合保持不变。",
+      "The pairs become ⟦(2,4),(3,2),(7,2)⟧: every exponent doubles, while the set of prime factors stays unchanged."
     ]
   },
   "cs": {
     "goal": [
-      "求真实投影和残差，并用点积核对垂直及不等式。",
-      "Compute the actual projection and residual, then verify perpendicularity and the inequality by dot products."
+      "计算向量投影与残差，并用点积检验正交性及 Cauchy–Schwarz 不等式。",
+      "Compute the orthogonal projection and residual, then verify perpendicularity and the Cauchy–Schwarz inequality via dot products."
     ],
     "code": "Module[{u = {1, 2}, v = {2, 1}, projection, residual},\n If[v.v == 0, \"Choose a nonzero vector v.\",\n  projection = ((u.v)/(v.v)) v;\n  residual = u - projection;\n  <|\"Projection\" -> projection, \"Residual\" -> residual, \"Residual dot v\" -> residual.v,\n    \"Squared sides\" -> {(u.v)^2, (u.u) (v.v)},\n    \"Squared lengths\" -> {u.u, projection.projection + residual.residual}|>\n ]\n]",
     "expected": [
-      "投影 ⟦(8/5,4/5)⟧，残差 ⟦(-3/5,6/5)⟧，残差内积 ⟦0⟧；不等式的两边是 ⟦16,25⟧。",
-      "Projection ⟦(8/5,4/5)⟧, residual ⟦(-3/5,6/5)⟧, residual dot product ⟦0⟧; squared sides ⟦16,25⟧."
+      "投影向量为 ⟦(8/5,4/5)⟧，残差为 ⟦(-3/5,6/5)⟧，残差与 ⟦v⟧ 的内积为 ⟦0⟧；不等式两边平方值分别为 ⟦16⟧ 与 ⟦25⟧。",
+      "The projection is ⟦(8/5,4/5)⟧ and the residual is ⟦(-3/5,6/5)⟧, with residual dot product ⟦0⟧; the squared sides of the inequality are ⟦16⟧ and ⟦25⟧."
     ],
     "task": [
-      "只把 u 改为 {4, 2}。残差和不等式的两边有什么变化？",
-      "Change only u to {4, 2}. What happens to the residual and the two sides?"
+      "仅将 u 改为 {4, 2}，残差向量与不等式左右两边分别会怎样变化？",
+      "Change only u to {4, 2}. How do the residual and the two squared sides change?"
     ],
     "solution": [
-      "因为 ⟦u=2v⟧，残差变为 ⟦(0,0)⟧；两边都是 ⟦100⟧，达到等号。",
-      "Because ⟦u=2v⟧, the residual is ⟦(0,0)⟧. Both sides are ⟦100⟧, so equality holds."
+      "由于 ⟦u=2v⟧，两条向量线性相关，残差变为 ⟦(0,0)⟧；不等式左右两边同为 ⟦100⟧，恰好取得等号。",
+      "Because ⟦u=2v⟧, the vectors are collinear, so the residual vanishes as ⟦(0,0)⟧ and both squared sides equal ⟦100⟧, achieving equality."
     ]
   },
   "balance": {
     "goal": [
-      "精确找出整数最优值，包括并列，再与正实数最优值比较。",
-      "Find exact integer minimizers, including ties, and compare with the positive real optimum."
+      "精确求出一组整数候选中的最小代价值（含并列情形），并与正实数最小解对比。",
+      "Find all exact integer minimizers of m + budget/m, including ties, and compare them with the positive real optimum."
     ],
     "code": "Module[{budget = 100, candidates, lowest, maxM},\n If[!NumericQ[budget] || budget <= 0, \"Requires budget > 0.\",\n  maxM = Max[30, Ceiling[2 Sqrt[budget]]];\n  candidates = Table[{m, m + budget/m}, {m, 1, maxM}];\n  lowest = Min[candidates[[All, 2]]];\n  <|\"Best integer rows {m, cost}\" -> Select[candidates, Last[#] == lowest &],\n    \"Best real {m, cost}\" -> {Sqrt[budget], 2 Sqrt[budget]}|>\n ]\n]",
     "expected": [
-      "整数和实数最优值均为 ⟦(10,20)⟧。",
-      "Both the best integer row and the best real pair are ⟦(10,20)⟧."
+      "整数最优解与实数最优解均为 ⟦(10,20)⟧。",
+      "Both the integer minimizer and the positive real optimum are ⟦(10,20)⟧."
     ],
     "task": [
-      "把 budget 改为 20。是否只有一个整数最优解？",
-      "Set budget to 20. Is the best integer unique?"
+      "将 budget 改为 20，整数最优解是否仍然唯一？",
+      "Set budget to 20. Is the integer minimizer still unique?"
     ],
     "solution": [
-      "不是；⟦m=4⟧ 和 ⟦m=5⟧ 都给代价 ⟦9⟧。实数最优 ⟦2\\sqrt{20}\\approx8.94427⟧ 略小。",
-      "No. Both ⟦m=4⟧ and ⟦m=5⟧ cost ⟦9⟧. The real minimum ⟦2\\sqrt{20}\\approx8.94427⟧ is slightly lower."
+      "不唯一。⟦m=4⟧ 与 ⟦m=5⟧ 均取得最小整数代价 ⟦9⟧，而实数最小值 ⟦2\\sqrt{20}\\approx8.94427⟧ 略小于这一整数下界。",
+      "No. Both ⟦m=4⟧ and ⟦m=5⟧ achieve the minimum integer cost of ⟦9⟧, just above the real optimum ⟦2\\sqrt{20}\\approx8.94427⟧."
     ]
   },
   "taylor": {
     "goal": [
-      "取指数函数在 0 的 Taylor 多项式，用同一点逐个比较近似值。",
-      "Construct Taylor polynomials for the exponential at zero and compare their approximations at a common point."
+      "计算指数函数在 ⟦0⟧ 处的各阶 Taylor 多项式，并在同一采样点比较它们的精确近似值与绝对误差。",
+      "Construct Taylor polynomials of the exponential function at ⟦0⟧ and compare their values and errors at a common sample point."
     ],
     "code": "Module[{sample = 1, x, orders = {1, 3, 5}},\n Grid[Prepend[Table[With[{value = (Normal[Series[Exp[x], {x, 0, degree}]] /. x -> sample)},\n    {degree, value, N[Abs[Exp[sample] - value]]}], {degree, orders}],\n   {\"Degree\", \"Exact approximation\", \"Absolute error\"}], Frame -> All]\n]",
     "expected": [
-      "三次项给 ⟦8/3\\approx2.66667⟧，误差约 ⟦0.0516152⟧；五次准确值为 ⟦163/60⟧。",
-      "Degree three gives ⟦8/3\\approx2.66667⟧, with error about ⟦0.0516152⟧; degree five gives exact ⟦163/60⟧."
+      "三阶多项式给出 ⟦8/3\\approx2.66667⟧，误差约为 ⟦0.0516152⟧；五阶多项式给出精确有理值 ⟦163/60⟧。",
+      "The degree-3 polynomial gives ⟦8/3\\approx2.66667⟧ with error about ⟦0.0516152⟧, and degree 5 yields the exact fraction ⟦163/60⟧."
     ],
     "task": [
-      "把 sample 改为 0。三种多项式的误差分别是多少？",
-      "Set sample to 0. What are the three polynomial errors?"
+      "将 sample 改为 0，三个阶数的多项式误差分别是多少？",
+      "Set sample to 0. What are the absolute errors of the three polynomials there?"
     ],
     "solution": [
-      "都是 ⟦0⟧：在展开点，所有正幂次项都为零，常数项正好等于 ⟦e^0=1⟧。",
-      "All are ⟦0⟧: positive powers vanish at the expansion point, so every polynomial has constant value ⟦e^0=1⟧ there."
+      "三项误差全为 ⟦0⟧。在展开中心 ⟦0⟧ 处，所有正幂次项均为零，只保留常数项 ⟦e^0=1⟧。",
+      "All three errors are ⟦0⟧: at the expansion center ⟦0⟧, every positive power vanishes, leaving only the exact constant term ⟦e^0=1⟧."
     ]
   },
   "mod": {
     "goal": [
-      "计算模 4 的特征表，并把对特征的平均当作余数类筛选器。",
-      "Compute the character table modulo 4 and use its average as a residue-class filter."
+      "列出模 4 乘法特征表，并用特征平均构造出筛选指定剩余类的示性函数。",
+      "Build the character table modulo 4 and average over the characters to filter for a target residue class."
     ],
     "code": "Module[{target = 1, units = {1, 3}, chi0, chi1, twisted},\n chi0[n_] := Boole[OddQ[n]];\n chi1[n_] := Switch[Mod[n, 4], 1, 1, 3, -1, _, 0];\n twisted[n_] := (chi0[n] chi0[target] + chi1[n] chi1[target])/2;\n <|\"Character rows\" -> {chi0 /@ units, chi1 /@ units},\n   \"Sum of nontrivial row\" -> Total[chi1 /@ units],\n   \"Filter at 1,2,3,4\" -> Table[twisted[n], {n, 1, 4}]|>\n]",
     "expected": [
-      "两行是 ⟦(1,1)⟧ 和 ⟦(1,-1)⟧；非平凡行和为 ⟦0⟧，筛选输出 ⟦(1,0,0,0)⟧。",
-      "The rows are ⟦(1,1)⟧ and ⟦(1,-1)⟧. The nontrivial row sums to ⟦0⟧, and the filter yields ⟦(1,0,0,0)⟧."
+      "两行特征值分别为 ⟦(1,1)⟧ 与 ⟦(1,-1)⟧；非平凡特征的行和为 ⟦0⟧，筛选器在 ⟦1,2,3,4⟧ 处的输出为 ⟦(1,0,0,0)⟧。",
+      "The two character rows are ⟦(1,1)⟧ and ⟦(1,-1)⟧; the nontrivial row sums to ⟦0⟧, and the filter outputs ⟦(1,0,0,0)⟧ at ⟦1,2,3,4⟧."
     ],
     "task": [
-      "只把 target 改为 3。筛选输出和特征表分别怎样变？",
-      "Change only target to 3. What happens to the filter output and the character table?"
+      "仅将 target 改为 3，筛选器输出与特征表各会发生什么变化？",
+      "Change only target to 3. How do the filter output and the character table respond?"
     ],
     "solution": [
-      "筛选输出变为 ⟦(0,0,1,0)⟧，只保留类 ⟦3⟧。特征表本身不变。",
-      "The filter becomes ⟦(0,0,1,0)⟧, keeping class ⟦3⟧ only. The character rows are unchanged."
+      "筛选输出变为 ⟦(0,0,1,0)⟧，只选出剩余类 ⟦3\\pmod 4⟧；特征表本身保持不变。",
+      "The filter output shifts to ⟦(0,0,1,0)⟧, isolating residue class ⟦3\\pmod 4⟧, while the character table itself stays unchanged."
     ]
   },
   "gram": {
     "goal": [
-      "比较 Gram 行列式、原向量长度积与正交残差长度积。",
-      "Compare the Gram determinant, the product of original squared lengths, and the product after orthogonalization."
+      "计算并比较二维向量的 Gram 行列式、原向量平方长度乘积以及正交化后的平方长度乘积。",
+      "Compute and compare the Gram determinant, the product of original squared lengths, and the product of orthogonalized squared lengths."
     ],
     "code": "Module[{u = {1, 0}, v = {1, 1}, gram, residual},\n If[u.u == 0, \"Choose a nonzero vector u.\",\n  gram = {{u.u, u.v}, {v.u, v.v}};\n  residual = v - (v.u)/(u.u) u;\n  <|\"Gram matrix\" -> gram, \"Gram determinant\" -> Det[gram],\n    \"Hadamard upper bound\" -> (u.u) (v.v),\n    \"Orthogonal squared lengths product\" -> (u.u) (residual.residual)|>\n ]\n]",
     "expected": [
-      "行列式为 ⟦1⟧，原长度平方之积为 ⟦2⟧，正交残差版本为 ⟦1⟧。",
-      "Determinant ⟦1⟧, original squared-length product ⟦2⟧, orthogonal product ⟦1⟧."
+      "Gram 行列式为 ⟦1⟧，原向量平方长度乘积为 ⟦2⟧，而正交化残差后的乘积仍等于行列式 ⟦1⟧。",
+      "The Gram determinant is ⟦1⟧, the original squared-length product is ⟦2⟧, and the orthogonalized product matches the determinant at ⟦1⟧."
     ],
     "task": [
-      "把 v 改为 {0, 2}，为何这次上下两个量相等？",
-      "Change v to {0, 2}. Why does the upper bound now equal the determinant?"
+      "将 v 改为 {0, 2}。为何此时 Hadamard 上界与 Gram 行列式恰好相等？",
+      "Change v to {0, 2}. Why does the Hadamard upper bound now equal the Gram determinant?"
     ],
     "solution": [
-      "两个向量已经正交。Gram 矩阵对角是 ⟦1,4⟧，故行列式和 Hadamard 上界都是 ⟦4⟧。",
-      "The vectors already are orthogonal. The Gram matrix has diagonal ⟦1,4⟧, so both determinant and Hadamard bound equal ⟦4⟧."
+      "此时两向量彼此正交，Gram 矩阵成为对角元为 ⟦1,4⟧ 的对角阵，于是行列式与 Hadamard 上界同为 ⟦4⟧。",
+      "The two vectors are already orthogonal, so the Gram matrix is diagonal with entries ⟦1,4⟧, making both its determinant and the Hadamard bound equal to ⟦4⟧."
     ]
   },
   "spectral": {
     "goal": [
-      "把对称矩阵的秩与非零特征值的个数对照，并观察秩下降的位置。",
-      "Compare matrix rank with the count of nonzero eigenvalues of a symmetric matrix, then observe when rank falls."
+      "对照对称矩阵的秩与非零特征值个数，并检验矩阵退化时秩如何随之下降。",
+      "Compare the rank of a symmetric matrix with its number of nonzero eigenvalues, and observe how rank drops when rows become dependent."
     ],
     "code": "Module[{diagonal = 4, mat, eigen},\n mat = {{diagonal, 1, 0}, {1, 1, 0}, {0, 0, 0}};\n eigen = Eigenvalues[mat];\n <|\"Matrix\" -> mat, \"Eigenvalues\" -> eigen,\n   \"Rank\" -> MatrixRank[mat], \"Number nonzero\" -> Count[eigen, a_ /; a != 0]|>\n]",
     "expected": [
-      "两个非零特征值为 ⟦(5\\pm\\sqrt{13})/2⟧，另一个是 ⟦0⟧；秩是 2。",
-      "The two nonzero eigenvalues are ⟦(5\\pm\\sqrt{13})/2⟧; the third is ⟦0⟧, and the rank is 2."
+      "非零特征值为 ⟦(5\\pm\\sqrt{13})/2⟧，第三个特征值为 ⟦0⟧，矩阵的秩与非零特征值个数均为 ⟦2⟧。",
+      "The two nonzero eigenvalues are ⟦(5\\pm\\sqrt{13})/2⟧ and the third is ⟦0⟧, so both the rank and the nonzero eigenvalue count equal ⟦2⟧."
     ],
     "task": [
-      "把 diagonal 改为 1。特征值及秩分别变成什么？",
-      "Change diagonal to 1. What are the eigenvalues and rank?"
+      "将 diagonal 改为 1，新的特征值与矩阵秩各是什么？",
+      "Change diagonal to 1. What are the new eigenvalues and rank?"
     ],
     "solution": [
-      "特征值为 ⟦2,0,0⟧，秩变成 1：左上角的两行相同，第三行全是 0。",
-      "The eigenvalues are ⟦2,0,0⟧ and the rank becomes 1: the first two rows coincide and the third is zero."
+      "特征值变为 ⟦2,0,0⟧，秩降为 ⟦1⟧，因为前两行完全相同而第三行全为零。",
+      "The eigenvalues become ⟦2,0,0⟧ and the rank drops to ⟦1⟧, because the first two rows coincide while the third row is zero."
     ]
   },
   "euler": {
     "goal": [
-      "用前几个素数的有限 Euler 乘积逼近 Zeta 值，显示乘积和尾差。",
-      "Approximate a zeta value with finite Euler products and display the product and its remaining gap."
+      "用前若干个素数的有限 Euler 乘积逼近 ⟦\\zeta⟧ 值，观察部分乘积及其与极限的差值。",
+      "Approximate a zeta value using finite Euler products over the first few primes, tracking each partial product and its remaining gap."
     ],
     "code": "Module[{exponent = 2, primeCounts = {1, 2, 4, 8}, finite},\n finite[count_] := Times @@ Table[1/(1 - Prime[k]^(-exponent)), {k, 1, count}];\n Grid[Prepend[Table[{count, N[finite[count], 8],\n    N[Zeta[exponent] - finite[count], 8]}, {count, primeCounts}],\n   {\"Prime count\", \"Partial product\", \"Gap to Zeta\"}], Frame -> All]\n]",
     "expected": [
-      "第一个因子 ⟦4/3\\approx1.33333⟧；乘积随并入素数增加而上升，接近 ⟦\\pi^2/6\\approx1.64493⟧。",
-      "The first factor is ⟦4/3\\approx1.33333⟧. The product rises as primes are included, toward ⟦\\pi^2/6\\approx1.64493⟧."
+      "首个素因子为 ⟦4/3\\approx1.33333⟧；随着纳入的素数增多，部分乘积单调上升，逐渐逼近 ⟦\\pi^2/6\\approx1.64493⟧。",
+      "The first factor is ⟦4/3\\approx1.33333⟧; as more primes enter, the partial product increases steadily toward ⟦\\pi^2/6\\approx1.64493⟧."
     ],
     "task": [
-      "把 exponent 改为 4。比较两次运行的第 8 个素数截断误差，哪次更小？",
-      "Change exponent to 4. Compare the gap after 8 primes in the two runs. Which is smaller?"
+      "将 exponent 改为 4，比较取前 8 个素数时两次运行的截断差值，哪一次更小？",
+      "Set exponent to 4 and compare the remaining gap after 8 primes with the exponent-2 run. Which gap is smaller?"
     ],
     "solution": [
-      "指数 4 的误差更小：大素数对应的 ⟦p^{-4}⟧ 比 ⟦p^{-2}⟧ 衰减更快。两次结果都从下方逼近。",
-      "The gap is smaller at exponent 4: the terms ⟦p^{-4}⟧ decay much faster than ⟦p^{-2}⟧ for large primes. Both runs approach from below."
+      "指数为 4 时的差值更小，因为对较大素数而言，⟦p^{-4}⟧ 比 ⟦p^{-2}⟧ 衰减得更快；两次截断均从下方逼近极限。",
+      "The gap is smaller at exponent 4 because ⟦p^{-4}⟧ decays much faster than ⟦p^{-2}⟧ for large primes. In both cases, the finite products approach the limit from below."
     ]
   },
   "cauchy": {
     "goal": [
-      "沿单位圆参数化求积分，辨认只有哪个幂次产生非零留数。",
-      "Integrate a parametrized unit circle and identify the power that contributes a nonzero residue."
+      "沿单位圆参数化计算复积分，检验只有哪个负幂次项贡献非零留数。",
+      "Compute a contour integral around the parametrized unit circle and identify which negative power yields a nonzero residue."
     ],
     "code": "Module[{power = 1, t, circle, integrand, integral},\n circle = Exp[I t];\n integrand = FullSimplify[D[circle, t]/circle^power];\n integral = FullSimplify[Integrate[integrand, {t, 0, 2 Pi}]];\n <|\"Parametrized integrand\" -> integrand, \"Contour integral\" -> integral,\n   \"Divided by 2 Pi I\" -> FullSimplify[integral/(2 Pi I)]|>\n]",
     "expected": [
-      "参数化后的被积函数为 ⟦i⟧，围道积分为 ⟦2\\pi i⟧，除后为 ⟦1⟧。",
-      "The parametrized integrand is ⟦i⟧, the contour integral is ⟦2\\pi i⟧, and the normalized value is ⟦1⟧."
+      "参数化后的被积表达式为 ⟦i⟧，整圈围道积分为 ⟦2\\pi i⟧，除以 ⟦2\\pi i⟧ 后得到留数 ⟦1⟧。",
+      "The parametrized integrand simplifies to ⟦i⟧, the contour integral equals ⟦2\\pi i⟧, and dividing by ⟦2\\pi i⟧ returns residue ⟦1⟧."
     ],
     "task": [
-      "把 power 改为 2。原点仍是极点，为什么积分却不同？",
-      "Change power to 2. The origin is still a pole, so why does the integral change?"
+      "将 power 改为 2。原点处依然是极点，为什么整圈积分的结果却发生变化？",
+      "Change power to 2. The origin is still a pole, so why does the contour integral change?"
     ],
     "solution": [
-      "被积函数变为 ⟦ie^{-it}⟧，一整圈积分为零。围道积分只读出 Laurent 展开的 ⟦z^{-1}⟧ 项，⟦z^{-2}⟧ 的系数不贡献。",
-      "The integrand becomes ⟦ie^{-it}⟧, integrating to zero over a full turn. The contour reads out only the ⟦z^{-1}⟧ coefficient; a ⟦z^{-2}⟧ term contributes nothing."
+      "被积表达式变为 ⟦ie^{-it}⟧，在 ⟦[0,2\\pi]⟧ 上积分为 ⟦0⟧。单位圆积分只提取 Laurent 展开中的 ⟦z^{-1}⟧ 系数，⟦z^{-2}⟧ 项拥有原函数，整圈积分为零。",
+      "The parametrized integrand becomes ⟦ie^{-it}⟧, which integrates to zero over a full period. A contour integral isolates only the ⟦z^{-1}⟧ coefficient of the Laurent series; the ⟦z^{-2}⟧ term has an antiderivative and contributes zero."
     ]
   },
   "poisson": {
     "goal": [
-      "在一个非零平移上核对高斯周期和及其 Fourier 级数；这不是仅在原点检查 theta 恒等式。",
-      "Check a Gaussian periodization against its Fourier series at a nonzero shift, not just the theta identity at zero."
+      "在非零平移 ⟦1/3⟧ 处核对高斯函数的格点周期和与其 Fourier 级数是否一致。",
+      "Check at the nonzero shift ⟦1/3⟧ that the Gaussian lattice periodization matches its Fourier series."
     ],
     "code": "Module[{shift = 1/3, scale = 2, cutoff = 10, direct, fourier},\n direct = Total[Table[Exp[-Pi scale (shift + n)^2], {n, -cutoff, cutoff}]];\n fourier = Total[Table[Exp[-Pi k^2/scale] Cos[2 Pi k shift]/Sqrt[scale],\n    {k, -cutoff, cutoff}]];\n <|\"Gaussian lattice sum\" -> N[direct, 12], \"Fourier sum\" -> N[fourier, 12],\n   \"Absolute difference\" -> Abs[N[direct, 16] - N[fourier, 16]]|>\n]",
     "expected": [
-      "两列都约为 ⟦0.55879427⟧；按 12 位显示应相同，差值是有限截断和数值舍入的诊断。",
-      "Both values are about ⟦0.55879427⟧ and agree to the shown 12 significant digits. The difference diagnoses truncation and rounding."
+      "两种求和的结果均约为 ⟦0.55879427⟧，在所显示的 12 位有效数字内完全吻合，绝对差反映有限截断与数值舍入误差。",
+      "Both sums equal about ⟦0.55879427⟧ and agree across all 12 displayed digits, with the absolute difference reflecting finite truncation and rounding."
     ],
     "task": [
-      "只把 shift 改为 0。两种和还一致吗？数值比平移 ⟦1/3⟧ 时更大还是更小？",
-      "Set shift to 0. Do the sums still agree, and is the common value larger or smaller than at shift ⟦1/3⟧?"
+      "仅将 shift 改为 0，两种求和是否依然吻合？公共数值比平移 ⟦1/3⟧ 时更大还是更小？",
+      "Change only shift to 0. Do both sums still match, and is their common value larger or smaller than at shift ⟦1/3⟧?"
     ],
     "solution": [
-      "仍一致，约 ⟦1.00373489⟧，比之前大。平移为零让直接和包含一个贡献正好为 ⟦1⟧ 的中心项。",
-      "They still agree, at about ⟦1.00373489⟧, which is larger. At zero shift the direct sum includes a central contribution of exactly ⟦1⟧."
+      "两种求和依然一致，约为 ⟦1.00373489⟧，数值更大；当平移取零时，格点直接和中的 ⟦n=0⟧ 中心项恰贡献 ⟦1⟧。",
+      "They still agree at about ⟦1.00373489⟧, which is larger because at zero shift the central ⟦n=0⟧ term contributes ⟦1⟧."
     ]
   },
   "theta": {
     "goal": [
-      "观察参数互为倒数时，theta 值会变化，但正确归一化后吻合。",
-      "Observe that reciprocal parameters change theta values, but the normalized values agree."
+      "比较 ⟦\\theta(t)⟧ 与倒数参数下的 ⟦\\theta(1/t)⟧，并验证除以因子 ⟦\\sqrt{t}⟧ 后两者吻合。",
+      "Compare ⟦\\theta(t)⟧ with its reciprocal-parameter value ⟦\\theta(1/t)⟧, and verify that dividing by ⟦\\sqrt{t}⟧ restores agreement."
     ],
     "code": "Module[{scale = 4, cutoff = 12, theta},\n theta[t_] := Total[Table[Exp[-Pi t n^2], {n, -cutoff, cutoff}]];\n <|\"Theta(t)\" -> N[theta[scale], 12],\n   \"Theta(1/t)\" -> N[theta[1/scale], 12],\n   \"Theta(1/t) divided by sqrt(t)\" -> N[theta[1/scale]/Sqrt[scale], 12],\n   \"Multiplier sqrt(t)\" -> Sqrt[scale]|>\n]",
     "expected": [
-      "原值约 ⟦1.00000697468⟧，倒数参数值约 ⟦2.00001394937⟧；除以 ⟦2⟧ 后与原值相同。",
-      "The original is about ⟦1.00000697468⟧. The reciprocal-parameter value is about ⟦2.00001394937⟧; division by ⟦2⟧ restores the original."
+      "原值 ⟦\\theta(4)\\approx1.00000697468⟧，倒数参数值 ⟦\\theta(1/4)\\approx2.00001394937⟧；将后者除以 ⟦\\sqrt{4}=2⟧ 后即与原值一致。",
+      "The original value ⟦\\theta(4)\\approx1.00000697468⟧ and reciprocal value ⟦\\theta(1/4)\\approx2.00001394937⟧ differ by a factor of 2; dividing the latter by ⟦\\sqrt{4}=2⟧ restores the original."
     ],
     "task": [
-      "把 scale 改为 ⟦1/9⟧。现在要除以什么才能恢复原值？倒数参数的值在原值之上还是之下？",
-      "Set scale to ⟦1/9⟧. What should you divide by to recover the original, and is the reciprocal-parameter value above or below the original?"
+      "将 scale 改为 ⟦1/9⟧。此时应将 ⟦\\theta(1/t)⟧ 除以什么因子才能恢复 ⟦\\theta(t)⟧？倒数参数对应的值比原值更大还是更小？",
+      "Set scale to ⟦1/9⟧. What factor must you divide ⟦\\theta(1/t)⟧ by to recover ⟦\\theta(t)⟧, and is ⟦\\theta(1/t)⟧ larger or smaller than ⟦\\theta(t)⟧?"
     ],
     "solution": [
-      "应除以 ⟦\\sqrt{1/9}=1/3⟧，等于乘 3。倒数参数的值约 ⟦1⟧，是原值约 ⟦3⟧ 的三分之一。",
-      "Divide by ⟦\\sqrt{1/9}=1/3⟧, i.e. multiply by 3. The reciprocal-parameter value is about ⟦1⟧, a third of the original value, which is about ⟦3⟧."
+      "应除以 ⟦\\sqrt{1/9}=1/3⟧（相当于乘以 3）。此时 ⟦\\theta(9)\\approx1⟧，位于原值 ⟦\\theta(1/9)\\approx3⟧ 之下，恰好是其三分之一。",
+      "Divide by ⟦\\sqrt{1/9}=1/3⟧, which is equivalent to multiplying by 3. The reciprocal value ⟦\\theta(9)\\approx1⟧ lies below the original ⟦\\theta(1/9)\\approx3⟧ at one third of its size."
     ]
   }
 }

@@ -63,6 +63,7 @@ for (const [id, lab] of Object.entries(labs)) {
 
 // Check banned Chinese mistranslations & stale phrases
 const bannedZh = [
+  "值得",
   "角色", "积分系数", "日志账", "根单位", "见证条件",
   "形状长度", "平方自由", "正交换基", "第二矩", "谐波",
   "完成函数", "完成式", "本册", "余差", "相合", "张洛宾"

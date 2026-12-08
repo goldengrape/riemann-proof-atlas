@@ -1,8 +1,8 @@
 {
   "pringsheim": {
     "lead": [
-      "正系数给了一个有用的方向：如果幂级数不能继续收敛，那么在正实轴上一定撞到真正的解析障碍。",
-      "Nonnegative coefficients identify a direction: if the power series stops converging, the positive real ray hits a genuine analytic obstruction."
+      "非负系数给收敛圆指明了方向：一旦幂级数不能继续跨过边界延拓，正实轴端点 ⟦R⟧ 处必然存在真正的解析奇点。",
+      "Nonnegative coefficients fix a definite direction on the circle of convergence: if a power series cannot be extended beyond its disk, the positive real endpoint ⟦R⟧ must be a genuine singularity."
     ],
     "terms": [
       [
@@ -11,8 +11,8 @@
           "⟦a_n\\ge0⟧"
         ],
         [
-          "每一项在正实轴都只加不减。",
-          "Every term adds rather than subtracts on the positive real axis."
+          "幂级数各项系数非负，沿正实轴求和时不会出现正负抵消。",
+          "Every coefficient is nonnegative, so summing along the positive real ray produces no cancellation."
         ]
       ],
       [
@@ -21,59 +21,59 @@
           "Radius of convergence ⟦R⟧"
         ],
         [
-          "原点级数在 ⟦|z|<R⟧ 绝对收敛，在 ⟦|z|>R⟧ 发散。",
-          "The series at zero converges absolutely for ⟦|z|<R⟧ and diverges for ⟦|z|>R⟧."
+          "原点处的幂级数在开圆盘 ⟦|z|<R⟧ 内绝对收敛，在 ⟦|z|>R⟧ 处发散。",
+          "The power series centered at the origin converges absolutely for ⟦|z|<R⟧ and diverges for ⟦|z|>R⟧."
         ]
       ]
     ],
     "steps": [
       [
-        "设 ⟦f(z)=\\sum_{n\\ge0}a_nz^n⟧，其中 ⟦0<R<\\infty⟧。反设 ⟦R⟧ 附近存在与原函数一致的解析延拓，比如在圆盘 ⟦|z-R|<\\delta⟧ 内。",
-        "Let ⟦f(z)=\\sum_{n\\ge0}a_nz^n⟧ with ⟦0<R<\\infty⟧. Suppose it extends holomorphically to a neighborhood, say ⟦|z-R|<\\delta⟧."
+        "设幂级数 ⟦f(z)=\\sum_{n\\ge0}a_nz^n⟧ 满足 ⟦a_n\\ge0⟧ 且收敛半径 ⟦0<R<\\infty⟧。反设 ⟦f⟧ 在 ⟦R⟧ 的某邻域内存在解析延拓，即在圆盘 ⟦|z-R|<\\delta⟧ 内解析并与原级数一致。",
+        "Let ⟦f(z)=\\sum_{n\\ge0}a_nz^n⟧ have nonnegative coefficients and radius of convergence ⟦0<R<\\infty⟧. Suppose for contradiction that ⟦f⟧ extends holomorphically to a neighborhood of ⟦R⟧, say the disk ⟦|z-R|<\\delta⟧."
       ],
       [
-        "选 ⟦r=R-h>0⟧，其中 ⟦3h<\\delta⟧。以 ⟦r⟧ 为中心、半径 ⟦2h⟧ 的圆盘落在延拓圆盘里。所以在 ⟦r+t⟧ 取 ⟦t=3h/2⟧ 时，新 Taylor 级数收敛，但 ⟦r+t=R+h/2>R⟧。",
-        "Choose ⟦r=R-h>0⟧ with ⟦3h<\\delta⟧. The disk centered at ⟦r⟧ of radius ⟦2h⟧ lies inside the continuation disk. Its Taylor series converges at ⟦r+t⟧ with ⟦t=3h/2⟧, even though ⟦r+t=R+h/2>R⟧."
+        "取正实数 ⟦r=R-h>0⟧，其中 ⟦3h<\\delta⟧。以 ⟦r⟧ 为中心、半径为 ⟦2h⟧ 的圆盘完全落在延拓圆盘 ⟦|z-R|<\\delta⟧ 内，因此 ⟦f⟧ 在 ⟦r⟧ 处的泰勒级数在点 ⟦r+t⟧（取 ⟦t=3h/2⟧）收敛，尽管此时 ⟦r+t=R+h/2>R⟧。",
+        "Choose ⟦r=R-h>0⟧ with ⟦3h<\\delta⟧. The disk of radius ⟦2h⟧ centered at ⟦r⟧ lies inside the continuation disk ⟦|z-R|<\\delta⟧, so the Taylor series of ⟦f⟧ around ⟦r⟧ converges at ⟦r+t⟧ for ⟦t=3h/2⟧, even though ⟦r+t=R+h/2>R⟧."
       ],
       [
-        "因为 ⟦r<R⟧，可以逐项求导。新 Taylor 的第 ⟦k⟧ 个系数是 ⟦f^{(k)}(r)/k!=\\sum_{n\\ge k}a_n\\binom nk r^{n-k}⟧，每一项非负。",
-        "Since ⟦r<R⟧, differentiate term by term. The new Taylor coefficient is ⟦f^{(k)}(r)/k!=\\sum_{n\\ge k}a_n\\binom nk r^{n-k}⟧. Every summand is nonnegative."
+        "由于 ⟦r<R⟧，原幂级数在 ⟦r⟧ 处可逐项求导，新泰勒级数的第 ⟦k⟧ 个系数为 ⟦f^{(k)}(r)/k!=\\sum_{n\\ge k}a_n\\binom nk r^{n-k}⟧，其中每一项均非负。",
+        "Because ⟦r<R⟧, the original series may be differentiated term by term at ⟦r⟧. Its ⟦k⟧th Taylor coefficient is ⟦f^{(k)}(r)/k!=\\sum_{n\\ge k}a_n\\binom nk r^{n-k}⟧, where every summand is nonnegative."
       ],
       [
-        "用 ⟦t^k\\ge0⟧ 乘第 ⟦k⟧ 个系数。可交换双重求和：两种次序都是有限子和的上确界，不会发生正负抵消。",
-        "Multiply the ⟦k⟧th coefficient by ⟦t^k\\ge0⟧. Both orders of summation equal the supremum of finite subsums because no cancellation is possible."
+        "将第 ⟦k⟧ 个系数乘以 ⟦t^k\\ge0⟧ 后对 ⟦k⟧ 求和。因所有项非负且不会发生正负抵消，两种求和次序都等于有限子矩阵和的上确界，从而可以交换双重求和的次序。",
+        "Multiply each ⟦k⟧th coefficient by ⟦t^k\\ge0⟧ and sum over ⟦k⟧. Because every term is nonnegative and no cancellation can occur, both orders of summation equal the supremum of all finite subsums, permitting interchange."
       ],
       [
-        "交换后按 ⟦n⟧ 收集，用二项式定理：⟪\\sum_{k\\ge0}\\frac{f^{(k)}(r)}{k!}t^k=\\sum_{n\\ge0}a_n\\sum_{k=0}^n\\binom nk r^{n-k}t^k=\\sum_{n\\ge0}a_n(r+t)^n.⟫",
-        "Collect by ⟦n⟧ and apply the binomial theorem: ⟪\\sum_{k\\ge0}\\frac{f^{(k)}(r)}{k!}t^k=\\sum_{n\\ge0}a_n\\sum_{k=0}^n\\binom nk r^{n-k}t^k=\\sum_{n\\ge0}a_n(r+t)^n.⟫"
+        "交换求和次序后按指标 ⟦n⟧ 归并，并由二项式定理化简：⟪\\sum_{k\\ge0}\\frac{f^{(k)}(r)}{k!}t^k=\\sum_{n\\ge0}a_n\\sum_{k=0}^n\\binom nk r^{n-k}t^k=\\sum_{n\\ge0}a_n(r+t)^n.⟫",
+        "Reordering the double sum by ⟦n⟧ and applying the binomial theorem yields ⟪\\sum_{k\\ge0}\\frac{f^{(k)}(r)}{k!}t^k=\\sum_{n\\ge0}a_n\\sum_{k=0}^n\\binom nk r^{n-k}t^k=\\sum_{n\\ge0}a_n(r+t)^n.⟫"
       ],
       [
-        "左边有限，右边却是原级数在收敛圆外的值，不可能有限。矛盾证明正实点 ⟦R⟧ 不可解析；这不要求原级数在边界点本身发散。",
-        "The left side is finite, but the right side is the original series outside its convergence disk. This contradiction proves singularity at ⟦R⟧. It does not require the series to diverge at the boundary point itself."
+        "上式左端是收敛的泰勒级数因而有限，右端却是原级数在收敛圆外一点 ⟦r+t>R⟧ 处的值，必然发散。这一矛盾证明正实点 ⟦R⟧ 必为奇点，无论原级数在边界点 ⟦R⟧ 本身是否收敛。",
+        "The left-hand side is finite by convergence of the centered Taylor series, whereas the right-hand side evaluates the original series at ⟦r+t>R⟧ outside its disk of convergence. This contradiction proves that ⟦R⟧ is a singularity, regardless of whether the original series converges at ⟦R⟧ itself."
       ]
     ],
     "example": [
       [
-        "⟦\\sum z^n=1/(1-z)⟧ 在 ⟦+1⟧ 有极点；⟦\\sum(-z)^n=1/(1+z)⟧ 在 ⟦-1⟧ 有极点。收敛半径都是 1，但第二个级数不满足正性。",
-        "The series ⟦\\sum z^n=1/(1-z)⟧ has a pole at ⟦+1⟧, while ⟦\\sum(-z)^n=1/(1+z)⟧ has a pole at ⟦-1⟧. Both radii are 1; only the first has nonnegative coefficients."
+        "级数 ⟦\\sum z^n=1/(1-z)⟧ 的极点位于 ⟦+1⟧，交错级数 ⟦\\sum(-z)^n=1/(1+z)⟧ 的极点位于 ⟦-1⟧。两者收敛半径同为 1，只有系数非负的第一个级数在正实轴端点出现奇点。",
+        "The geometric series ⟦\\sum z^n=1/(1-z)⟧ has its pole at ⟦+1⟧, whereas ⟦\\sum(-z)^n=1/(1+z)⟧ has its pole at ⟦-1⟧. Both have radius of convergence 1, and the nonnegative series places its singularity on the positive real axis."
       ]
     ],
     "figure": [
-      "圆上的两个点分别标出两个例子的极点。定理保证正实点是奇点，不保证那里是唯一奇点或必为极点。",
-      "The two marks are poles in the two examples. The theorem guarantees a singularity at the positive point, not uniqueness or that it must be a pole."
+      "图中在单位圆上标出两个例子的极点位置：正系数级数 ⟦1/(1-z)⟧ 的极点在 ⟦+1⟧，交错级数 ⟦1/(1+z)⟧ 的极点在 ⟦-1⟧。定理本身仅断言正实边界点 ⟦R⟧ 必为奇点，一般情形下该奇点未必是极点，圆周上也可能存在其他奇点。",
+      "The unit circle marks the poles of the two examples: ⟦+1⟧ for the nonnegative series ⟦1/(1-z)⟧ and ⟦-1⟧ for the alternating series ⟦1/(1+z)⟧. In general, the theorem guarantees a singularity at ⟦R⟧, which need not be a pole or the sole singularity on the boundary."
     ],
     "why": [
-      "Landau 把 Mellin 积分重写为正系数 Taylor 级数，借同样的机制定位实障碍。",
-      "Landau rewrites the Mellin integral as a Taylor series with nonnegative coefficients to locate a real obstruction."
+      "Landau 将 Mellin 积分改写为正系数泰勒级数，从而借助 Pringsheim 定理的同一机制把解析障碍锁定到实轴上。",
+      "Landau rewrites the Mellin integral as a power series with nonnegative coefficients, using this same mechanism to locate a singularity on the real axis."
     ],
     "check": {
       "q": [
-        "哪一步真正需要非负？",
-        "Where do we actually need nonnegativity?"
+        "证明中哪一步真正依赖系数非负的条件？",
+        "Which step of the proof relies essentially on nonnegativity of the coefficients?"
       ],
       "a": [
-        "交换双重和，才能把越过 ⟦R⟧ 的新 Taylor 级数认成原级数。",
-        "It lets us interchange the double sum, identifying the new Taylor series beyond ⟦R⟧ with the original one."
+        "交换双重求和次序的一步依赖非负性，从而把越过 ⟦R⟧ 的新泰勒级数恒等转化为原级数。",
+        "Interchanging the double sum relies on nonnegativity, identifying the shifted Taylor series beyond ⟦R⟧ with the original power series."
       ]
     },
     "history": {
@@ -86,15 +86,15 @@
         "1893 (formulated); 1894 (proved in Mathematische Annalen 44)"
       ],
       "context": [
-        "19 世纪末，复分析学者正在探明幂级数收敛圆边界上的自然边界与奇点分布规律。意大利数学家维万蒂于 1893 年注意到非负系数级数不能在正实边界点侥幸“躲过”奇性；德国数学家普林斯海姆随即在 1894 年给出严格证明，使其成为把正系数级数行为锚定到正实轴的经典判据。",
-        "During the 1890s, complex analysts investigated natural boundaries and how singularities appear on the boundary circle of a power series. Giulio Vivanti conjectured in 1893 that power series with nonnegative coefficients cannot avoid having a singularity on the positive real axis; Alfred Pringsheim supplied the rigorous double-sum proof in Mathematische Annalen in 1894, anchoring complex analyticity to real positivity."
+        "19 世纪末，复分析学者正在系统研究幂级数收敛圆边界上的自然边界与奇点分布规律。意大利数学家维万蒂于 1893 年指出非负系数幂级数不能在正实边界点保持解析；德国数学家普林斯海姆随后在 1894 年发表严格的双重求和证明，使其成为把实系数正性与边界奇性联系起来的经典判据。",
+        "During the 1890s, complex analysts investigated natural boundaries and the distribution of singularities along a power series's circle of convergence. Giulio Vivanti conjectured in 1893 that a power series with nonnegative coefficients cannot remain holomorphic at its positive real boundary point, and Alfred Pringsheim supplied the rigorous double-sum proof in Mathematische Annalen in 1894, establishing a standard link between real positivity and boundary singularities."
       ]
     }
   },
   "landau": {
     "lead": [
-      "把积分当作带折扣的账本。若账本里的项最终都非负，收敛的实边界就不能只是一个写法上的障碍。",
-      "Think of the integral as a discounted ledger. If its entries are eventually nonnegative, the real boundary of convergence is not merely an artifact of its representation."
+      "若把 Mellin 积分视作沿正实轴累积的连续权重，当被积函数在充分大之后保持非负时，实收敛轴 ⟦\\sigma_c⟧ 上必然存在真正的解析奇点。",
+      "When the integrand of a Mellin transform is eventually nonnegative, the real abscissa of absolute convergence marks a genuine analytic obstruction at that boundary."
     ],
     "terms": [
       [
@@ -103,8 +103,8 @@
           "Abscissa ⟦\\sigma_c⟧"
         ],
         [
-          "绝对收敛的右半平面为 ⟦\\Re s>\\sigma_c⟧；边界本身可能收敛或不收敛。",
-          "The open half-plane of absolute convergence is ⟦\\Re s>\\sigma_c⟧; the boundary itself may or may not converge."
+          "绝对收敛开半平面为 ⟦\\Re s>\\sigma_c⟧，边界直线 ⟦\\Re s=\\sigma_c⟧ 本身可能收敛也可能发散。",
+          "The open half-plane of absolute convergence is ⟦\\Re s>\\sigma_c⟧; along the boundary line itself the integral may converge or diverge."
         ]
       ],
       [
@@ -113,59 +113,59 @@
           "Eventually nonnegative"
         ],
         [
-          "存在有限 ⟦Y\\ge1⟧，使 ⟦f(t)\\ge0⟧ 对 ⟦t\\ge Y⟧ 成立。假设 ⟦f⟧ 局部可积。",
-          "For some finite ⟦Y\\ge1⟧, ⟦f(t)\\ge0⟧ when ⟦t\\ge Y⟧. Assume ⟦f⟧ is locally integrable."
+          "存在有限阈值 ⟦Y\\ge1⟧，使得对一切 ⟦t\\ge Y⟧ 均有 ⟦f(t)\\ge0⟧；同时假设 ⟦f⟧ 在有限区间上局部可积。",
+          "There exists a finite ⟦Y\\ge1⟧ such that ⟦f(t)\\ge0⟧ for all ⟦t\\ge Y⟧, with ⟦f⟧ assumed locally integrable."
         ]
       ]
     ],
     "steps": [
       [
-        "写 ⟦F(s)=\\int_1^\\infty f(t)t^{-s-1}\\,dt⟧。删掉 ⟦[1,Y]⟧ 不改变实收敛轴，也不改变奇性：有限区间积分关于 ⟦s⟧ 是整函数。",
-        "Write ⟦F(s)=\\int_1^\\infty f(t)t^{-s-1}\\,dt⟧. Removing ⟦[1,Y]⟧ preserves the abscissa and singularities because that bounded-interval integral is entire in ⟦s⟧."
+        "考察积分 ⟦F(s)=\\int_1^\\infty f(t)t^{-s-1}\\,dt⟧。截去有限区间 ⟦[1,Y]⟧ 既不改变实收敛轴，也不改变函数的奇点分布，因为有界区间上的积分关于 ⟦s⟧ 是整函数。",
+        "Consider ⟦F(s)=\\int_1^\\infty f(t)t^{-s-1}\\,dt⟧. Removing the bounded interval ⟦[1,Y]⟧ leaves both the abscissa of convergence and all singularities unchanged, since the integral over ⟦[1,Y]⟧ defines an entire function of ⟦s⟧."
       ],
       [
-        "设 ⟦u=\\log t\\ge U=\\log Y\\ge0⟧。因 ⟦dt/t=du⟧，尾部等于 ⟦\\int_U^\\infty g(u)e^{-su}\\,du⟧，其中 ⟦g(u)=f(e^u)\\ge0⟧。",
-        "Set ⟦u=\\log t\\ge U=\\log Y\\ge0⟧. Since ⟦dt/t=du⟧, the tail is ⟦\\int_U^\\infty g(u)e^{-su}\\,du⟧ with ⟦g(u)=f(e^u)\\ge0⟧."
+        "作代换 ⟦u=\\log t\\ge U=\\log Y\\ge0⟧，并利用 ⟦dt/t=du⟧，尾部积分化为 ⟦\\int_U^\\infty g(u)e^{-su}\\,du⟧，其中 ⟦g(u)=f(e^u)\\ge0⟧。",
+        "Substitute ⟦u=\\log t\\ge U=\\log Y\\ge0⟧. Since ⟦dt/t=du⟧, the tail becomes ⟦\\int_U^\\infty g(u)e^{-su}\\,du⟧, where ⟦g(u)=f(e^u)\\ge0⟧."
       ],
       [
-        "选实数 ⟦s_0>\\sigma_c⟧，设 ⟦z=s_0-s⟧。当 ⟦|z|<s_0-\\sigma_c⟧，用实部折扣控制，对指数函数逐项展开：⟪F_{\\rm tail}(s_0-z)=\\sum_{k\\ge0}c_k z^k,\\qquad c_k=\\frac1{k!}\\int_U^\\infty g(u)e^{-s_0u}u^k\\,du\\ge0.⟫",
-        "Choose real ⟦s_0>\\sigma_c⟧ and put ⟦z=s_0-s⟧. For ⟦|z|<s_0-\\sigma_c⟧ the real discount dominates the exponential series: ⟪F_{\\rm tail}(s_0-z)=\\sum_{k\\ge0}c_k z^k,\\qquad c_k=\\frac1{k!}\\int_U^\\infty g(u)e^{-s_0u}u^k\\,du\\ge0.⟫"
+        "任取实数 ⟦s_0>\\sigma_c⟧，令 ⟦z=s_0-s⟧。当 ⟦|z|<s_0-\\sigma_c⟧ 时，实部衰减因子压住指数幂级数，从而允许逐项积分得到正系数幂级数：⟪F_{\\rm tail}(s_0-z)=\\sum_{k\\ge0}c_k z^k,\\qquad c_k=\\frac1{k!}\\int_U^\\infty g(u)e^{-s_0u}u^k\\,du\\ge0.⟫",
+        "Fix real ⟦s_0>\\sigma_c⟧ and set ⟦z=s_0-s⟧. For ⟦|z|<s_0-\\sigma_c⟧, the exponential discount dominates the power series and justifies termwise integration into a nonnegative series: ⟪F_{\\rm tail}(s_0-z)=\\sum_{k\\ge0}c_k z^k,\\qquad c_k=\\frac1{k!}\\int_U^\\infty g(u)e^{-s_0u}u^k\\,du\\ge0.⟫"
       ],
       [
-        "这一级数的收敛半径恰是 ⟦s_0-\\sigma_c⟧：若它在更大的正实 ⟦z⟧ 收敛，单调收敛允许将正项移回积分，给出 ⟦\\int g(u)e^{-(s_0-z)u}\\,du<\\infty⟧，比收敛轴还靠左。",
-        "This series has radius exactly ⟦s_0-\\sigma_c⟧. Convergence at a larger positive ⟦z⟧ would let monotone convergence sum back inside the integral, yielding ⟦\\int g(u)e^{-(s_0-z)u}\\,du<\\infty⟧ to the left of the abscissa."
+        "该幂级数的收敛半径恰等于 ⟦s_0-\\sigma_c⟧：若它在更大的正实数 ⟦z⟧ 处收敛，由单调收敛定理可将非负级数移回积分号内，得出 ⟦\\int g(u)e^{-(s_0-z)u}\\,du<\\infty⟧，使得原积分在 ⟦\\sigma_c⟧ 左侧收敛，产生矛盾。",
+        "The radius of convergence of this series is exactly ⟦s_0-\\sigma_c⟧: if it converged at a larger positive real ⟦z⟧, monotone convergence would move the nonnegative sum back inside the integral, yielding ⟦\\int g(u)e^{-(s_0-z)u}\\,du<\\infty⟧ to the left of the abscissa."
       ],
       [
-        "由 Pringsheim 定理，⟦z=s_0-\\sigma_c⟧ 处有奇性。这正对应实数 ⟦s=\\sigma_c⟧。因此若一个已延拓的表达式在某条实区间无障碍，收敛轴不可能落在该区间；若已知障碍只能是单极点，还可用正性约束其留数。",
-        "Pringsheim puts a singularity at ⟦z=s_0-\\sigma_c⟧, equivalently at real ⟦s=\\sigma_c⟧. Thus a real interval free of singularities cannot contain the abscissa. When the only possible obstruction is a simple pole, positivity further constrains its residue."
+        "根据 Pringsheim 定理，该幂级数在 ⟦z=s_0-\\sigma_c⟧ 处必有奇点，即原积分在实点 ⟦s=\\sigma_c⟧ 处不可解析。因此，若函数在某段实区间上已知解析无碍，收敛轴 ⟦\\sigma_c⟧ 就不可能落在该区间内；若已知障碍只能是单极点，非负性还会进一步限制其留数的符号。",
+        "By Pringsheim's theorem, the power series has a singularity at ⟦z=s_0-\\sigma_c⟧, which translates to real ⟦s=\\sigma_c⟧. Thus any real interval on which the continued function is holomorphic cannot contain ⟦\\sigma_c⟧, and if the only admissible obstruction is a simple pole, positivity constrains its residue."
       ],
       [
-        "在有单极点的情形，实 ⟦s>\\sigma_c⟧ 时积分非负。负留数会使它趋向 ⟦-\\infty⟧，所以真正的单极点留数必须为正。单凭非负，不能断言所有情况下都有极点。",
-        "If the obstruction is a simple pole, the integral is nonnegative for real ⟦s>\\sigma_c⟧. A negative residue would force it to approach ⟦-\\infty⟧, so the pole must have positive residue. Positivity alone does not imply that every obstruction is a pole."
+        "具体到单极点情形，当实数 ⟦s>\\sigma_c⟧ 从右侧趋近 ⟦\\sigma_c⟧ 时尾部积分保持非负。若单极点的留数为负，函数值在逼近 ⟦\\sigma_c^+⟧ 时将趋于 ⟦-\\infty⟧，与非负性矛盾，故真正出现的单极点留数必为正（而奇点是否为极点则需结合函数本身的亚纯延拓性质来判定）。",
+        "When the obstruction is a simple pole, the tail integral stays nonnegative for real ⟦s>\\sigma_c⟧. A negative residue would drive the function toward ⟦-\\infty⟧ as ⟦s\\downarrow\\sigma_c⟧, so any simple pole at ⟦\\sigma_c⟧ must have positive residue, while meromorphy itself comes from separate continuation of the transform."
       ]
     ],
     "example": [
       [
-        "取 ⟦f(t)=t^{1/2}⟧。对 ⟦\\Re s>1/2⟧ 积分给 ⟦F(s)=1/(s-1/2)⟧；在 ⟦s=3/4⟧ 时值为 4。",
-        "For ⟦f(t)=t^{1/2}⟧ the integral gives ⟦F(s)=1/(s-1/2)⟧ for ⟦\\Re s>1/2⟧; at ⟦s=3/4⟧ it equals 4."
+        "取 ⟦f(t)=t^{1/2}⟧。当 ⟦\\Re s>1/2⟧ 时直接积分得到 ⟦F(s)=1/(s-1/2)⟧；例如在 ⟦s=3/4⟧ 处其积分值为 4。",
+        "Take ⟦f(t)=t^{1/2}⟧. Direct integration for ⟦\\Re s>1/2⟧ gives ⟦F(s)=1/(s-1/2)⟧, which evaluates to 4 at ⟦s=3/4⟧."
       ]
     ],
     "figure": [
-      "横坐标是实数 ⟦s⟧，右侧曲线是真实积分，虚线标出 ⟦s=1/2⟧。左边即使有解析式，也不表示原积分收敛。",
-      "The horizontal axis is real ⟦s⟧. The curve gives the integral to the right of the dashed line ⟦s=1/2⟧. A continued formula on the left does not make the original integral converge there."
+      "横轴为实数 ⟦s⟧，蓝色曲线绘出 ⟦f(t)=t^{1/2}⟧ 的积分在收敛域 ⟦s>1/2⟧ 内的函数值 ⟦1/(s-1/2)⟧，金色虚线标出位于实收敛边界 ⟦s=1/2⟧ 上的极点；在边界左侧，即便解析延拓公式仍有定义，原积分也不再收敛。",
+      "The horizontal axis represents real ⟦s⟧. The blue curve plots the integral ⟦1/(s-1/2)⟧ on its convergence domain ⟦s>1/2⟧, and the dashed gold line marks the boundary pole at ⟦s=1/2⟧; to the left of that line, the continued formula remains defined even though the original integral diverges."
     ],
     "why": [
-      "如果余项 ⟦R(y)\\le y^{\\beta-1}⟧，就把它从 ⟦y^{\\beta-1}⟧ 中减掉，制造一个最终非负的函数。接下来只需检查非负函数的变换在实轴允许什么符号的极点。",
-      "An upper bound ⟦R(y)\\le y^{\\beta-1}⟧ lets us subtract the remainder from ⟦y^{\\beta-1}⟧ to make an eventually nonnegative function. Then check which real pole signs its transform permits."
+      "若已证明余项满足上界 ⟦R(y)\\le y^{\\beta-1}⟧，便可将其从 ⟦y^{\\beta-1}⟧ 中减去以构造最终非负的被积函数，进而借助其 Mellin 变换在实轴上允许的极点符号推出矛盾。",
+      "An upper bound ⟦R(y)\\le y^{\\beta-1}⟧ makes ⟦y^{\\beta-1}-R(y)⟧ eventually nonnegative, allowing us to test its Mellin transform against the allowed signs of poles along the real axis."
     ],
     "check": {
       "q": [
-        "为什么不要求 ⟦f⟧ 从 1 开始非负？",
-        "Why need not ⟦f⟧ be nonnegative starting at 1?"
+        "为什么定理不要求 ⟦f(t)⟧ 从 ⟦t=1⟧ 开始就非负？",
+        "Why is ⟦f(t)⟧ only required to be eventually nonnegative rather than nonnegative starting at ⟦t=1⟧?"
       ],
       "a": [
-        "删掉有限区间只减去整函数，既不移动收敛轴也不改变其奇性。",
-        "Removing a bounded interval only subtracts an entire function; it moves neither the abscissa nor its singularity."
+        "删去有限区间 ⟦[1,Y]⟧ 相当于只减去一个整函数，既不会移动收敛轴，也不会改变其奇点位置。",
+        "Omitting the bounded interval ⟦[1,Y]⟧ only subtracts an entire function, leaving both the abscissa of convergence and its singularities intact."
       ]
     },
     "refs": [
@@ -187,15 +187,15 @@
         "1905 (Über einen Satz von Tschebyschef, Mathematische Annalen 61)"
       ],
       "context": [
-        "20 世纪初，哥廷根与柏林数学家朗道致力于大幅简化素数定理的复分析证明并研究素数计数误差的变号震荡。1905 年，他将普林斯海姆的幂级数奇性定理推广至非负测度对应的狄利克雷级数与梅林积分，确立“最终非负被积函数的实收敛轴点必不解析”，成为反抵消推导零点自由区的利器。",
-        "In the early 1900s, Edmund Landau sought streamlined analytic proofs of the Prime Number Theorem and sharp criteria for sign changes in prime-counting remainders. In 1905 he generalized Pringsheim's singularity theorem from power series to Dirichlet series and Mellin integrals of eventually nonnegative functions, proving holomorphy fails at the real abscissa of convergence and powering positivity-based zero-free deductions."
+        "20 世纪初，埃德蒙·朗道在哥廷根与柏林致力于简化素数定理的复分析证明，并研究素数计数余项的变号规律。1905 年，他将普林斯海姆的幂级数奇性定理推广至最终非负被积函数对应的狄利克雷级数与梅林积分，证明这类函数在实收敛轴点必不解析，为由单侧正性界推导出无零点区域提供了基础工具。",
+        "In the early 1900s, Edmund Landau sought streamlined analytic proofs of the Prime Number Theorem and criteria for sign changes in prime-counting remainders. In 1905 he generalized Pringsheim's singularity theorem from power series to Dirichlet series and Mellin integrals of eventually nonnegative functions, proving that holomorphy fails at the real abscissa of convergence and providing a foundational tool for positivity-based zero-free deductions."
       ]
     }
   },
   "mellin": {
     "lead": [
-      "平滑不只是让图像好看：这条线性的倒数差，把计数的变换变成显式分母，而且保留了我们关心的零点信号。",
-      "Smoothing does more than tidy the plot. This difference of reciprocals gives the transform an explicit denominator while retaining the zero signal we need."
+      "线性斜坡权重 ⟦1/n-1/y⟧ 在 Mellin 变换下化为显式分母 ⟦s(s-1)⟧，既消除了截断处的跳跃，又保留了 L 函数零点所对应的极点信息。",
+      "Taking Mellin transforms against the linear ramp ⟦1/n-1/y⟧ introduces an explicit denominator ⟦s(s-1)⟧, removing truncation jumps while preserving the pole signals of L-function zeros."
     ],
     "terms": [
       [
@@ -204,8 +204,8 @@
           "Kernel ⟦w_n(y)⟧"
         ],
         [
-          "当 ⟦y\\ge n⟧ 取 ⟦1/n-1/y⟧，否则为 0。",
-          "It equals ⟦1/n-1/y⟧ for ⟦y\\ge n⟧ and is zero otherwise."
+          "分段函数，当 ⟦y\\ge n⟧ 时取 ⟦1/n-1/y⟧，当 ⟦y<n⟧ 时为 0。",
+          "Defined as ⟦1/n-1/y⟧ for ⟦y\\ge n⟧ and zero for ⟦y<n⟧."
         ]
       ],
       [
@@ -214,59 +214,59 @@
           "Dirichlet series ⟦A(s)⟧"
         ],
         [
-          "⟦A(s)=\\sum_{n\\ge1}a_n n^{-s}⟧。正式应用取 ⟦a_n⟧ 为筛选后的素数幂权重。",
-          "⟦A(s)=\\sum_{n\\ge1}a_n n^{-s}⟧. In the application, ⟦a_n⟧ weights selected prime powers."
+          "定义为 ⟦A(s)=\\sum_{n\\ge1}a_n n^{-s}⟧；在后续应用中，⟦a_n⟧ 取经同余与二次特征筛选后的素数幂权重。",
+          "The series ⟦A(s)=\\sum_{n\\ge1}a_n n^{-s}⟧, where ⟦a_n⟧ later assigns weights to filtered prime powers."
         ]
       ]
     ],
     "steps": [
       [
-        "先固定一个整数 ⟦n⟧，用 ⟦y\\ge n⟧ 的单项算积分。核在 ⟦y=n⟧ 为零，所以增加截止点不会突然增加该项。",
-        "Fix one integer ⟦n⟧ and integrate its single contribution for ⟦y\\ge n⟧. At ⟦y=n⟧ the kernel is zero, so admitting that term causes no jump."
+        "先固定一个正整数 ⟦n⟧，计算它在 ⟦y\\ge n⟧ 上的单项积分。由于权重 ⟦w_n(y)⟧ 在 ⟦y=n⟧ 处恰好取零，截断上限 ⟦y⟧ 跨过 ⟦n⟧ 时不会产生跳跃。",
+        "Fix one positive integer ⟦n⟧ and integrate its contribution over ⟦y\\ge n⟧. Because the ramp weight vanishes at ⟦y=n⟧, admitting a new term as ⟦y⟧ crosses ⟦n⟧ introduces no jump discontinuity."
       ],
       [
-        "若 ⟦\\Re s>1⟧，两个基本积分都收敛：⟪\\int_n^\\infty \\left(\\frac1n-\\frac1y\\right)y^{-s}\\,dy=\\frac{n^{-s}}{s-1}-\\frac{n^{-s}}s=\\frac{n^{-s}}{s(s-1)}.⟫",
-        "For ⟦\\Re s>1⟧ both elementary integrals converge: ⟪\\int_n^\\infty \\left(\\frac1n-\\frac1y\\right)y^{-s}\\,dy=\\frac{n^{-s}}{s-1}-\\frac{n^{-s}}s=\\frac{n^{-s}}{s(s-1)}.⟫"
+        "当 ⟦\\Re s>1⟧ 时，拆分后的两个基本幂函数积分均收敛，相减得 ⟪\\int_n^\\infty \\left(\\frac1n-\\frac1y\\right)y^{-s}\\,dy=\\frac{n^{-s}}{s-1}-\\frac{n^{-s}}s=\\frac{n^{-s}}{s(s-1)}.⟫",
+        "For ⟦\\Re s>1⟧, both elementary power integrals converge and subtract to give ⟪\\int_n^\\infty \\left(\\frac1n-\\frac1y\\right)y^{-s}\\,dy=\\frac{n^{-s}}{s-1}-\\frac{n^{-s}}s=\\frac{n^{-s}}{s(s-1)}.⟫"
       ],
       [
-        "取 ⟦\\sigma=\\Re s\\gt1⟧，若 ⟦\\sum|a_n|n^{-\\sigma}<\\infty⟧，上式以 ⟦\\sigma⟧ 计算后证明绝对可积，故可交换和与积分。于是 ⟦\\int_1^\\infty S(y)y^{-s}\\,dy=A(s)/(s(s-1))⟧。",
-        "If ⟦\\sigma=\\Re s\\gt1⟧ and ⟦\\sum|a_n|n^{-\\sigma}<\\infty⟧, applying the calculation at ⟦\\sigma⟧ proves absolute integrability and justifies interchange. Therefore ⟦\\int_1^\\infty S(y)y^{-s}\\,dy=A(s)/(s(s-1))⟧."
+        "设 ⟦\\sigma=\\Re s\\gt1⟧；只要 ⟦\\sum|a_n|n^{-\\sigma}<\\infty⟧，将上述等式在实数 ⟦\\sigma⟧ 处应用即可验证绝对可积性，从而保证求和与积分可以交换，得到 ⟦\\int_1^\\infty S(y)y^{-s}\\,dy=A(s)/(s(s-1))⟧。",
+        "With ⟦\\sigma=\\Re s\\gt1⟧, if ⟦\\sum|a_n|n^{-\\sigma}<\\infty⟧, applying the formula at ⟦\\sigma⟧ establishes absolute integrability and justifies exchanging sum and integral, yielding ⟦\\int_1^\\infty S(y)y^{-s}\\,dy=A(s)/(s(s-1))⟧."
       ],
       [
-        "也可沿用卡片上的坐标 ⟦z=s-1⟧：因 ⟦y^{-s}=y^{-z-1}⟧，结果写成 ⟦A(1+z)/(z(z+1))⟧。两式相同；不要把 ⟦s=\\rho⟧ 与 ⟦z=\\rho-1⟧ 当成不同零点。",
-        "The card uses ⟦z=s-1⟧. Since ⟦y^{-s}=y^{-z-1}⟧, the answer becomes ⟦A(1+z)/(z(z+1))⟧. These are the same identity; ⟦s=\\rho⟧ and ⟦z=\\rho-1⟧ describe the same location in different coordinates."
+        "若采用提纲中的平移坐标 ⟦z=s-1⟧，因 ⟦y^{-s}=y^{-z-1}⟧，积分恒等式便改写为 ⟦A(1+z)/(z(z+1))⟧。两式本质相同，⟦s=\\rho⟧ 与 ⟦z=\\rho-1⟧ 只是同一复平面位置在两种坐标下的记法。",
+        "In the shifted coordinate ⟦z=s-1⟧ used in the outline, ⟦y^{-s}=y^{-z-1}⟧ and the identity reads ⟦A(1+z)/(z(z+1))⟧. Both forms express the same identity, with ⟦s=\\rho⟧ and ⟦z=\\rho-1⟧ naming the same point in two coordinate systems."
       ],
       [
-        "若 ⟦L(s)=(s-\\rho)^m h(s)⟧ 且 ⟦h(\\rho)\\ne0⟧，则 ⟦L'/L=m/(s-\\rho)+h'/h⟧。这就是“零点变极点”：对数导数把重数变成单极点的系数。",
-        "If ⟦L(s)=(s-\\rho)^m h(s)⟧ and ⟦h(\\rho)\\ne0⟧, then ⟦L'/L=m/(s-\\rho)+h'/h⟧. A logarithmic derivative turns the zero’s multiplicity into the coefficient of a simple pole."
+        "若 ⟦L(s)=(s-\\rho)^m h(s)⟧ 且 ⟦h(\\rho)\\ne0⟧，则对数导数满足 ⟦L'/L=m/(s-\\rho)+h'/h⟧。这一运算把零点的重数 ⟦m⟧ 转化为单极点的留数系数。",
+        "If ⟦L(s)=(s-\\rho)^m h(s)⟧ with ⟦h(\\rho)\\ne0⟧, then ⟦L'/L=m/(s-\\rho)+h'/h⟧. Taking the logarithmic derivative converts the multiplicity ⟦m⟧ of a zero into the residue of a simple pole."
       ],
       [
-        "当 ⟦\\rho\\ne0,1⟧，平滑只是再乘有限非零因子 ⟦1/[\\rho(\\rho-1)]⟧。多项对数导数却可能在同一点互相抵消；必须合并留数，不可仅凭某一个 ⟦L⟧ 的零点断定极点存在。",
-        "If ⟦\\rho\\ne0,1⟧, smoothing only multiplies the residue by the finite nonzero factor ⟦1/[\\rho(\\rho-1)]⟧. Several logarithmic derivatives can still cancel at the same point, so add all residues before asserting a pole."
+        "当 ⟦\\rho\\ne0,1⟧ 时，平滑分母只是把对数导数的留数乘以有限非零因子 ⟦1/[\\rho(\\rho-1)]⟧。但若干个 L 函数的对数导数在同一点处的留数仍可能互相抵消，因此在断言极点确实存在之前，必须将全部相关项的留数合并计算。",
+        "For ⟦\\rho\\ne0,1⟧, the smoothing denominator simply multiplies the residue by the finite nonzero factor ⟦1/[\\rho(\\rho-1)]⟧. Because contributions from multiple logarithmic derivatives can cancel at the same point, all residues must be summed before concluding that a pole survives."
       ]
     ],
     "example": [
       [
-        "⟦n=4\\!:\\ w_4(4)=0,\\ w_4(8)=1/8,\\ \\lim_{y\\to\\infty}w_4(y)=1/4⟧。若仅 ⟦a_4=1⟧，在 ⟦s=2⟧ 变换值为 ⟦4^{-2}/(2\\cdot1)=1/32⟧。",
-        "For ⟦n=4\\!:\\ w_4(4)=0,\\ w_4(8)=1/8,\\ \\lim_{y\\to\\infty}w_4(y)=1/4⟧. If only ⟦a_4=1⟧, the transform at ⟦s=2⟧ is ⟦4^{-2}/(2\\cdot1)=1/32⟧."
+        "取 ⟦n=4⟧，权重满足 ⟦w_4(4)=0⟧、⟦w_4(8)=1/8⟧，且 ⟦\\lim_{y\\to\\infty}w_4(y)=1/4⟧。若仅 ⟦a_4=1⟧ 而其余系数为零，则在 ⟦s=2⟧ 处的积分变换值为 ⟦4^{-2}/(2\\cdot1)=1/32⟧。",
+        "For ⟦n=4⟧, the ramp values are ⟦w_4(4)=0⟧, ⟦w_4(8)=1/8⟧, and ⟦\\lim_{y\\to\\infty}w_4(y)=1/4⟧. When ⟦a_4=1⟧ is the sole nonzero coefficient, the transform at ⟦s=2⟧ equals ⟦4^{-2}/(2\\cdot1)=1/32⟧."
       ]
     ],
     "figure": [
-      "图中曲线只画了 ⟦n=4⟧ 的权重随 ⟦y⟧ 的变化；水平虚线为极限，不是另一项。",
-      "The plot shows only how the weight for ⟦n=4⟧ depends on ⟦y⟧. The horizontal dashed line is its limiting value, not another term."
+      "蓝色曲线绘出 ⟦n=4⟧ 的斜坡权重 ⟦w_4(y)=\\max(0,1/4-1/y)⟧ 随截断上限 ⟦y⟧ 的变化过程，标记出起点 ⟦y=4⟧ 与参考点 ⟦w_4(8)=1/8⟧，金色水平虚线标出极限高度 ⟦1/4⟧。",
+      "The curve plots the ramp weight ⟦w_4(y)=\\max(0,1/4-1/y)⟧ for ⟦n=4⟧ as a function of the cutoff ⟦y⟧, marking the onset at ⟦y=4⟧, the value ⟦w_4(8)=1/8⟧, and the horizontal dashed asymptote at ⟦1/4⟧."
     ],
     "why": [
-      "既然分母已算清，就能直接分析右半平面的极点，而不必依赖一个未证明收敛的零点振荡级数。",
-      "With the denominator computed, we can analyze poles directly instead of relying on an oscillatory series over zeros whose convergence has not been proved."
+      "显式算出分母 ⟦s(s-1)⟧ 之后，便能直接在右半平面分析变换的极点与留数，而无须依赖收敛性尚未证明的零点振荡级数。",
+      "Having an explicit denominator lets us analyze poles and residues directly in the right half-plane, bypassing oscillatory sums over zeros whose convergence has not been established."
     ],
     "check": {
       "q": [
-        "为什么分母有两个因子？",
-        "Why are there two factors in the denominator?"
+        "变换结果的分母为什么恰好包含 ⟦s⟧ 和 ⟦s-1⟧ 两个因子？",
+        "Why do the two factors ⟦s⟧ and ⟦s-1⟧ appear in the denominator of the transform?"
       ],
       "a": [
-        "核中的常数 ⟦1/n⟧ 积出 ⟦1/(s-1)⟧，另一项 ⟦-1/y⟧ 积出 ⟦-1/s⟧，相减留下 ⟦1/[s(s-1)]⟧。",
-        "The constant ⟦1/n⟧ yields ⟦1/(s-1)⟧, while ⟦-1/y⟧ yields ⟦-1/s⟧, leaving ⟦1/[s(s-1)]⟧."
+        "核中的常数项 ⟦1/n⟧ 积分后得出 ⟦1/(s-1)⟧，而 ⟦-1/y⟧ 一项积分得出 ⟦-1/s⟧，两者相减恰好合并为 ⟦1/[s(s-1)]⟧。",
+        "Integrating the constant ⟦1/n⟧ gives ⟦1/(s-1)⟧ and integrating ⟦-1/y⟧ gives ⟦-1/s⟧; their difference combines into ⟦1/[s(s-1)]⟧."
       ]
     },
     "refs": [
@@ -288,15 +288,15 @@
         "1896–1902 (Mellin transform); 1905–1916 (smoothed weights); November 2026 (explicit ramp form)"
       ],
       "context": [
-        "芬兰数学家梅林在世纪之交创立梅林变换，把乘法尺度与复竖条函数极点精确配对；朗道与里斯（1916 年里斯均值）随后采用平滑截断以驯服狄利克雷级数在临界带的条件收敛震荡。2026 年 11 月公布的 Lean 证明（Alpöge 与 Claude；Rubinstein 提纲 §3）选用简洁的显式权 ⟦1/n-1/y⟧ 把余项极点归结为 ⟦z(z+1)⟧ 分母。",
-        "Hjalmar Mellin built the transform pairing multiplicative scaling with vertical-strip poles around 1900, while Landau and Marcel Riesz (1916 Riesz means) added smooth cutoffs to tame conditional convergence. In the November 2026 Lean proof (Alpöge & Claude; Rubinstein §3), the explicit ramp weight ⟦1/n-1/y⟧ turns the remainder transform cleanly into denominator ⟦z(z+1)⟧."
+        "芬兰数学家梅林在世纪之交系统发展了梅林积分变换，将正实轴上的乘法尺度与复竖带内的亚纯极点一一对应；朗道与马塞尔·里斯（1916 年提出里斯均值）随后采用平滑截断来驯服狄利克雷级数在临界带内的条件收敛振荡。2026 年 11 月公布的 Lean 证明（Alpöge 与 Claude；Rubinstein 提纲 §3）采用显式斜坡权 ⟦1/n-1/y⟧，将余项变换的极点分析归结为显式分母 ⟦z(z+1)⟧。",
+        "Around 1900, Finnish mathematician Hjalmar Mellin built the integral transform pairing multiplicative scaling with vertical-strip poles, while Landau and Marcel Riesz (1916 Riesz means) introduced smooth cutoffs to control conditional convergence in the critical strip. In the November 2026 Lean proof (Alpöge & Claude; Rubinstein §3), the explicit ramp weight ⟦1/n-1/y⟧ puts the remainder transform directly over the denominator ⟦z(z+1)⟧."
       ]
     }
   },
   "pnt": {
     "lead": [
-      "固定模数以后，素数幂的加权总量平均分给可逆余数类。这里用的是无条件的经典误差界，不是 RH 级误差。",
-      "For a fixed modulus, weighted prime powers share their main term among the invertible residue classes. The error used here is classical and unconditional, not of RH strength."
+      "当模数 ⟦q⟧ 固定时，加权素数幂总量会均匀分配到各个可逆同余类中；本节使用的是无条件的经典零点自由区误差界，其强度弱于黎曼猜想级别的估计。",
+      "For a fixed modulus ⟦q⟧, weighted prime powers distribute asymptotically equally among the invertible residue classes, with an unconditional classical error term weaker than an RH-strength bound."
     ],
     "terms": [
       [
@@ -305,8 +305,8 @@
           "Modulus ⟦q⟧"
         ],
         [
-          "一般定理中固定，可以取正式论证中的 ⟦Q⟧ 或 ⟦Qd⟧。",
-          "Fixed in this theorem; in the application it can be ⟦Q⟧ or ⟦Qd⟧."
+          "在一般陈述中保持固定；在主证明的应用里可具体取为 ⟦Q⟧ 或 ⟦Qd⟧。",
+          "Held fixed throughout the theorem; in the main argument it is specialized to ⟦Q⟧ or ⟦Qd⟧."
         ]
       ],
       [
@@ -315,8 +315,8 @@
           "⟦P_\\xi(t)⟧"
         ],
         [
-          "特征加权和 ⟦\\sum_{n\\le t}\\xi(n)\\Lambda(n)⟧。",
-          "The character-weighted sum ⟦\\sum_{n\\le t}\\xi(n)\\Lambda(n)⟧."
+          "由 Dirichlet 特征加权的 von Mangoldt 和 ⟦\\sum_{n\\le t}\\xi(n)\\Lambda(n)⟧。",
+          "The character-weighted von Mangoldt sum ⟦\\sum_{n\\le t}\\xi(n)\\Lambda(n)⟧."
         ]
       ],
       [
@@ -325,63 +325,63 @@
           "⟦\\delta_\\xi⟧"
         ],
         [
-          "主特征取 1，其余取 0。",
-          "Equal to 1 for the principal character and 0 otherwise."
+          "指示常数，当 ⟦\\xi⟧ 为主特征时取 1，非主特征时取 0。",
+          "Indicator equal to 1 when ⟦\\xi⟧ is the principal character and 0 otherwise."
         ]
       ]
     ],
     "steps": [
       [
-        "把余数限制拆开：⟪\\mathbf1_{n\\equiv a\\bmod q}=\\frac{1}{\\varphi(q)}\\sum_{\\xi\\bmod q}\\overline{\\xi(a)}\\xi(n),⟫ 这里 ⟦(a,q)=1⟧，特征在非单位上取零。因此只需估计每个 ⟦P_\\xi(t)⟧。",
-        "Decompose the residue condition as ⟪\\mathbf1_{n\\equiv a\\bmod q}=\\frac{1}{\\varphi(q)}\\sum_{\\xi\\bmod q}\\overline{\\xi(a)}\\xi(n),⟫ with ⟦(a,q)=1⟧ and characters extended by zero on nonunits. It suffices to estimate each ⟦P_\\xi(t)⟧."
+        "利用有限群特征正交性拆解同余条件：⟪\\mathbf1_{n\\equiv a\\bmod q}=\\frac{1}{\\varphi(q)}\\sum_{\\xi\\bmod q}\\overline{\\xi(a)}\\xi(n),⟫ 其中 ⟦(a,q)=1⟧，特征在非单位剩余类上取零。由此可将同余类计数归结为逐一估计每个特征和 ⟦P_\\xi(t)⟧。",
+        "Decompose the congruence indicator using character orthogonality: ⟪\\mathbf1_{n\\equiv a\\bmod q}=\\frac{1}{\\varphi(q)}\\sum_{\\xi\\bmod q}\\overline{\\xi(a)}\\xi(n),⟫ where ⟦(a,q)=1⟧ and characters vanish on nonunits. This reduces the progression sum to estimating each ⟦P_\\xi(t)⟧ individually."
       ],
       [
-        "在 ⟦\\Re s>1⟧，Euler 乘积给出 ⟦-L'/L(s,\\xi)=\\sum_n\\xi(n)\\Lambda(n)n^{-s}⟧。非主特征的周期和为零，分部求和把 ⟦L⟧ 延到 ⟦\\Re s>0⟧；主特征则是 ⟦\\zeta(s)\\prod_{p\\mid q}(1-p^{-s})⟧，在 ⟦s=1⟧ 有单极点。",
-        "For ⟦\\Re s>1⟧, the Euler product yields ⟦-L'/L(s,\\xi)=\\sum_n\\xi(n)\\Lambda(n)n^{-s}⟧. Nonprincipal characters sum to zero over a period, so partial summation continues ⟦L⟧ to ⟦\\Re s>0⟧. The principal function is ⟦\\zeta(s)\\prod_{p\\mid q}(1-p^{-s})⟧ with a simple pole at ⟦s=1⟧."
+        "在 ⟦\\Re s>1⟧ 处，Euler 乘积给出 ⟦-L'/L(s,\\xi)=\\sum_n\\xi(n)\\Lambda(n)n^{-s}⟧。非主特征在一个周期上的和为零，因此分部求和能把 ⟦L(s,\\xi)⟧ 解析延拓到 ⟦\\Re s>0⟧；主特征对应的则是 ⟦\\zeta(s)\\prod_{p\\mid q}(1-p^{-s})⟧，在 ⟦s=1⟧ 处有一个单极点。",
+        "For ⟦\\Re s>1⟧, the Euler product yields ⟦-L'/L(s,\\xi)=\\sum_n\\xi(n)\\Lambda(n)n^{-s}⟧. Nonprincipal characters sum to zero over a full period, so partial summation continues ⟦L(s,\\xi)⟧ analytically to ⟦\\Re s>0⟧, while the principal function ⟦\\zeta(s)\\prod_{p\\mid q}(1-p^{-s})⟧ has a simple pole at ⟦s=1⟧."
       ],
       [
-        "为什么边线无非实零点？设 ⟦Z_q=L(\\cdot,\\xi_0)⟧。对 ⟦\\sigma>1⟧ 展开 Euler 对数：由 ⟦3+4\\cos u+\\cos 2u=2(1+\\cos u)^2\\ge0⟧ 得 ⟪Z_q(\\sigma)^3|L(\\sigma+it,\\xi)|^4|L(\\sigma+2it,\\xi^2)|\\ge1.⟫ 若 ⟦t\\ne0⟧ 且中间有零点，趋近 1 时四重零因子压过三阶极点，乘积趋零，矛盾。⟦t=0⟧ 且 ⟦\\xi^2\\ne\\xi_0⟧ 时同理。",
-        "For nonreal boundary zeros, let ⟦Z_q=L(\\cdot,\\xi_0)⟧. Expand Euler logarithms at ⟦\\sigma>1⟧: ⟦3+4\\cos u+\\cos 2u=2(1+\\cos u)^2\\ge0⟧ gives ⟪Z_q(\\sigma)^3|L(\\sigma+it,\\xi)|^4|L(\\sigma+2it,\\xi^2)|\\ge1.⟫ For ⟦t\\ne0⟧ a zero in the middle gives at least order four, beating the order-three pole as ⟦\\sigma\\downarrow1⟧, a contradiction. The same works for ⟦t=0⟧ when ⟦\\xi^2\\ne\\xi_0⟧."
+        "记 ⟦Z_q=L(\\cdot,\\xi_0)⟧。在 ⟦\\sigma>1⟧ 处展开 Euler 对数并利用三角不等式 ⟦3+4\\cos u+\\cos 2u=2(1+\\cos u)^2\\ge0⟧，可得 ⟪Z_q(\\sigma)^3|L(\\sigma+it,\\xi)|^4|L(\\sigma+2it,\\xi^2)|\\ge1.⟫ 若 ⟦t\\ne0⟧ 且中间因子在 ⟦1+it⟧ 取零，则当 ⟦\\sigma\\downarrow1⟧ 时四阶零点将压过三阶极点而使左端趋于零，造成矛盾；当 ⟦t=0⟧ 且 ⟦\\xi^2\\ne\\xi_0⟧ 时同理可排除 ⟦L(1,\\xi)=0⟧。",
+        "Let ⟦Z_q=L(\\cdot,\\xi_0)⟧. Expanding the Euler logarithms for ⟦\\sigma>1⟧ and applying ⟦3+4\\cos u+\\cos 2u=2(1+\\cos u)^2\\ge0⟧ yields ⟪Z_q(\\sigma)^3|L(\\sigma+it,\\xi)|^4|L(\\sigma+2it,\\xi^2)|\\ge1.⟫ For ⟦t\\ne0⟧, a zero at ⟦1+it⟧ contributes at least order four and overpowers the triple pole as ⟦\\sigma\\downarrow1⟧, a contradiction; the same argument excludes ⟦L(1,\\xi)=0⟧ when ⟦\\xi^2\\ne\\xi_0⟧."
       ],
       [
-        "剩余的实非主特征在 ⟦s=1⟧ 用 Landau：⟦\\zeta L⟧ 的系数 ⟦a(n)=\\sum_{m\\mid n}\\xi(m)⟧ 非负，因为各素数幂对应 ⟦1+\\xi(p)+\\cdots+\\xi(p)^k⟧，对平方数系数至少为 1。故收敛轴至少为 ⟦1/2⟧。若 ⟦L(1,\\xi)=0⟧，主极点被消去，积在 ⟦\\Re s>0⟧ 解析，违反正系数 Dirichlet 级数版 Landau（将求和写成正阶梯函数的 Mellin 积分）。",
-        "For a real nonprincipal character at ⟦s=1⟧ use Landau. The coefficients ⟦a(n)=\\sum_{m\\mid n}\\xi(m)⟧ of ⟦\\zeta L⟧ are nonnegative: prime powers give ⟦1+\\xi(p)+\\cdots+\\xi(p)^k⟧, and squares have coefficient at least 1. So the abscissa is at least ⟦1/2⟧. If ⟦L(1,\\xi)=0⟧ cancels the pole, the product is holomorphic for ⟦\\Re s>0⟧, contradicting Landau (write the series as ⟦s⟧ times the Mellin transform of its nonnegative summatory function)."
+        "剩下的实非主特征在 ⟦s=1⟧ 处借助 Landau 定理处理：乘积 ⟦\\zeta L⟧ 的系数 ⟦a(n)=\\sum_{m\\mid n}\\xi(m)⟧ 均非负（每个素数幂贡献 ⟦1+\\xi(p)+\\cdots+\\xi(p)^k⟧，对平方数至少为 1），因此收敛轴至少为 ⟦1/2⟧。若 ⟦L(1,\\xi)=0⟧ 消去主极点，乘积将在 ⟦\\Re s>0⟧ 解析，与将级数写成非负阶梯函数 Mellin 积分后的 Landau 定理矛盾。",
+        "For a real nonprincipal character at ⟦s=1⟧, apply Landau's theorem to ⟦\\zeta L⟧. Its Dirichlet coefficients ⟦a(n)=\\sum_{m\\mid n}\\xi(m)⟧ are nonnegative, factoring over prime powers as ⟦1+\\xi(p)+\\cdots+\\xi(p)^k⟧ and reaching at least 1 on squares, so the abscissa is at least ⟦1/2⟧. If ⟦L(1,\\xi)=0⟧ canceled the pole, the product would be holomorphic on ⟦\\Re s>0⟧, contradicting Landau when written as ⟦s⟧ times the Mellin transform of its nonnegative summatory function."
       ],
       [
-        "要得到速度，额外调用经典固定模数 de la Vallée Poussin 零点自由区与对数导数估计；这不是从边线不消失就自动推出。Perron 反演从实部大于 1 出发，截到高度 ⟦T=\\exp(c\\sqrt{\\log t})⟧，移到距 1 约 ⟦1/\\log T⟧ 的左侧；穿过的主特征极点给 ⟦t⟧。新线的 ⟦t^{\\Re s}⟧ 损失与截断的 ⟦T^{-1}⟧ 都给指数型节省（乘上对数因子可缩小常数吸收）。",
-        "For a rate, invoke the classical fixed-modulus de la Vallée Poussin zero-free region and logarithmic derivative bounds; boundary nonvanishing by itself gives no such rate. Start Perron inversion right of 1, truncate at ⟦T=\\exp(c\\sqrt{\\log t})⟧, and move left by order ⟦1/\\log T⟧. The principal pole gives ⟦t⟧. The new line’s ⟦t^{\\Re s}⟧ saving and the truncation’s ⟦T^{-1}⟧ saving are exponential in ⟦\\sqrt{\\log t}⟧; logarithmic factors can be absorbed by reducing the constant."
+        "仅有边界线无零点还不足以得到收敛速率，还需调用固定模数下的经典 de la Vallée Poussin 零点自由区与对数导数估计。将 Perron 反演积分从 ⟦\\Re s>1⟧ 出发，截断至高度 ⟦T=\\exp(c\\sqrt{\\log t})⟧ 并向左移线至距 1 约 ⟦1/\\log T⟧ 处：穿过的极点只在主特征情形贡献主项 ⟦t⟧，而新竖线的 ⟦t^{\\Re s}⟧ 缩放与截断的 ⟦T^{-1}⟧ 误差均提供指数型节省（对数因子可通过微调常数吸收）。",
+        "Boundary nonvanishing alone gives no quantitative rate, so we invoke the classical fixed-modulus de la Vallée Poussin zero-free region and logarithmic-derivative bounds. Starting Perron inversion right of 1, truncating at ⟦T=\\exp(c\\sqrt{\\log t})⟧, and shifting left by order ⟦1/\\log T⟧ extracts ⟦t⟧ from the principal pole; both the shifted-line bound ⟦t^{\\Re s}⟧ and the truncation error ⟦T^{-1}⟧ yield exponential savings in ⟦\\sqrt{\\log t}⟧, absorbing logarithmic factors into the constant."
       ],
       [
-        "这个经典定量输入给出 ⟦P_\\xi(t)=\\delta_\\xi t+O_q(t e^{-c_q\\sqrt{\\log t}})⟧。可能的实例外零点 ⟦b<1⟧ 在固定模数下只贡献 ⟦O_q(t^b)⟧，最终可吸收；不声称关于增长模数一致。代回特征平均，主项只有一份，故为 ⟦t/\\varphi(q)⟧。",
-        "The classical quantitative input gives ⟦P_\\xi(t)=\\delta_\\xi t+O_q(t e^{-c_q\\sqrt{\\log t}})⟧. A possible exceptional real zero ⟦b<1⟧ contributes ⟦O_q(t^b)⟧ for the fixed modulus, eventually absorbable; no uniformity in growing moduli is asserted. Averaging leaves one main term, ⟦t/\\varphi(q)⟧."
+        "这一经典定量输入给出 ⟦P_\\xi(t)=\\delta_\\xi t+O_q(t e^{-c_q\\sqrt{\\log t}})⟧。在固定模数下可能出现的实例外零点 ⟦b<1⟧ 只贡献 ⟦O_q(t^b)⟧，随 ⟦t⟧ 增大同样可并入该指数型余项中（所有常数与阈值均依赖固定模数 ⟦q⟧）。代回特征平均后，主项只来自主特征，即为 ⟦t/\\varphi(q)⟧。",
+        "This classical input delivers ⟦P_\\xi(t)=\\delta_\\xi t+O_q(t e^{-c_q\\sqrt{\\log t}})⟧. Any exceptional real zero ⟦b<1⟧ for the fixed modulus contributes ⟦O_q(t^b)⟧, which decays faster than the exponential term for sufficiently large ⟦t⟧, with implied constants and thresholds depending on ⟦q⟧. Averaging over characters leaves the single main term ⟦t/\\varphi(q)⟧."
       ],
       [
-        "把误差记为 ⟦E(t)⟧，平滑余项是 ⟦-\\int_y^\\infty E(t)t^{-2}\\,dt⟧。令 ⟦v=\\sqrt{\\log t}⟧，界为 ⟦O(\\int_{\\sqrt{\\log y}}^\\infty 2v e^{-c_q v}\\,dv)⟧，比任何固定 ⟦(\\log y)^{-B}⟧ 更小。",
-        "Write the error as ⟦E(t)⟧. Its smoothed remainder is ⟦-\\int_y^\\infty E(t)t^{-2}\\,dt⟧. With ⟦v=\\sqrt{\\log t}⟧ it is bounded by ⟦O(\\int_{\\sqrt{\\log y}}^\\infty 2v e^{-c_q v}\\,dv)⟧, smaller than every fixed power ⟦(\\log y)^{-B}⟧."
+        "将上述同余类余项记为 ⟦E(t)⟧，对应的平滑余项即为尾积分 ⟦-\\int_y^\\infty E(t)t^{-2}\\,dt⟧。作代换 ⟦v=\\sqrt{\\log t}⟧ 后，该积分受控于 ⟦O(\\int_{\\sqrt{\\log y}}^\\infty 2v e^{-c_q v}\\,dv)⟧，其衰减速度超过 ⟦(\\log y)^{-B}⟧ 的任意固定负幂次。",
+        "Denote the progression error by ⟦E(t)⟧, so the smoothed remainder equals ⟦-\\int_y^\\infty E(t)t^{-2}\\,dt⟧. Substituting ⟦v=\\sqrt{\\log t}⟧ bounds this tail by ⟦O(\\int_{\\sqrt{\\log y}}^\\infty 2v e^{-c_q v}\\,dv)⟧, which decays faster than every fixed power ⟦(\\log y)^{-B}⟧."
       ]
     ],
     "example": [
       [
-        "模 4 有两个可逆类。平均式中主特征给 ⟦x/2⟧；非主特征在类 1 和类 3 的系数分别为 ⟦+1/2⟧ 和 ⟦-1/2⟧，所以只影响误差和两条曲线的差。",
-        "There are two unit classes modulo 4. The principal character gives ⟦x/2⟧ to each. The nonprincipal character has weights ⟦+1/2⟧ and ⟦-1/2⟧ in classes 1 and 3, affecting only the errors and their difference."
+        "模 4 有 1 与 3 两个可逆剩余类。特征平均时，主特征向两类各贡献主项 ⟦x/2⟧；唯一的非主特征在类 1 与类 3 的系数分别为 ⟦+1/2⟧ 和 ⟦-1/2⟧，因此只进入误差项并决定两条计数曲线的差值。",
+        "Modulo 4 there are two invertible residue classes, 1 and 3. Under character averaging, the principal character supplies the main term ⟦x/2⟧ to both classes, while the nonprincipal character enters with weights ⟦+1/2⟧ and ⟦-1/2⟧, governing only the error terms and their difference."
       ]
     ],
     "figure": [
-      "图用筛法计算 600 内两类素数的个数（不加权）。这不是 ⟦\\Lambda⟧ 加权和，也不能用有限图像证明渐近定理。",
-      "The sieve shows unweighted counts of the two prime classes through 600. These are not von Mangoldt sums, and a finite plot cannot prove their asymptotic behavior."
+      "曲线利用筛法绘出 ⟦x\\le 600⟧ 内模 4 余 1 与余 3 两类素数的不加权计数 ⟦\\pi(x;4,1)⟧ 与 ⟦\\pi(x;4,3)⟧，展示两类素数在初等范围内的同步增长趋势；定理论证本身处理的是带 ⟦\\Lambda(n)⟧ 权重的渐近和。",
+      "The plot tracks unweighted sieve counts ⟦\\pi(x;4,1)⟧ and ⟦\\pi(x;4,3)⟧ up to ⟦600⟧, illustrating how the two prime residue classes track each other over an initial range while the theorem itself estimates the ⟦\\Lambda(n)⟧-weighted asymptotic sum."
     ],
     "why": [
-      "固定模 PNT 一方面给二次扭转的母族数量，另一方面让远端截点的对数节省转换成可用的幂节省。它不用 RH。",
-      "Fixed-modulus PNT supplies the family size for the twist argument, and logarithmic savings become power savings at the far cutoff. It does not use RH."
+      "固定模数 PNT 在整个证明中有两重作用：既保证二次扭转候选素数族拥有足够的样本量，又在不依赖黎曼猜想的前提下，把远处第二截点处的对数节省转化为可用的幂次节省。",
+      "Fixed-modulus PNT serves two roles in the proof: it ensures an ample family of prime twists, and it converts logarithmic savings at the far second cutoff into usable power savings without assuming RH."
     ],
     "check": {
       "q": [
-        "为什么一个固定模数的例外实零不会推翻这里的结论？",
-        "Why does an exceptional real zero for a fixed modulus not invalidate the estimate used here?"
+        "对于固定模数 ⟦q⟧，为什么可能存在的例外实零点 ⟦b<1⟧ 不会破坏这里的余项界？",
+        "Why does a possible exceptional real zero ⟦b<1⟧ for a fixed modulus ⟦q⟧ not invalidate this remainder bound?"
       ],
       "a": [
-        "其距 1 的距离虽小却固定，⟦t^{b-1}⟧ 比 ⟦e^{-c_q\\sqrt{\\log t}}⟧ 衰减快；代价是常数或阈值依赖模数。",
-        "Its distance from 1 may be tiny but is fixed, so ⟦t^{b-1}⟧ decays faster than ⟦e^{-c_q\\sqrt{\\log t}}⟧. The constants or threshold may depend on the modulus."
+        "对于固定模数，⟦b⟧ 与 1 的距离虽可能很小却是固定正数，因此 ⟦t^{b-1}⟧ 的幂次衰减快于 ⟦e^{-c_q\\sqrt{\\log t}}⟧，只需让常数和阈值依赖模数 ⟦q⟧。",
+        "For a fixed modulus, the gap ⟦1-b>0⟧ is fixed, so ⟦t^{b-1}⟧ decays faster than ⟦e^{-c_q\\sqrt{\\log t}}⟧ once the constants and starting threshold are allowed to depend on ⟦q⟧."
       ]
     },
     "refs": [
@@ -403,15 +403,15 @@
         "1792–1798 (conjectured); 1896 (PNT proved); 1896–1899 (progressions & remainders)"
       ],
       "context": [
-        "15 岁的高斯在翻看对数表时（1792–1793 年）猜出素数密度约为 ⟦1/\\log x⟧，勒让德于 1798 年独立发表近似式，但整整百年无人能证。1896 年阿达马与德拉瓦莱普桑同时利用 ⟦\\zeta(1+it)\\ne 0⟧ 攻克素数定理；德拉瓦莱普桑（1896–1899）与朗道（1903–1909）进一步将其推进到等差数列并给出固定模误差界。",
-        "Teenage Gauss noticed around 1792–1793 from logarithm tables that primes thin out like ⟦1/\\log x⟧, a pattern Legendre published independently in 1798. A century later, Hadamard and de la Vallée Poussin independently proved the Prime Number Theorem in 1896 via ⟦\\zeta(1+it)\\ne 0⟧, and de la Vallée Poussin (1896–1899) and Landau (1903–1909) established fixed-modulus progression error bounds."
+        "15 岁的高斯在阅读对数表时（1792–1793 年）猜想素数密度约为 ⟦1/\\log x⟧，勒让德于 1798 年独立发表近似式，但该猜想在此后一百年间始终未能证明。1896 年，阿达马与德拉瓦莱普桑各自独立利用 ⟦\\zeta(1+it)\\ne 0⟧ 证明了素数定理；德拉瓦莱普桑（1896–1899 年）与朗道（1903–1909 年）进一步将其推广到等差数列，给出固定模数下的误差界。",
+        "Around 1792–1793, teenage Gauss inferred from logarithm tables that primes thin out like ⟦1/\\log x⟧, a pattern Legendre published independently in 1798, though the conjecture remained unproved for a century. In 1896 Hadamard and de la Vallée Poussin independently proved the Prime Number Theorem using ⟦\\zeta(1+it)\\ne 0⟧, and de la Vallée Poussin (1896–1899) together with Landau (1903–1909) established fixed-modulus progression error bounds."
       ]
     }
   },
   "inert": {
     "lead": [
-      "一个素数在二次域里可能仍然“整块”，也可能裂成两个素理想。对未分歧的素数，这等价于一个模素数的平方测试。",
-      "A prime can stay whole in a quadratic field or break into two prime ideals. For unramified primes, a square test modulo the prime distinguishes the two."
+      "一个有理素数进入二次域后，既可能保持为单个素理想（惰性），也可能分解为两个不同素理想（分裂）。对于未分歧的素数，这两种行为完全由模该素数的二次剩余检验决定。",
+      "A rational prime entering a quadratic field may remain a single prime ideal or split into two prime ideals. For unramified primes, checking whether the discriminant is a square modulo the prime distinguishes the two cases."
     ],
     "terms": [
       [
@@ -420,8 +420,8 @@
           "Ring of integers ⟦\\mathcal O_K⟧"
         ],
         [
-          "数域里的代数整数构成的环。二次域中可取一个整数生成元。",
-          "The ring of algebraic integers in the field. In a quadratic field it has an integral generator."
+          "数域 ⟦K⟧ 中全部代数整数构成的环；在二次域中总可取到单个整数生成元。",
+          "The ring of all algebraic integers in ⟦K⟧, which in a quadratic field is generated over ⟦\\mathbb Z⟧ by a single integral element."
         ]
       ],
       [
@@ -430,8 +430,8 @@
           "Fundamental discriminant ⟦D⟧"
         ],
         [
-          "用整数基算出的判别式；它决定哪些素数分歧。",
-          "The discriminant of an integral basis; it identifies the ramified primes."
+          "由整数基计算出的域判别式；整除 ⟦D⟧ 的素数恰好就是在该二次域中分歧的素数。",
+          "The discriminant of an integral basis; its prime divisors are precisely the primes that ramify in the field."
         ]
       ],
       [
@@ -440,59 +440,59 @@
           "Quadratic character ⟦\\chi_D(n)=(D/n)⟧"
         ],
         [
-          "Kronecker 符号：素数处取 ⟦+1,-1,0⟧，分别对应分裂、惰性、分歧。",
-          "The Kronecker symbol: at primes its values ⟦+1,-1,0⟧ mean split, inert, and ramified."
+          "Kronecker 符号，在素数处取值 ⟦+1,-1,0⟧，分别对应素理想分裂、惰性与分歧三种情形。",
+          "The Kronecker symbol, taking values ⟦+1,-1,0⟧ at primes according to whether they split, stay inert, or ramify."
         ]
       ]
     ],
     "steps": [
       [
-        "写 ⟦\\mathcal O_K=\\mathbb Z[\\omega]⟧，取生成元的首一二次多项式 ⟦f(x)⟧。模素数后 ⟦\\mathcal O_K/(p)\\cong\\mathbb F_p[x]/(f)⟧。所以我们可看余式环，而不需要元素的唯一分解。",
-        "Write ⟦\\mathcal O_K=\\mathbb Z[\\omega]⟧ and let ⟦f(x)⟧ be the generator’s monic quadratic. Reduction gives ⟦\\mathcal O_K/(p)\\cong\\mathbb F_p[x]/(f)⟧. This tests prime ideals without assuming unique factorization of elements."
+        "将整数环写作 ⟦\\mathcal O_K=\\mathbb Z[\\omega]⟧，取生成元 ⟦\\omega⟧ 的首一极小二次多项式 ⟦f(x)⟧。模素数 ⟦p⟧ 约化后有环同构 ⟦\\mathcal O_K/(p)\\cong\\mathbb F_p[x]/(f)⟧，因此无需假定环中元素满足唯一分解，只需考察该商环的分解结构。",
+        "Write ⟦\\mathcal O_K=\\mathbb Z[\\omega]⟧ and let ⟦f(x)⟧ be the monic quadratic minimal polynomial of ⟦\\omega⟧. Reduction modulo ⟦p⟧ gives ⟦\\mathcal O_K/(p)\\cong\\mathbb F_p[x]/(f)⟧, allowing prime-ideal factorization to be read off the quotient ring without assuming unique factorization of elements."
       ],
       [
-        "若 ⟦f⟧ 没有根，它不可约，商是有 ⟦p^2⟧ 个元素的域，故 ⟦(p)⟧ 仍是素理想：惰性。",
-        "With no root, ⟦f⟧ is irreducible. The quotient is a field of ⟦p^2⟧ elements, so ⟦(p)⟧ remains prime: inert."
+        "若 ⟦f(x)⟧ 在 ⟦\\mathbb F_p⟧ 上无根，则它在 ⟦\\mathbb F_p[x]⟧ 中不可约，商环 ⟦\\mathbb F_p[x]/(f)⟧ 构成一个含 ⟦p^2⟧ 个元素的有限域，因此主理想 ⟦(p)⟧ 仍是素理想，即素数 ⟦p⟧ 惰性。",
+        "When ⟦f⟧ has no root in ⟦\\mathbb F_p⟧, it is irreducible, so the quotient is a finite field of ⟦p^2⟧ elements and the ideal ⟦(p)⟧ remains prime: ⟦p⟧ is inert."
       ],
       [
-        "若有两个不同根，中国剩余定理使商成为 ⟦\\mathbb F_p\\times\\mathbb F_p⟧，根对应两个素理想，称为分裂；若有重根则有非零幂零元，得到二次分歧。",
-        "Two distinct roots give ⟦\\mathbb F_p\\times\\mathbb F_p⟧ by the Chinese remainder theorem and therefore two prime ideals: split. A repeated root creates a nonzero nilpotent, giving ramification in the quadratic case."
+        "若 ⟦f(x)⟧ 有两个相异根，由中国剩余定理，商环同构于 ⟦\\mathbb F_p\\times\\mathbb F_p⟧，两个根各自对应一个素理想，称为分裂；若出现重根，商环中产生非零幂零元，在二次域中对应分歧。",
+        "Two distinct roots yield ⟦\\mathbb F_p\\times\\mathbb F_p⟧ by the Chinese remainder theorem, producing two distinct prime ideals (split). A repeated root produces a nonzero nilpotent element, which corresponds to ramification in a quadratic field."
       ],
       [
-        "对奇素数，配方把找根化成判别式是平方：⟦f(x)=x^2-bx+c=0⟧ 等价于 ⟦(2x-b)^2=b^2-4c=D⟧。对 ⟦p=2⟧ 不能除以 2，要直接在 ⟦\\mathbb F_2⟧ 中处理。",
-        "For odd primes complete the square: ⟦f(x)=x^2-bx+c=0⟧ is equivalent to ⟦(2x-b)^2=b^2-4c=D⟧. At ⟦p=2⟧ we cannot divide by two, so work directly in ⟦\\mathbb F_2⟧."
+        "对奇素数 ⟦p⟧，配方即可把求根转化为判别式是否为平方：方程 ⟦f(x)=x^2-bx+c=0⟧ 等价于 ⟦(2x-b)^2=b^2-4c=D⟧。对于 ⟦p=2⟧ 不能除以 2，需直接在二元域 ⟦\\mathbb F_2⟧ 中验证根的分布。",
+        "For odd primes, completing the square turns root-finding into testing whether the discriminant is a square, since ⟦f(x)=x^2-bx+c=0⟧ becomes ⟦(2x-b)^2=b^2-4c=D⟧. Because 2 is not invertible in ⟦\\mathbb F_2⟧, the case ⟦p=2⟧ is checked directly modulo 2."
       ],
       [
-        "正式取 ⟦K=\\mathbb Q(\\sqrt{-d})⟧，素数 ⟦d\\equiv9239\\pmod{18480}⟧。因 ⟦d\\equiv7\\pmod8⟧，判别式是 ⟦-d⟧，整数生成元 ⟦(1+\\sqrt{-d})/2⟧ 的多项式为 ⟦x^2-x+(d+1)/4⟧。常数项是偶数，所以模 2 有根 0、1，2 分裂。",
-        "The proof uses ⟦K=\\mathbb Q(\\sqrt{-d})⟧ with prime ⟦d\\equiv9239\\pmod{18480}⟧. Since ⟦d\\equiv7\\pmod8⟧ the discriminant is ⟦-d⟧ and ⟦(1+\\sqrt{-d})/2⟧ satisfies ⟦x^2-x+(d+1)/4⟧. The constant is even, so this has roots 0 and 1 modulo 2, and 2 splits."
+        "正式证明选取虚二次域 ⟦K=\\mathbb Q(\\sqrt{-d})⟧，其中素数 ⟦d\\equiv9239\\pmod{18480}⟧。由于 ⟦d\\equiv7\\pmod8⟧，基本判别式为 ⟦-d⟧，整数生成元 ⟦(1+\\sqrt{-d})/2⟧ 满足多项式 ⟦x^2-x+(d+1)/4⟧；其常数项为偶数，在模 2 下有 0 和 1 两个相异根，故 2 分裂。",
+        "The main proof selects ⟦K=\\mathbb Q(\\sqrt{-d})⟧ with a prime ⟦d\\equiv9239\\pmod{18480}⟧. Since ⟦d\\equiv7\\pmod8⟧, the discriminant is ⟦-d⟧ and the integral generator ⟦(1+\\sqrt{-d})/2⟧ satisfies ⟦x^2-x+(d+1)/4⟧; its even constant term leaves roots 0 and 1 modulo 2, so 2 splits."
       ],
       [
-        "每个奇 ⟦p\\mid Q=18480=16\\cdot3\\cdot5\\cdot7\\cdot11⟧ 都满足 ⟦d\\equiv-1\\pmod p⟧，因为 ⟦p\\mid Q/2⟧，故 ⟦-d\\equiv1\\pmod p⟧，全都分裂。二次互反律再把 ⟦(-d/p)⟧ 写为 ⟦(p/d)⟧；补充律处理 2。这里 ⟦d⟧ 是唯一分歧素数。",
-        "Each odd ⟦p\\mid Q=18480=16\\cdot3\\cdot5\\cdot7\\cdot11⟧ divides ⟦Q/2⟧, so ⟦d\\equiv-1\\pmod p⟧ and ⟦-d\\equiv1\\pmod p⟧. All split. Quadratic reciprocity rewrites ⟦(-d/p)⟧ as ⟦(p/d)⟧; the supplementary law treats 2. Here ⟦d⟧ is the only ramified prime."
+        "对于整除 ⟦Q=18480=16\\cdot3\\cdot5\\cdot7\\cdot11⟧ 的每个奇素数 ⟦p⟧，由 ⟦p\\mid Q/2⟧ 与同余条件可知 ⟦d\\equiv-1\\pmod p⟧，即 ⟦-d\\equiv1\\pmod p⟧，因而这些素数全部在 ⟦K⟧ 中分裂。对于其他素数，二次互反律将 ⟦(-d/p)⟧ 改写为 ⟦(p/d)⟧（素数 2 由补充律处理），而 ⟦d⟧ 是该域中唯一的分歧素数。",
+        "Every odd prime ⟦p\\mid Q=18480=16\\cdot3\\cdot5\\cdot7\\cdot11⟧ divides ⟦Q/2⟧, giving ⟦d\\equiv-1\\pmod p⟧ and ⟦-d\\equiv1\\pmod p⟧, so all prime divisors of ⟦Q⟧ split. Quadratic reciprocity rewrites ⟦(-d/p)⟧ as ⟦(p/d)⟧ (with the supplementary law for 2), leaving ⟦d⟧ as the sole ramified prime."
       ]
     ],
     "example": [
       [
-        "在 ⟦\\mathbb Z[i]⟧，多项式是 ⟦x^2+1⟧：模 3 无根；模 5 的根是 2 和 3，且 ⟦5=(2+i)(2-i)⟧；模 2 有重根 1，且 ⟦2=-i(1+i)^2⟧。",
-        "In ⟦\\mathbb Z[i]⟧ the polynomial is ⟦x^2+1⟧. It has no root mod 3, roots 2 and 3 mod 5 with ⟦5=(2+i)(2-i)⟧, and a double root 1 mod 2 with ⟦2=-i(1+i)^2⟧."
+        "在高斯整数环 ⟦\\mathbb Z[i]⟧ 中，极小多项式为 ⟦x^2+1⟧：模 3 时无根，故 3 惰性；模 5 时有根 2 和 3，对应分解 ⟦5=(2+i)(2-i)⟧；模 2 时有重根 1，对应分解 ⟦2=-i(1+i)^2⟧。",
+        "In ⟦\\mathbb Z[i]⟧ the minimal polynomial is ⟦x^2+1⟧: it has no root modulo 3 (inert), roots 2 and 3 modulo 5 giving ⟦5=(2+i)(2-i)⟧ (split), and a double root 1 modulo 2 giving ⟦2=-i(1+i)^2⟧ (ramified)."
       ]
     ],
     "figure": [
-      "左图以 ⟦1:1⟧ 等距像素绘出 ⟦\\mathbb{Z}[i]⟧ 范数圆周：分歧 ⟦1+i\\,(N=2)⟧、不含整格点的惰性蓝圆 ⟦r=\\sqrt{3}⟧ 与分裂 ⟦2\\pm i\\,(N=5)⟧；右图列出高斯整数分解样例（非正式证明中的一般虚二次域）。",
-      "Left: true-aspect ⟦\\mathbb{Z}[i]⟧ norm circles highlighting ramified ⟦1+i\\,(N=2)⟧, empty inert circle ⟦r=\\sqrt{3}⟧, and split ⟦2\\pm i\\,(N=5)⟧; right: classification table over ⟦\\mathbb{Z}[i]⟧."
+      "左图以 ⟦1:1⟧ 等距网格绘出高斯整数环 ⟦\\mathbb{Z}[i]⟧ 的范数圆周：分歧素数 2 对应的圆周穿过格点 ⟦1+i\\,(N=2)⟧，惰性素数 3 对应的蓝圆 ⟦r=\\sqrt{3}⟧ 上不含整格点，分裂素数 5 对应的圆周则穿过 ⟦2\\pm i\\,(N=5)⟧；右表汇总 ⟦\\mathbb{Z}[i]⟧ 中这三类素数的分解情况，用以展示二次域素理想分类模型。",
+      "Left: true-aspect norm circles in ⟦\\mathbb{Z}[i]⟧ showing ramified ⟦1+i\\,(N=2)⟧, the empty inert circle ⟦r=\\sqrt{3}⟧, and split ⟦2\\pm i\\,(N=5)⟧; right: the classification table over ⟦\\mathbb{Z}[i]⟧ illustrating the three splitting types."
     ],
     "why": [
-      "惰性使 Frobenius 在二次域上像复共轭；解析侧只需特征值，算术侧则通过它得到强制整除。",
-      "At inert primes Frobenius acts as conjugation on the quadratic field. The analytic side needs only the character value; the arithmetic side uses this action for forced divisibility."
+      "在惰性素数处，Frobenius 映射在二次域上表现为复共轭作用；解析一侧只需要二次特征值 ⟦\\chi_d(p)=-1⟧，算术一侧则借助这一共轭配对来确立导数的强制整除性。",
+      "At inert primes, Frobenius acts on the quadratic field as complex conjugation. The analytic side reads only the character value ⟦-1⟧, whereas the arithmetic side uses this conjugation symmetry to force derivative divisibility."
     ],
     "check": {
       "q": [
-        "不可约时商域大小是 ⟦p⟧ 还是 ⟦p^2⟧？",
-        "When the polynomial is irreducible, does the quotient have ⟦p⟧ or ⟦p^2⟧ elements?"
+        "当多项式 ⟦f(x)⟧ 模 ⟦p⟧ 不可约时，商环 ⟦\\mathbb F_p[x]/(f)⟧ 构成的有限域有多少个元素？",
+        "When the quadratic polynomial ⟦f(x)⟧ is irreducible modulo ⟦p⟧, how many elements does the quotient field ⟦\\mathbb F_p[x]/(f)⟧ contain?"
       ],
       "a": [
-        "每个余类唯一写成 ⟦a+b\\omega⟧，各有 ⟦p⟧ 种选择，所以是 ⟦p^2⟧；关键是它没有零因子。",
-        "Each class is uniquely ⟦a+b\\omega⟧ with ⟦p⟧ choices for each coefficient, giving ⟦p^2⟧. Crucially, there are no zero divisors."
+        "每个剩余类都可唯一写成 ⟦a+b\\omega⟧，系数 ⟦a,b\\in\\mathbb F_p⟧ 各有 ⟦p⟧ 种取值，因此商域共有 ⟦p^2⟧ 个元素且不含零因子。",
+        "Each residue class has a unique representative ⟦a+b\\omega⟧ with ⟦p⟧ choices for each coefficient, giving a field of ⟦p^2⟧ elements with no zero divisors."
       ]
     },
     "refs": [
@@ -514,15 +514,15 @@
         "1801 (Gauss); 1871 (Dedekind ideal theory); 1880–1896 (Frobenius automorphism)"
       ],
       "context": [
-        "高斯在研究哪些素数能表成二次型时已发现素数按剩余类展现周期分解；1871 年戴德金在增补狄利克雷《数论讲义》第 X 篇中以素理想正式区分分裂、惰性与分歧三种命运。弗罗贝尼乌斯（1880–1896 年）随即把剩余域幂次映射归结为伽罗瓦自同构，打通 ⟦\\chi_D(p)=-1⟧ 与惰性素数的联系。",
-        "Investigating which primes represent integers via binary quadratic forms, Carl Friedrich Gauss discovered in 1801 that primes split or stay prime according to modular congruences. Richard Dedekind translated those arithmetic laws into prime ideals in Supplement X to Dirichlet's lectures (1871), separating split, inert, and ramified primes; Georg Frobenius (1880–1896) tied splitting types directly to Galois automorphisms, binding ⟦\\chi_D(p)=-1⟧ cleanly to inert primes."
+        "高斯于 1801 年研究哪些整数能表示为二元二次型时，发现素数的分解行为随同余类呈周期变化；1871 年，戴德金在增补狄利克雷《数论讲义》第 X 篇时借助素理想正式区分了分裂、惰性与分歧三种命运。弗罗贝尼乌斯（1880–1896 年）随后将剩余域上的幂次映射归结为伽罗瓦群元素，把 ⟦\\chi_D(p)=-1⟧ 与惰性素数直接联系起来。",
+        "Investigating which integers are represented by binary quadratic forms, Carl Friedrich Gauss discovered in 1801 that primes split or stay prime according to modular congruences. Richard Dedekind expressed those arithmetic laws via prime ideals in Supplement X to Dirichlet's lectures (1871), separating split, inert, and ramified primes; Georg Frobenius (1880–1896) tied splitting behavior directly to Galois automorphisms, linking ⟦\\chi_D(p)=-1⟧ to inert primes."
       ]
     }
   },
   "gauss": {
     "lead": [
-      "把一个周期的特征值拆成旋转波。每个非零波的振幅只有平方根大小；这控制了任意一段连续整数上可能剩下多少特征和。",
-      "Split one period of a character into rotating waves. Every nonzero wave has square-root amplitude, limiting what can remain when the character is summed over a consecutive interval."
+      "将周期为 ⟦q⟧ 的特征展开为离散傅里叶波，每个非零频率的振幅仅为 ⟦\\sqrt q⟧，由此可控制连续整数区间上的特征和。",
+      "Decomposing one period of a character into rotating Fourier waves reveals that every nonzero mode has square-root amplitude ⟦\\sqrt q⟧, which bounds the character sum over any consecutive interval of integers."
     ],
     "terms": [
       [
@@ -531,8 +531,8 @@
           "⟦e_q(x)⟧"
         ],
         [
-          "复单位根 ⟦e^{2\\pi i x/q}⟧。",
-          "The root of unity ⟦e^{2\\pi i x/q}⟧."
+          "简记单位根指数函数 ⟦e^{2\\pi i x/q}⟧。",
+          "Shorthand for the root of unity ⟦e^{2\\pi i x/q}⟧."
         ]
       ],
       [
@@ -541,8 +541,8 @@
           "Primitive character"
         ],
         [
-          "不由更小且整除 ⟦q⟧ 的模数诱导；非平凡本原特征的完整周期和为零。",
-          "Not induced from any proper divisor modulus of ⟦q⟧. A nonprincipal primitive character sums to zero over a period."
+          "不能由整除 ⟦q⟧ 的真因子模数诱导出的 Dirichlet 特征；非主本原特征在一个完整周期上的和为零。",
+          "A character not induced by any proper divisor of ⟦q⟧; every nonprincipal primitive character sums to zero over a full period."
         ]
       ],
       [
@@ -551,59 +551,59 @@
           "Gauss sum ⟦\\tau(\\chi)⟧"
         ],
         [
-          "特征的 1 号 Fourier 系数 ⟦\\sum_{a\\bmod q}\\chi(a)e_q(a)⟧。",
-          "Its frequency-one Fourier coefficient ⟦\\sum_{a\\bmod q}\\chi(a)e_q(a)⟧."
+          "特征 ⟦\\chi⟧ 的第 1 号离散 Fourier 系数 ⟦\\sum_{a\\bmod q}\\chi(a)e_q(a)⟧。",
+          "The frequency-one discrete Fourier coefficient ⟦\\sum_{a\\bmod q}\\chi(a)e_q(a)⟧."
         ]
       ]
     ],
     "steps": [
       [
-        "设 ⟦G(k)=\\sum_{a\\bmod q}\\chi(a)e_q(ka)⟧。若 ⟦(k,q)=1⟧，令 ⟦b=ka⟧ 重排整周期，于是 ⟦G(k)=\\overline{\\chi(k)}\\tau(\\chi)⟧。",
-        "Let ⟦G(k)=\\sum_{a\\bmod q}\\chi(a)e_q(ka)⟧. For ⟦(k,q)=1⟧, reindex by ⟦b=ka⟧ to get ⟦G(k)=\\overline{\\chi(k)}\\tau(\\chi)⟧."
+        "令 ⟦G(k)=\\sum_{a\\bmod q}\\chi(a)e_q(ka)⟧。当 ⟦(k,q)=1⟧ 时，作变量替换 ⟦b=ka⟧ 重排模 ⟦q⟧ 的完整周期，立刻得出 ⟦G(k)=\\overline{\\chi(k)}\\tau(\\chi)⟧。",
+        "Define ⟦G(k)=\\sum_{a\\bmod q}\\chi(a)e_q(ka)⟧. Whenever ⟦(k,q)=1⟧, reindexing the full period via ⟦b=ka⟧ gives ⟦G(k)=\\overline{\\chi(k)}\\tau(\\chi)⟧."
       ],
       [
-        "若 ⟦g=(k,q)>1⟧，加法相位只依赖 ⟦a\\bmod q/g⟧。本原性保证存在单位 ⟦u\\equiv1\\pmod{q/g}⟧ 而 ⟦\\chi(u)\\ne1⟧；否则特征会经模 ⟦q/g⟧ 的单位群因子化。将 ⟦a⟧ 乘 ⟦u⟧，相位不变，迫使 ⟦G(k)=0⟧。",
-        "If ⟦g=(k,q)>1⟧, the additive phase depends only on ⟦a\\bmod q/g⟧. Primitivity gives a unit ⟦u\\equiv1\\pmod{q/g}⟧ with ⟦\\chi(u)\\ne1⟧; otherwise the character would factor through the unit group modulo ⟦q/g⟧. Multiplication by ⟦u⟧ preserves the phase and forces ⟦G(k)=0⟧."
+        "当 ⟦g=(k,q)>1⟧ 时，加法相位 ⟦e_q(ka)⟧ 只依赖 ⟦a\\bmod q/g⟧。由本原性，必存在单位元 ⟦u\\equiv1\\pmod{q/g}⟧ 满足 ⟦\\chi(u)\\ne1⟧（否则 ⟦\\chi⟧ 将经由模 ⟦q/g⟧ 的单位群分解）；把求和变量 ⟦a⟧ 替换为 ⟦ua⟧，相位保持不变而总和乘以 ⟦\\chi(u)⟧，迫使 ⟦G(k)=0⟧。",
+        "If ⟦g=(k,q)>1⟧, the additive phase ⟦e_q(ka)⟧ depends only on ⟦a\\bmod q/g⟧. Primitivity guarantees a unit ⟦u\\equiv1\\pmod{q/g}⟧ with ⟦\\chi(u)\\ne1⟧, as otherwise ⟦\\chi⟧ would factor through units modulo ⟦q/g⟧; multiplying ⟦a⟧ by ⟦u⟧ leaves the phase invariant and forces ⟦G(k)=0⟧."
       ],
       [
-        "Parseval 来自单位根正交：展开 ⟦\\sum_k|G(k)|^2⟧，不同 ⟦a⟧ 的交叉项消失，得 ⟦q\\sum_a|\\chi(a)|^2=q\\varphi(q)⟧。左边也等于 ⟦\\varphi(q)|\\tau(\\chi)|^2⟧，所以模长是 ⟦\\sqrt q⟧。",
-        "Parseval follows by expanding ⟦\\sum_k|G(k)|^2⟧: root-of-unity orthogonality kills the cross terms, leaving ⟦q\\sum_a|\\chi(a)|^2=q\\varphi(q)⟧. The left side is also ⟦\\varphi(q)|\\tau(\\chi)|^2⟧, giving magnitude ⟦\\sqrt q⟧."
+        "利用单位根正交性证明 Parseval 恒等式：展开 ⟦\\sum_k|G(k)|^2⟧ 后，不同 ⟦a⟧ 之间的交叉项求和为零，只留下 ⟦q\\sum_a|\\chi(a)|^2=q\\varphi(q)⟧。另一方面，左端又等于 ⟦\\varphi(q)|\\tau(\\chi)|^2⟧，由此解出 Gauss 和的模长为 ⟦\\sqrt q⟧。",
+        "Parseval's identity follows from orthogonality of roots of unity: expanding ⟦\\sum_k|G(k)|^2⟧ cancels all cross terms with distinct ⟦a⟧, leaving ⟦q\\sum_a|\\chi(a)|^2=q\\varphi(q)⟧. Since the left side also equals ⟦\\varphi(q)|\\tau(\\chi)|^2⟧, it follows that ⟦|\\tau(\\chi)|=\\sqrt q⟧."
       ],
       [
-        "反演公式为 ⟦\\chi(n)=q^{-1}\\sum_k G(k)e_q(-kn)⟧。非主特征可删掉区间中的完整周期，且零频率为零。几何级数给 ⟪\\left|\\sum_{M<n\\le M+H}e_q(-kn)\\right|\\le\\min\\!\\left(H,\\frac{1}{|\\sin(\\pi k/q)|}\\right)\\ll \\frac{q}{\\min(k,q-k)}.⟫",
-        "Fourier inversion gives ⟦\\chi(n)=q^{-1}\\sum_k G(k)e_q(-kn)⟧. For a nonprincipal character complete periods contribute zero, as does frequency zero. A geometric series gives ⟪\\left|\\sum_{M<n\\le M+H}e_q(-kn)\\right|\\le\\min\\!\\left(H,\\frac{1}{|\\sin(\\pi k/q)|}\\right)\\ll \\frac{q}{\\min(k,q-k)}.⟫"
+        "离散 Fourier 反演给出 ⟦\\chi(n)=q^{-1}\\sum_k G(k)e_q(-kn)⟧。对于非主特征，区间内的完整周期与零频率项的贡献均为零；对其余频率上的几何级数求和，得到 ⟪\\left|\\sum_{M<n\\le M+H}e_q(-kn)\\right|\\le\\min\\!\\left(H,\\frac{1}{|\\sin(\\pi k/q)|}\\right)\\ll \\frac{q}{\\min(k,q-k)}.⟫",
+        "Fourier inversion yields ⟦\\chi(n)=q^{-1}\\sum_k G(k)e_q(-kn)⟧. For a nonprincipal character, both complete periods and the zero frequency contribute nothing, while summing the geometric series at each nonzero frequency gives ⟪\\left|\\sum_{M<n\\le M+H}e_q(-kn)\\right|\\le\\min\\!\\left(H,\\frac{1}{|\\sin(\\pi k/q)|}\\right)\\ll \\frac{q}{\\min(k,q-k)}.⟫"
       ],
       [
-        "相加留下调和和 ⟦\\sum_{k\\le q/2}1/k=O(\\log q)⟧；再乘 Fourier 反演中的 ⟦q^{-1}\\sqrt q⟧ 和分子 ⟦q⟧，得 Pólya–Vinogradov 界 ⟦O(\\sqrt q\\log q)⟧。",
-        "Sum the harmonic bound ⟦\\sum_{k\\le q/2}1/k=O(\\log q)⟧; the remaining factors are ⟦q^{-1}\\sqrt q⟧ from inversion and ⟦q⟧ from the geometric series. This proves the Pólya–Vinogradov bound ⟦O(\\sqrt q\\log q)⟧."
+        "将各频率界相加，产生调和和 ⟦\\sum_{k\\le q/2}1/k=O(\\log q)⟧；连同反演系数 ⟦q^{-1}\\sqrt q⟧ 以及几何级数界中的分子 ⟦q⟧，合起来即得 Pólya–Vinogradov 界 ⟦O(\\sqrt q\\log q)⟧。",
+        "Summing these bounds across frequencies produces the harmonic sum ⟦\\sum_{k\\le q/2}1/k=O(\\log q)⟧; combining this with the inversion factor ⟦q^{-1}\\sqrt q⟧ and the numerator ⟦q⟧ from the geometric series yields the Pólya–Vinogradov bound ⟦O(\\sqrt q\\log q)⟧."
       ],
       [
-        "后面会遇到非本原的非主 Jacobi 特征。设本原导子为 ⟦q_0⟧、原模数 ⟦m⟧。对额外素因子的互素条件做容斥，每项是较短区间上的本原特征和。项数至多 ⟦2^{\\omega(m/q_0)}\\ll\\sqrt{m/q_0}⟧（对素数 ⟦p\\ge5⟧ 有 ⟦2\\le\\sqrt p⟧，2、3 用固定常数吸收）。因此仍为 ⟦O(\\sqrt m\\log(2m))⟧。",
-        "Later we need nonprincipal Jacobi characters that may be imprimitive. With conductor ⟦q_0⟧ and modulus ⟦m⟧, inclusion–exclusion imposes coprimality at the extra primes; each term is a primitive interval sum. There are at most ⟦2^{\\omega(m/q_0)}\\ll\\sqrt{m/q_0}⟧ terms (use ⟦2\\le\\sqrt p⟧ for ⟦p\\ge5⟧, absorbing 2 and 3 in a constant). The bound is still ⟦O(\\sqrt m\\log(2m))⟧."
+        "后文零密度估计还会遇到未必本原的非主 Jacobi 特征。设其模数为 ⟦m⟧、本原导子为 ⟦q_0⟧：对多余素因子的互素条件做容斥展开后，每项均为较短区间上的本原特征和。项数至多 ⟦2^{\\omega(m/q_0)}\\ll\\sqrt{m/q_0}⟧（因素数 ⟦p\\ge5⟧ 满足 ⟦2\\le\\sqrt p⟧，素数 2 和 3 的因子可并入常数），因此总和依然满足 ⟦O(\\sqrt m\\log(2m))⟧。",
+        "In the zero-density argument we also encounter nonprincipal Jacobi characters of modulus ⟦m⟧ and conductor ⟦q_0\\mid m⟧ that may be imprimitive. Applying inclusion–exclusion to enforce coprimality at the extra prime divisors expresses the sum as at most ⟦2^{\\omega(m/q_0)}\\ll\\sqrt{m/q_0}⟧ primitive interval sums (since ⟦2\\le\\sqrt p⟧ for ⟦p\\ge5⟧, absorbing 2 and 3 into the implied constant), preserving the bound ⟦O(\\sqrt m\\log(2m))⟧."
       ]
     ],
     "example": [
       [
-        "模 4 的非主特征在 1、3 的值为 ⟦1,-1⟧。两项为 ⟦1\\cdot i=i⟧ 和 ⟦(-1)(-i)=i⟧；相加为 ⟦2i⟧，模长为 ⟦\\sqrt4⟧。",
-        "The nonprincipal character modulo 4 is ⟦1,-1⟧ at 1 and 3. The terms are ⟦1\\cdot i=i⟧ and ⟦(-1)(-i)=i⟧, giving ⟦2i⟧ of magnitude ⟦\\sqrt4⟧."
+        "模 4 的非主特征在 1 和 3 处分别取值 ⟦1,-1⟧。计算其 Gauss 和时，两项分别为 ⟦1\\cdot i=i⟧ 与 ⟦(-1)(-i)=i⟧，相加得 ⟦2i⟧，模长恰好等于 ⟦\\sqrt4=2⟧。",
+        "The nonprincipal character modulo 4 takes values ⟦1,-1⟧ at 1 and 3. Its two nonzero terms in the Gauss sum are ⟦1\\cdot i=i⟧ and ⟦(-1)(-i)=i⟧, summing to ⟦2i⟧ of modulus ⟦\\sqrt4=2⟧."
       ]
     ],
     "figure": [
-      "向量图显示两支向上箭头：负特征值把原本向下的第二个单位根翻成向上。",
-      "The vector diagram has two upward arrows: the negative character value reverses the second root of unity, which originally points down."
+      "左图在复平面虚轴上画出模 4 非主特征 Gauss 和的两段向量 ⟦1\\cdot i=i⟧（蓝）与 ⟦(-1)(-i)=i⟧（金）：第二个单位根因乘以特征值 ⟦-1⟧ 而反向朝上，两箭头首尾相接得到 ⟦2i⟧；右图列出对应的计算式与模长 ⟦|\\tau(\\chi_4)|=2⟧。",
+      "Left: the two vector contributions ⟦1\\cdot i=i⟧ (blue) and ⟦(-1)(-i)=i⟧ (gold) along the imaginary axis, where the negative character value flips the second root of unity upward to sum to ⟦2i⟧; right: the evaluation and modulus ⟦|\\tau(\\chi_4)|=2⟧."
     ],
     "why": [
-      "零密度证明对大量可能的扭转求平均。非平方配对给出非主特征和，以上界保证这些配对在平均中不会过大。",
-      "The density proof averages over many candidate twists. Nonsquare pairs produce nonprincipal character sums, and this bound controls them in the average."
+      "零密度证明对大量候选扭转求平均，非平方配对产生非主特征求和，该上界确保它们在平均中受控。",
+      "The zero-density argument averages over many candidate twists, where nonsquare index pairs generate nonprincipal character sums that must remain controlled in the average."
     ],
     "check": {
       "q": [
-        "平方根从哪一步来，对数又从哪一步来？",
-        "Which step supplies the square root, and which supplies the logarithm?"
+        "Pólya–Vinogradov 界中的 ⟦\\sqrt q⟧ 因子与 ⟦\\log q⟧ 因子分别来自哪一步推导？",
+        "Which step of the derivation contributes the factor ⟦\\sqrt q⟧, and which contributes ⟦\\log q⟧?"
       ],
       "a": [
-        "Parseval 给 ⟦|\\tau|=\\sqrt q⟧，而几何级数的频率界做调和求和给 ⟦\\log q⟧。",
-        "Parseval gives ⟦|\\tau|=\\sqrt q⟧. Summing the geometric-series frequency bounds gives the harmonic factor ⟦\\log q⟧."
+        "Parseval 恒等式确定了 Gauss 和模长 ⟦|\\tau(\\chi)|=\\sqrt q⟧，而对各频率的几何级数上界求和产生的调和和给出 ⟦\\log q⟧。",
+        "Parseval's identity fixes the Gauss sum magnitude ⟦|\\tau(\\chi)|=\\sqrt q⟧, while summing the geometric-series frequency bounds produces the harmonic factor ⟦\\log q⟧."
       ]
     },
     "history": {
@@ -616,15 +616,15 @@
         "1801 & 1811 (Gauss sums); 1918 (Pólya–Vinogradov interval bound)"
       ],
       "context": [
-        "高斯于 1801 年《算术研究》研究正十七边形尺规作图（分圆理论）时引入二次特征与单位根加权和，并在 1811 年经过四年苦思确定其符号（用正交性立得模长 ⟦\\sqrt q⟧），以此给出二次互反律新证。百余年后，波利亚与维诺格拉多夫于 1918 年在各自独立论文中把高斯和傅里叶展开化为区间特征和 ⟦O(\\sqrt q\\log q)⟧ 估计。",
-        "While developing cyclotomy for constructing regular polygons in 1801 and resolving a delicate four-year sign mystery in 1811, Carl Friedrich Gauss evaluated quadratic sums over roots of unity—whose exact modulus ⟦\\sqrt q⟧ follows from character orthogonality. More than a century later, George Pólya and Ivan Matveyevich Vinogradov independently applied finite Fourier expansion in 1918 to win the sharp ⟦O(\\sqrt q\\log q)⟧ interval bound."
+        "高斯于 1801 年《算术研究》研究分圆理论时引入二次特征的单位根加权和，后于 1811 年确定其符号（模长 ⟦\\sqrt q⟧ 由正交性直接得出），给出二次互反律的新证。百余年后，波利亚与维诺格拉多夫于 1918 年各自用有限傅里叶展开证出 ⟦O(\\sqrt q\\log q)⟧ 区间特征和界。",
+        "While developing cyclotomy for regular polygons in 1801 and resolving the sign of quadratic Gauss sums in 1811, Carl Friedrich Gauss analyzed character-weighted sums over roots of unity, whose modulus ⟦\\sqrt q⟧ follows from character orthogonality, giving a new proof of quadratic reciprocity. Over a century later, George Pólya and Ivan Matveyevich Vinogradov independently used finite Fourier expansion in 1918 to establish the ⟦O(\\sqrt q\\log q)⟧ interval bound."
       ]
     }
   },
   "density": {
     "lead": [
-      "并不需要证明每一个二次扭转满足 GRH。锁定一个盒子后，只要找到一个允许的素数 ⟦d⟧，让所有固定模 ⟦Q⟧ 的扭转同时避开这个盒子。",
-      "We need not prove GRH for every quadratic twist. For one fixed box, it is enough to find one admissible prime ⟦d⟧ for which all the twists by characters modulo ⟦Q⟧ miss the box."
+      "这一步无需为每一个二次扭转 L 函数证明广义黎曼猜想。只要针对事先锁定的矩形盒，证明存在至少一枚满足同余条件的素数 ⟦d⟧，使模 ⟦Q⟧ 的全部特征扭转同时在该盒内没有零点即可。",
+      "The argument does not require GRH for every quadratic twist. For a single fixed rectangle, it suffices to find one admissible prime ⟦d⟧ for which every twist by characters modulo ⟦Q⟧ avoids zeros inside that box."
     ],
     "terms": [
       [
@@ -633,8 +633,8 @@
           "Box ⟦B⟧"
         ],
         [
-          "⟦\\beta\\le\\Re s\\le1,\\ |\\Im s|\\le H⟧，其中 ⟦\\beta=1/2+9\\delta<1⟧、⟦0<\\delta<1/18⟧，高度 ⟦H\\ge0⟧ 固定。",
-          "⟦\\beta\\le\\Re s\\le1,\\ |\\Im s|\\le H⟧ with fixed ⟦\\beta=1/2+9\\delta<1⟧, ⟦0<\\delta<1/18⟧ and height ⟦H\\ge0⟧."
+          "固定区域 ⟦\\beta\\le\\Re s\\le1,\\ |\\Im s|\\le H⟧，其中 ⟦\\beta=1/2+9\\delta<1⟧，⟦0<\\delta<1/18⟧，高度 ⟦H\\ge0⟧ 预先固定。",
+          "The fixed rectangle ⟦\\beta\\le\\Re s\\le1,\\ |\\Im s|\\le H⟧ with ⟦\\beta=1/2+9\\delta<1⟧, ⟦0<\\delta<1/18⟧, and fixed height ⟦H\\ge0⟧."
         ]
       ],
       [
@@ -643,8 +643,8 @@
           "Twist and conductor"
         ],
         [
-          "逐点相乘 ⟦\\psi\\chi_d⟧；导子（conductor）指诱导该特征的最小模数，非微分。",
-          "Multiply values to get ⟦\\psi\\chi_d⟧. The conductor is the smallest inducing modulus, not a derivative."
+          "将两特征逐点相乘得到扭转 ⟦\\psi\\chi_d⟧；这里的导子（conductor）指诱导该特征的最小正模数。",
+          "Pointwise multiplication yields the twist ⟦\\psi\\chi_d⟧; its conductor is the smallest modulus inducing that character."
         ]
       ],
       [
@@ -653,8 +653,8 @@
           "Möbius function ⟦\\mu⟧"
         ],
         [
-          "在带平方因子的整数上为 0，在 ⟦k⟧ 个不同素数的积上为 ⟦(-1)^k⟧；Euler 乘积给 ⟦\\sum\\mu(n)\\chi(n)n^{-s}=1/L(s,\\chi)⟧，先只在 ⟦\\Re s>1⟧ 使用。",
-          "Zero on integers with a squared prime factor, and ⟦(-1)^k⟧ on a product of ⟦k⟧ distinct primes. The Euler product gives ⟦\\sum\\mu(n)\\chi(n)n^{-s}=1/L(s,\\chi)⟧, used initially only for ⟦\\Re s>1⟧."
+          "对含平方素因子的整数取 0，对 ⟦k⟧ 个相异素数的乘积取 ⟦(-1)^k⟧；在 ⟦\\Re s>1⟧ 上由 Euler 乘积给出 ⟦\\sum\\mu(n)\\chi(n)n^{-s}=1/L(s,\\chi)⟧。",
+          "Zero on integers with a squared prime factor and ⟦(-1)^k⟧ on products of ⟦k⟧ distinct primes; for ⟦\\Re s>1⟧ its Euler product yields ⟦\\sum\\mu(n)\\chi(n)n^{-s}=1/L(s,\\chi)⟧."
         ]
       ],
       [
@@ -663,75 +663,75 @@
           "⟦T⟧ and parity ⟦j⟧"
         ],
         [
-          "⟦T^2=QX⟧ 控制候选 ⟦d\\le X⟧ 的导子；⟦\\chi(-1)=(-1)^j⟧。",
-          "⟦T^2=QX⟧ bounds the conductors for ⟦d\\le X⟧, and ⟦\\chi(-1)=(-1)^j⟧."
+          "参数 ⟦T^2=QX⟧ 用以统一限制候选 ⟦d\\le X⟧ 的导子；奇偶指标 ⟦j\\in\\{0,1\\}⟧ 由 ⟦\\chi(-1)=(-1)^j⟧ 决定。",
+          "The scale ⟦T^2=QX⟧ bounds the conductors for ⟦d\\le X⟧, while the parity ⟦j\\in\\{0,1\\}⟧ satisfies ⟦\\chi(-1)=(-1)^j⟧."
         ]
       ]
     ],
     "steps": [
       [
-        "先将每个 ⟦\\psi⟧ 换成本原诱导特征 ⟦\\psi^*⟧。与模 ⟦d⟧ 的本原 ⟦\\chi_d⟧ 相乘后仍本原，因为两导子互素。实际导子 ⟦q_\\psi d\\le QX=T^2⟧。被移除的有限 Euler 因子只有 ⟦\\Re s=0⟧ 才可能为零；它们不会影响盒子内的判定。",
-        "Replace each ⟦\\psi⟧ by its inducing primitive ⟦\\psi^*⟧. The product with the primitive character ⟦\\chi_d⟧ is primitive by coprimality, with conductor ⟦q_\\psi d\\le QX=T^2⟧. The omitted finite Euler factors can only vanish on ⟦\\Re s=0⟧, so they do not affect the box."
+        "先将每个 ⟦\\psi\\bmod Q⟧ 替换为诱导它的本原特征 ⟦\\psi^*⟧。由于导子 ⟦q_\\psi\\mid Q⟧ 与素数 ⟦d⟧ 互素，乘积 ⟦\\psi^*\\chi_d⟧ 仍为本原特征，其导子满足 ⟦q_\\psi d\\le QX=T^2⟧；省略的有限 Euler 因子仅在 ⟦\\Re s=0⟧ 上取零，不影响盒子 ⟦B⟧ 内的零点判定。",
+        "Replace each ⟦\\psi⟧ by its inducing primitive character ⟦\\psi^*⟧. Because ⟦q_\\psi\\mid Q⟧ is coprime to ⟦d⟧, the product ⟦\\psi^*\\chi_d⟧ remains primitive with conductor ⟦q_\\psi d\\le QX=T^2⟧; the omitted finite Euler factors vanish only on ⟦\\Re s=0⟧ and do not affect the box ⟦B⟧."
       ],
       [
-        "暂记任一本原扭转为 ⟦\\chi⟧。给系数列 ⟦c(n)⟧ 定义 ⟦\\theta_c(u)=u^{1/2}\\sum_{n\\ge1}c(n)(nu)^j e^{-\\pi n^2u^2}⟧，以及 ⟦J(c,T)=\\int_{1/T}^\\infty(|\\theta_c|+|\\theta_{\\mu c}|)\\,du/u⟧。短尺度 ⟦u⟧ 会看到约 ⟦1/u⟧ 项；高斯在超过此范围时迅速衰减。",
-        "Write a primitive twist as ⟦\\chi⟧. Define ⟦\\theta_c(u)=u^{1/2}\\sum_{n\\ge1}c(n)(nu)^j e^{-\\pi n^2u^2}⟧ and ⟦J(c,T)=\\int_{1/T}^\\infty(|\\theta_c|+|\\theta_{\\mu c}|)\\,du/u⟧. Small scale ⟦u⟧ sees about ⟦1/u⟧ terms, with Gaussian decay beyond that range."
+        "暂记任一本原扭转为 ⟦\\chi⟧。对系数序列 ⟦c(n)⟧ 定义核函数 ⟦\\theta_c(u)=u^{1/2}\\sum_{n\\ge1}c(n)(nu)^j e^{-\\pi n^2u^2}⟧，并记 ⟦J(c,T)=\\int_{1/T}^\\infty(|\\theta_c|+|\\theta_{\\mu c}|)\\,du/u⟧。在短尺度 ⟦u⟧ 处，求和有效范围约为 ⟦1/u⟧ 项，超出此范围后高斯因子迅速衰减。",
+        "Denote a general primitive twist by ⟦\\chi⟧. For any sequence ⟦c(n)⟧ define ⟦\\theta_c(u)=u^{1/2}\\sum_{n\\ge1}c(n)(nu)^j e^{-\\pi n^2u^2}⟧ and ⟦J(c,T)=\\int_{1/T}^\\infty(|\\theta_c|+|\\theta_{\\mu c}|)\\,du/u⟧. At small scale ⟦u⟧ roughly ⟦1/u⟧ terms contribute before the Gaussian tail decays rapidly."
       ],
       [
-        "对每个 ⟦n⟧ 换元 ⟦v=nu⟧，普通 Mellin 积分给 Gamma 因子 ⟦G_j(z)=\\tfrac12\\pi^{-(z+j)/2}\\Gamma((z+j)/2)⟧：⟦\\int_0^\\infty\\theta_\\chi(u)u^{z-1/2}\\,du/u=G_j(z)L(z,\\chi)⟧。取 ⟦M(z)=\\int_{1/T}^\\infty\\theta_{\\mu\\chi}(u)u^{z-1/2}\\,du/u⟧，定义 ⟦E(z)=G_j(z)L(z,\\chi)M(z)-G_j(z)^2⟧。如果盒子里有零点 ⟦\\rho⟧，那么 ⟦E(\\rho)=-G_j(\\rho)^2⟧，其模在固定盒子上有正下界。",
-        "In each term set ⟦v=nu⟧. Mellin integration gives ⟦G_j(z)=\\tfrac12\\pi^{-(z+j)/2}\\Gamma((z+j)/2)⟧ and ⟦\\int_0^\\infty\\theta_\\chi(u)u^{z-1/2}\\,du/u=G_j(z)L(z,\\chi)⟧. Take ⟦M(z)=\\int_{1/T}^\\infty\\theta_{\\mu\\chi}(u)u^{z-1/2}\\,du/u⟧ and ⟦E(z)=G_j(z)L(z,\\chi)M(z)-G_j(z)^2⟧. At a zero ⟦\\rho⟧ in the box, ⟦E(\\rho)=-G_j(\\rho)^2⟧, bounded away from zero there."
+        "对每一项作换元 ⟦v=nu⟧，Mellin 积分得 Gamma 因子 ⟦G_j(z)=\\tfrac12\\pi^{-(z+j)/2}\\Gamma((z+j)/2)⟧，满足 ⟦\\int_0^\\infty\\theta_\\chi(u)u^{z-1/2}\\,du/u=G_j(z)L(z,\\chi)⟧。令 ⟦M(z)=\\int_{1/T}^\\infty\\theta_{\\mu\\chi}(u)u^{z-1/2}\\,du/u⟧ 及 ⟦E(z)=G_j(z)L(z,\\chi)M(z)-G_j(z)^2⟧。若 ⟦B⟧ 中存在零点 ⟦\\rho⟧，则 ⟦E(\\rho)=-G_j(\\rho)^2⟧，其模长在固定盒上有正下界。",
+        "Substitute ⟦v=nu⟧ in each term. Mellin integration introduces ⟦G_j(z)=\\tfrac12\\pi^{-(z+j)/2}\\Gamma((z+j)/2)⟧ and gives the integral identity ⟦\\int_0^\\infty\\theta_\\chi(u)u^{z-1/2}\\,du/u=G_j(z)L(z,\\chi)⟧. Define the truncated integral ⟦M(z)=\\int_{1/T}^\\infty\\theta_{\\mu\\chi}(u)u^{z-1/2}\\,du/u⟧ and set ⟦E(z)=G_j(z)L(z,\\chi)M(z)-G_j(z)^2⟧. At any zero ⟦\\rho\\in B⟧, we have ⟦E(\\rho)=-G_j(\\rho)^2⟧, which is bounded away from zero across the fixed rectangle."
       ],
       [
-        "在 ⟦\\Re z=2⟧，未截断的 ⟦M⟧ 恰为 ⟦G_j/L⟧。由于 ⟦|\\theta_{\\mu\\chi}(u)|\\ll u^{-1/2}⟧，漏掉的积分绝对值为 ⟦O(\\int_0^{1/T}u^{3/2}u^{-1/2}\\,du/u)=O(T^{-1})⟧，从而 ⟦|E|\\ll T^{-1}⟧。在 ⟦\\Re z=1/2⟧，用 Poisson 加上本原 Gauss 和得到 theta 变换：绝对值把 ⟦u⟧ 映到 ⟦1/(qu)⟧（取共轭特征）。所以可将 ⟦u<q^{-1/2}⟧ 的积分折到 ⟦u>q^{-1/2}\\ge1/T⟧，得到 ⟦|E|\\ll1+J(\\chi,T)^2⟧。",
-        "On ⟦\\Re z=2⟧ the uncut ⟦M⟧ is ⟦G_j/L⟧. Since ⟦|\\theta_{\\mu\\chi}(u)|\\ll u^{-1/2}⟧, the deleted integral is ⟦O(\\int_0^{1/T}u^{3/2}u^{-1/2}\\,du/u)=O(T^{-1})⟧, hence ⟦|E|\\ll T^{-1}⟧. On ⟦\\Re z=1/2⟧, Poisson summation and the primitive Gauss sum give the theta transformation: in absolute value it exchanges ⟦u⟧ and ⟦1/(qu)⟧ with the conjugate character. Fold ⟦u<q^{-1/2}⟧ onto ⟦u>q^{-1/2}\\ge1/T⟧ to get ⟦|E|\\ll1+J(\\chi,T)^2⟧."
+        "在 ⟦\\Re z=2⟧ 上，未截断的 ⟦M⟧ 即为 ⟦G_j/L⟧；由 ⟦|\\theta_{\\mu\\chi}(u)|\\ll u^{-1/2}⟧，漏掉的积分至多 ⟦O(\\int_0^{1/T}u^{3/2}u^{-1/2}\\,du/u)=O(T^{-1})⟧，故 ⟦|E|\\ll T^{-1}⟧。在 ⟦\\Re z=1/2⟧ 上，Poisson 求和与本原 Gauss 和给出 theta 变换，其绝对值将 ⟦u⟧ 对偶至 ⟦1/(qu)⟧（取共轭特征）；将 ⟦u<q^{-1/2}⟧ 折叠至 ⟦u>q^{-1/2}\\ge1/T⟧，得 ⟦|E|\\ll1+J(\\chi,T)^2⟧。",
+        "On ⟦\\Re z=2⟧, the untruncated integral equals ⟦G_j/L⟧; because ⟦|\\theta_{\\mu\\chi}(u)|\\ll u^{-1/2}⟧, the omitted integral over ⟦(0,1/T)⟧ is ⟦O(\\int_0^{1/T}u^{3/2}u^{-1/2}\\,du/u)=O(T^{-1})⟧, so ⟦|E|\\ll T^{-1}⟧. On the critical line ⟦\\Re z=1/2⟧, Poisson summation and the primitive Gauss sum yield the theta transformation pairing ⟦u⟧ with ⟦1/(qu)⟧ for the conjugate character; folding ⟦u<q^{-1/2}⟧ onto ⟦u>q^{-1/2}\\ge1/T⟧ gives ⟦|E|\\ll1+J(\\chi,T)^2⟧."
       ],
       [
-        "在这一全纯条带用 Hadamard 三线定理。设 ⟦a=(\\Re\\rho-1/2)/(2-1/2)\\ge6\\delta⟧。若 ⟦J\\le T^{2\\delta}⟧，则 ⟦|E(\\rho)|\\ll T^{-a}T^{4\\delta(1-a)}\\le T^{-2\\delta}⟧，与正下界冲突。因此坏扭转必有 ⟦J>T^{2\\delta}⟧（⟦T⟧ 足够大）。",
-        "Apply Hadamard’s three-lines theorem on the holomorphic strip. At a zero, ⟦a=(\\Re\\rho-1/2)/(2-1/2)\\ge6\\delta⟧. If ⟦J\\le T^{2\\delta}⟧, then ⟦|E(\\rho)|\\ll T^{-a}T^{4\\delta(1-a)}\\le T^{-2\\delta}⟧, contradicting the positive lower bound. Thus a bad twist has ⟦J>T^{2\\delta}⟧ for sufficiently large ⟦T⟧."
+        "在该全纯竖带上用 Hadamard 三线定理，取 ⟦a=(\\Re\\rho-1/2)/(2-1/2)\\ge6\\delta⟧。若某扭转满足 ⟦J\\le T^{2\\delta}⟧，则三线插值给出 ⟦|E(\\rho)|\\ll T^{-a}T^{4\\delta(1-a)}\\le T^{-2\\delta}⟧，当 ⟦T⟧ 足够大时便与正下界矛盾。因此，盒内有零点的坏扭转必有 ⟦J>T^{2\\delta}⟧。",
+        "Applying Hadamard's three-lines theorem across this holomorphic strip with ⟦a=(\\Re\\rho-1/2)/(2-1/2)\\ge6\\delta⟧ shows that if ⟦J\\le T^{2\\delta}⟧ then ⟦|E(\\rho)|\\ll T^{-a}T^{4\\delta(1-a)}\\le T^{-2\\delta}⟧, contradicting the positive lower bound for sufficiently large ⟦T⟧. Every bad twist vanishing inside ⟦B⟧ must therefore satisfy ⟦J>T^{2\\delta}⟧."
       ],
       [
-        "为了求平均，将候选素数放进整数族：令 ⟦n^\\circ⟧ 为 ⟦n⟧ 的奇数部分，取 ⟦c_v(n)=\\psi^*(n)(-v/n^\\circ)⟧，括号是 Jacobi 符号。因 ⟦d\\equiv7\\pmod8⟧，二次互反律及 ⟦(2/d)=1⟧ 给 ⟦c_d=\\psi^*\\chi_d⟧。扩大到 ⟦v\\le T^2⟧ 只会增加非负总量。",
-        "Average over a larger integer family. With ⟦n^\\circ⟧ the odd part, let ⟦c_v(n)=\\psi^*(n)(-v/n^\\circ)⟧, where the parenthesis is the Jacobi symbol. Since ⟦d\\equiv7\\pmod8⟧, reciprocity and ⟦(2/d)=1⟧ give ⟦c_d=\\psi^*\\chi_d⟧. Extending to ⟦v\\le T^2⟧ can only increase the nonnegative sum."
+        "为对候选素数求平均，先放入更大整数族：令 ⟦n^\\circ⟧ 为 ⟦n⟧ 的奇数部分，取 ⟦c_v(n)=\\psi^*(n)(-v/n^\\circ)⟧（Jacobi 符号）。因 ⟦d\\equiv7\\pmod8⟧，二次互反律与 ⟦(2/d)=1⟧ 给出 ⟦c_d=\\psi^*\\chi_d⟧；扩大到全部整数 ⟦v\\le T^2⟧ 只会增大非负总和。",
+        "To average over candidates, embed the primes into a larger integer family: writing ⟦n^\\circ⟧ for the odd part of ⟦n⟧, set ⟦c_v(n)=\\psi^*(n)(-v/n^\\circ)⟧ using the Jacobi symbol. Since ⟦d\\equiv7\\pmod8⟧, quadratic reciprocity and ⟦(2/d)=1⟧ yield ⟦c_d=\\psi^*\\chi_d⟧, and extending the sum to all integers ⟦v\\le T^2⟧ only increases the nonnegative total."
       ],
       [
-        "展开 ⟦\\sum_v|\\theta_{c_v}(u)|^2⟧。配对 ⟦n,n\\prime⟧ 在 ⟦v⟧ 上给 Jacobi 特征，模数为 ⟦(nn\\prime)^\\circ⟧。平方模数的特征不提供抵消，只能用 ⟦T^2⟧；数到 ⟦n,n\\prime\\le Y⟧ 时，同一无平方因子奇数部分 ⟦b⟧ 的整数形如 ⟦2^k b m^2⟧，至多 ⟦O(\\sqrt{Y/b})⟧ 个（对 ⟦k⟧ 求几何级数），所以平方配对至多 ⟦O(Y\\log(2Y))⟧。",
-        "Expand ⟦\\sum_v|\\theta_{c_v}(u)|^2⟧. The pair ⟦n,n\\prime⟧ produces a Jacobi character in ⟦v⟧ with modulus ⟦(nn\\prime)^\\circ⟧. For a square modulus use the trivial bound ⟦T^2⟧. Up to ⟦n,n\\prime\\le Y⟧ the common squarefree odd part ⟦b⟧ gives integers ⟦2^k b m^2⟧, at most ⟦O(\\sqrt{Y/b})⟧ after summing geometrically over ⟦k⟧. Thus there are ⟦O(Y\\log(2Y))⟧ square pairs."
+        "展开 ⟦\\sum_v|\\theta_{c_v}(u)|^2⟧，指标对 ⟦(n,n\\prime)⟧ 对 ⟦v⟧ 产生模数为 ⟦(nn\\prime)^\\circ⟧ 的 Jacobi 特征。平方模数无抵消，取界 ⟦T^2⟧；在 ⟦n,n\\prime\\le Y⟧ 内，具同一无平方因子奇数部分 ⟦b⟧ 的整数均形如 ⟦2^k b m^2⟧，对 ⟦k⟧ 几何求和后至多 ⟦O(\\sqrt{Y/b})⟧ 个，故平方对总数至多 ⟦O(Y\\log(2Y))⟧。",
+        "Expand ⟦\\sum_v|\\theta_{c_v}(u)|^2⟧, where each pair ⟦(n,n\\prime)⟧ forms a Jacobi character in ⟦v⟧ of modulus ⟦(nn\\prime)^\\circ⟧. Square moduli offer no cancellation and take the bound ⟦T^2⟧; for ⟦n,n\\prime\\le Y⟧, integers sharing a squarefree odd part ⟦b⟧ have the form ⟦2^k b m^2⟧, yielding ⟦O(\\sqrt{Y/b})⟧ choices after summing geometrically over ⟦k⟧ and at most ⟦O(Y\\log(2Y))⟧ square pairs in total."
       ],
       [
-        "非平方时特征非主，Pólya–Vinogradov 给每对 ⟦O(\\sqrt{nn\\prime}\\log(2nn\\prime))⟧。在高斯有效范围 ⟦Y\\asymp 1/u⟧ 内，两项前因子合成 ⟦u⟧，故平方配对约贡献 ⟦uT^2Y\\log(2Y)⟧，非平方约 ⟦uY^3\\log(2Y)⟧。可用范围 ⟦Y\\asymp1/u⟧ 与高斯快速下降的倍增区间严格相加；因 ⟦u\\ge1/T⟧，两者均为 ⟦O(T^2\\log(2T))⟧。插入 ⟦\\mu(n)⟧ 不增界。",
-        "For nonsquares the character is nonprincipal. Pólya–Vinogradov gives ⟦O(\\sqrt{nn\\prime}\\log(2nn\\prime))⟧ per pair. At effective range ⟦Y\\asymp1/u⟧ the paired prefactor is ⟦u⟧, giving sizes ⟦uT^2Y\\log(2Y)⟧ for squares and ⟦uY^3\\log(2Y)⟧ for nonsquares. Sum over that range and Gaussian-decaying dyadic shells to make this rigorous. Since ⟦u\\ge1/T⟧ both are ⟦O(T^2\\log(2T))⟧. Inserting ⟦\\mu(n)⟧ does not increase the bounds."
+        "非平方时特征非主，Pólya–Vinogradov 给出每对界 ⟦O(\\sqrt{nn\\prime}\\log(2nn\\prime))⟧。在有效尺度 ⟦Y\\asymp 1/u⟧ 内，前因子合并为 ⟦u⟧，平方对贡献约 ⟦uT^2Y\\log(2Y)⟧，非平方对约 ⟦uY^3\\log(2Y)⟧；连同高斯指数衰减的倍增区间逐段求和后，在 ⟦u\\ge1/T⟧ 上均得 ⟦O(T^2\\log(2T))⟧，插入 ⟦\\mu(n)⟧ 不增该界。",
+        "When ⟦(nn\\prime)^\\circ⟧ is not a square, the Jacobi character is nonprincipal and Pólya–Vinogradov bounds each pair by ⟦O(\\sqrt{nn\\prime}\\log(2nn\\prime))⟧. In the Gaussian range ⟦Y\\asymp1/u⟧, the combined prefactor is ⟦u⟧, yielding ⟦uT^2Y\\log(2Y)⟧ from square pairs and ⟦uY^3\\log(2Y)⟧ from nonsquare pairs; summing over dyadic shells controlled by the Gaussian decay shows both contributions are ⟦O(T^2\\log(2T))⟧ for ⟦u\\ge1/T⟧, and inserting ⟦\\mu(n)⟧ preserves the bound."
       ],
       [
-        "对 ⟦v⟧ 用 Cauchy–Schwarz，将二阶矩转成一阶和；在 ⟦1/T\\le u\\le1⟧ 对 ⟦du/u⟧ 积分只多出 ⟦\\log T⟧，在 ⟦u\\ge1⟧ 用高斯尾。于是 ⟪\\sum_{v\\le T^2}J(c_v,T)\\ll T^2(\\log(2T))^{3/2}\\ll_\\delta T^{2+\\delta}.⟫ 每个坏 ⟦d⟧ 花掉至少 ⟦T^{2\\delta}⟧，故坏数有 ⟦O(T^{2-\\delta})=O(X^{1-\\delta/2})⟧ 个。",
-        "Apply Cauchy–Schwarz over ⟦v⟧ to pass from second to first moments. Integration over ⟦1/T\\le u\\le1⟧ against ⟦du/u⟧ costs ⟦\\log T⟧; above 1 use the Gaussian tail. Thus ⟪\\sum_{v\\le T^2}J(c_v,T)\\ll T^2(\\log(2T))^{3/2}\\ll_\\delta T^{2+\\delta}.⟫ Each bad ⟦d⟧ costs at least ⟦T^{2\\delta}⟧, so at most ⟦O(T^{2-\\delta})=O(X^{1-\\delta/2})⟧ are bad."
+        "对 ⟦v\\le T^2⟧ 用 Cauchy–Schwarz 将二阶矩化为一阶和；在 ⟦1/T\\le u\\le1⟧ 上对 ⟦du/u⟧ 积分带来 ⟦\\log T⟧，⟦u\\ge1⟧ 由高斯尾控制，得 ⟪\\sum_{v\\le T^2}J(c_v,T)\\ll T^2(\\log(2T))^{3/2}\\ll_\\delta T^{2+\\delta}.⟫ 每个坏 ⟦d⟧ 至少占 ⟦T^{2\\delta}⟧，故坏素数至多 ⟦O(T^{2-\\delta})=O(X^{1-\\delta/2})⟧ 个。",
+        "Applying Cauchy–Schwarz over ⟦v\\le T^2⟧ converts the second moment into a first-moment bound; integrating against ⟦du/u⟧ contributes ⟦\\log T⟧ on ⟦1/T\\le u\\le1⟧ while the Gaussian tail bounds ⟦u\\ge1⟧, giving ⟪\\sum_{v\\le T^2}J(c_v,T)\\ll T^2(\\log(2T))^{3/2}\\ll_\\delta T^{2+\\delta}.⟫ Since each bad ⟦d⟧ contributes at least ⟦T^{2\\delta}⟧, at most ⟦O(T^{2-\\delta})=O(X^{1-\\delta/2})⟧ primes are bad."
       ],
       [
-        "对固定的 ⟦\\varphi(Q)=3840⟧ 个特征取坏集合的并，次数不变；经典固定模 PNT 给约 ⟦X/[\\varphi(Q)\\log X]⟧ 个允许素数。两者之比 ⟦O(X^{-\\delta/2}\\log X)\\to0⟧。先给定假想零点，再定盒子，再选这个 ⟦d⟧，其后让 ⟦y\\to\\infty⟧ 时 ⟦d⟧ 固定。不需要假定任何扭转的 GRH。",
-        "Take the union of bad sets over the fixed ⟦\\varphi(Q)=3840⟧ characters; the exponent does not change. Classical fixed-modulus PNT counts about ⟦X/[\\varphi(Q)\\log X]⟧ eligible primes. The bad fraction is ⟦O(X^{-\\delta/2}\\log X)\\to0⟧. Start with the hypothetical zero, fix the box, then choose ⟦d⟧ and keep it fixed as ⟦y\\to\\infty⟧. No GRH for the twists is assumed."
+        "对固定的 ⟦\\varphi(Q)=3840⟧ 个特征所对应的坏素数集合取并，增长指数保持不变；另一方面，经典固定模数 PNT 保证在 ⟦X⟧ 以内约有 ⟦X/[\\varphi(Q)\\log X]⟧ 个满足同余条件的候选素数，两者之比 ⟦O(X^{-\\delta/2}\\log X)\\to0⟧。论证顺序是先给定假设零点、固定盒子 ⟦B⟧，再选定这个 ⟦d⟧ 并在随后令 ⟦y\\to\\infty⟧ 时保持固定，整个过程无需假定任何扭转函数的 GRH。",
+        "Taking the union of bad sets across the fixed ⟦\\varphi(Q)=3840⟧ characters preserves the power saving, whereas classical fixed-modulus PNT guarantees roughly ⟦X/[\\varphi(Q)\\log X]⟧ eligible primes up to ⟦X⟧, giving a bad fraction ⟦O(X^{-\\delta/2}\\log X)\\to0⟧. Thus, starting from a hypothetical zero, we fix the box ⟦B⟧, select one admissible ⟦d⟧, and hold it fixed as ⟦y\\to\\infty⟧ without assuming GRH for any twist."
       ]
     ],
     "example": [
       [
-        "若盒子从 ⟦\\beta=0.68⟧ 开始，⟦\\delta=(0.68-0.5)/9=0.02⟧。坏数的指数变成 ⟦0.99⟧，虽比 ⟦1⟧ 只少 ⟦0.01⟧，但 ⟦X^{-0.01}\\log X\\to0⟧，足以证明存在。",
-        "If the box begins at ⟦\\beta=0.68⟧, then ⟦\\delta=(0.68-0.5)/9=0.02⟧. The bad-count exponent is ⟦0.99⟧. That saves only ⟦0.01⟧ in the exponent, but ⟦X^{-0.01}\\log X\\to0⟧, enough for existence."
+        "若盒子左边界位于 ⟦\\beta=0.68⟧，则参数 ⟦\\delta=(0.68-0.5)/9=0.02⟧。坏素数个数的指数为 ⟦0.99⟧，虽然仅比 1 节省了 ⟦0.01⟧，但 ⟦X^{-0.01}\\log X\\to0⟧ 仍足以保证大 ⟦X⟧ 时必存在适用素数 ⟦d⟧。",
+        "If the box starts at ⟦\\beta=0.68⟧, then ⟦\\delta=(0.68-0.5)/9=0.02⟧ and the bad-prime count grows like ⟦X^{0.99}⟧. Although the exponent saving is only ⟦0.01⟧, ⟦X^{-0.01}\\log X\\to0⟧ already guarantees the existence of an admissible prime ⟦d⟧ for large ⟦X⟧."
       ]
     ],
     "figure": [
-      "示意图固定了盒子的左边与高度。它不展示实际零点，也不声称在全临界带中任何扭转都无零点。",
-      "The schematic fixes the left edge and height of the box. It plots no actual zeros and says nothing about the whole critical strip of every twist."
+      "示意图在临界带 ⟦0<\\Re s<1⟧ 内标出紧靠临界线右侧的固定矩形盒 ⟦B=\\{s:\\beta\\le\\Re s\\le 1,\\ |\\Im s|\\le H\\}⟧，用来同时覆盖假设非临界零点所在的复区域与实轴待检区间 ⟦[\\beta,1]⟧。",
+      "The schematic displays the fixed rectangle ⟦B=\\{s:\\beta\\le\\Re s\\le 1,\\ |\\Im s|\\le H\\}⟧ inside the critical strip, positioned strictly right of ⟦\\Re s=1/2⟧ to enclose both the hypothetical off-line zero and the real-axis segment ⟦[\\beta,1]⟧."
     ],
     "why": [
-      "盒子有两项工作：排除假想零点处的反号留数，也排除 Landau 会检查的实段上的反号极点。仅在非实零点周围挖一个小圆不够。",
-      "The box does two jobs: exclude opposite residues at the hypothetical zero and exclude opposite real poles along the segment where Landau looks. A tiny disk around a nonreal zero is not enough."
+      "矩形盒 ⟦B⟧ 同时承担两项任务：既要排除假设非临界零点 ⟦\\rho⟧ 处的反号扭转留数，也要排除 Landau 定理所检视的实轴区间 ⟦(\\beta,1)⟧ 上的反号扭转极点。",
+      "The rectangle ⟦B⟧ serves two purposes at once: it rules out canceling twist residues at the hypothetical zero ⟦\\rho⟧ and prevents opposite-sign twist poles along the real interval ⟦(\\beta,1)⟧ tested by Landau's theorem."
     ],
     "check": {
       "q": [
-        "坏数界中为什么能对 3840 个集合取并？",
-        "Why can we take a union over 3,840 bad sets?"
+        "为什么可以把 3840 个特征各自对应的坏素数集合合并起来一并排除？",
+        "Why does taking the union of bad prime sets across all 3,840 characters leave the existence argument intact?"
       ],
       "a": [
-        "3840 是固定数字，乘上它只改变常数，不丢掉 ⟦X⟧ 指数的节省。",
-        "3,840 is fixed, so the union changes the constant without losing the power saving in ⟦X⟧."
+        "3840 是由固定模数 ⟦Q=18480⟧ 决定的有限常数，取并集至多将该常数乘在坏素数上界前，不会削弱 ⟦X⟧ 的幂次节省。",
+        "Because ⟦\\varphi(18480)=3840⟧ is fixed, taking the union multiplies the upper bound by a constant factor without altering the power saving in ⟦X⟧."
       ]
     },
     "refs": [
@@ -753,15 +753,15 @@
         "1914–1940 (classical density); 1975–1995 (quadratic twist averages); November 2026 (fixed-box existence)"
       ],
       "context": [
-        "面对尚未证出的黎曼猜想，玻尔与朗道（1914）、卡尔松（1920）及英厄姆（1940）开创了“零密度估计”：即使不能消灭全部临界线外零点，也要证明它们罕见到不足以扰动素数规律；朱蒂拉与希思-布朗（1995）进一步将其扩展至二次特征族。2026 年 11 月证明正是沿此脉络，针对固定小盒选取出一枚零自由的适用素数扭转 ⟦d⟧。",
-        "With the Riemann Hypothesis still open, Harald Bohr and Edmund Landau (1914), Fritz Carlson (1920), and Albert Ingham (1940) pioneered zero-density bounds proving that any off-line zeros must be extremely scarce; Matti Jutila (1975) and D. R. Heath-Brown (1995) later extended mean-value zero estimates to quadratic-twist families. The November 2026 proof specializes that heritage to select a single admissible prime twist ⟦d⟧ dodging a fixed off-line box."
+        "在黎曼猜想尚未获证的背景下，玻尔与朗道（1914）、卡尔松（1920）及英厄姆（1940）开创了“零密度估计”方法，证明临界线外如有零点，其在实部较大区域内的数量必然极少；朱蒂拉（1975）与希思-布朗（1995）随后将均值零密度估计推广至二次特征扭转族。2026 年 11 月证明沿用这一脉络，针对任意固定矩形盒挑选出一枚在盒内无扭转零点的素数 ⟦d⟧。",
+        "With the Riemann Hypothesis still open, Harald Bohr and Edmund Landau (1914), Fritz Carlson (1920), and Albert Ingham (1940) pioneered zero-density bounds proving that any off-line zeros must be rare; Matti Jutila (1975) and D. R. Heath-Brown (1995) later extended mean-value zero estimates to quadratic-twist families. The November 2026 proof adapts this tradition to select a single admissible prime twist ⟦d⟧ avoiding a fixed off-line box."
       ]
     }
   },
   "prime-rem": {
     "lead": [
-      "先筛素数幂，再让临近截点的项平滑消失，最后扣去已知的平均增长。留下的余项不是素数个数，而是一段加权偏差的尾积分。",
-      "Filter prime powers, let terms turn on smoothly at the cutoff, and subtract the known average growth. The remainder is not a prime count; it is the integrated tail of a weighted deviation."
+      "将经同余与二次特征筛选后的素数幂和加上斜坡平滑权重，再扣除对数主项与极限常数，得到的余项 ⟦R_d(y)⟧ 表示加权偏差自截点 ⟦y⟧ 至无穷远的尾积分。",
+      "Filtering prime powers by congruence and quadratic character, smoothing with a ramp cutoff, and subtracting the logarithmic main term and constant leaves a remainder ⟦R_d(y)⟧ equal to the tail integral of the weighted prime deviation."
     ],
     "terms": [
       [
@@ -770,8 +770,8 @@
           "⟦Q,d,\\varphi(Q)⟧"
         ],
         [
-          "⟦Q=18480⟧；⟦d⟧ 为 ⟦9239\\bmod Q⟧ 的固定素数；⟦\\varphi(Q)⟧ 是单位类数。",
-          "⟦Q=18480⟧; ⟦d⟧ is a fixed prime in the class ⟦9239\\bmod Q⟧; ⟦\\varphi(Q)⟧ counts unit classes."
+          "取固定辅助模数 ⟦Q=18480⟧，⟦d⟧ 为同余类 ⟦9239\\bmod Q⟧ 中的选定素数，⟦\\varphi(Q)⟧ 为模 ⟦Q⟧ 的可逆类个数。",
+          "Fixed auxiliary modulus ⟦Q=18480⟧, a chosen prime ⟦d\\equiv 9239\\pmod Q⟧, and the unit-class count ⟦\\varphi(Q)⟧."
         ]
       ],
       [
@@ -780,8 +780,8 @@
           "Prime-power weight ⟦\\Lambda(n)⟧"
         ],
         [
-          "⟦n=p^h⟧ 时为 ⟦\\log p⟧，其他整数为 0。",
-          "It is ⟦\\log p⟧ when ⟦n=p^h⟧ and zero otherwise."
+          "当 ⟦n=p^h⟧ 为素数幂时取 ⟦\\log p⟧，对其余正整数取 0。",
+          "Equals ⟦\\log p⟧ whenever ⟦n=p^h⟧ is a prime power and zero otherwise."
         ]
       ],
       [
@@ -790,67 +790,67 @@
           "⟦\\gamma,c_d⟧"
         ],
         [
-          "⟦\\gamma⟧ 为 Euler 常数，⟦c_d⟧ 为扣除对数主项之后的极限。",
-          "⟦\\gamma⟧ is Euler’s constant and ⟦c_d⟧ the limit after subtracting the logarithmic main term."
+          "⟦\\gamma⟧ 为欧拉常数，⟦c_d⟧ 为平滑和 ⟦S_d(y)⟧ 扣除对数主项后当 ⟦y\\to\\infty⟧ 时的极限常数。",
+          "⟦\\gamma⟧ is Euler's constant and ⟦c_d⟧ is the limiting constant after subtracting the logarithmic main term from ⟦S_d(y)⟧."
         ]
       ]
     ],
     "steps": [
       [
-        "令 ⟦a_n=\\mathbf1_{n\\equiv1\\bmod Q}\\Lambda(n)(1-\\chi_d(n))⟧。惰性素数的奇次幂乘 2、偶次幂乘 0；分裂素数各次幂都乘 0；分歧素数 ⟦p=d⟧ 各次幂乘 1，但仍须过同余筛。",
-        "Set ⟦a_n=\\mathbf1_{n\\equiv1\\bmod Q}\\Lambda(n)(1-\\chi_d(n))⟧. Odd inert powers get multiplier 2, even inert powers get 0, and split powers all get 0. Ramified powers of ⟦p=d⟧ get multiplier 1 but must still pass the congruence filter."
+        "定义筛选系数 ⟦a_n=\\mathbf1_{n\\equiv1\\bmod Q}\\Lambda(n)(1-\\chi_d(n))⟧。在这一权重下，惰性素数的奇次幂乘以 2、偶次幂乘以 0，分裂素数的各次幂均乘以 0；唯一的分歧素数 ⟦p=d⟧ 各次幂乘以 1，但仍须通过模 ⟦Q⟧ 余 1 的同余筛选。",
+        "Set ⟦a_n=\\mathbf1_{n\\equiv1\\bmod Q}\\Lambda(n)(1-\\chi_d(n))⟧. Odd powers of inert primes receive multiplier 2 while even powers receive 0; split prime powers all receive 0; and powers of the sole ramified prime ⟦p=d⟧ receive multiplier 1 subject to the congruence condition ⟦n\\equiv1\\pmod Q⟧."
       ],
       [
-        "写 ⟦P_d(t)=\\sum_{n\\le t}a_n⟧。因 ⟦1/n-1/y=\\int_n^y t^{-2}\\,dt⟧，有限和可交换，得到 ⟦S_d(y)=\\int_1^y P_d(t)t^{-2}\\,dt⟧。这是为什么对 ⟦P_d(t)⟧ 的线性主项，平滑后变成对数。",
-        "Write ⟦P_d(t)=\\sum_{n\\le t}a_n⟧. Since ⟦1/n-1/y=\\int_n^y t^{-2}\\,dt⟧, interchange the finite sum and integral to get ⟦S_d(y)=\\int_1^y P_d(t)t^{-2}\\,dt⟧. A linear main term for ⟦P_d(t)⟧ thus becomes logarithmic after smoothing."
+        "令 ⟦P_d(t)=\\sum_{n\\le t}a_n⟧。利用恒等式 ⟦1/n-1/y=\\int_n^y t^{-2}\\,dt⟧ 并交换有限和与积分，可得 ⟦S_d(y)=\\int_1^y P_d(t)t^{-2}\\,dt⟧，这说明 ⟦P_d(t)⟧ 的线性主项在平滑积分后恰化为对数主项。",
+        "Let ⟦P_d(t)=\\sum_{n\\le t}a_n⟧. Writing ⟦1/n-1/y=\\int_n^y t^{-2}\\,dt⟧ and exchanging the finite sum and integral yields ⟦S_d(y)=\\int_1^y P_d(t)t^{-2}\\,dt⟧, showing how a linear main term in ⟦P_d(t)⟧ becomes logarithmic upon smoothing."
       ],
       [
-        "用特征正交拆成 ⟦\\varphi(Q)^{-1}\\sum_{\\psi\\bmod Q}(P_\\psi-P_{\\psi\\chi_d})⟧。因 ⟦(d,Q)=1⟧ 且 ⟦\\chi_d⟧ 非主，每个扭转都非主。经典固定模 PNT 给 ⟦P_d(t)=t/\\varphi(Q)+E_d(t)⟧，其中误差 ⟦E_d(t)t^{-2}⟧ 绝对可积。",
-        "Character orthogonality decomposes it into ⟦\\varphi(Q)^{-1}\\sum_{\\psi\\bmod Q}(P_\\psi-P_{\\psi\\chi_d})⟧. Since ⟦(d,Q)=1⟧ and ⟦\\chi_d⟧ is nonprincipal, no twist is principal. Classical fixed-modulus PNT gives ⟦P_d(t)=t/\\varphi(Q)+E_d(t)⟧ with absolutely integrable ⟦E_d(t)t^{-2}⟧."
+        "用特征正交性将 ⟦P_d⟧ 拆成 ⟦\\varphi(Q)^{-1}\\sum_{\\psi\\bmod Q}(P_\\psi-P_{\\psi\\chi_d})⟧。因 ⟦(d,Q)=1⟧ 且 ⟦\\chi_d⟧ 非主，每个扭转 ⟦\\psi\\chi_d⟧ 都非主；经典固定模 PNT 给出 ⟦P_d(t)=t/\\varphi(Q)+E_d(t)⟧，且 ⟦E_d(t)t^{-2}⟧ 绝对可积。",
+        "Decomposing ⟦P_d⟧ by character orthogonality gives ⟦\\varphi(Q)^{-1}\\sum_{\\psi\\bmod Q}(P_\\psi-P_{\\psi\\chi_d})⟧. Because ⟦(d,Q)=1⟧ and ⟦\\chi_d⟧ is nonprincipal, every twisted character ⟦\\psi\\chi_d⟧ is also nonprincipal, so classical fixed-modulus PNT yields ⟦P_d(t)=t/\\varphi(Q)+E_d(t)⟧ with ⟦E_d(t)t^{-2}⟧ absolutely integrable."
       ],
       [
-        "于是 ⟦c_d=\\int_1^\\infty E_d(t)t^{-2}\\,dt⟧，精确得 ⟪R_d(y)=S_d(y)-\\frac{\\log y}{\\varphi(Q)}-c_d=-\\int_y^\\infty E_d(t)t^{-2}\\,dt.⟫ 若有 ⟦|E_d(t)|\\ll t^{1/2+\\eta}⟧，其中 ⟦0<\\eta<1/2⟧，积分会给 ⟦y^{-1/2+\\eta}/(1/2-\\eta)⟧ 的量级；正式论证并不假定这条强界。",
-        "Thus ⟦c_d=\\int_1^\\infty E_d(t)t^{-2}\\,dt⟧ and exactly ⟪R_d(y)=S_d(y)-\\frac{\\log y}{\\varphi(Q)}-c_d=-\\int_y^\\infty E_d(t)t^{-2}\\,dt.⟫ If ⟦|E_d(t)|\\ll t^{1/2+\\eta}⟧ for ⟦0<\\eta<1/2⟧, integration would give a bound of order ⟦y^{-1/2+\\eta}/(1/2-\\eta)⟧. The proof does not assume this stronger bound."
+        "取常数 ⟦c_d=\\int_1^\\infty E_d(t)t^{-2}\\,dt⟧，即得精确尾积分 ⟪R_d(y)=S_d(y)-\\frac{\\log y}{\\varphi(Q)}-c_d=-\\int_y^\\infty E_d(t)t^{-2}\\,dt.⟫ 若假定 ⟦|E_d(t)|\\ll t^{1/2+\\eta}⟧（⟦0<\\eta<1/2⟧），积分阶数为 ⟦y^{-1/2+\\eta}/(1/2-\\eta)⟧；主线证明则改由后文算术构造直接给出 ⟦R_d(y)⟧ 的单侧上界。",
+        "Defining ⟦c_d=\\int_1^\\infty E_d(t)t^{-2}\\,dt⟧ gives the exact tail identity ⟪R_d(y)=S_d(y)-\\frac{\\log y}{\\varphi(Q)}-c_d=-\\int_y^\\infty E_d(t)t^{-2}\\,dt.⟫ For comparison, assuming ⟦|E_d(t)|\\ll t^{1/2+\\eta}⟧ with ⟦0<\\eta<1/2⟧ would integrate to order ⟦y^{-1/2+\\eta}/(1/2-\\eta)⟧, whereas the main proof obtains its one-sided upper bound directly from the arithmetic construction."
       ],
       [
-        "还可直接认出常数。记 ⟦A_d(s)=\\sum a_n n^{-s}⟧，它是 ⟦\\varphi(Q)^{-1}\\sum_\\psi[(L'/L)(s,\\psi\\chi_d)-(L'/L)(s,\\psi)]⟧。分部求和得 ⟦A_d(s)/s=\\int_1^\\infty P_d(t)t^{-s-1}\\,dt⟧，因此 ⟦A_d(s)=1/[\\varphi(Q)(s-1)]+c_d+1/\\varphi(Q)+O(|s-1|)⟧。额外的 ⟦1/\\varphi(Q)⟧ 来自乘回 ⟦s⟧。",
-        "One can also identify the constant explicitly. Let ⟦A_d(s)=\\sum a_n n^{-s}⟧, which is ⟦\\varphi(Q)^{-1}\\sum_\\psi[(L'/L)(s,\\psi\\chi_d)-(L'/L)(s,\\psi)]⟧. Partial summation gives ⟦A_d(s)/s=\\int_1^\\infty P_d(t)t^{-s-1}\\,dt⟧, so ⟦A_d(s)=1/[\\varphi(Q)(s-1)]+c_d+1/\\varphi(Q)+O(|s-1|)⟧. The extra ⟦1/\\varphi(Q)⟧ comes from multiplying back by ⟦s⟧."
+        "常数 ⟦c_d⟧ 也可由 Dirichlet 级数认出。记 ⟦A_d(s)=\\sum a_n n^{-s}=\\varphi(Q)^{-1}\\sum_\\psi[(L'/L)(s,\\psi\\chi_d)-(L'/L)(s,\\psi)]⟧。分部求和得 ⟦A_d(s)/s=\\int_1^\\infty P_d(t)t^{-s-1}\\,dt⟧，因此 ⟦A_d(s)=1/[\\varphi(Q)(s-1)]+c_d+1/\\varphi(Q)+O(|s-1|)⟧，多出的 ⟦1/\\varphi(Q)⟧ 来自同乘因子 ⟦s⟧。",
+        "The constant ⟦c_d⟧ can also be identified from the Dirichlet series ⟦A_d(s)=\\sum a_n n^{-s}⟧, which equals ⟦\\varphi(Q)^{-1}\\sum_\\psi[(L'/L)(s,\\psi\\chi_d)-(L'/L)(s,\\psi)]⟧. Summation by parts gives ⟦A_d(s)/s=\\int_1^\\infty P_d(t)t^{-s-1}\\,dt⟧, expanding near ⟦s=1⟧ as ⟦A_d(s)=1/[\\varphi(Q)(s-1)]+c_d+1/\\varphi(Q)+O(|s-1|)⟧, where the extra term ⟦1/\\varphi(Q)⟧ comes from multiplying back by ⟦s⟧."
       ],
       [
-        "主特征对有 ⟦-\\zeta'/\\zeta=1/(s-1)-\\gamma+O(s-1)⟧。由于 ⟦\\chi_d(p)=1⟧ 对所有 ⟦p\\mid Q⟧，主特征与主特征扭转的有限 Euler 修正相同，作差抵消。因此 ⟪\\varphi(Q)c_d=\\frac{L'}{L}(1,\\chi_d)-\\gamma-1+\\sum_{\\psi\\ne\\psi_0}\\left[\\frac{L'}{L}(1,\\psi\\chi_d)-\\frac{L'}{L}(1,\\psi)\\right],⟫ 常数为实数（各特征与共轭配对）。",
-        "The principal term uses ⟦-\\zeta'/\\zeta=1/(s-1)-\\gamma+O(s-1)⟧. Since ⟦\\chi_d(p)=1⟧ for every ⟦p\\mid Q⟧, the principal character and its twist have identical finite Euler corrections, which cancel in their difference. Hence ⟪\\varphi(Q)c_d=\\frac{L'}{L}(1,\\chi_d)-\\gamma-1+\\sum_{\\psi\\ne\\psi_0}\\left[\\frac{L'}{L}(1,\\psi\\chi_d)-\\frac{L'}{L}(1,\\psi)\\right],⟫ real by conjugate pairing."
+        "主特征项用 ⟦-\\zeta'/\\zeta=1/(s-1)-\\gamma+O(s-1)⟧。因对所有 ⟦p\\mid Q⟧ 有 ⟦\\chi_d(p)=1⟧，主特征与其扭转的有限 Euler 修正相同并相消，得实常数 ⟪\\varphi(Q)c_d=\\frac{L'}{L}(1,\\chi_d)-\\gamma-1+\\sum_{\\psi\\ne\\psi_0}\\left[\\frac{L'}{L}(1,\\psi\\chi_d)-\\frac{L'}{L}(1,\\psi)\\right],⟫ 由共轭特征配对知其为实数。",
+        "The principal contribution uses the Laurent expansion ⟦-\\zeta'/\\zeta=1/(s-1)-\\gamma+O(s-1)⟧. Because ⟦\\chi_d(p)=1⟧ for every prime divisor ⟦p\\mid Q⟧, the principal character and its twist share identical finite Euler factors that cancel in the difference, yielding ⟪\\varphi(Q)c_d=\\frac{L'}{L}(1,\\chi_d)-\\gamma-1+\\sum_{\\psi\\ne\\psi_0}\\left[\\frac{L'}{L}(1,\\psi\\chi_d)-\\frac{L'}{L}(1,\\psi)\\right],⟫ which is real because conjugate characters pair up."
       ],
       [
-        "由 Mellin 恒等式，⟦\\Phi_d(s)=\\int_1^\\infty R_d(y)y^{-s}\\,dy⟧ 等于 ⟦A_d(s)/[s(s-1)]-1/[\\varphi(Q)(s-1)^2]-c_d/(s-1)⟧（先在 ⟦\\Re s>1⟧）。用前面的展开核对：⟦s=1⟧ 的双极项和单极项都被扣掉。",
-        "By the Mellin identity ⟦\\Phi_d(s)=\\int_1^\\infty R_d(y)y^{-s}\\,dy⟧ equals ⟦A_d(s)/[s(s-1)]-1/[\\varphi(Q)(s-1)^2]-c_d/(s-1)⟧ (first for ⟦\\Re s>1⟧). The preceding expansion checks that both the double- and simple-pole terms at 1 are removed."
+        "由 Mellin 恒等式，余项积分 ⟦\\Phi_d(s)=\\int_1^\\infty R_d(y)y^{-s}\\,dy⟧ 在 ⟦\\Re s>1⟧ 上等于 ⟦A_d(s)/[s(s-1)]-1/[\\varphi(Q)(s-1)^2]-c_d/(s-1)⟧，核对前述展开可知 ⟦s=1⟧ 处的双极点与单极点项均已消去。",
+        "By the Mellin ramp identity, ⟦\\Phi_d(s)=\\int_1^\\infty R_d(y)y^{-s}\\,dy⟧ equals ⟦A_d(s)/[s(s-1)]-1/[\\varphi(Q)(s-1)^2]-c_d/(s-1)⟧ for ⟦\\Re s>1⟧, and substituting the expansion of ⟦A_d(s)⟧ at 1 confirms that both the double pole and the simple pole at ⟦s=1⟧ cancel completely."
       ],
       [
-        "在别处，⟦N(\\rho)⟧ 和 ⟦N_d(\\rho)⟧ 分别为未扭转和扭转的总零点重数。由对数导数与平滑分母，留数为 ⟦(N(\\rho)-N_d(\\rho))/[\\varphi(Q)\\rho(1-\\rho)]⟧。暂时只证明了变换式与留数；平方根强度的单侧界仍来自后面的算术构造。",
-        "Elsewhere let ⟦N(\\rho)⟧ and ⟦N_d(\\rho)⟧ be the total zero multiplicities in the untwisted and twisted families. The logarithmic derivatives and smoothing denominator give residue ⟦(N(\\rho)-N_d(\\rho))/[\\varphi(Q)\\rho(1-\\rho)]⟧. We have only established the transform and residues; the one-sided square-root bound still comes from the arithmetic construction."
+        "在 ⟦s\\ne1,\\ \\Re s>0⟧ 的其他点 ⟦\\rho⟧ 处，设 ⟦N(\\rho)⟧ 与 ⟦N_d(\\rho)⟧ 分别为未扭转族与扭转族的总零点重数，则留数为 ⟦(N(\\rho)-N_d(\\rho))/[\\varphi(Q)\\rho(1-\\rho)]⟧。本节确立了变换恒等式与留数，平方根强度的单侧界则由后续算术构造给出。",
+        "At any other point ⟦\\rho\\ne1⟧ with ⟦\\Re\\rho>0⟧, let ⟦N(\\rho)⟧ and ⟦N_d(\\rho)⟧ denote the total zero multiplicities of the untwisted and twisted families; combining the logarithmic derivatives with the smoothing denominator gives residue ⟦(N(\\rho)-N_d(\\rho))/[\\varphi(Q)\\rho(1-\\rho)]⟧. This establishes the transform identity and residues, while the one-sided square-root bound on ⟦R_d(y)⟧ comes from the arithmetic construction that follows."
       ]
     ],
     "example": [
       [
-        "取 ⟦d=9239,p=21121⟧。模 ⟦Q⟧ 下 ⟦p\\equiv2641⟧、⟦p^2\\equiv7921⟧、⟦p^3\\equiv1⟧。二次符号为 ⟦-1⟧，所以是 ⟦p^3⟧ 而不是 ⟦p⟧ 通过同余与奇次幂双重筛。",
-        "Take the admissible prime ⟦d=9239⟧ and an inert test prime ⟦p=21121⟧. Reducing successive prime powers modulo ⟦Q=18480⟧ yields ⟦p\\equiv2641⟧, ⟦p^2\\equiv7921⟧, and ⟦p^3\\equiv1\\pmod Q⟧. Because the Legendre symbol satisfies ⟦\\chi_d(p)=-1⟧, only odd exponents earn weight ⟦2⟧, so ⟦p^3⟧—not ⟦p⟧ itself—passes both the congruence class and odd-power parity filters."
+        "取适用素数 ⟦d=9239⟧ 与惰性素数 ⟦p=21121⟧。在模 ⟦Q=18480⟧ 下依次计算幂次剩余，得 ⟦p\\equiv2641⟧、⟦p^2\\equiv7921⟧、⟦p^3\\equiv1\\pmod Q⟧；由于 Legendre 符号 ⟦\\chi_d(p)=-1⟧，只有奇次幂获得权重 2，因此 ⟦p^3⟧ 通过了同余筛选与奇次幂双重条件（而 ⟦p⟧ 本身因不同余于 1 未被计入）。",
+        "Take the admissible prime ⟦d=9239⟧ and the inert prime ⟦p=21121⟧. Reducing prime powers modulo ⟦Q=18480⟧ gives ⟦p\\equiv2641⟧, ⟦p^2\\equiv7921⟧, and ⟦p^3\\equiv1\\pmod Q⟧. Because ⟦\\chi_d(p)=-1⟧, only odd exponents receive weight 2, so the cube ⟦p^3⟧ passes both the congruence class and odd-power filters (while ⟦p\\not\\equiv1\\pmod Q⟧ itself is excluded)."
       ]
     ],
     "figure": [
-      "柱状图只显示一个惰性素数的 ⟦1-(-1)^h⟧。真正求和还要检查 ⟦p^h\\equiv1\\pmod Q⟧，乘上 ⟦\\log p⟧ 和随 ⟦y⟧ 变化的平滑权重。",
-      "The bars show only ⟦1-(-1)^h⟧ for one inert prime. The actual sum also checks ⟦p^h\\equiv1\\pmod Q⟧ and multiplies by ⟦\\log p⟧ and the smoothing weight depending on ⟦y⟧."
+      "柱状图与圆点标记绘出单个惰性素数幂次 ⟦p^h⟧（⟦h=1,\\dots,5⟧）的奇偶权重 ⟦1-(-1)^h⟧：奇次幂取高度 2，偶次幂取 0；完整余项求和在此奇偶权基础上还须施加同余筛 ⟦p^h\\equiv1\\pmod Q⟧，并乘以 ⟦\\log p⟧ 及斜坡权重 ⟦1/n-1/y⟧。",
+      "The chart plots the parity factor ⟦1-(-1)^h⟧ for powers ⟦p^h⟧ (⟦h=1,\\dots,5⟧) of a single inert prime, taking value 2 at odd exponents and 0 at even ones; the full remainder sum further imposes the congruence filter ⟦p^h\\equiv1\\pmod Q⟧ and multiplies by ⟦\\log p\\,(1/n-1/y)⟧."
     ],
     "why": [
-      "正性要的是 ⟦R_d(y)\\le y^{-1/2+\\varepsilon}⟧，而不是绝对值界。找出扣掉什么，才知道算术构造必须压住哪条误差。",
-      "Positivity needs ⟦R_d(y)\\le y^{-1/2+\\varepsilon}⟧, not an absolute-value estimate. Identifying what was subtracted tells us exactly which error the arithmetic construction must control."
+      "正性归约最终需要单侧界 ⟦R_d(y)\\le y^{-1/2+\\varepsilon}⟧，而非双侧绝对值界；先精确拆清所扣除的主项与常数，就能明确算术构造必须压住哪一条误差。",
+      "The positivity step requires the one-sided ceiling ⟦R_d(y)\\le y^{-1/2+\\varepsilon}⟧ rather than a two-sided absolute bound, so identifying the subtracted main term and constant specifies the exact remainder that the arithmetic construction must control."
     ],
     "check": {
       "q": [
-        "为什么对 ⟦p^h⟧ 而非 ⟦p⟧ 检查同余？",
-        "Why check the congruence on ⟦p^h⟧ and not on ⟦p⟧?"
+        "为什么是对素数幂 ⟦p^h⟧ 而不只是对素数 ⟦p⟧ 检验模 ⟦Q⟧ 余 1 的同余条件？",
+        "Why is the congruence modulo ⟦Q⟧ imposed on prime powers ⟦p^h⟧ rather than on primes ⟦p⟧ alone?"
       ],
       "a": [
-        "被筛的求和指标是 ⟦n=p^h⟧，而算术里的配对也由该次幂决定。某个 ⟦p\\not\\equiv1⟧ 的奇次幂可能属于类 1。",
-        "The summation variable is ⟦n=p^h⟧ and the arithmetic pairing uses that same power. An odd power of a prime outside class 1 may enter class 1."
+        "级数求和的指标是 ⟦n=p^h⟧，且算术部分通过 Frobenius 与惰性素数次幂的配对也直接作用在 ⟦p^h⟧ 上；即使 ⟦p\\not\\equiv1\\pmod Q⟧，它的某个奇次幂仍可能落入同余类 1。",
+        "The summation runs over prime powers ⟦n=p^h⟧, and the arithmetic pairing also acts at prime powers; a prime outside class 1 modulo ⟦Q⟧ can still have an odd power satisfying ⟦p^h\\equiv1\\pmod Q⟧."
       ]
     },
     "refs": [
@@ -872,8 +872,8 @@
         "1837–1895 (classical roots); November 2026 (modulus ⟦Q=18480⟧ inert remainder)"
       ],
       "context": [
-        "从狄利克雷（1837）筛选同余素数、黎曼（1859）写出素数振荡显式公式，到冯·曼戈尔特（1895）规范化 ⟦\\Lambda(n)⟧，数论学家一直通过减掉对数主项来追踪素数分布涨落。2026 年 11 月 Lean 证明团队与 Rubinstein 整理版（§§2–3）在此基础上专为惰性素数设计了 ⟦Q=18480⟧ 与权 ⟦(1-\\chi_d(n))(1/n-1/y)⟧ 下的单侧平滑余项 ⟦R_d(y)⟧。",
-        "Tracing back through Dirichlet's progression characters (1837), Riemann's explicit prime formula (1859), and von Mangoldt's weight function (1895), analytic number theorists isolate prime fluctuations by subtracting logarithmic main terms. In November 2026, Levent Alpöge and Claude—alongside Michael Rubinstein's exposition (§§2–3)—tailored the auxiliary modulus ⟦Q=18480⟧ and smoothed inert-prime weight ⟦(1-\\chi_d(n))(1/n-1/y)⟧ so ⟦R_d(y)⟧ becomes directly targetable from above."
+        "自狄利克雷（1837）以特征筛选素数、黎曼（1859）写出素数显式公式，到冯·曼戈尔特（1895）引入权重 ⟦\\Lambda(n)⟧，解析数论始终通过扣除对数主项来追踪素数分布涨落。2026 年 11 月 Lean 证明（Alpöge 与 Claude；Rubinstein 提纲 §§2–3）在此基础上选用辅助模数 ⟦Q=18480⟧ 与权 ⟦(1-\\chi_d(n))(1/n-1/y)⟧，构造出便于从上方控制的单侧平滑余项 ⟦R_d(y)⟧。",
+        "Building on Dirichlet's progression characters (1837), Riemann's explicit prime formula (1859), and von Mangoldt's weight function (1895), analytic number theorists isolate prime fluctuations by subtracting logarithmic main terms. In November 2026, Levent Alpöge and Claude, as presented in Michael Rubinstein's outline (§§2–3), tailored the auxiliary modulus ⟦Q=18480⟧ and smoothed inert-prime weight ⟦(1-\\chi_d(n))(1/n-1/y)⟧ so that the remainder ⟦R_d(y)⟧ can be bounded directly from above."
       ]
     }
   }

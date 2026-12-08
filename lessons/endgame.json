@@ -1,8 +1,8 @@
 {
   "sandwich": {
     "lead": [
-      "把同一族向量的大小从上、下两边夹住。两边都含有一个不必实际计算的巨大主项；保留下来的，是算术余项的单侧上界。",
-      "Bound the size of the same family of vectors from both directions. Both sides contain an enormous baseline we need not compute. What survives is a one-sided upper bound for an arithmetic remainder."
+      "将同一族向量的长度上界与体积下界放在同一个基准 ⟦h⟧ 上比较。上下两端都包含这个不必显式算出的巨大主项；两式相减消去主项后，留下的便是算术余项的单侧上界。",
+      "Bound the size of one family of vectors from above and below against a shared baseline ⟦h⟧. Neither side requires computing this large baseline explicitly: subtracting the two bounds cancels it and leaves a one-sided upper bound on an arithmetic remainder."
     ],
     "terms": [
       [
@@ -11,8 +11,8 @@
           "⟦D,n,S,T⟧"
         ],
         [
-          "⟦D⟧ 是目标空间维数，⟦n⟧ 是选出的独立目标向量数；⟦S⟧ 为源空间，⟦T⟧ 为用来平移源空间的一组算子。",
-          "⟦D⟧ is the target dimension, and ⟦n⟧ the number of independent target vectors chosen. ⟦S⟧ is the source space; ⟦T⟧ is a set of operators giving translates."
+          "⟦D⟧ 是目标空间的维数，⟦n⟧ 是从平移像中挑出的线性无关目标向量个数；⟦S⟧ 为源空间，⟦T⟧ 为用来平移源空间的一组算子。",
+          "⟦D⟧ is the dimension of the target space, and ⟦n⟧ is the number of linearly independent target vectors selected. Here ⟦S⟧ denotes the source space and ⟦T⟧ denotes a collection of operators acting by translation."
         ]
       ],
       [
@@ -21,8 +21,8 @@
           "⟦h,E,m,\\mathrm{rem}⟧"
         ],
         [
-          "⟦h\\ge0⟧ 是共有的每维主项；⟦E=fa(\\log b)^4⟧ 是误差预算，⟦f⟧ 是可逆剩余类数，⟦a=xb⟧ 是微分阶数，⟦b⟧ 是辅助整数权重，⟦x⟧ 是整数尺度。⟦m⟧ 是提升次数，⟦\\mathrm{rem}⟧ 是下一课化为素数余项的量，可正可负。",
-          "⟦h\\ge0⟧ is the common per-dimension baseline; ⟦E=fa(\\log b)^4⟧ is the error budget. Here ⟦f⟧ counts unit residues, ⟦a=xb⟧ is a differentiation order, ⟦b⟧ an auxiliary integer weight, and ⟦x⟧ the integer scale. ⟦m⟧ counts lifts; ⟦\\mathrm{rem}⟧ is the signed quantity identified with prime remainders in the next lesson."
+          "⟦h\\ge0⟧ 是上下界共用的每维主项；⟦E=fa(\\log b)^4⟧ 是允许的误差单位，其中 ⟦f⟧ 为可逆剩余类个数，⟦a=xb⟧ 为微分阶数，⟦b⟧ 为辅助整数权重，⟦x⟧ 为整数尺度。⟦m⟧ 是提升步数，⟦\\mathrm{rem}⟧ 是带符号的算术余量，下一节将它与素数和余项联系起来。",
+          "⟦h\\ge0⟧ is the common per-dimension baseline, and ⟦E=fa(\\log b)^4⟧ is the error unit, where ⟦f⟧ counts unit residue classes, ⟦a=xb⟧ is the differentiation order, ⟦b⟧ is an auxiliary integer weight, and ⟦x⟧ is the integer scale. Here ⟦m⟧ counts lifts, and ⟦\\mathrm{rem}⟧ is the signed quantity later identified with prime-sum remainders."
         ]
       ],
       [
@@ -31,67 +31,67 @@
           "⟦c,\\delta⟧"
         ],
         [
-          "⟦c⟧ 是所有相关共轭的对数 Gram 大小上界，不是未取对数的体积；⟦\\delta⟧ 汇总有限素点的对数指数预算，非负。换基有两个行列式因子 ⟦U^*GU⟧，这解释 ⟦2\\delta⟧。",
-          "⟦c⟧ bounds logarithmic Gram size at the relevant conjugates; it is not an unlogged volume. Nonnegative ⟦\\delta⟧ sums logarithmic index budgets at finite primes. Changing basis gives two determinant factors in ⟦U^*GU⟧, explaining ⟦2\\delta⟧."
+          "⟦c⟧ 是所有相关复共轭下对数 Gram 行列式的统一上界；非负量 ⟦\\delta⟧ 汇总有限素点处换基矩阵的分母对数预算。换基公式 ⟦U^*GU⟧ 中出现两个行列式因子，因此在不等式里记作 ⟦2\\delta⟧。",
+          "⟦c⟧ bounds the logarithmic Gram determinant across all relevant complex embeddings, while the nonnegative quantity ⟦\\delta⟧ sums the logarithmic index budgets at finite primes. Because congruence transformation ⟦U^*GU⟧ brings in two determinant factors, this finite-place cost enters as ⟦2\\delta⟧."
         ]
       ]
     ],
     "steps": [
       [
-        "由 A，够短的整源向量张成 ⟦S⟧，其平移提升的对数范数平方有上界 ⟦h-m\\,\\mathrm{rem}+E⟧。由 B，⟦T⟧ 的像覆盖至少 ⟦(1-4/b^2)D⟧ 个维度；从这些像中选独立族，所以 ⟦(1-4/b^2)D\\le n\\le D⟧。这里用的是 A、B 的结论，不是仅凭有限维性。",
-        "A supplies short integral source vectors spanning ⟦S⟧, with translated lifts whose log squared norms are at most ⟦h-m\\,\\mathrm{rem}+E⟧. B says the images under ⟦T⟧ cover at least ⟦(1-4/b^2)D⟧ dimensions. Extract an independent family, so ⟦(1-4/b^2)D\\le n\\le D⟧. These are inputs from A and B, not consequences of finite dimension alone."
+        "根据定理 A，存在一组短的整源形式张成源空间 ⟦S⟧，它们经平移与 ⟦m⟧ 步提升后的向量在每个复共轭下都满足对数平方范数上界 ⟦h-m\\,\\mathrm{rem}+E⟧。再根据定理 B，算子族 ⟦T⟧ 的像在目标空间中至少覆盖 ⟦(1-4/b^2)D⟧ 个维度；从中抽出一组线性无关子族，便有 ⟦(1-4/b^2)D\\le n\\le D⟧。",
+        "By Theorem A, short integral forms span the source space ⟦S⟧, and their translated ⟦m⟧-step lifts have log squared norms at most ⟦h-m\\,\\mathrm{rem}+E⟧ at every complex conjugate. By Theorem B, the translates under ⟦T⟧ span at least ⟦(1-4/b^2)D⟧ dimensions in the target space; extracting a linearly independent family gives ⟦(1-4/b^2)D\\le n\\le D⟧."
       ],
       [
-        "⟦|T|\\dim S\\le5D\\log(1+2b^2)⟧；每次计入的有限点预算不超过 ⟦2fa(\\log b)^3⟧。因此 ⟪\\delta\\le|T|\\dim S\\cdot2fa(\\log b)^3\\le10D\\log(1+2b^2)fa(\\log b)^3.⟫",
-        "The count entering the index bound satisfies ⟦|T|\\dim S\\le5D\\log(1+2b^2)⟧. Charging at most ⟦2fa(\\log b)^3⟧ per counted dimension gives ⟪\\delta\\le|T|\\dim S\\cdot2fa(\\log b)^3\\le10D\\log(1+2b^2)fa(\\log b)^3.⟫"
+        "结合定理 B 对平移总数的限制 ⟦|T|\\dim S\\le5D\\log(1+2b^2)⟧ 与定理 A 给出的单项有限素点预算 ⟦2fa(\\log b)^3⟧，总局部指数预算满足 ⟪\\delta\\le|T|\\dim S\\cdot2fa(\\log b)^3\\le10D\\log(1+2b^2)fa(\\log b)^3.⟫",
+        "Combining Theorem B's bound ⟦|T|\\dim S\\le5D\\log(1+2b^2)⟧ on the total count of translated basis directions with Theorem A's per-direction allowance ⟦2fa(\\log b)^3⟧ yields the total index budget ⟪\\delta\\le|T|\\dim S\\cdot2fa(\\log b)^3\\le10D\\log(1+2b^2)fa(\\log b)^3.⟫"
       ],
       [
-        "Hadamard 用长度平方乘积控制 Gram 行列式；取对数就是相加。对每个共轭可选择 ⟦c=n(h-m\\,\\mathrm{rem}+E)⟧ 为统一上界，这不是说实际大小恰好等于该上界。",
-        "Hadamard bounds the Gram determinant by the product of squared lengths; logs turn that product into a sum. Choose ⟦c=n(h-m\\,\\mathrm{rem}+E)⟧ as a common upper bound at the conjugates; the actual size need not attain it."
+        "由 Hadamard 不等式，向量的 Gram 行列式不超过各向量平方长度的乘积；取对数后乘积化为求和。由于选出的 ⟦n⟧ 根向量每根的对数平方长度至多为 ⟦h-m\\,\\mathrm{rem}+E⟧，因此在所有相关复共轭处都可以取 ⟦c=n(h-m\\,\\mathrm{rem}+E)⟧ 作为统一的体积上界。",
+        "By Hadamard's inequality, the Gram determinant is at most the product of the squared lengths of the vectors; taking logarithms converts that product into a sum. Since each of the ⟦n⟧ vectors has log squared norm at most ⟦h-m\\,\\mathrm{rem}+E⟧, we may take ⟦c=n(h-m\\,\\mathrm{rem}+E)⟧ as a uniform upper bound at every conjugate."
       ],
       [
-        "现在应用 C：⟦D(h-3E)\\le c+2\\delta⟧。把 ⟦c⟧ 换入，展开右侧为 ⟦nh-nm\\,\\mathrm{rem}+nE+2\\delta⟧。移项给 ⟦nm\\,\\mathrm{rem}\\le(n-D)h+(3D+n)E+2\\delta⟧，即 §9 的 (9.15)。",
-        "Now use C: ⟦D(h-3E)\\le c+2\\delta⟧. Substituting ⟦c⟧ gives ⟦nh-nm\\,\\mathrm{rem}+nE+2\\delta⟧ on the right. Rearranging yields ⟦nm\\,\\mathrm{rem}\\le(n-D)h+(3D+n)E+2\\delta⟧, equation (9.15)."
+        "再将定理 C 给出的下界 ⟦D(h-3E)\\le c+2\\delta⟧ 与上一步的 ⟦c⟧ 结合。把 ⟦c=n(h-m\\,\\mathrm{rem}+E)⟧ 代入右侧，展开得到 ⟦D(h-3E)\\le nh-nm\\,\\mathrm{rem}+nE+2\\delta⟧；移项整理后，即为 §9 中的式 (9.15)：⟦nm\\,\\mathrm{rem}\\le(n-D)h+(3D+n)E+2\\delta⟧。",
+        "Now apply Theorem C's lower bound ⟦D(h-3E)\\le c+2\\delta⟧. Substituting ⟦c=n(h-m\\,\\mathrm{rem}+E)⟧ gives ⟦D(h-3E)\\le nh-nm\\,\\mathrm{rem}+nE+2\\delta⟧, and rearranging terms yields equation (9.15) of §9: ⟦nm\\,\\mathrm{rem}\\le(n-D)h+(3D+n)E+2\\delta⟧."
       ],
       [
-        "因为 ⟦n\\le D⟧ 且 ⟦h\\ge0⟧，第一项不大于零，删去它只放宽上界。对足够大的 ⟦b⟧ 有 ⟦1-4/b^2\\ge1/2⟧，故 ⟦n\\ge D/2>0⟧。除以 ⟦n⟧，用 ⟦3D/n+1\\le7⟧ 和 ⟦2\\delta/n\\le4\\delta/D⟧，得到 ⟦m\\,\\mathrm{rem}\\le7E+4\\delta/D⟧。",
-        "Since ⟦n\\le D⟧ and ⟦h\\ge0⟧, the first term is nonpositive, so dropping it only weakens the upper bound. For large ⟦b⟧, ⟦1-4/b^2\\ge1/2⟧ and ⟦n\\ge D/2>0⟧. Divide by ⟦n⟧ and use ⟦3D/n+1\\le7⟧ and ⟦2\\delta/n\\le4\\delta/D⟧ to get ⟦m\\,\\mathrm{rem}\\le7E+4\\delta/D⟧."
+        "由于 ⟦n\\le D⟧ 且 ⟦h\\ge0⟧，右侧第一项 ⟦(n-D)h\\le0⟧，省去它只会放宽上界。当 ⟦b⟧ 足够大时有 ⟦1-4/b^2\\ge1/2⟧，从而 ⟦n\\ge D/2>0⟧。两边同除以正数 ⟦n⟧，并利用 ⟦3D/n+1\\le7⟧ 与 ⟦2\\delta/n\\le4\\delta/D⟧，便得到 ⟦m\\,\\mathrm{rem}\\le7E+4\\delta/D⟧。",
+        "Because ⟦n\\le D⟧ and ⟦h\\ge0⟧, the leading term ⟦(n-D)h\\le0⟧ can be dropped while keeping the inequality valid. For sufficiently large ⟦b⟧ we have ⟦1-4/b^2\\ge1/2⟧ and hence ⟦n\\ge D/2>0⟧. Dividing both sides by ⟦n⟧ and applying ⟦3D/n+1\\le7⟧ and ⟦2\\delta/n\\le4\\delta/D⟧ yields ⟦m\\,\\mathrm{rem}\\le7E+4\\delta/D⟧."
       ],
       [
-        "代入预算，右侧最多 ⟦7fa(\\log b)^4+40\\log(1+2b^2)fa(\\log b)^3⟧。例如 ⟦b\\ge3⟧ 时 ⟦1+2b^2\\le b^3⟧，所以右侧最多 ⟦127fa(\\log b)^4⟧；若另有 ⟦\\log b\\ge127⟧，再被 ⟦fa(\\log b)^5⟧ 控住。这解释为何正式结论要求 ⟦b⟧ 充分大；只要求 ⟦b\\ge3⟧ 还不能吸收常数 127。",
-        "Substitution bounds the right side by ⟦7fa(\\log b)^4+40\\log(1+2b^2)fa(\\log b)^3⟧. For instance ⟦b\\ge3⟧ gives ⟦1+2b^2\\le b^3⟧, hence at most ⟦127fa(\\log b)^4⟧. With ⟦\\log b\\ge127⟧ this is at most ⟦fa(\\log b)^5⟧. This explains the large-⟦b⟧ restriction: ⟦b\\ge3⟧ alone does not absorb 127."
+        "将 ⟦E=fa(\\log b)^4⟧ 与第二步的 ⟦\\delta⟧ 上界代入，右侧至多为 ⟦7fa(\\log b)^4+40\\log(1+2b^2)fa(\\log b)^3⟧。当 ⟦b\\ge3⟧ 时有 ⟦1+2b^2\\le b^3⟧，因此右侧不超过 ⟦127fa(\\log b)^4⟧；进一步要求 ⟦\\log b\\ge127⟧，便可再吸收掉常数 127，最终化为 ⟦m\\,\\mathrm{rem}\\le fa(\\log b)^5⟧。由此可见，正式定理要求 ⟦b⟧ 充分大，正是为了让额外的 ⟦\\log b⟧ 因子吞并常数 127。",
+        "Substituting ⟦E=fa(\\log b)^4⟧ and the bound on ⟦\\delta⟧ caps the right side at ⟦7fa(\\log b)^4+40\\log(1+2b^2)fa(\\log b)^3⟧. Whenever ⟦b\\ge3⟧ we have ⟦1+2b^2\\le b^3⟧, reducing the right side to at most ⟦127fa(\\log b)^4⟧; taking ⟦\\log b\\ge127⟧ absorbs the constant 127 into a fifth log factor, giving ⟦m\\,\\mathrm{rem}\\le fa(\\log b)^5⟧. The large-⟦b⟧ hypothesis ensures that an extra power of ⟦\\log b⟧ absorbs 127."
       ],
       [
-        "下界 C 的输入依然要求近满秩，不能拿 ⟦n\\ge D/2⟧ 代替 C 的假设；后者仅用于最后除法。也没有把共有主项当作零：只是某个符号正确的剩余项可丢弃。",
-        "C still requires nearly full rank; the weaker ⟦n\\ge D/2⟧ is only sufficient for the final division, not an alternative hypothesis for C. Nor is the shared baseline set to zero: its remaining contribution can be dropped because of its sign."
+        "回顾两处维数条件的不同分工：定理 C 的下界仍以近满秩条件 ⟦n\\ge(1-4/b^2)D⟧ 为前提，最后一步用到的 ⟦n\\ge D/2⟧ 只用于除法时缩放系数。同时，共有主项 ⟦h⟧ 并非设为零，而是在保持 ⟦(n-D)h\\le0⟧ 符号的前提下于相减过程中自动抵消。",
+        "The two rank conditions serve distinct roles: Theorem C still requires the nearly full-rank hypothesis ⟦n\\ge(1-4/b^2)D⟧, whereas the weaker inequality ⟦n\\ge D/2⟧ is used only to control the coefficients when dividing by ⟦n⟧. Likewise, the baseline ⟦h⟧ is never set to zero; it drops out after subtraction because ⟦n\\le D⟧ keeps ⟦(n-D)h\\le0⟧."
       ]
     ],
     "example": [
       [
-        "只演示 (9.15) 的代数：取 ⟦n=9,D=10,h=12,E=2,\\delta=1⟧。三部分依次为 ⟦(9-10)12=-12⟧、⟦(3\\cdot10+9)2=78⟧、⟦2\\delta=2⟧，合计 ⟦68⟧。",
-        "To illustrate only the algebra of (9.15), take ⟦n=9,D=10,h=12,E=2,\\delta=1⟧. The three pieces are ⟦(9-10)12=-12⟧, ⟦(3\\cdot10+9)2=78⟧, and ⟦2\\delta=2⟧, totaling ⟦68⟧."
+        "取一组小参数 ⟦n=9,D=10,h=12,E=2,\\delta=1⟧ 来演练式 (9.15) 的代数运算。右侧三项依次为 ⟦(9-10)\\cdot12=-12⟧、⟦(3\\cdot10+9)\\cdot2=78⟧ 与 ⟦2\\delta=2⟧，相加得 ⟦9m\\,\\mathrm{rem}\\le68⟧。",
+        "Use small inputs ⟦n=9,D=10,h=12,E=2,\\delta=1⟧ to trace the algebra of (9.15). The three terms on the right are ⟦(9-10)\\cdot12=-12⟧, ⟦(3\\cdot10+9)\\cdot2=78⟧, and ⟦2\\delta=2⟧, summing to ⟦9m\\,\\mathrm{rem}\\le68⟧."
       ],
       [
-        "丢去负项时 ⟦68\\le80⟧，再除以 9 得较宽的 ⟦m\\,\\mathrm{rem}\\le80/9⟧。这组小数没有被宣称满足任何正式参数构造。",
-        "Dropping the negative term changes ⟦68⟧ to the looser ⟦80⟧. Dividing by 9 gives ⟦m\\,\\mathrm{rem}\\le80/9⟧. These small inputs are not claimed to satisfy the formal construction."
+        "若先保留负项再同除以 ⟦n=9⟧，可得 ⟦m\\,\\mathrm{rem}\\le68/9⟧；若照正式推导的手法先舍去负项 ⟦-12⟧，右侧放宽为 ⟦80⟧，除以 9 后得到 ⟦m\\,\\mathrm{rem}\\le80/9⟧。这组数值用来直观展示主项抵消后的代数结构。",
+        "Dividing directly by ⟦n=9⟧ yields ⟦m\\,\\mathrm{rem}\\le68/9⟧; dropping the negative term ⟦-12⟧ as in the general proof relaxes the total to ⟦80⟧ and gives ⟦m\\,\\mathrm{rem}\\le80/9⟧. These integers serve to display the algebraic cancellation structure."
       ]
     ],
     "figure": [
-      "左图为以 ⟦0⟧ 为基准的带符号累积瀑布条：负向助力项 ⟦(n-D)h=-12⟧（青）、误差项 ⟦(3D+n)E=+78⟧（金）与指数项 ⟦2\\delta=+2⟧（粉）净得 ⟦9m\\,\\mathrm{rem}\\le 68⟧（蓝）；右图展示 ⟦n=9,D=10,h=12,E=2,\\delta=1⟧ 代入及两侧同除 ⟦9⟧ 得 ⟦m\\,\\mathrm{rem}\\le \\tfrac{68}{9}⟧（仅作代数结构示意）。",
-      "Left: signed cumulative waterfall from zero summing ⟦(n-D)h=-12⟧ (mint), ⟦(3D+n)E=+78⟧ (gold), and ⟦2\\delta=+2⟧ (pink) to ⟦9m\\,\\mathrm{rem}\\le 68⟧ (blue); right: algebraic substitution under ⟦n=9,D=10,h=12,E=2,\\delta=1⟧ dividing by ⟦9⟧ to get ⟦m\\,\\mathrm{rem}\\le \\tfrac{68}{9}⟧."
+      "左图以 ⟦0⟧ 为起点画出带符号累积瀑布条：负向主项差 ⟦(n-D)h=-12⟧（青）、误差项 ⟦(3D+n)E=+78⟧（金）与指数项 ⟦2\\delta=+2⟧（粉）净合为 ⟦9m\\,\\mathrm{rem}\\le 68⟧（蓝）。右图展示 ⟦n=9,D=10,h=12,E=2,\\delta=1⟧ 代入上下界后消去 ⟦h⟧ 并同除 ⟦9⟧ 得 ⟦m\\,\\mathrm{rem}\\le\\tfrac{68}{9}⟧ 的推导步骤。",
+      "Left: signed cumulative waterfall from zero adding ⟦(n-D)h=-12⟧ (mint), ⟦(3D+n)E=+78⟧ (gold), and ⟦2\\delta=+2⟧ (pink) to ⟦9m\\,\\mathrm{rem}\\le 68⟧ (blue). Right: algebraic substitution for ⟦n=9,D=10,h=12,E=2,\\delta=1⟧ canceling ⟦h⟧ and dividing by ⟦9⟧ to give ⟦m\\,\\mathrm{rem}\\le\\tfrac{68}{9}⟧."
     ],
     "why": [
-      "共用同一个主项的上、下界才使算术误差浮出；单有乘积公式或把某个整数估大，并不会自动给出下界里的 ⟦Dh⟧。",
-      "Upper and lower bounds must share the same baseline to expose the arithmetic error. The product formula alone, or bounding some large integer, does not supply the lower-bound term ⟦Dh⟧."
+      "只有当上界与下界共用同一个每维主项 ⟦h⟧ 时，两式相减才能让算术余项浮出水面；仅凭乘积公式或单独给某个整数体积做上界估计，都无法提供下界里所需的 ⟦Dh⟧。",
+      "The arithmetic remainder emerges only because the upper and lower bounds share the exact same per-dimension baseline ⟦h⟧. Neither the product formula alone nor an upper bound on a single vector norm supplies the matching term ⟦Dh⟧ in the lower bound."
     ],
     "check": {
       "q": [
-        "为什么不能把 ⟦(n-D)h⟧ 从右侧移掉后就宣称求得 ⟦|m\\,\\mathrm{rem}|⟧ 的界？",
-        "Why doesn't dropping ⟦(n-D)h⟧ give a bound on ⟦|m\\,\\mathrm{rem}|⟧?"
+        "为什么从右侧舍去非正项 ⟦(n-D)h⟧ 并整理后，仍然得不到绝对值 ⟦|m\\,\\mathrm{rem}|⟧ 的上界？",
+        "After dropping ⟦(n-D)h⟧ and dividing by ⟦n⟧, why doesn't this argument yield an upper bound on ⟦|m\\,\\mathrm{rem}|⟧?"
       ],
       "a": [
-        "只证明了 ⟦m\\,\\mathrm{rem}⟧ 的上界；没有对负方向用任何估计。",
-        "Only an upper bound on ⟦m\\,\\mathrm{rem}⟧ was proved. There was no bound in the negative direction."
+        "整条推导只确立了 ⟦m\\,\\mathrm{rem}⟧ 的单侧上界，没有对其负方向给出任何下界估计。",
+        "The derivation establishes only a one-sided upper bound on ⟦m\\,\\mathrm{rem}⟧ and provides no lower bound in the negative direction."
       ]
     },
     "refs": [
@@ -113,15 +113,15 @@
         "20–25 November 2026 (inequalities (9.13)–(9.16))"
       ],
       "context": [
-        "1852 年切比雪夫把素数统计变成 ⟦\\binom{2n}{n}\\le 4^n⟧ 的整除与大小比对，却受限于单步误差而停在 ⟦x/\\log x⟧ 量级。在 2026 年 11 月证明中（Rubinstein §9），主不等式 (M) 把这种思想升维到算术格行列式：A+B 配阿达马封顶，C 托底，两边都带着完全不必显式算出的巨大基线 ⟦h⟧，两式相减使其因 ⟦n\\le D⟧ 干净抵消，再由 ⟦n\\ge D/2⟧ 同除 ⟦n⟧，只留单侧界 ⟦m\\,\\mathrm{rem}\\le fa(\\log b)^5⟧。",
-        "In 1852 Chebyshev turned prime counting into divisibility vs. size bounds around ⟦\\binom{2n}{n}\\le 4^n⟧, stalling at order ⟦x/\\log x⟧ from rounding losses. In the November 2026 Lean proof (Alpöge & Claude; Rubinstein §9), the sandwich inequality (M) lifts Chebyshev's ledger to Gram determinants: A, B, and Hadamard cap ⟦c⟧ above while C bounds it below with the same uncomputed baseline ⟦h⟧, cancelling ⟦h⟧ via ⟦n\\le D⟧ and dividing by ⟦n\\ge D/2⟧ to leave only ⟦m\\,\\mathrm{rem}\\le fa(\\log b)^5⟧."
+        "1852 年切比雪夫围绕 ⟦\\binom{2n}{n}\\le 4^n⟧ 把素数计数化为整除次数与数值大小的对照，但因单步取整误差停留在 ⟦x/\\log x⟧ 量级。在 2026 年 11 月的 Lean 证明（Rubinstein §9）中，主不等式 (M) 把这一对照提升到算术格的 Gram 行列式上：定理 A、B 与阿达马不等式从上方框住 ⟦c⟧，定理 C 从下方托底，两端共用同一个无须显式算出的基线 ⟦h⟧，借助 ⟦n\\le D⟧ 相减抵消后除以 ⟦n\\ge D/2⟧，只留下单侧界 ⟦m\\,\\mathrm{rem}\\le fa(\\log b)^5⟧。",
+        "In 1852 Chebyshev turned prime counting into a comparison of divisibility and size around ⟦\\binom{2n}{n}\\le 4^n⟧, though rounding losses halted his method at order ⟦x/\\log x⟧. In the November 2026 Lean proof (Alpöge & Claude; Rubinstein §9), the sandwich inequality (M) lifts Chebyshev's ledger to Gram determinants: Theorems A, B, and Hadamard bound ⟦c⟧ from above while Theorem C bounds it from below with the same uncomputed baseline ⟦h⟧, canceling ⟦h⟧ via ⟦n\\le D⟧ and dividing by ⟦n\\ge D/2⟧ to leave ⟦m\\,\\mathrm{rem}\\le fa(\\log b)^5⟧."
       ]
     }
   },
   "square-root": {
     "lead": [
-      "真正的平方根不是从玩具图的极小值读出来的。算术构造给 ⟦m\\asymp\\sqrt x⟧ 个提升；再利用近、远两个截点的精确恒等式，把上界除以 ⟦m⟧，从而逼近平方根误差。",
-      "The square root does not come from minimizing the toy plot. The arithmetic construction supplies ⟦m\\asymp\\sqrt x⟧ lifts. An exact identity connecting two cutoffs then divides the error budget by ⟦m⟧ and yields a near square-root error bound."
+      "定理 (M) 右侧的算术结构给出 ⟦m\\asymp\\sqrt{x}⟧ 次提升，而近、远两个截点之间的精确恒等式又将主误差项与主项常数联系在一起。将不等式两侧同除 ⟦m⟧，即可把单侧误差压到接近平方根尺度 ⟦x^{-1/2+\\eta}⟧。",
+      "The arithmetic construction supplies ⟦m\\asymp\\sqrt{x}⟧ lifts, and an exact two-cutoff identity isolates the prime remainder from a constant shift. Dividing the sandwich inequality by ⟦m⟧ reduces the one-sided error bound to near square-root decay ⟦x^{-1/2+\\eta}⟧."
     ],
     "terms": [
       [
@@ -130,8 +130,8 @@
           "⟦R,R_1,\\lambda⟧"
         ],
         [
-          "固定 ⟦Q,d⟧（⟦d⟧ 是许可剩余类中的素数）；⟦\\lambda(n)=\\Lambda(n)(1-\\chi_d(n))⟧。⟦R(y)⟧ 是 ⟦n\\equiv1\\bmod Q⟧ 的平滑素数和减去 ⟦\\log y/\\varphi(Q)+c_d⟧；⟦R_1(y)⟧ 去掉同余限制并减 ⟦\\log y+c_1⟧。两者均依赖固定的二次特征 ⟦\\chi_d⟧。",
-          "Fix ⟦Q,d⟧, with ⟦d⟧ prime in the permitted class. Let ⟦\\lambda(n)=\\Lambda(n)(1-\\chi_d(n))⟧. The smoothed sum for ⟦n\\equiv1\\bmod Q⟧ minus ⟦\\log y/\\varphi(Q)+c_d⟧ is ⟦R(y)⟧; dropping the class restriction and subtracting ⟦\\log y+c_1⟧ gives ⟦R_1(y)⟧. Both use the same fixed quadratic character ⟦\\chi_d⟧."
+          "固定基准模 ⟦Q⟧ 与许可剩余类中的素数 ⟦d⟧，令 ⟦\\lambda(n)=\\Lambda(n)(1-\\chi_d(n))⟧。将 ⟦n\\equiv1\\bmod Q⟧ 上的平滑素数和减去 ⟦\\log y/\\varphi(Q)+c_d⟧ 记作 ⟦R(y)⟧；去掉同余限制并减去 ⟦\\log y+c_1⟧ 记作 ⟦R_1(y)⟧。两者都使用同一个固定的二次特征 ⟦\\chi_d⟧。",
+          "Fix the base modulus ⟦Q⟧ and a prime ⟦d⟧ in the permitted residue class, and set ⟦\\lambda(n)=\\Lambda(n)(1-\\chi_d(n))⟧. Subtracting ⟦\\log y/\\varphi(Q)+c_d⟧ from the smoothed sum over ⟦n\\equiv1\\bmod Q⟧ defines ⟦R(y)⟧; dropping the congruence condition and subtracting ⟦\\log y+c_1⟧ defines ⟦R_1(y)⟧. Both functions use the same quadratic character ⟦\\chi_d⟧."
         ]
       ],
       [
@@ -140,8 +140,8 @@
           "⟦x,x_1,a,b,m,\\varepsilon,\\eta⟧"
         ],
         [
-          "⟦x⟧ 是大整数，⟦x_1=\\lfloor\\exp(x^{\\varepsilon/6})\\rfloor⟧ 是远截点，⟦a=xb⟧。构造选 ⟦b⟧ 为 ⟦qx_1⟧ 的倍数，仍有 ⟦x^\\varepsilon\\le\\log b\\le x^\\varepsilon+1⟧；⟦\\sqrt x\\le m\\le2\\sqrt x⟧。⟦\\eta>0⟧ 是结论允许的指数损失，内部选较小的 ⟦\\varepsilon⟧。",
-          "⟦x⟧ is a large integer, ⟦x_1=\\lfloor\\exp(x^{\\varepsilon/6})\\rfloor⟧ the far cutoff, and ⟦a=xb⟧. The construction chooses ⟦b⟧ a multiple of ⟦qx_1⟧ while keeping ⟦x^\\varepsilon\\le\\log b\\le x^\\varepsilon+1⟧; ⟦\\sqrt x\\le m\\le2\\sqrt x⟧. The target exponent loss is ⟦\\eta>0⟧, and the internal ⟦\\varepsilon⟧ is smaller."
+          "⟦x⟧ 是主截点大整数，⟦x_1=\\lfloor\\exp(x^{\\varepsilon/6})\\rfloor⟧ 是远截点，且 ⟦a=xb⟧。构造将 ⟦b⟧ 取为 ⟦qx_1⟧ 的倍数，同时保持 ⟦x^\\varepsilon\\le\\log b\\le x^\\varepsilon+1⟧ 与 ⟦\\sqrt x\\le m\\le2\\sqrt x⟧。⟦\\eta>0⟧ 是结论允许的指数余量，证明内部再据 ⟦\\eta⟧ 选定更小的参数 ⟦\\varepsilon⟧。",
+          "Here ⟦x⟧ is a large integer cutoff, ⟦x_1=\\lfloor\\exp(x^{\\varepsilon/6})\\rfloor⟧ is the far cutoff, and ⟦a=xb⟧. The construction chooses ⟦b⟧ as a multiple of ⟦qx_1⟧ while keeping ⟦x^\\varepsilon\\le\\log b\\le x^\\varepsilon+1⟧ and ⟦\\sqrt x\\le m\\le2\\sqrt x⟧. The target exponent slack is ⟦\\eta>0⟧, from which an internal parameter ⟦\\varepsilon⟧ is chosen small enough."
         ]
       ],
       [
@@ -150,75 +150,75 @@
           "⟦\\Phi_a,\\Phi_b,A_0,B_0,f⟧"
         ],
         [
-          "在模 ⟦q⟧ 的可逆剩余类中，⟦\\Phi_a⟧ 是约化到模 ⟦Q⟧ 的 1 类，⟦\\Phi_b⟧ 是约化到 −1 类的一小部分。大小分别为 ⟦A_0,B_0>0⟧，且 ⟦f=\\varphi(q)=A_0\\varphi(Q)⟧，⟦A_0/B_0\\le\\log b⟧。",
-          "Among units modulo ⟦q⟧, ⟦\\Phi_a⟧ reduces to class 1 modulo ⟦Q⟧; ⟦\\Phi_b⟧ is a sparse subset reducing to −1. Their sizes are ⟦A_0,B_0>0⟧, with ⟦f=\\varphi(q)=A_0\\varphi(Q)⟧ and ⟦A_0/B_0\\le\\log b⟧."
+          "在模 ⟦q⟧ 的可逆剩余类群中，⟦\\Phi_a⟧ 是约化到模 ⟦Q⟧ 同余类 1 的全部元素，⟦\\Phi_b⟧ 是约化到 −1 类的一小部分特殊元素。两者的大小分别为 ⟦A_0,B_0>0⟧，满足 ⟦f=\\varphi(q)=A_0\\varphi(Q)⟧ 且 ⟦A_0/B_0\\le\\log b⟧。",
+          "Among units modulo ⟦q⟧, ⟦\\Phi_a⟧ is the fiber reducing to 1 modulo ⟦Q⟧, while ⟦\\Phi_b⟧ is a sparse subset reducing to −1 modulo ⟦Q⟧. Their cardinalities ⟦A_0,B_0>0⟧ satisfy ⟦f=\\varphi(q)=A_0\\varphi(Q)⟧ and ⟦A_0/B_0\\le\\log b⟧."
         ]
       ]
     ],
     "steps": [
       [
-        "构造的量级来自线性收益和二次成本：每次提升贡献同一个余项，合起来是 ⟦m\\,\\mathrm{rem}⟧；比较算子、局部指数开销等随 ⟦m^2⟧ 的上界，必须纳入随 ⟦a=xb⟧ 的预算。§10–11 给出合法参数，不是最小化图中 ⟦m+100/m⟧ 得来。把理想的 ⟦e^{x^\\varepsilon}⟧ 往上调整到 ⟦qx_1⟧ 的倍数使 ⟦a/x_1⟧ 可取整；步长相对目标指数很小（⟦q⟧ 在构造中仅多项式增长），故不破坏所给对数区间。",
-        "The scale comes from a linear gain and quadratic costs. Each lift contributes the same remainder, yielding ⟦m\\,\\mathrm{rem}⟧. Bounds on comparison and local index costs grow like ⟦m^2⟧ and must fit budgets set by ⟦a=xb⟧. Sections 10–11 provide admissible parameters, not the minimum of ⟦m+100/m⟧. Rounding the ideal ⟦e^{x^\\varepsilon}⟧ up to a multiple of ⟦qx_1⟧ makes ⟦a/x_1⟧ integral. The step is small compared with the target exponential since ⟦q⟧ grows only polynomially, so the stated logarithmic window survives."
+        "提升次数 ⟦m\\asymp\\sqrt x⟧ 这一尺度源于线性收益与二次代价的平衡：每次提升都贡献同一份余项，合起来是 ⟦m\\,\\mathrm{rem}⟧；而比较算子与局部指数预算等上界项按 ⟦m^2⟧ 增长，必须容于 ⟦a=xb⟧ 设定的预算之内。§§10–11 在这一平衡下选定合法参数：将 ⟦e^{x^\\varepsilon}⟧ 向上调整到 ⟦qx_1⟧ 的倍数，使 ⟦a/x_1⟧ 成为整数；由于 ⟦q⟧ 在构造中仅随 ⟦x⟧ 多项式增长，这一取整步长相比目标指数极小，因此 ⟦\\log b\\in[x^\\varepsilon,x^\\varepsilon+1]⟧ 依然成立。",
+        "The scale ⟦m\\asymp\\sqrt x⟧ arises by balancing a linear gain against quadratic costs: each lift contributes one copy of the remainder, producing ⟦m\\,\\mathrm{rem}⟧, whereas bounds on comparison operators and local index costs scale like ⟦m^2⟧ and must fit within budgets set by ⟦a=xb⟧. Sections 10–11 choose admissible parameters accordingly, rounding ⟦e^{x^\\varepsilon}⟧ up to a multiple of ⟦qx_1⟧ so that ⟦a/x_1⟧ is an integer. Because ⟦q⟧ grows only polynomially in ⟦x⟧, this step is tiny relative to the exponential target and preserves the window ⟦x^\\varepsilon\\le\\log b\\le x^\\varepsilon+1⟧."
       ],
       [
-        "对每个与 ⟦q⟧ 互素的 ⟦n⟧，乘以 ⟦-n⟧ 把 ⟦\\Phi_a⟧ 双射到约化为 ⟦-n\\bmod Q⟧ 的一整类。它恰在 ⟦n\\equiv1\\bmod Q⟧ 时命中 ⟦B_0⟧ 个特殊类，否则一次也不命中。⟦q⟧ 的素因子都是 ⟦Q⟧ 的素因子；这些素数在二次域分裂，故对不互素的 ⟦n⟧ 权 ⟦\\lambda(n)=0⟧（非素数幂本来也为零）。",
-        "For each ⟦n⟧ coprime to ⟦q⟧, multiplication by ⟦-n⟧ bijects ⟦\\Phi_a⟧ onto the entire fiber reducing to ⟦-n\\bmod Q⟧. It hits ⟦B_0⟧ special residues exactly when ⟦n\\equiv1\\bmod Q⟧ and none otherwise. The primes dividing ⟦q⟧ also divide ⟦Q⟧ and split in the quadratic field, so ⟦\\lambda(n)=0⟧ for nonunits (and is already zero for non-prime-powers)."
+        "对每个与 ⟦q⟧ 互素的正整数 ⟦n⟧，乘以 ⟦-n⟧ 将 ⟦\\Phi_a⟧ 双射到模 ⟦Q⟧ 约化为 ⟦-n\\bmod Q⟧ 的整个纤维上。因此当 ⟦n\\equiv1\\bmod Q⟧ 时，该双射恰命中 ⟦\\Phi_b⟧ 中的全部 ⟦B_0⟧ 个特殊剩余类；在其他剩余类上则一次也不命中。构造中的 ⟦q⟧ 与 ⟦Q⟧ 拥有相同素因子，且这些素数均在二次域中分裂，所以对不与 ⟦q⟧ 互素的 ⟦n⟧ 都有 ⟦\\lambda(n)=0⟧。",
+        "For every integer ⟦n⟧ coprime to ⟦q⟧, multiplication by ⟦-n⟧ bijects ⟦\\Phi_a⟧ onto the fiber reducing to ⟦-n\\bmod Q⟧. Consequently it hits all ⟦B_0⟧ special classes of ⟦\\Phi_b⟧ whenever ⟦n\\equiv1\\bmod Q⟧, and misses ⟦\\Phi_b⟧ completely otherwise. Because the prime divisors of ⟦q⟧ divide ⟦Q⟧ and split in the quadratic field, any ⟦n⟧ not coprime to ⟦q⟧ satisfies ⟦\\lambda(n)=0⟧."
       ],
       [
-        "记 ⟦u_+=\\max(u,0)⟧。每个类先计一个远坡形 ⟦(a/n-a/x_1)_+⟧，共 ⟦A_0⟧ 份；每次命中特殊类时，用近坡形 ⟦(a/n-a/x)_+⟧ 替换旧份，故增加“近减远”，不是把两个坡形都加进去。乘 ⟦\\lambda(n)⟧ 求和；⟦(a/n-a/z)_+=a(1/n-1/z)⟧ 当 ⟦n\\le z⟧，否则为零。",
-        "Write ⟦u_+=\\max(u,0)⟧. First count ⟦A_0⟧ copies of the far ramp ⟦(a/n-a/x_1)_+⟧. At each special hit replace one with the near ramp ⟦(a/n-a/x)_+⟧, adding “near minus far,” not both ramps. Sum with weights ⟦\\lambda(n)⟧. The ramp ⟦(a/n-a/z)_+⟧ is ⟦a(1/n-1/z)⟧ when ⟦n\\le z⟧ and zero otherwise."
+        "记 ⟦u_+=\\max(u,0)⟧。对于每一个选中剩余类，先计入 ⟦A_0⟧ 份远坡形核 ⟦(a/n-a/x_1)_+⟧；每当命中一个特殊类时，就把其中一份远坡形替换为近坡形核 ⟦(a/n-a/x)_+⟧，相当于净增加「近减远」的差值。将所有类上的贡献乘以权重 ⟦\\lambda(n)⟧ 求和，这里当 ⟦n\\le z⟧ 时 ⟦(a/n-a/z)_+=a(1/n-1/z)⟧，否则为 0。",
+        "Write ⟦u_+=\\max(u,0)⟧. Initially each counted residue receives ⟦A_0⟧ copies of the far ramp ⟦(a/n-a/x_1)_+⟧; at each hit in ⟦\\Phi_b⟧, one far ramp is replaced by the near ramp ⟦(a/n-a/x)_+⟧, contributing a net difference of near minus far. Weighting by ⟦\\lambda(n)⟧ and summing over ⟦n⟧ turns ⟦(a/n-a/z)_+⟧ into ⟦a(1/n-1/z)⟧ for ⟦n\\le z⟧ and zero beyond."
       ],
       [
-        "这样远项给全类和，替换项给同余类在两个尺度上的差，常数 ⟦c_d⟧ 在差中抵消。两组剩余主项 ⟦aA_0(\\log x_1+c_1)⟧、⟦aB_0\\log(x/x_1)/\\varphi(Q)⟧ 正是 §9 的 ⟦A_0s_{\\rm main}⟧；减掉它们，得到 (9.6)：⟪\\mathrm{rem}=a[B_0(R(x)-R(x_1))+A_0R_1(x_1)].⟫",
-        "The far term gives the all-class sum, and the replacements give the difference of the restricted sums at the two cutoffs. The constant ⟦c_d⟧ cancels in that difference. The remaining main terms ⟦aA_0(\\log x_1+c_1)⟧ and ⟦aB_0\\log(x/x_1)/\\varphi(Q)⟧ are precisely ⟦A_0s_{\\rm main}⟧ in §9. Subtract them to get (9.6): ⟪\\mathrm{rem}=a[B_0(R(x)-R(x_1))+A_0R_1(x_1)].⟫"
+        "于是远截点部分合出全体互素类的和，替换差值合出同余类 ⟦n\\equiv1\\bmod Q⟧ 在近、远两尺度上的差，而未知常数 ⟦c_d⟧ 在相减中彼此抵消。两处留下的主项 ⟦aA_0(\\log x_1+c_1)⟧ 与 ⟦aB_0\\log(x/x_1)/\\varphi(Q)⟧ 恰为 §9 中的基准 ⟦A_0s_{\\rm main}⟧；将其扣除后，便得到式 (9.6)：⟪\\mathrm{rem}=a[B_0(R(x)-R(x_1))+A_0R_1(x_1)].⟫",
+        "The initial copies assemble into the unrestricted prime sum at ⟦x_1⟧, while the replacement terms give the difference of the restricted sum over ⟦n\\equiv1\\bmod Q⟧ between ⟦x⟧ and ⟦x_1⟧, canceling the constant ⟦c_d⟧. The remaining main terms ⟦aA_0(\\log x_1+c_1)⟧ and ⟦aB_0\\log(x/x_1)/\\varphi(Q)⟧ match ⟦A_0s_{\\rm main}⟧ in §9, so subtracting them produces (9.6): ⟪\\mathrm{rem}=a[B_0(R(x)-R(x_1))+A_0R_1(x_1)].⟫"
       ],
       [
-        "把 (9.6) 代入 (M)，先除正数 ⟦ma⟧，再除正数 ⟦B_0⟧。将远项移至右侧，用 ⟦f/B_0=\\varphi(Q)A_0/B_0\\le\\varphi(Q)\\log b⟧ 和绝对值放宽符号，得到 ⟪R(x)\\le\\frac{\\varphi(Q)(\\log b)^6}{m}+|R(x_1)|+(\\log b)|R_1(x_1)|.⟫ 第六个对数因子来自类数比例，不是另一次提升。",
-        "Substitute (9.6) into (M). Divide first by positive ⟦ma⟧ and then by positive ⟦B_0⟧. Move the far terms to the right and use ⟦f/B_0=\\varphi(Q)A_0/B_0\\le\\varphi(Q)\\log b⟧ and absolute values: ⟪R(x)\\le\\frac{\\varphi(Q)(\\log b)^6}{m}+|R(x_1)|+(\\log b)|R_1(x_1)|.⟫ The sixth log comes from the ratio of counts, not another lift."
+        "将式 (9.6) 代入主不等式 (M)，两边先后除以正数 ⟦ma⟧ 与正数 ⟦B_0⟧。再把远截点余项移到不等式右侧，利用 ⟦f/B_0=\\varphi(Q)A_0/B_0\\le\\varphi(Q)\\log b⟧ 与绝对值放缩，便得到 ⟪R(x)\\le\\frac{\\varphi(Q)(\\log b)^6}{m}+|R(x_1)|+(\\log b)|R_1(x_1)|.⟫ 这里多出的第六个对数因子来自剩余类计数比 ⟦A_0/B_0\\le\\log b⟧。",
+        "Insert (9.6) into the sandwich inequality (M) and divide successively by the positive quantities ⟦ma⟧ and ⟦B_0⟧. Moving the far-cutoff terms to the right and applying ⟦f/B_0=\\varphi(Q)A_0/B_0\\le\\varphi(Q)\\log b⟧ together with absolute values yields ⟪R(x)\\le\\frac{\\varphi(Q)(\\log b)^6}{m}+|R(x_1)|+(\\log b)|R_1(x_1)|.⟫ The sixth power of ⟦\\log b⟧ enters from the class-count ratio ⟦A_0/B_0\\le\\log b⟧."
       ],
       [
-        "经典固定模素数定理给任意固定 ⟦B>0⟧ 的远处界 ⟦|R(y)|,|R_1(y)|\\le(\\log y)^{-B}⟧（§10.2；阈值依赖固定的 ⟦Q,d,B⟧）。由平滑核 ⟦1/n-1/y=\\int_n^y t^{-2}\\mathrm dt⟧ 对计数误差积分，固定模的指数对数衰减仍胜过任何对数幂。因 ⟦\\log x_1\\ge x^{\\varepsilon/6}/2⟧，选 ⟦B\\ge24/\\varepsilon⟧ 使两误差最终均不超过 ⟦x^{-2}⟧。不需要先用 RH。",
-        "The classical fixed-modulus PNT bounds each far remainder by ⟦(\\log y)^{-B}⟧ for any fixed ⟦B>0⟧ (§10.2; the threshold depends on the fixed ⟦Q,d,B⟧). Integrating the counting error against the kernel from ⟦1/n-1/y=\\int_n^y t^{-2}\\mathrm dt⟧ preserves decay faster than any fixed inverse log power. Since ⟦\\log x_1\\ge x^{\\varepsilon/6}/2⟧, choose ⟦B\\ge24/\\varepsilon⟧ to make each far remainder at most ⟦x^{-2}⟧ eventually. This does not require RH."
+        "选定 ⟦Q,d⟧ 之后，经典等差数列素数定理已无条件保证，对任意给定的 ⟦B>0⟧ 都有远处界 ⟦|R(y)|,|R_1(y)|\\le(\\log y)^{-B}⟧（§10.2，阈值依赖固定的 ⟦Q,d,B⟧）。把计数误差代入平滑核公式 ⟦1/n-1/y=\\int_n^y t^{-2}\\,\\mathrm dt⟧ 积分，所得平滑余项依然快于任意固定负对数幂衰减。因为 ⟦\\log x_1\\ge x^{\\varepsilon/6}/2⟧，只需取 ⟦B\\ge24/\\varepsilon⟧，就足以在充分大的 ⟦x⟧ 处使两个远端误差均不超过 ⟦x^{-2}⟧。",
+        "For fixed ⟦Q,d⟧, the classical prime number theorem in arithmetic progressions unconditionally bounds both far remainders by ⟦(\\log y)^{-B}⟧ for any fixed ⟦B>0⟧ (§10.2, with an effective threshold depending on ⟦Q,d,B⟧). Integrating the counting error against the kernel identity ⟦1/n-1/y=\\int_n^y t^{-2}\\,\\mathrm dt⟧ preserves decay faster than any fixed inverse power of ⟦\\log y⟧. Since ⟦\\log x_1\\ge x^{\\varepsilon/6}/2⟧, picking ⟦B\\ge24/\\varepsilon⟧ forces each far error below ⟦x^{-2}⟧ for large ⟦x⟧."
       ],
       [
-        "用 ⟦\\log b\\le2x^\\varepsilon⟧、⟦m\\ge\\sqrt x⟧，整数界变成 ⟪R(x)\\le 64\\varphi(Q)x^{-1/2+6\\varepsilon}+x^{-2}+2x^{\\varepsilon-2}\\le(64\\varphi(Q)+3)x^{-1/2+6\\varepsilon}.⟫",
-        "Using ⟦\\log b\\le2x^\\varepsilon⟧ and ⟦m\\ge\\sqrt x⟧ gives the integer bound ⟪R(x)\\le 64\\varphi(Q)x^{-1/2+6\\varepsilon}+x^{-2}+2x^{\\varepsilon-2}\\le(64\\varphi(Q)+3)x^{-1/2+6\\varepsilon}.⟫"
+        "结合上界 ⟦\\log b\\le2x^\\varepsilon⟧ 与下界 ⟦m\\ge\\sqrt x⟧，上述整数截点 ⟦x⟧ 上的估计化简为 ⟪R(x)\\le 64\\varphi(Q)x^{-1/2+6\\varepsilon}+x^{-2}+2x^{\\varepsilon-2}\\le(64\\varphi(Q)+3)x^{-1/2+6\\varepsilon}.⟫",
+        "Combining ⟦\\log b\\le2x^\\varepsilon⟧ and ⟦m\\ge\\sqrt x⟧ turns the bound at integer cutoffs ⟦x⟧ into ⟪R(x)\\le 64\\varphi(Q)x^{-1/2+6\\varepsilon}+x^{-2}+2x^{\\varepsilon-2}\\le(64\\varphi(Q)+3)x^{-1/2+6\\varepsilon}.⟫"
       ],
       [
-        "实数 ⟦y\\ge2⟧ 令 ⟦n_0=\\lfloor y\\rfloor⟧，没有新整数落在两截点间。已有项的权重增加最多 ⟦1/n_0-1/y\\le1/(yn_0)⟧；由 ⟦0\\le\\lambda(n)\\le2\\Lambda(n)⟧ 和 Chebyshev 界 ⟦\\sum_{n\\le n_0}\\Lambda(n)\\le6n_0⟧，总增量不超过 ⟦12/y⟧。扣的对数主项不减少，所以 ⟦R(y)\\le R(n_0)+12/y⟧。",
-        "For real ⟦y\\ge2⟧ set ⟦n_0=\\lfloor y\\rfloor⟧. No new integer lies between the cutoffs. Every existing weight increases by at most ⟦1/n_0-1/y\\le1/(yn_0)⟧. With ⟦0\\le\\lambda(n)\\le2\\Lambda(n)⟧ and Chebyshev's ⟦\\sum_{n\\le n_0}\\Lambda(n)\\le6n_0⟧, the total increase is at most ⟦12/y⟧. The subtracted logarithmic main term does not decrease, so ⟦R(y)\\le R(n_0)+12/y⟧."
+        "为了把结论推广到一般实数 ⟦y\\ge2⟧，记 ⟦n_0=\\lfloor y\\rfloor⟧。在 ⟦n_0⟧ 与 ⟦y⟧ 之间没有新的整数加入求和，已有各项的权重至多增加 ⟦1/n_0-1/y\\le1/(yn_0)⟧。由 ⟦0\\le\\lambda(n)\\le2\\Lambda(n)⟧ 和切比雪夫上界 ⟦\\sum_{n\\le n_0}\\Lambda(n)\\le6n_0⟧ 可知，平滑和的总增量至多为 ⟦12/y⟧；同时减去的对数主项随 ⟦y⟧ 递增，因此 ⟦R(y)\\le R(n_0)+12/y⟧。",
+        "To pass to arbitrary real ⟦y\\ge2⟧, put ⟦n_0=\\lfloor y\\rfloor⟧. No new integers enter the sum between ⟦n_0⟧ and ⟦y⟧, and each existing weight rises by at most ⟦1/n_0-1/y\\le1/(yn_0)⟧. Since ⟦0\\le\\lambda(n)\\le2\\Lambda(n)⟧ and Chebyshev's bound gives ⟦\\sum_{n\\le n_0}\\Lambda(n)\\le6n_0⟧, the smoothed sum increases by at most ⟦12/y⟧; the subtracted logarithm only grows, giving ⟦R(y)\\le R(n_0)+12/y⟧."
       ],
       [
-        "固定 ⟦\\varepsilon=\\min(\\eta/7,1/200)⟧。由于 ⟦n_0\\ge y/2⟧ 且指数在 −1 与 0 之间，替换为 ⟦y⟧ 至多多一倍。得到常数 ⟦128\\varphi(Q)+18⟧ 乘 ⟦y^{-1/2+6\\varepsilon}⟧。⟦6\\varepsilon<\\eta⟧ 留有吸收常数的余地，最终 ⟦R(y)\\le y^{-1/2+\\eta}⟧。",
-        "Fix ⟦\\varepsilon=\\min(\\eta/7,1/200)⟧. Since ⟦n_0\\ge y/2⟧ and the exponent lies between −1 and 0, replacing ⟦n_0⟧ by ⟦y⟧ costs at most a factor of two. The resulting constant is ⟦128\\varphi(Q)+18⟧ times ⟦y^{-1/2+6\\varepsilon}⟧. The strict slack ⟦6\\varepsilon<\\eta⟧ absorbs the constant eventually, giving ⟦R(y)\\le y^{-1/2+\\eta}⟧."
+        "最后固定内部参数 ⟦\\varepsilon=\\min(\\eta/7,1/200)⟧。因为 ⟦n_0\\ge y/2⟧ 且指数 ⟦-1/2+6\\varepsilon⟧ 落在 ⟦(-1,0)⟧ 内，把 ⟦n_0⟧ 替换为 ⟦y⟧ 至多带来两倍常数，整理得前置系数 ⟦128\\varphi(Q)+18⟧ 乘以 ⟦y^{-1/2+6\\varepsilon}⟧。利用严格间隙 ⟦6\\varepsilon<\\eta⟧，当 ⟦y⟧ 充分大时 ⟦y^{\\eta-6\\varepsilon}⟧ 吸收该固定常数，从而得出 ⟦R(y)\\le y^{-1/2+\\eta}⟧。",
+        "Finally fix ⟦\\varepsilon=\\min(\\eta/7,1/200)⟧. Because ⟦n_0\\ge y/2⟧ and the exponent ⟦-1/2+6\\varepsilon⟧ lies between −1 and 0, replacing ⟦n_0⟧ by ⟦y⟧ enlarges the estimate by at most a factor of two, leaving ⟦(128\\varphi(Q)+18)y^{-1/2+6\\varepsilon}⟧. Because ⟦6\\varepsilon<\\eta⟧, the extra power ⟦y^{\\eta-6\\varepsilon}⟧ absorbs the constant for large ⟦y⟧, giving ⟦R(y)\\le y^{-1/2+\\eta}⟧."
       ]
     ],
     "example": [
       [
-        "玩具例子 ⟦m=5,10,20⟧ 给 ⟦m+100/m=25,20,25⟧。它只说明对立尺度可在 ⟦10=\\sqrt{100}⟧ 附近平衡。正式上界在固定其余参数且改变 ⟦m⟧ 时，只有首项按 ⟦1/m⟧ 缩放。",
-        "In the toy example, ⟦m=5,10,20⟧ gives ⟦m+100/m=25,20,25⟧. It illustrates balancing terms near ⟦10=\\sqrt{100}⟧ only. In the proof's upper bound, if all other inputs were held fixed while changing ⟦m⟧, only the first term scales as ⟦1/m⟧."
+        "在均值不等式类比 ⟦m+100/m⟧ 中，取 ⟦m=5,10,20⟧ 依次得到 ⟦25,20,25⟧，形象演示相反方向的尺度在 ⟦10=\\sqrt{100}⟧ 附近达成平衡；而正式不等式里若假定其余参数不变、单独增大提升步数 ⟦m⟧，只有首项按 ⟦1/m⟧ 缩小。",
+        "In the AM–GM analogy ⟦m+100/m⟧, testing ⟦m=5,10,20⟧ gives ⟦25,20,25⟧, showing how competing terms balance near ⟦10=\\sqrt{100}⟧. In the proof's bound, holding the other parameters fixed while varying ⟦m⟧ scales only the leading term as ⟦1/m⟧."
       ],
       [
-        "例如 ⟦\\eta=0.05⟧ 时内部取 ⟦\\varepsilon=1/200=0.005⟧，先得指数 ⟦-0.47⟧，再放宽到 ⟦-0.45⟧；差出的 ⟦y^{0.02}⟧ 用来吞掉固定常数，不是计算误差。",
-        "For instance, ⟦\\eta=0.05⟧ gives the internal choice ⟦\\varepsilon=1/200=0.005⟧. The exponent is initially ⟦-0.47⟧ and then relaxed to ⟦-0.45⟧; the factor ⟦y^{0.02}⟧ absorbs fixed constants rather than rounding errors."
+        "若给定目标余量 ⟦\\eta=0.05⟧，按公式内部取 ⟦\\varepsilon=1/200=0.005⟧，先得到指数 ⟦-1/2+6\\varepsilon=-0.47⟧，再留出 ⟦y^{0.02}⟧ 的余量吸收前置常数，最终给出 ⟦R(y)\\le y^{-0.45}⟧。",
+        "For target slack ⟦\\eta=0.05⟧, the rule picks ⟦\\varepsilon=1/200=0.005⟧, giving an initial exponent ⟦-0.47⟧ before relaxing to ⟦-0.45⟧ so that the extra factor ⟦y^{0.02}⟧ absorbs all leading constants."
       ]
     ],
     "figure": [
-      "横轴是 ⟦k⟧，对应 ⟦x=2^k⟧；纵轴是倒数。蓝线为 ⟦1/\\sqrt{x}=2^{-k/2}⟧，金点为整数 ⟦k=2,\\ldots,8⟧ 处的 ⟦1/\\lceil\\sqrt{x}\\rceil⟧。在 ⟦k=2⟧ 两者为 1/2；在 ⟦k=3⟧ 蓝线约 0.3536，金点为 1/3。图只看倒数效应；正式 ⟦m⟧ 另满足构造约束，不是图的取整公式。玩具 ⟦m+100/m⟧ 图在前面的 AM–GM 课。",
-      "The horizontal variable is ⟦k⟧, with ⟦x=2^k⟧; the vertical variable is a reciprocal. The blue curve is ⟦1/\\sqrt{x}=2^{-k/2}⟧; gold shows ⟦1/\\lceil\\sqrt{x}\\rceil⟧ at integer ⟦k=2,\\ldots,8⟧. At ⟦k=2⟧ both give 1/2; at ⟦k=3⟧ blue is about 0.3536 and gold is 1/3. This isolates the reciprocal scaling; the formal choice of ⟦m⟧ has separate construction constraints and is not defined by the plotted ceiling rule. The ⟦m+100/m⟧ plot is in the earlier AM–GM lesson."
+      "横轴为对数尺度 ⟦k⟧（对应 ⟦x=2^k⟧），纵轴为倒数尺度。蓝线绘制连续倒数 ⟦1/\\sqrt{x}=2^{-k/2}⟧，金点标出整数 ⟦k=2,\\ldots,8⟧ 处的 ⟦1/\\lceil\\sqrt{x}\\rceil⟧；例如 ⟦k=2⟧ 时两者均为 ⟦1/2⟧，⟦k=3⟧ 时蓝线约为 ⟦0.3536⟧ 而金点为 ⟦1/3⟧。图集中展示提升次数倒数 ⟦1/m⟧ 带来的缩放效应，⟦m⟧ 的具体取值由 §§10–11 构造决定，AM–GM 模型图见前序相关章节。",
+      "Horizontal axis ⟦k⟧ sets ⟦x=2^k⟧, and the vertical axis measures reciprocal scaling. The blue curve plots ⟦1/\\sqrt{x}=2^{-k/2}⟧ while gold dots mark ⟦1/\\lceil\\sqrt{x}\\rceil⟧ for integer ⟦k=2,\\ldots,8⟧: at ⟦k=2⟧ both equal ⟦1/2⟧, and at ⟦k=3⟧ the blue curve is about ⟦0.3536⟧ while the gold dot is ⟦1/3⟧. This isolates the ⟦1/m⟧ scaling effect, while the formal choice of ⟦m⟧ follows §§10–11 (and the ⟦m+100/m⟧ plot appears in the AM–GM lesson)."
     ],
     "why": [
-      "把几何中的共有主项相消，转化为分析需要的、对各个固定许可 ⟦d⟧ 成立的单侧误差。这让下一节得以在看见假设零点之后再选 ⟦d⟧。",
-      "Cancelling the geometric baseline has now produced the one-sided analytic bound for each fixed permitted ⟦d⟧. That lets the next lesson choose ⟦d⟧ after seeing a hypothetical zero."
+      "这一步把主不等式中的几何主项相消，转化成了对每个固定许可素数 ⟦d⟧ 都成立的单侧分析上界。正因为对全体许可 ⟦d⟧ 先证好了这条界，下一节才能在见到假想零点之后再据此挑选适用的 ⟦d⟧。",
+      "This converts the geometric baseline cancellation into a one-sided analytic bound valid for every fixed permitted ⟦d⟧. Having that bound uniformly in advance allows the final step to select a tailored prime ⟦d⟧ after examining a hypothetical zero."
     ],
     "check": {
       "q": [
-        "为何只把 PNT 用在 ⟦x_1⟧，不直接在 ⟦x⟧ 用它获得所需平方根误差？",
-        "Why use PNT at ⟦x_1⟧ instead of using it directly at ⟦x⟧ to get the square-root bound?"
+        "为什么必须把等差数列素数定理用在远截点 ⟦x_1⟧ 处，而不能直接在 ⟦x⟧ 处套用它来获得平方根误差？",
+        "Why apply the classical prime number theorem at the far cutoff ⟦x_1⟧ rather than directly at ⟦x⟧ to reach a square-root error bound?"
       ],
       "a": [
-        "在 ⟦x⟧ 处任何固定的 ⟦(\\log x)^{-B}⟧ 都比所需负幂慢；在 ⟦x_1⟧ 处 ⟦\\log x_1\\asymp x^{\\varepsilon/6}⟧，同样形式已是 ⟦x⟧ 的负幂。",
-        "At ⟦x⟧, any fixed ⟦(\\log x)^{-B}⟧ decays slower than the needed negative power. At ⟦x_1⟧, ⟦\\log x_1\\asymp x^{\\varepsilon/6}⟧, so the same bound is already a negative power of ⟦x⟧."
+        "在 ⟦x⟧ 处任何固定的对数负幂 ⟦(\\log x)^{-B}⟧ 都衰减得比负幂 ⟦x^{-1/2+\\eta}⟧ 慢；而在远截点 ⟦x_1⟧ 处有 ⟦\\log x_1\\asymp x^{\\varepsilon/6}⟧，同样的对数负幂界自动转化成了 ⟦x⟧ 的负幂衰减。",
+        "At ⟦x⟧, any inverse power ⟦(\\log x)^{-B}⟧ decays slower than a power saving in ⟦x⟧. Because ⟦\\log x_1\\asymp x^{\\varepsilon/6}⟧, the same logarithmic bound at ⟦x_1⟧ becomes a negative power of ⟦x⟧."
       ]
     },
     "refs": [
@@ -247,15 +247,15 @@
         "20–25 November 2026 (two-cutoff identity & amplification to ⟦x^{-1/2+\\varepsilon}⟧)"
       ],
       "context": [
-        "学者百年来明白：要把素数计数误差压到临界线所需的平方根尺度 ⟦x^{1/2+\\varepsilon}⟧，单次整除对比毫无办法。2026 年 11 月证明通过“叠塔放大”破局（Rubinstein §§9–11）：用 ⟦m\\asymp\\sqrt{x}⟧ 次提升把素数余项信号放大 ⟦m⟧ 倍，而第二截点 PNT 与指数预算不乘 ⟦m⟧，除以 ⟦m⟧ 即得平方根界。",
-        "Analytic number theorists knew for a century that single divisibility comparisons hit Chebyshev's barrier well short of the critical exponent ⟦1/2⟧. The November 2026 Lean proof breaks through via tower amplification (Rubinstein §§9–11): stacking ⟦m\\asymp\\sqrt{x}⟧ theta lifts multiplies the linear prime-remainder signal by ⟦m⟧ while secondary-cutoff PNT and index budgets stay unmultiplied, dividing down to ⟦R(x)\\le x^{-1/2+\\eta}⟧."
+        "长期以来数论学者清楚，单次切比雪夫整除对照受限于 ⟦x/\\log x⟧，离临界线所需的平方根尺度 ⟦x^{1/2+\\varepsilon}⟧ 相距甚远。2026 年 11 月的 Lean 证明（Rubinstein §§9–11）利用双尺度放大机制跨越了这一障碍：将 ⟦m\\asymp\\sqrt{x}⟧ 次 theta 提升串联起来，使素数余项信号线性放大 ⟦m⟧ 倍，而远截点素数定理误差与有限素点指数预算保持不随 ⟦m⟧ 倍增，最终同除 ⟦m⟧ 压出 ⟦R(x)\\le x^{-1/2+\\eta}⟧。",
+        "Analytic number theorists knew for more than a century that single divisibility comparisons hit Chebyshev's barrier at order ⟦x/\\log x⟧, well short of the critical exponent ⟦1/2⟧. The November 2026 Lean proof (Rubinstein §§9–11) overcomes this barrier through two-cutoff amplification: stacking ⟦m\\asymp\\sqrt{x}⟧ theta lifts multiplies the linear prime-remainder signal by ⟦m⟧ while secondary-cutoff PNT bounds and finite-place index budgets stay unmultiplied, dividing down to ⟦R(x)\\le x^{-1/2+\\eta}⟧."
       ]
     }
   },
   "rh": {
     "lead": [
-      "这一步的关键是量词顺序：先对每个许可的二次扭转建立单侧误差；然后才针对一个假设的偏线零点选最合适的扭转。镜像对称只负责把左半带归约到右半带。",
-      "The key is the order of quantifiers. First establish the one-sided error for every permitted quadratic twist. Only then select a suitable twist for a hypothetical off-line zero. Symmetry takes care of reducing the left half of the strip to the right."
+      "最后一步由量词顺序决定：证明先对每一个许可二次扭转建立单侧误差界，然后再针对一个假设落在临界线右侧的零点挑出适用的扭转。至于临界线左侧的带内零点，则由函数方程的镜像对称直接归约到右半带。",
+      "Quantifier order governs the endgame: first establish the one-sided remainder bound for every permitted quadratic twist, and only then choose a single twist tailored to a hypothetical zero right of the critical line. Functional-equation symmetry reduces the left half of the strip to the right."
     ],
     "terms": [
       [
@@ -264,8 +264,8 @@
           "⟦\\rho,\\beta,H⟧"
         ],
         [
-          "⟦\\rho⟧ 是假设的零点，⟦\\beta⟧ 取在 ⟦1/2⟧ 与 ⟦\\Re\\rho⟧ 之间，⟦H\\ge|\\Im\\rho|⟧ 控制高度。§4 的禁零区域为 ⟦\\Re s\\ge\\beta,\\ |\\Im s|\\le H⟧；相关的实轴段是 ⟦(\\beta,1)⟧。",
-          "⟦\\rho⟧ is the hypothetical zero; choose ⟦\\beta⟧ between ⟦1/2⟧ and ⟦\\Re\\rho⟧, and a height bound ⟦H\\ge|\\Im\\rho|⟧. The §4 zero-avoidance region is ⟦\\Re s\\ge\\beta,\\ |\\Im s|\\le H⟧; the relevant real segment is ⟦(\\beta,1)⟧."
+          "⟦\\rho⟧ 是反证法假设的非平凡零点；在 ⟦1/2⟧ 与 ⟦\\Re\\rho⟧ 之间取实数 ⟦\\beta⟧，并取高度界 ⟦H\\ge|\\Im\\rho|⟧。§4 选出的禁零区域覆盖 ⟦\\Re s\\ge\\beta,\\ |\\Im s|\\le H⟧，与之相连的实轴区间为 ⟦(\\beta,1)⟧。",
+          "⟦\\rho⟧ is a hypothetical off-line zero; pick ⟦\\beta⟧ between ⟦1/2⟧ and ⟦\\Re\\rho⟧ and a height bound ⟦H\\ge|\\Im\\rho|⟧. The §4 zero-avoidance region covers ⟦\\Re s\\ge\\beta,\\ |\\Im s|\\le H⟧, which intersects the real axis along ⟦(\\beta,1)⟧."
         ]
       ],
       [
@@ -274,8 +274,8 @@
           "⟦Q,d,\\psi,\\chi_d⟧"
         ],
         [
-          "基准 ⟦Q=18480⟧，许可素数 ⟦d\\equiv Q/2-1\\bmod Q⟧；⟦\\psi⟧ 遍历模 ⟦Q⟧ 的 Dirichlet 特征，⟦\\chi_d⟧ 是模 ⟦d⟧ 的二次特征。乘积特征 ⟦\\psi\\chi_d⟧ 所对应的 L 函数称扭转。",
-          "The base modulus is ⟦Q=18480⟧, and permitted primes satisfy ⟦d\\equiv Q/2-1\\bmod Q⟧. The symbols ⟦\\psi⟧ range over Dirichlet characters modulo ⟦Q⟧; ⟦\\chi_d⟧ is the quadratic character modulo ⟦d⟧. The product-character L-functions ⟦L(s,\\psi\\chi_d)⟧ are twists."
+          "基准模数为 ⟦Q=18480⟧，许可素数满足 ⟦d\\equiv Q/2-1\\bmod Q⟧；⟦\\psi⟧ 遍历模 ⟦Q⟧ 的 Dirichlet 特征，⟦\\chi_d⟧ 是模 ⟦d⟧ 的二次特征。乘积特征 ⟦\\psi\\chi_d⟧ 对应的 L 函数 ⟦L(s,\\psi\\chi_d)⟧ 称为扭转族。",
+          "The base modulus is ⟦Q=18480⟧ and permitted primes satisfy ⟦d\\equiv Q/2-1\\bmod Q⟧. Here ⟦\\psi⟧ runs over Dirichlet characters modulo ⟦Q⟧, ⟦\\chi_d⟧ is the quadratic character modulo ⟦d⟧, and the family of L-functions ⟦L(s,\\psi\\chi_d)⟧ forms the twists."
         ]
       ],
       [
@@ -284,75 +284,75 @@
           "Multiplicity sums and one-sided remainder"
         ],
         [
-          "⟦N(s_0)⟧ 与 ⟦N_d(s_0)⟧ 分别是未扭转和扭转两族在点 ⟦s_0⟧ 的零点重数总和。⟦R(y)⟧ 依赖所选 ⟦d⟧，只需要从上方控制。",
-          "⟦N(s_0)⟧ and ⟦N_d(s_0)⟧ sum zero multiplicities at ⟦s_0⟧ for the untwisted and twisted families respectively. The remainder ⟦R(y)⟧ depends on the chosen ⟦d⟧ and needs only an upper bound."
+          "⟦N(s_0)⟧ 与 ⟦N_d(s_0)⟧ 分别统计未扭转族和选定扭转族在点 ⟦s_0⟧ 处的零点重数总和。余项 ⟦R(y)⟧ 依赖所选素数 ⟦d⟧，且整个论证只需从上方控制它。",
+          "⟦N(s_0)⟧ and ⟦N_d(s_0)⟧ sum zero multiplicities at ⟦s_0⟧ across the untwisted and twisted families respectively. The remainder ⟦R(y)⟧ depends on the chosen prime ⟦d⟧ and requires only an upper bound."
         ]
       ]
     ],
     "steps": [
       [
-        "先用 §9–10 建立：对每个许可的素数 ⟦d⟧ 和每个 ⟦\\eta>0⟧，充分大的实数 ⟦y⟧ 满足 ⟦R(y)\\le y^{-1/2+\\eta}⟧。阈值可以依赖 ⟦d,\\eta⟧，构造没有预先用零点信息。",
-        "First use §§9–10: for every permitted prime ⟦d⟧ and every ⟦\\eta>0⟧, sufficiently large real ⟦y⟧ satisfy ⟦R(y)\\le y^{-1/2+\\eta}⟧. The threshold may depend on ⟦d,\\eta⟧; the construction uses no prior locations of zeros."
+        "首先由 §§9–10 得出：对每一个许可素数 ⟦d⟧ 与任意 ⟦\\eta>0⟧，当实数 ⟦y⟧ 充分大时成立 ⟦R(y)\\le y^{-1/2+\\eta}⟧。这一门槛高度可以依赖 ⟦d,\\eta⟧，而且整套算术构造不涉及任何预先假定的零点位置。",
+        "First, §§9–10 establish that for every permitted prime ⟦d⟧ and every ⟦\\eta>0⟧, all sufficiently large real ⟦y⟧ satisfy ⟦R(y)\\le y^{-1/2+\\eta}⟧. The threshold may depend on ⟦d,\\eta⟧, and the arithmetic construction uses no prior assumptions on zero locations."
       ],
       [
-        "现在反设 ⟦\\zeta(\\rho)=0⟧ 且 ⟦1/2<\\Re\\rho<1⟧。选 ⟦1/2<\\beta<\\Re\\rho⟧ 和 ⟦H\\ge|\\Im\\rho|⟧。由 §4 的零密度选择，存在一个许可的 ⟦d⟧，使每个 ⟦L(s,\\psi\\chi_d)⟧ 在上述区域无零点。这不是假设所有扭转满足 GRH。",
-        "Now suppose ⟦\\zeta(\\rho)=0⟧ with ⟦1/2<\\Re\\rho<1⟧. Pick ⟦1/2<\\beta<\\Re\\rho⟧ and ⟦H\\ge|\\Im\\rho|⟧. The zero-density selection in §4 supplies one permitted ⟦d⟧ for which every ⟦L(s,\\psi\\chi_d)⟧ is zero-free there. This is not an assumption of GRH for all twists."
+        "现在用反证法假设存在零点 ⟦\\zeta(\\rho)=0⟧ 满足 ⟦1/2<\\Re\\rho<1⟧。在其左侧取 ⟦1/2<\\beta<\\Re\\rho⟧，并取 ⟦H\\ge|\\Im\\rho|⟧。由 §4 的零密度选择定理，至少存在一个许可素数 ⟦d⟧，使该扭转族中每个 ⟦L(s,\\psi\\chi_d)⟧ 在区域 ⟦\\Re s\\ge\\beta,\\ |\\Im s|\\le H⟧ 内均无零点。",
+        "Now suppose for contradiction that ⟦\\zeta(\\rho)=0⟧ with ⟦1/2<\\Re\\rho<1⟧. Choose ⟦1/2<\\beta<\\Re\\rho⟧ and ⟦H\\ge|\\Im\\rho|⟧. The §4 zero-density theorem guarantees at least one permitted prime ⟦d⟧ such that every ⟦L(s,\\psi\\chi_d)⟧ is zero-free on the box ⟦\\Re s\\ge\\beta,\\ |\\Im s|\\le H⟧."
       ],
       [
-        "固定该 ⟦d⟧ 不再随 ⟦y⟧ 改变，用 ⟦\\eta=\\beta-1/2>0⟧ 调用第一步得 ⟦R(y)\\le y^{\\beta-1}⟧。因此 ⟦y^{\\beta-1}-R(y)\\ge0⟧ 在足够远处成立，可把它放入 Landau 的正性论证。",
-        "Hold that ⟦d⟧ fixed as ⟦y⟧ grows and apply the first step with ⟦\\eta=\\beta-1/2>0⟧ to get ⟦R(y)\\le y^{\\beta-1}⟧. Thus ⟦y^{\\beta-1}-R(y)\\ge0⟧ for large enough ⟦y⟧, allowing Landau's positivity argument."
+        "将这个挑出的 ⟦d⟧ 固定下来，令 ⟦\\eta=\\beta-1/2>0⟧ 并应用第一步结论，得到当 ⟦y⟧ 充分大时 ⟦R(y)\\le y^{\\beta-1}⟧。因此尾差 ⟦y^{\\beta-1}-R(y)\\ge0⟧ 在足够远处恒非负，满足 Landau 正性定理的输入条件。",
+        "Hold this prime ⟦d⟧ fixed as ⟦y\\to\\infty⟧ and apply the first step with ⟦\\eta=\\beta-1/2>0⟧ to get ⟦R(y)\\le y^{\\beta-1}⟧. Consequently ⟦y^{\\beta-1}-R(y)\\ge0⟧ for all large ⟦y⟧, setting up Landau's positivity argument."
       ],
       [
-        "§3 的变换 ⟦\\Phi_d(s)⟧ 在带内点 ⟦u⟧ 的可能简单极点留数为 ⟦[N(u)-N_d(u)]/[\\varphi(Q)u(1-u)]⟧。在同余类 1，每个特征权都是 1，所以同族的重数相加；不能假设在任意同余类也如此。",
-        "The §3 transform ⟦\\Phi_d(s)⟧ has possible simple-pole residue ⟦[N(u)-N_d(u)]/[\\varphi(Q)u(1-u)]⟧ at strip points ⟦u⟧. In congruence class 1 every character weight is 1, so multiplicities within a family add. This need not hold for another residue class."
+        "在 §3 定义的积分变换 ⟦\\Phi_d(s)⟧ 若在临界带某点 ⟦u⟧ 处有简单极点，其留数恰为 ⟦[N(u)-N_d(u)]/[\\varphi(Q)u(1-u)]⟧。因为平滑和取在同余类 ⟦1\\bmod Q⟧ 上，所有模 ⟦Q⟧ 特征在该处取值均为 ⟦1⟧，所以同族内部各 ⟦L⟧ 函数的零点重数直接相加。",
+        "In §3, the Mellin transform ⟦\\Phi_d(s)⟧ can have a simple pole at a strip point ⟦u⟧ only with residue ⟦[N(u)-N_d(u)]/[\\varphi(Q)u(1-u)]⟧. Because the prime sum is restricted to ⟦n\\equiv1\\bmod Q⟧, every character modulo ⟦Q⟧ evaluates to ⟦1⟧ there, so zero multiplicities within each family sum directly."
       ],
       [
-        "正尾积分 ⟦F(s)=\\int_Y^\\infty(y^{\\beta-1}-R(y))y^{-s}\\,\\mathrm dy⟧ 等于 ⟦1/(s-\\beta)-\\Phi_d(s)⟧ 加一个整函数。如果收敛横坐标大于 ⟦\\beta⟧，Landau 会强制在该实点出现奇点；此处只能是正留数的简单极点，因为正积分沿实轴趋向它时不能趋向负无穷。这将强制 ⟦\\Phi_d⟧ 有负留数。",
-        "The positive tail transform ⟦F(s)=\\int_Y^\\infty(y^{\\beta-1}-R(y))y^{-s}\\,\\mathrm dy⟧ equals ⟦1/(s-\\beta)-\\Phi_d(s)⟧ plus an entire function. An abscissa of convergence above ⟦\\beta⟧ would force a real singularity by Landau. The only possibility here would be a simple pole with positive residue, since the nonnegative integral cannot tend to negative infinity as it is approached from the right. That would force a negative residue of ⟦\\Phi_d⟧."
+        "正尾积分 ⟦F(s)=\\int_Y^\\infty(y^{\\beta-1}-R(y))y^{-s}\\,\\mathrm dy⟧ 等于 ⟦1/(s-\\beta)-\\Phi_d(s)⟧ 加上一个整函数。如果 ⟦F(s)⟧ 的收敛横坐标大于 ⟦\\beta⟧，Landau 定理迫使该实收敛轴点出现奇点；由于此处只可能有简单极点，且被积函数非负导致积分沿实轴从右侧趋近该点时不能趋于负无穷，这个奇点必须是带正留数的极点，从而迫使 ⟦\\Phi_d⟧ 在该实点出现负留数。",
+        "The positive tail integral ⟦F(s)=\\int_Y^\\infty(y^{\\beta-1}-R(y))y^{-s}\\,\\mathrm dy⟧ equals ⟦1/(s-\\beta)-\\Phi_d(s)⟧ plus an entire function. If its abscissa of convergence exceeded ⟦\\beta⟧, Landau's theorem would force a singularity on the real axis. Because only a simple pole can occur here and the nonnegative integral cannot tend to ⟦-\\infty⟧ from the right, that pole would have positive residue, forcing a negative residue of ⟦\\Phi_d⟧."
       ],
       [
-        "但在实轴 ⟦\\beta<u<1⟧，选择的扭转无零点且 ⟦u(1-u)>0⟧，所以 ⟦\\Phi_d⟧ 的留数非负；在实轴 ⟦u\\ge1⟧ 也没有这样的极点。未扭转的实零点是有利符号，不必排除。只在复点 ⟦\\rho⟧ 附近避开扭转零点不够，还必须管住实轴，这是 §3 的要点。",
-        "But on the real line for ⟦\\beta<u<1⟧, no twist vanishes and ⟦u(1-u)>0⟧, so residues of ⟦\\Phi_d⟧ are nonnegative; on the real line at ⟦u\\ge1⟧ there is no such pole. An untwisted real zero has the helpful sign and need not be excluded. Avoiding twist zeros only near the complex point ⟦\\rho⟧ would not suffice; the real axis matters too."
+        "然而在实轴区间 ⟦\\beta<u<1⟧ 上，所选扭转族没有零点（即 ⟦N_d(u)=0⟧）且 ⟦u(1-u)>0⟧，因此 ⟦\\Phi_d⟧ 的留数 ⟦N(u)/[\\varphi(Q)u(1-u)]\\ge0⟧ 必然非负；在 ⟦u\\ge1⟧ 上也没有极点。倘若未扭转族自身在 ⟦(\\beta,1)⟧ 上有实零点，也只贡献正号留数，故无须事先排除。这也说明 §4 不仅要在复零点 ⟦\\rho⟧ 附近避开扭转零点，还必须同步覆盖实轴段 ⟦(\\beta,1)⟧。",
+        "Along the real segment ⟦\\beta<u<1⟧, however, the chosen twists have no zeros (⟦N_d(u)=0⟧) and ⟦u(1-u)>0⟧, so every residue of ⟦\\Phi_d⟧ is nonnegative; for ⟦u\\ge1⟧ no pole arises either. Any hypothetical real zero of the untwisted family would contribute with the harmless positive sign and need not be ruled out separately. That is why the §4 zero-avoidance box must cover the real interval ⟦(\\beta,1)⟧ as well as a neighborhood of ⟦\\rho⟧."
       ],
       [
-        "于是 ⟦\\Phi_d⟧ 在 ⟦\\Re s>\\beta⟧ 全纯。假设的 ⟦\\rho⟧ 在禁零区内，⟦N_d(\\rho)=0⟧。模 ⟦Q⟧ 的主特征给 ⟦L(s,\\psi_0)=\\zeta(s)\\prod_{p\\mid Q}(1-p^{-s})⟧；因 ⟦|p^{-\\rho}|<1⟧，有限因子非零，故 ⟦N(\\rho)>0⟧。这本应给非零留数，矛盾。",
-        "Hence ⟦\\Phi_d⟧ is holomorphic on ⟦\\Re s>\\beta⟧. The hypothetical ⟦\\rho⟧ is in the avoidance region, so ⟦N_d(\\rho)=0⟧. The principal character modulo ⟦Q⟧ gives ⟦L(s,\\psi_0)=\\zeta(s)\\prod_{p\\mid Q}(1-p^{-s})⟧. Since ⟦|p^{-\\rho}|<1⟧, the finite factors do not vanish, so ⟦N(\\rho)>0⟧. That would give a nonzero residue, a contradiction."
+        "由此推知 ⟦F(s)⟧ 收敛到 ⟦\\Re s>\\beta⟧，进而 ⟦\\Phi_d(s)⟧ 在整个半平面 ⟦\\Re s>\\beta⟧ 上全纯。另一方面，假设零点 ⟦\\rho⟧ 落在禁零区内，于是 ⟦N_d(\\rho)=0⟧；而模 ⟦Q⟧ 主特征对应的因子 ⟦L(s,\\psi_0)=\\zeta(s)\\prod_{p\\mid Q}(1-p^{-s})⟧ 在 ⟦\\Re\\rho>0⟧ 处满足 ⟦|p^{-\\rho}|<1⟧，有限欧拉因子均非零，故 ⟦N(\\rho)>0⟧。这样 ⟦\\Phi_d⟧ 在 ⟦\\rho⟧ 处必有非零留数，与全纯性矛盾。",
+        "Consequently ⟦F(s)⟧ converges on ⟦\\Re s>\\beta⟧ and ⟦\\Phi_d⟧ is holomorphic throughout ⟦\\Re s>\\beta⟧. Because ⟦\\rho⟧ lies in the zero-avoidance box we have ⟦N_d(\\rho)=0⟧, whereas the principal character gives ⟦L(s,\\psi_0)=\\zeta(s)\\prod_{p\\mid Q}(1-p^{-s})⟧ with ⟦|p^{-\\rho}|<1⟧, so the finite Euler factors do not vanish and ⟦N(\\rho)>0⟧. This produces a nonzero residue of ⟦\\Phi_d⟧ at ⟦\\rho⟧, contradicting holomorphy."
       ],
       [
-        "最后，用补全 ζ 函数的 ⟦s\\mapsto1-s⟧ 对称性排除左半带：如果 ⟦\\Re s<1/2⟧ 的带内零点存在，反射便到已排除的右半带。这里完成的是给定 A、B、C 等输入的逻辑闭环，不是由网页、数值图或本节自行核证了全部深层输入。",
-        "Finally use the completion's ⟦s\\mapsto1-s⟧ symmetry: a strip zero with ⟦\\Re s<1/2⟧ would reflect into the excluded right half. This closes the deduction given A, B, C and the other inputs; the website, numerical plot, and this lesson do not independently verify all the deep inputs."
+        "至此已排除右半临界带 ⟦1/2<\\Re s<1⟧ 内的一切零点；左半带 ⟦0<\\Re s<1/2⟧ 若存在零点，由补全 ζ 函数的 ⟦s\\mapsto1-s⟧ 对称性即可反射到右半带而一并排除。给定定理 A、B、C 与 §4 零密度选择等前序输入，黎曼猜想的逻辑反证链由此闭环。",
+        "This rules out all zeros in the right half ⟦1/2<\\Re s<1⟧; by the ⟦s\\mapsto1-s⟧ symmetry of the completed zeta function, any zero in ⟦0<\\Re s<1/2⟧ would reflect into the excluded right half. Given Theorems A, B, and C together with the §4 zero-density input, the proof by contradiction is complete."
       ],
       [
-        "§15 的 Dirichlet 版本：若特征模为 ⟦q_\\chi⟧，用 ⟦Q'=Qq_\\chi⟧ 和新同余类 ⟦Q'/2-1⟧，不是仅改变图上的标签。和式纳入诱导特征 ⟦\\chi_{\\mathrm{ind}}⟧，差异由有限因子 ⟦1-\\chi(p)p^{-s}⟧ 记录，在 ⟦\\Re s>0⟧ 不产生零点。左半临界带归约使用本原特征补全式与共轭特征的函数方程。",
-        "In §15's Dirichlet version, a character of modulus ⟦q_\\chi⟧ uses ⟦Q'=Qq_\\chi⟧ and the new residue class ⟦Q'/2-1⟧, not just relabeling a plot. The family includes the induced ⟦\\chi_{\\mathrm{ind}}⟧; the finite factors ⟦1-\\chi(p)p^{-s}⟧ account for the difference and introduce no zeros in ⟦\\Re s>0⟧. Reflect the left half of the critical strip by the functional equation of the completed primitive character and its conjugate."
+        "§15 将同一框架推广至一般 Dirichlet 特征 ⟦\\chi\\bmod q_\\chi⟧：改用合模 ⟦Q'=Qq_\\chi⟧ 与同余类 ⟦Q'/2-1⟧，并将 ⟦\\chi_{\\mathrm{ind}}⟧ 纳入扭转族，使原特征与诱导特征的差异仅由有限因子 ⟦1-\\chi(p)p^{-s}⟧ 承担（在 ⟦\\Re s>0⟧ 不引入零点）。左半带的对称归约则使用本原特征及其共轭特征的补全函数方程。",
+        "Section 15 extends the same argument to any Dirichlet character ⟦\\chi\\bmod q_\\chi⟧ by raising the modulus to ⟦Q'=Qq_\\chi⟧, shifting the residue class to ⟦Q'/2-1⟧, and including the induced character ⟦\\chi_{\\mathrm{ind}}⟧; the finite factors ⟦1-\\chi(p)p^{-s}⟧ account for any difference without adding zeros in ⟦\\Re s>0⟧. The left half of the strip reflects via the functional equation of the completed primitive character and its conjugate."
       ]
     ],
     "example": [
       [
-        "玩具反例位置取 ⟦\\rho=0.70+8i⟧，便可选 ⟦\\beta=0.60, H=8,\\eta=0.10⟧。远处上界变成 ⟦R(y)\\le y^{-0.40}⟧；禁零区域要覆盖 ⟦\\rho⟧ 和从 ⟦0.60⟧ 到 1 的实轴段。不是声称这个点是零点。",
-        "For a toy counterexample location ⟦\\rho=0.70+8i⟧, choose ⟦\\beta=0.60,H=8,\\eta=0.10⟧. The tail bound is ⟦R(y)\\le y^{-0.40}⟧; the avoidance region must cover both ⟦\\rho⟧ and the real segment from ⟦0.60⟧ to 1. The point is not asserted to be a zero."
+        "设想一个位于临界线右侧的测试零点 ⟦\\rho=0.70+8i⟧，此时可选 ⟦\\beta=0.60, H=8, \\eta=0.10⟧。于是远尾上界化为 ⟦R(y)\\le y^{-0.40}⟧，而 §4 选出的禁零区必须同时覆盖复点 ⟦0.70+8i⟧ 与实轴区间 ⟦(0.60,1)⟧。",
+        "Take a test off-line point ⟦\\rho=0.70+8i⟧ and pick ⟦\\beta=0.60, H=8, \\eta=0.10⟧. The remainder bound becomes ⟦R(y)\\le y^{-0.40}⟧, and the §4 zero-avoidance region must cover both the complex point ⟦0.70+8i⟧ and the real segment ⟦(0.60,1)⟧."
       ],
       [
-        "例如在实点 ⟦u=0.75⟧，禁零区条件下若有两个未扭转零重而无扭转零点，则留数为 ⟦2/[\\varphi(Q)\\cdot0.75\\cdot0.25]>0⟧；前面正性论证要找的恰是相反符号。",
-        "For example, at a real point ⟦u=0.75⟧, if there were two untwisted zero contributions and no twisted zero, the residue would be ⟦2/[\\varphi(Q)\\cdot0.75\\cdot0.25]>0⟧. The positivity argument would need the opposite sign."
+        "若设想在实点 ⟦u=0.75⟧ 处未扭转族有二重零点而选定扭转族无零点，则 ⟦\\Phi_d⟧ 的留数为 ⟦2/[\\varphi(Q)\\cdot0.75\\cdot0.25]>0⟧；而 Landau 正性矛盾恰恰要求出现相反符号的负留数，从而排除该实点上的极点。",
+        "If the untwisted family had multiplicity two at ⟦u=0.75⟧ while the chosen twists did not vanish there, the residue of ⟦\\Phi_d⟧ would be ⟦2/[\\varphi(Q)\\cdot0.75\\cdot0.25]>0⟧, the opposite sign of the negative residue needed to force a Landau contradiction."
       ]
     ],
     "figure": [
-      "左图绘制临界带 ⟦\\Re s\\in[0,1]⟧ 与 ⟦\\Im s\\in[0,29]⟧，虚线界为 0 和 1，蓝线为 ⟦1/2⟧。三个金色点是数值求得并经 Borwein Euler–Maclaurin/交替级数验证的前三个正虚部零点（高度约 14.1347、21.0220、25.0109，实部 0.5）；右图核对 ⟦|\\zeta(\\tfrac12+i\\gamma_k)|<10^{-13}⟧ 数值残差，并不构成对全体零点的穷举证明。",
-      "Left: critical strip ⟦\\Re s\\in[0,1]⟧ and ⟦\\Im s\\in[0,29]⟧ with dashed edges at 0 and 1 and blue line ⟦1/2⟧. Gold dots mark the first three numerically computed positive-height zeros near 14.1347, 21.0220, and 25.0109 at real part 0.5. Right: numerical residual checks ⟦|\\zeta(\\tfrac12+i\\gamma_k)|<10^{-13}⟧ verify those returned heights without ruling out zeros elsewhere."
+      "左图绘制临界带 ⟦\\Re s\\in[0,1]⟧ 与 ⟦\\Im s\\in[0,29]⟧，虚线标出 ⟦0⟧ 与 ⟦1⟧ 两条边界，蓝线标出临界线 ⟦\\Re s=1/2⟧；三个金色圆点标注通过 Borwein 交替级数算出的前三个正虚部零点（高度约为 14.1347、21.0220、25.0109，实部均为 0.5）。右图列出 ⟦|\\zeta(\\tfrac12+i\\gamma_k)|<10^{-13}⟧ 的数值残差检验与最终蕴含式。",
+      "Left: critical strip ⟦\\Re s\\in[0,1]⟧ and ⟦\\Im s\\in[0,29]⟧ with dashed edges at 0 and 1 and the blue critical line at ⟦1/2⟧; gold dots mark the first three numerically computed positive-height zeros near 14.1347, 21.0220, and 25.0109 on ⟦\\Re s=0.5⟧. Right: numerical residual checks ⟦|\\zeta(\\tfrac12+i\\gamma_k)|<10^{-13}⟧ alongside the critical-line implication."
     ],
     "why": [
-      "最容易漏掉的是“先对每个 ⟦d⟧，再选一个 ⟦d⟧”和“同时避开实轴上的扭转零点”。这两处确保分析归约不要求预先知道要证明的无零点结论。",
-      "The easy-to-miss points are “first every ⟦d⟧, then choose one ⟦d⟧” and “avoid twisted zeros on the real axis too.” They keep the analytic reduction from assuming the zero-free conclusion it is meant to reach."
+      "这步收束论证有两个关键细节缺一不可：一是“先对每个许可 ⟦d⟧ 建立上界，再按零点挑选一个 ⟦d⟧”的量词次序，二是“禁零区必须同时避开实轴上的扭转零点”。两者共同保证整个反证归约不预先假定待证的无零点结论。",
+      "Two structural requirements drive the closure: proving the remainder bound for every permitted ⟦d⟧ before selecting one ⟦d⟧, and keeping the chosen twists zero-free along the real interval ⟦(\\beta,1)⟧ as well as near ⟦\\rho⟧. Together they prevent the reduction from presupposing the zero-free conclusion."
     ],
     "check": {
       "q": [
-        "若只知一个事先固定但不保证避开扭转零点的 ⟦d⟧ 有余项上界，能完成这一步吗？",
-        "If only one preselected ⟦d⟧ satisfies the error bound, with no guarantee about its twisted zeros, does this close the argument?"
+        "如果只知道某一个事先固定、但不保证避开扭转零点的素数 ⟦d⟧ 满足余项上界，能走通这一步反证吗？",
+        "If the error bound were known only for one preselected ⟦d⟧ with no control over its twisted zeros, would the argument close?"
       ],
       "a": [
-        "不能。需要同一个 ⟦d⟧ 同时有单侧上界和禁零区域；对每个许可 ⟦d⟧ 的算术界保证零密度选出的那个也可用。",
-        "No. The same ⟦d⟧ must give both the upper bound and the zero-avoidance region. The arithmetic estimate for every permitted ⟦d⟧ ensures the one selected by zero density works too."
+        "不能。单侧上界与无零点区域必须落在同一个素数 ⟦d⟧ 上；只有先对所有许可 ⟦d⟧ 建立算术余项上界，才能保证零密度选出的那个 ⟦d⟧ 同样适用。",
+        "No. The same prime ⟦d⟧ must supply both the upper bound and the zero-avoidance box; establishing the arithmetic bound for every permitted ⟦d⟧ ensures that the zero-density choice works too."
       ]
     },
     "refs": [
@@ -381,8 +381,8 @@
         "Nov 1859 (Riemann); 1900 (Hilbert #8); 2000 (Millennium Problem); Nov–Dec 2026 (Lean verification & Clay note)"
       ],
       "context": [
-        "1859 年 11 月黎曼在柏林科学院素数论文中随笔写下：⟦\\zeta(s)⟧ 所有非平凡零点实部“很可能”都是 ⟦1/2⟧——1900 年入选希尔伯特第 8 问题、2000 年列为 Clay 千禧年七大难题之首。2026 年 11 月 20 日 Alpöge 借助内部版 Claude 公布约 1700 万行 Lean 4 证明（含 GRH），21 日获 Lean FRO 与 Mathlib 声明内核校验无误，25 日 Sernau 等发布精简版并经 Rubinstein 独立核查；12 月 4 日 Clay 研究所强调形式核验与人工评议分属不同程序。",
-        "In his November 1859 Berlin Academy paper, Bernhard Riemann remarked that all nontrivial zeros of ⟦\\zeta(s)⟧ 'very probably' lie on ⟦\\Re s=1/2⟧ — later Hilbert's 8th Problem (1900) and a Clay Millennium Prize Problem (2000). On 20 November 2026 Levent Alpöge and Claude released a 17M-line Lean 4 proof (kernel-checked by Lean FRO/Mathlib on 21 Nov), followed on 25 Nov by Luke Sernau et al.'s compact edition and Michael Rubinstein's audit; on 4 Dec Clay noted formal verification and prize review remain distinct."
+        "1859 年 11 月，黎曼在柏林科学院的素数论文中写下猜想：⟦\\zeta(s)⟧ 的所有非平凡零点实部“很可能”都是 ⟦1/2⟧。该猜想于 1900 年入选希尔伯特第 8 问题，2000 年列为 Clay 千禧年七大难题之首。2026 年 11 月 20 日，Alpöge 借助内部版 Claude 公布约 1700 万行 Lean 4 证明（含 GRH），21 日获 Lean FRO 与 Mathlib 声明内核校验无误；25 日 Sernau 等发布精简版并经 Rubinstein 独立核查，12 月 4 日 Clay 研究所指出形式核验与人工评议分属不同程序。",
+        "In his November 1859 Berlin Academy paper, Bernhard Riemann remarked that all nontrivial zeros of ⟦\\zeta(s)⟧ \"very probably\" lie on ⟦\\Re s=1/2⟧. It later became Hilbert's 8th Problem (1900) and a Clay Millennium Prize Problem (2000). On 20 November 2026, Levent Alpöge and Claude released a 17-million-line Lean 4 proof (kernel-checked by Lean FRO and Mathlib on 21 November), followed on 25 November by Luke Sernau et al.'s compact edition and Michael Rubinstein's audit; on 4 December the Clay Mathematics Institute noted that formal verification and prize review remain separate processes."
       ]
     }
   }
