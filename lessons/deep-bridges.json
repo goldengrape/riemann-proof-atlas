@@ -1,5 +1,37 @@
 {
   "mobius": {
+    "videos": [
+      {
+        "title": "FIT3.2.2. Mobius Inversion Formula",
+        "url": "https://www.youtube.com/watch?v=3_NFT42YRIM",
+        "channel": "MathDoctorBob",
+        "kind": "direct",
+        "summary": [
+          "讲解怎样由约数求和恢复原算术函数。",
+          "Explains how to recover an arithmetic function from its divisor sums."
+        ]
+      },
+      {
+        "title": "Mobius Inversion -- Number Theory's Secret Weapon",
+        "url": "https://www.youtube.com/watch?v=zBCOXTFzX_A",
+        "channel": "Michael Penn",
+        "kind": "direct",
+        "summary": [
+          "用算例演示 Möbius 反演怎样撤销约数求和。",
+          "Uses examples to show how Möbius inversion undoes divisor summation."
+        ]
+      },
+      {
+        "title": "The Möbius Inversion Formula · Mastering Möbius Inversion #6",
+        "url": "https://www.youtube.com/watch?v=J58R66xkaPg",
+        "channel": "Thinking In Math",
+        "kind": "direct",
+        "summary": [
+          "推导 Möbius 反演公式并说明如何使用。",
+          "Derives the Möbius inversion formula and illustrates its use."
+        ]
+      }
+    ],
     "lead": [
       "设想每只编号盒子里都放着某个数量，但汇报时只报出“这个盒子连同所有能整除它编号的盒子里的总数”，例如 6 号盒报的是 1、2、3、6 号四盒的总和。如果只知道这些累加后的报告值，怎样把 6 号盒原本自己的数量还原出来？办法正是按素因子个数逐项加减，把被重复算入的小盒子恰好抵消。",
       "Suppose each numbered box holds an unknown quantity, yet reports only the sum over itself and every box whose label divides its own: box 6 reports the combined contents of boxes 1, 2, 3, and 6. Given only these reported totals, how can you recover the individual value in box 6? Alternating signed weights on square-free divisors cancel all contributions from smaller boxes."
@@ -102,6 +134,38 @@
     }
   },
   "moment": {
+    "videos": [
+      {
+        "title": "Markov, Chebyshev, and Chernoff",
+        "url": "https://www.youtube.com/watch?v=71rDL2Q3jvw",
+        "channel": "MIT OpenCourseWare (Yufei Zhao)",
+        "kind": "background",
+        "summary": [
+          "讲解如何用矩控制偏差概率。",
+          "Explains how moments can control deviation probabilities."
+        ]
+      },
+      {
+        "title": "Mod-06 Lec-38 Probabilistic method: Second moment method, Lovasz local lemma",
+        "url": "https://www.youtube.com/watch?v=of3sPOMJb2I",
+        "channel": "nptelhrd",
+        "kind": "direct",
+        "summary": [
+          "介绍二阶矩方法及其在概率组合中的应用。",
+          "Introduces the second-moment method and its use in probabilistic combinatorics."
+        ]
+      },
+      {
+        "title": "Class 11, Video 1: The Second Moment Method",
+        "url": "https://www.youtube.com/watch?v=CZVbcvpRdBA",
+        "channel": "Mary Wootters",
+        "kind": "direct",
+        "summary": [
+          "用算例说明如何借二阶矩判断随机对象出现的概率。",
+          "Uses examples to show how second moments bound the probability that a random object occurs."
+        ]
+      }
+    ],
     "lead": [
       "只知道打在屏幕上的总亮度，无法判断光线分散到了多少个方向：一盏聚光灯与许多盏均匀亮灯的总亮度可以完全相同。若再测量各方向亮度的平方和（即二阶矩），就能用两者的比值限制光线究竟集中到多窄的范围，从而下界有效维数。",
       "Total brightness alone cannot tell how many directions a beam covers, because a single spotlight and many dim lamps can share the same total. Adding a second measurement, the sum of squared brightnesses, detects how concentrated the energy is and bounds the effective rank from below."
@@ -217,6 +281,38 @@
     }
   },
   "reciprocity": {
+    "videos": [
+      {
+        "title": "Why did they prove this amazing theorem in 200 different ways? Quadratic Reciprocity MASTERCLASS",
+        "url": "https://www.youtube.com/watch?v=X63MWZIN3gM",
+        "channel": "Mathologer",
+        "kind": "direct",
+        "summary": [
+          "比较二次互反律的多种证明及出发点。",
+          "Compares several proofs of quadratic reciprocity and their starting points."
+        ]
+      },
+      {
+        "title": "Quadratic Reciprocity proof -- Number Theory 23",
+        "url": "https://www.youtube.com/watch?v=2UlqaUZiyZ8",
+        "channel": "Michael Penn",
+        "kind": "direct",
+        "summary": [
+          "按数论课程的节奏推导二次互反律。",
+          "Derives quadratic reciprocity in a number theory lecture."
+        ]
+      },
+      {
+        "title": "Introduction to number theory lecture 33. Quadratic reciprocity",
+        "url": "https://www.youtube.com/watch?v=k8qJaV7qGL4",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "讲解 Legendre 符号、补充定律和计算示例。",
+          "Covers Legendre symbols, supplementary laws and examples."
+        ]
+      }
+    ],
     "lead": [
       "判断 3 在模 7 下是不是平方，表面上看与判断 7 在模 3 下是不是平方毫无关联。二次互反律指出，这两个问题的答案之间存在着精确的符号关系；证明的关键做法是把两个判断都改写成数同一条斜线上下两侧的整数格点个数。",
       "Whether 3 is a square modulo 7 appears unrelated to whether 7 is a square modulo 3, yet quadratic reciprocity ties the two answers together by an exact sign law. The proof turns both congruence tests into counting integer lattice points on opposite sides of one straight line."
@@ -327,6 +423,39 @@
     }
   },
   "three-lines": {
+    "videos": [
+      {
+        "title": "Hadamard Three Circle Theorem | Complex analysis | Msc Math",
+        "url": "https://www.youtube.com/watch?v=wr9h3JjN3Ko",
+        "channel": "SACHIN MATH CLASSES",
+        "kind": "background",
+        "summary": [
+          "讲解三圆定理，供对照条带上的三线估计。",
+          "Presents the three-circles theorem for comparison with estimates on a strip."
+        ]
+      },
+      {
+        "title": "The Three Lines Lemma",
+        "url": "https://www.youtube.com/watch?v=aTQ5X00v410",
+        "channel": "Denis Potapov",
+        "kind": "direct",
+        "summary": [
+          "讲解 Hadamard 三线引理及边界上的模长控制。",
+          "Explains Hadamard’s three-lines lemma and modulus bounds on strip boundaries."
+        ]
+      },
+      {
+        "title": "A Course on Fourier Analysis | Lecture -5| Prof. E.K Narayana",
+        "url": "https://www.youtube.com/watch?v=7xsn-yNC4H0&t=1850",
+        "channel": "St. Joseph’s College (Autonomous), Devagiri",
+        "kind": "direct",
+        "segment": "30:50",
+        "summary": [
+          "在 Fourier 分析课程中讲解三线引理的插值背景。",
+          "Covers the interpolation setting of the three-lines lemma in a Fourier analysis course."
+        ]
+      }
+    ],
     "lead": [
       "假设一个解析函数在竖带左边界上模长不超过 1，在右边界上不超过 9；为什么条带中线上的上界是几何平均 3，而不是算术平均 5？证明通过指数归一化把两条边界同时压成 1，在大矩形上应用最大模原理后再还原缩放；乘法层面的缩放决定了中线处按几何平均变化。",
       "If a holomorphic function has modulus at most 1 on the left boundary of a strip and at most 9 on the right, why is the midpoint bound the geometric mean 3 rather than the arithmetic mean 5? Normalizing both edges to 1 with an exponential factor, applying the maximum-modulus principle on a tall rectangle, and undoing the normalization explains why multiplicative scaling yields a geometric mean."
@@ -433,6 +562,40 @@
     }
   },
   "height": {
+    "videos": [
+      {
+        "title": "What's the Geometry of Numbers? - Minkowski's Theorem #SoME2",
+        "url": "https://www.youtube.com/watch?v=RquUIXUMLcc",
+        "channel": "Euler's Basement",
+        "kind": "background",
+        "summary": [
+          "介绍格体积、行列式与短向量的几何关系。",
+          "Introduces the geometric relation among covolume, determinants and short lattice vectors."
+        ]
+      },
+      {
+        "title": "23. Structure of set addition III: Bogolyubov's lemma and the geometry of numbers",
+        "url": "https://www.youtube.com/watch?v=BatYGepHsnc&t=2400",
+        "channel": "MIT OpenCourseWare (Yufei Zhao)",
+        "kind": "background",
+        "segment": "40:00",
+        "summary": [
+          "从加法组合课程了解格与凸体如何用于规模估计。",
+          "Shows how lattices and convex bodies enter size estimates in additive combinatorics."
+        ]
+      },
+      {
+        "title": "Exploring the announced Riemann Hypothesis proof (Lean) – Part 4/4",
+        "url": "https://www.youtube.com/watch?v=b2oeI1M4FL4&t=22801",
+        "channel": "Hilbert’s Program",
+        "kind": "direct",
+        "segment": "06:20:01–06:45:24",
+        "summary": [
+          "观看指定章节，了解 Lean 证明导读怎样处理 Hermitian 格与范数。",
+          "The indicated chapter discusses Hermitian lattices and norms in the Lean proof."
+        ]
+      }
+    ],
     "lead": [
       "一个整数格同时挂着两张账单：第一张计量基本平行多面体的几何体积，第二张计量坐标所带的分母代价，而缩放坐标基往往会同时改写这两张账单。先在二维平面上算清这种缩放关系，再看证明为何必须联立跟踪几何余体积与有限素点分母。",
       "A lattice carries two ledgers: one records the geometric volume of its fundamental tile, and the other tracks the denominators in its coordinates. Rescaling basis vectors alters both ledgers at once. Working out a two-dimensional example shows how those two ledgers pair up in the proof."
@@ -565,6 +728,38 @@
     }
   },
   "euler-systems": {
+    "videos": [
+      {
+        "title": "Special values of L-functions (RH Saga S1E9)",
+        "url": "https://www.youtube.com/watch?v=ltxF_f3neXI",
+        "channel": "PeakMath",
+        "kind": "background",
+        "summary": [
+          "介绍 L 函数特殊值在 RH 证明导读中的作用。",
+          "Introduces the role of special L-values in the guide to the RH proof."
+        ]
+      },
+      {
+        "title": "Introduction to special values of L-functions: The Dirichlet class number formula and ...",
+        "url": "https://www.youtube.com/watch?v=UX0PVhXFnxQ",
+        "channel": "Mathnet Korea (Samit Dasgupta)",
+        "kind": "background",
+        "summary": [
+          "以 Dirichlet 类数公式为例说明特殊 L 值如何携带算术信息。",
+          "Uses Dirichlet’s class number formula to illustrate arithmetic information in special L-values."
+        ]
+      },
+      {
+        "title": "What is a theta lift?",
+        "url": "https://www.youtube.com/watch?v=4Lw5sRDDv8I",
+        "channel": "pdehaye",
+        "kind": "direct",
+        "summary": [
+          "介绍 theta 提升，为追踪后续的局部算术信息提供背景。",
+          "Introduces theta lifts as background for tracking local arithmetic information."
+        ]
+      }
+    ],
     "lead": [
       "要检查同一个整数的分母，须针对不同素数选用不同的局部检验尺：用 2 进尺读出分母里的因子 2，用 3 进尺读出分母里的因子 3。检验尺可以随素数更换，而被检验的对象本身必须固定不变，才能把各地的结果合并成同一张乘积账本。定理 C 中的局部扭转正起着这种逐素点检验尺的作用。",
       "Inspecting the denominator of a number prime by prime calls for different local probes: a 2-adic probe isolates powers of 2, while a 3-adic probe isolates powers of 3. The probe may change from prime to prime, provided the underlying number stays fixed so every local valuation combines in one product-formula ledger. Local twists in Theorem C serve as these prime-by-prime probes."

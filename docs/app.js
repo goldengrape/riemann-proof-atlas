@@ -46,6 +46,9 @@ const ui={
  statementJump:["精确表述","Precise statement"],proofJump:["逐步推导","Step-by-step reasoning"],exampleJump:["算例","Worked example"],graphJump:["图解","Figure"],
  direct:["逐步证明","Step-by-step proof"],guide:["逐步还原证明路线","Proof route, step by step"],
  moreReading:["下一层：直接看原文或源码","Go deeper: original text or formal proof"],
+ videoReferences:["视频讲座参考","Video references"],
+ videoDirect:["直接对应","Directly related"],videoBackground:["前置知识","Background"],videoOverview:["证明导读","Proof overview"],
+ videoSegment:["相关片段","Relevant segment"],videoAiNarration:["AI 生成解说","AI-generated narration"],
  navTree:["知识树","Knowledge tree"],navSources:["原始资料","Sources"],
  brandTitle:["黎曼证明图谱","Riemann Proof Atlas"],brandSub:["RIEMANN PROOF ATLAS","黎曼猜想证明图谱"],
  eyebrow:["双语学习图谱 · 2026 年路径","Bilingual study atlas · the 2026 proof"],title:["从大一数学到<br>黎曼猜想的证明","From first-year math<br>to the Riemann proof"],
@@ -143,6 +146,16 @@ function catalog(){
  }).join("")||'<p class="empty">'+esc(T("notFound"))+'</p>';
 }
 const chips=ids=>'<div class="chips">'+ids.map(id=>link(id,esc(A(by[id].title)))).join("")+'</div>';
+function videoList(videos){
+ const kindLabels={direct:"videoDirect",background:"videoBackground",overview:"videoOverview"};
+ return '<ul class="video-references">'+videos.map(video=>{
+  const meta=[video.channel,T(kindLabels[video.kind])];
+  if(video.segment)meta.push(T("videoSegment")+" "+video.segment);
+  if(video.aiNarration)meta.push(T("videoAiNarration"));
+  return '<li><a href="'+esc(video.url)+'" target="_blank" rel="noopener">'+esc(video.title)+'</a>'+
+   '<p class="lesson-meta">'+esc(meta.join(" · "))+'</p><p>'+prose(A(video.summary))+'</p></li>';
+ }).join("")+'</ul>';
+}
 function labSection(n){
  const lab=window.WOLFRAM_LABS?.[n.id]; if(!lab)return '';
  const output=(x)=>'<div class="step-copy">'+prose(A(x))+'</div>';
@@ -174,7 +187,10 @@ function renderLesson(){
  const p=v=>'<div class="step-copy">'+prose(A(v))+'</div>';
  const sequence=(rows,klass)=>'<ol class="step-sequence '+klass+'">'+rows.map(x=>'<li>'+p(x)+'</li>').join('')+'</ol>';
  const section=(id,title,body)=>'<section class="reading" id="'+id+'"><h3 tabindex="-1">'+esc(T(title))+'</h3>'+body+'</section>';
- const jump=[...(detailed?.history?[["lesson-history","historyJump"]]:[]),["lesson-terms","terms"],["lesson-claim","statementJump"],["lesson-proof","proofJump"],["lesson-example","exampleJump"],["lesson-figure","graphJump"],["lesson-lab","labNav"]].filter(([id])=>id!=="lesson-lab"||window.WOLFRAM_LABS?.[n.id]);
+ const videos=detailed?.videos??[];
+ const jump=[...(detailed?.history?[["lesson-history","historyJump"]]:[]),["lesson-terms","terms"],["lesson-claim","statementJump"],["lesson-proof","proofJump"],["lesson-example","exampleJump"],["lesson-figure","graphJump"]];
+ if(window.WOLFRAM_LABS?.[n.id])jump.push(["lesson-lab","labNav"]);
+ if(videos.length)jump.push(["lesson-videos","videoReferences"]);
  const nav='<nav class="lesson-toc" aria-label="'+esc(T("toc"))+'"><span>'+esc(T("toc"))+'</span>'+jump.map(([id,name])=>'<button type="button" data-read-jump="'+id+'">'+esc(T(name))+'</button>').join("")+'</nav>';
  const foot='<div class="lesson-bottom"><button type="button" id="studied" aria-pressed="'+done.has(n.id)+'">'+esc(T(done.has(n.id)?"unseen":"seen"))+'</button><a href="#atlas">'+esc(T("back"))+'</a>'+(pos>=0&&pos<order.length-1?link(order[pos+1].id,esc(T("next"))):'')+'</div>';
  const intro='<span class="badge '+n.phase+'">'+esc(T("depth"+n.phase))+'</span><h2>'+esc(A(n.title))+'</h2><p class="translation" lang="'+(lang?'zh-CN':'en')+'">'+esc(n.title[1-lang])+'</p>';
@@ -195,7 +211,7 @@ function renderLesson(){
   section("lesson-figure","figread",p(detailed.figure)+figure(n))+
   section("lesson-role","payoff",p(detailed.why))+
   '<aside class="knowledge-check"><h3>'+esc(T("checkHead"))+'</h3>'+p(detailed.check.q)+'<details><summary>'+esc(T("reveal"))+'</summary>'+p(detailed.check.a)+'</details></aside>'+
-  labSection(n)+need+sourceLinks+foot;
+  labSection(n)+(videos.length?section("lesson-videos","videoReferences",videoList(videos)):"")+need+sourceLinks+foot;
  bindLab(n);
  for(const b of $("#lesson").querySelectorAll("[data-read-jump]"))b.addEventListener("click",()=>{
    const el=document.getElementById(b.dataset.readJump);el.querySelector("h3").focus({preventScroll:true});el.scrollIntoView({block:"start"});

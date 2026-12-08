@@ -204,6 +204,11 @@ footer{background:var(--navy)}
 .lesson-toc button:hover{background:#e8efff}
 .reading{margin:1.4rem 0;scroll-margin-top:14px}
 .reading h3{font-size:1.28rem;line-height:1.25;margin-bottom:.6rem}
+.video-references{list-style:none;margin:0;padding:0;overflow-wrap:anywhere}
+.video-references li{padding:.65rem 0;border-bottom:1px solid #e9eef7}
+.video-references li:last-child{border:0}
+.video-references a{font-weight:680}
+.video-references p{margin:.25rem 0 0}
 .glossary{margin:0;display:grid;grid-template-columns:minmax(120px,1fr) minmax(0,2.55fr);gap:0;background:#f8faff;border:1px solid #e1e8f6;border-radius:10px;overflow:hidden}
 .glossary dt,.glossary dd{margin:0;padding:.58rem .74rem;border-bottom:1px solid #e1e8f6;overflow-wrap:anywhere}
 .glossary dt{font-weight:700;background:#f0f4fe}

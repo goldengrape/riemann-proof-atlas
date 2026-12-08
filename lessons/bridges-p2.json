@@ -1,5 +1,37 @@
 {
   "number-fields": {
+    "videos": [
+      {
+        "title": "Algebraic number theory - an illustrated guide | Is 5 a prime number?",
+        "url": "https://www.youtube.com/watch?v=4m_EaWA08H0",
+        "channel": "Aleph 0",
+        "kind": "direct",
+        "summary": [
+          "用图解引入数域整数与理想。",
+          "Introduces algebraic integers and ideals with illustrations."
+        ]
+      },
+      {
+        "title": "factoring with numbers that don't exist",
+        "url": "https://www.youtube.com/watch?v=bexvo2RPi_k",
+        "channel": "Michael Penn",
+        "kind": "direct",
+        "summary": [
+          "用扩张数系中的分解例子区分素性与不可约性。",
+          "Uses factorization in larger number systems to discuss primality and irreducibility."
+        ]
+      },
+      {
+        "title": "Ideals in rings of integers",
+        "url": "https://www.youtube.com/watch?v=cDWtljAFCsw",
+        "channel": "Chris Birkbeck",
+        "kind": "background",
+        "summary": [
+          "讲解整数环中的理想，为素理想分解作准备。",
+          "Covers ideals in rings of integers as preparation for prime ideal factorization."
+        ]
+      }
+    ],
     "lead": [
       "把算术从有理整数环 ⟦\\mathbb{Z}⟧ 推广到有限次代数数域 ⟦K/\\mathbb{Q}⟧ 后，单位群可能成为无穷群，有理素数在其中会分裂、保持惰性或分歧，整数环 ⟦\\mathcal{O}_K⟧ 中的元素唯一分解也可能失效。因此需要改用素理想唯一分解，并借助域范数 ⟦N_{K/\\mathbb{Q}}⟧ 与判别式 ⟦D_K⟧ 在所有实嵌入与复嵌入上度量代数整数的尺度。",
       "Extending arithmetic from ⟦\\mathbb{Z}⟧ to a finite algebraic number field ⟦K/\\mathbb{Q}⟧ alters three familiar properties: the unit group can become infinite, rational primes can split, stay inert, or ramify, and unique factorization into irreducible elements can fail inside ⟦\\mathcal{O}_K⟧. One restores unique factorization by working with prime ideals instead, while measuring elements across all real and complex embeddings via the field norm ⟦N_{K/\\mathbb{Q}}(\\alpha)⟧ and discriminant ⟦D_K⟧."
@@ -115,6 +147,38 @@
     }
   },
   "p-adic": {
+    "videos": [
+      {
+        "title": "What happens if you just keep squaring?",
+        "url": "https://www.youtube.com/watch?v=tRaq4aYPzCc",
+        "channel": "Veritasium",
+        "kind": "direct",
+        "summary": [
+          "从反复平方的现象引出 p 进收敛的直观。",
+          "Motivates p-adic convergence through repeated squaring."
+        ]
+      },
+      {
+        "title": "1 Billion is Tiny in an Alternate Universe: Introduction to p-adic Numbers",
+        "url": "https://www.youtube.com/watch?v=3gyHKCDq1YA",
+        "channel": "Eric Rowland",
+        "kind": "direct",
+        "summary": [
+          "介绍 p 进数以及如何用整除次数定义距离。",
+          "Introduces p-adic numbers and the distance defined by divisibility."
+        ]
+      },
+      {
+        "title": "Intuition for the p-adic metric",
+        "url": "https://www.youtube.com/watch?v=v9QTK7zBAhw",
+        "channel": "SuperScript",
+        "kind": "direct",
+        "summary": [
+          "通过例子解释 p 进距离与超度量三角不等式。",
+          "Uses examples to explain p-adic distance and the ultrametric inequality."
+        ]
+      }
+    ],
     "lead": [
       "普通绝对值度量两数在实轴上的距离，⟦p⟧ 进绝对值则衡量两数之差能被素数 ⟦p⟧ 整除的最高幂次。这个算术距离满足更强的超度量三角不等式，使任意两个圆盘要么相互嵌套要么不相交，也让级数收敛退化为通项趋零，为后续的 Hensel 提升与形式群提供了所需的度量基础。",
       "Whereas the ordinary archimedean absolute value measures separation along the real line, the ⟦p⟧-adic absolute value measures how high a power of a prime ⟦p⟧ divides a difference. That arithmetic norm obeys the stronger ultrametric inequality, forcing any two disks to be either nested or disjoint, reducing power-series convergence to a term limit, and providing the metric setting needed for Hensel lifting and formal groups."
@@ -230,6 +294,38 @@
     }
   },
   "elliptic-cm": {
+    "videos": [
+      {
+        "title": "Elliptic curves with complex multiplication: history and perspectives",
+        "url": "https://www.youtube.com/watch?v=E_iSWkrUPbE",
+        "channel": "Microsoft Research",
+        "kind": "direct",
+        "summary": [
+          "介绍有复乘的椭圆曲线及其数论背景。",
+          "Introduces elliptic curves with complex multiplication and their arithmetic setting."
+        ]
+      },
+      {
+        "title": "Manuel Luethi: Joinings of diagonal flows and application to elliptic curve",
+        "url": "https://www.youtube.com/watch?v=32imOOliGfA",
+        "channel": "Hausdorff Center for Mathematics",
+        "kind": "direct",
+        "summary": [
+          "讨论对角流的联结及其在椭圆曲线约化问题中的应用。",
+          "Discusses joinings of diagonal flows and applications to elliptic curve reduction."
+        ]
+      },
+      {
+        "title": "Philippe Michel: Simultaneous reductions of CM elliptic curves (NTWS 041)",
+        "url": "https://www.youtube.com/watch?v=5WMvzzPYhOU",
+        "channel": "Number Theory Web Seminar",
+        "kind": "direct",
+        "summary": [
+          "讨论 CM 椭圆曲线在多个素数处的同时约化。",
+          "Discusses simultaneous reduction of CM elliptic curves at several primes."
+        ]
+      }
+    ],
     "lead": [
       "大多数复椭圆曲线 ⟦\\mathbb{C}/\\Lambda⟧ 只有整数倍乘自同态；只有当周期格 ⟦\\Lambda⟧ 具备额外复对称（例如正方形格 ⟦\\mathbb{Z}[i]⟧ 的 ⟦90^\\circ⟧ 旋转）时，自同态环才会扩大为虚二次域中的序。这种复乘（CM）结构使好约化素数在有限域 ⟦\\mathbb{F}_p⟧ 上自然分流为普通约化与超奇异约化两类。",
       "Generic complex elliptic curves ⟦\\mathbb{C}/\\Lambda⟧ admit only integer multiplications as endomorphisms. Only when the period lattice ⟦\\Lambda⟧ has extra complex symmetry, such as the ⟦90^\\circ⟧ rotation of ⟦\\mathbb{Z}[i]⟧, does its endomorphism ring enlarge into an imaginary quadratic order, causing complex multiplication (CM) to separate finite-field prime reductions into ordinary and supersingular cases."
@@ -352,6 +448,38 @@
     }
   },
   "formal-groups": {
+    "videos": [
+      {
+        "title": "Elliptic Curves - Lecture 15 - Introduction to the formal group of an elliptic curve",
+        "url": "https://www.youtube.com/watch?v=1c0AtPqhlJA",
+        "channel": "Alvaro Lozano-Robledo",
+        "kind": "direct",
+        "summary": [
+          "从椭圆曲线单位元附近的局部参数构造形式群。",
+          "Constructs the formal group from a local parameter around the identity of an elliptic curve."
+        ]
+      },
+      {
+        "title": "Elliptic Curves - Lecture 16a - Formal groups and their homomorphisms",
+        "url": "https://www.youtube.com/watch?v=DJRqVnzPT90",
+        "channel": "Alvaro Lozano-Robledo",
+        "kind": "direct",
+        "summary": [
+          "讲解形式群同态及如何用幂级数表示它们。",
+          "Explains formal-group homomorphisms and their power-series representations."
+        ]
+      },
+      {
+        "title": "Elliptic Curves - Lecture 17a - Torsion on groups associated to formal groups",
+        "url": "https://www.youtube.com/watch?v=Tb7YWADxwZg",
+        "channel": "Alvaro Lozano-Robledo",
+        "kind": "direct",
+        "summary": [
+          "讨论形式群相关的挠点和局部估值。",
+          "Discusses torsion associated with formal groups and local valuations."
+        ]
+      }
+    ],
     "lead": [
       "将椭圆曲线的群加法在原点附近局部展开，便得到二元形式幂级数群律 ⟦F(X,Y)=X+Y+\\cdots\\in\\mathcal{O}_K[[X,Y]]⟧。在 ⟦p⟧ 进度量下，形式对数 ⟦\\sum T^n/n⟧ 在整个开单位圆盘内收敛，而形式指数 ⟦\\sum T^n/n!⟧ 因阶乘分母而只能在更小的圆盘内收敛；两者收敛半径的差距控制了高阶导数的 ⟦p⟧ 进估值斜坡。",
       "Expanding an algebraic group law around its origin produces a formal power series ⟦F(X,Y)=X+Y+\\cdots\\in\\mathcal{O}_K[[X,Y]]⟧. In the ⟦p⟧-adic topology, its logarithm ⟦\\sum T^n/n⟧ converges on the full open unit disk while its exponential ⟦\\sum T^n/n!⟧ shrinks onto a smaller disk due to factorial denominators, and this difference in radii controls the ⟦p⟧-adic valuation slopes of higher-order derivatives."
@@ -467,6 +595,38 @@
     }
   },
   "lattice-covolume": {
+    "videos": [
+      {
+        "title": "What's the Geometry of Numbers? - Minkowski's Theorem #SoME2",
+        "url": "https://www.youtube.com/watch?v=RquUIXUMLcc",
+        "channel": "Euler's Basement",
+        "kind": "direct",
+        "summary": [
+          "用格点和基本区域说明 Minkowski 定理的几何背景。",
+          "Uses lattice points and fundamental regions to motivate Minkowski’s theorem."
+        ]
+      },
+      {
+        "title": "[ANT05] Minkowski's geometry of numbers",
+        "url": "https://www.youtube.com/watch?v=2ZqNnGE1lMw",
+        "channel": "Billy Woods",
+        "kind": "direct",
+        "summary": [
+          "讲解基本胞腔的体积以及它和格行列式的关系。",
+          "Relates the volume of a fundamental cell to the lattice determinant."
+        ]
+      },
+      {
+        "title": "Lecture #1 part 2: Lattices and Hard Lattice Problems | Joseph H. Silverman",
+        "url": "https://www.youtube.com/watch?v=-mN5fzMAANU",
+        "channel": "IAS | PCMI Park City Mathematics Institute",
+        "kind": "direct",
+        "summary": [
+          "从格基和整数换基出发介绍格问题。",
+          "Introduces lattice problems starting from bases and integral changes of basis."
+        ]
+      }
+    ],
     "lead": [
       "给定满秩格基矩阵 ⟦B⟧，只要右乘整数幺模矩阵 ⟦U\\ (\\det U=\\pm 1)⟧，无论基向量怎样剪切倾斜，基本区域的余体积 ⟦|\\det B|=\\sqrt{\\det(B^\\top B)}⟧ 都保持不变；而当取指数为 ⟦m⟧ 的子格时，余体积则会按整数倍 ⟦m⟧ 放大，从而联系起有限端指数与 Minkowski 最短向量不等式。",
       "Represent a Euclidean lattice by a full-rank basis matrix ⟦B⟧. Multiplying on the right by any unimodular matrix ⟦U\\in\\mathrm{GL}_n(\\mathbb{Z})⟧ shears the basis vectors while keeping the fundamental covolume ⟦|\\det B|=\\sqrt{\\det(B^\\top B)}⟧ invariant; by contrast, passing to a sublattice of finite index ⟦m⟧ scales covolume by ⟦m⟧ and brings Minkowski’s shortest-vector bounds into play."
@@ -582,6 +742,38 @@
     }
   },
   "kronecker-epstein": {
+    "videos": [
+      {
+        "title": "Anders Södergren: On Epstein’s zeta function and related random functions",
+        "url": "https://www.youtube.com/watch?v=PjzdgrcWesY",
+        "channel": "Centre International de Rencontres Mathématiques",
+        "kind": "direct",
+        "summary": [
+          "讲解 Epstein ζ 函数及其怎样记录格的长度数据。",
+          "Explains how the Epstein zeta function records lattice length data."
+        ]
+      },
+      {
+        "title": "Kronecker's limit formulas",
+        "url": "https://www.youtube.com/watch?v=dGGKyXfN7us",
+        "channel": "Marcus Berg",
+        "kind": "direct",
+        "summary": [
+          "讲解 Kronecker 极限公式如何提取 Laurent 展开的常数项。",
+          "Explains how Kronecker’s limit formula identifies a Laurent constant term."
+        ]
+      },
+      {
+        "title": "On Epstein's zeta function and related results in the geometry of numbers by Anders Sodergren",
+        "url": "https://www.youtube.com/watch?v=iM_Ww1J5o-Y",
+        "channel": "Preserve Knowledge",
+        "kind": "direct",
+        "summary": [
+          "介绍 Epstein ζ 函数在几何数论中的应用。",
+          "Introduces applications of Epstein zeta functions in the geometry of numbers."
+        ]
+      }
+    ],
     "lead": [
       "对平面格点上非零向量的长度幂 ⟦|m+n\\tau|^{-2s}⟧ 求和，便得到 Epstein 格点 zeta 函数。当 ⟦s\\to 1^+⟧ 减去简单极点 ⟦\\pi/(s-1)⟧ 后，常数项由 Kronecker 第一极限公式写成 Dedekind ⟦\\eta(\\tau)⟧ 函数，并在 CM 点由 Chowla–Selberg 恒等式化为 Gamma 周期，从而连通虚二次格点算术与自守模形式。",
       "Summing inverse squared norms ⟦|m+n\\tau|^{-2s}⟧ over all nonzero lattice points defines the Epstein zeta function of a two-dimensional lattice. When ⟦s\\to 1^+⟧, subtracting the polar term leaves a finite constant that Kronecker’s first limit formula evaluates via Dedekind’s ⟦\\eta(\\tau)⟧ function, which at CM points reduces via Chowla–Selberg to special Gamma values and bridges quadratic lattices to modular forms."

@@ -1,5 +1,37 @@
 {
   "geo": {
+    "videos": [
+      {
+        "title": "Calculus 2 - Geometric Series, P-Series, Ratio Test, Root Test, Alternating Series, Integral Test",
+        "url": "https://www.youtube.com/watch?v=0YeON4p0ogw",
+        "channel": "The Organic Chemistry Tutor",
+        "kind": "direct",
+        "summary": [
+          "用例题比较几何级数及其他常见级数的判别法。",
+          "Works through geometric series and other common convergence tests."
+        ]
+      },
+      {
+        "title": "Direct Comparison Test - Calculus 2",
+        "url": "https://www.youtube.com/watch?v=oZtAgihok5s",
+        "channel": "The Organic Chemistry Tutor",
+        "kind": "direct",
+        "summary": [
+          "用已知级数作为上界或下界，判断新级数的敛散性。",
+          "Uses known series as bounds to test convergence."
+        ]
+      },
+      {
+        "title": "Geometric Series | Convergence, Derivation, and Example",
+        "url": "https://www.youtube.com/watch?v=Gs1Qc8XKtqM",
+        "channel": "Dr. Trefor Bazett",
+        "kind": "direct",
+        "summary": [
+          "用有限部分和的错位相减推导几何级数公式。",
+          "Derives the geometric-series formula by subtracting shifted partial sums."
+        ]
+      }
+    ],
     "lead": [
       "求无穷多个数的和，意思并不是把无穷次加法一一做完，而是先算出有限项的部分和，再考察随着项数不断增加，这些部分和是否趋向同一个确定的数。本节先推导几何级数的精确求法，再说明如何用已知收敛的级数为未知级数定出上界。",
       "Summing infinitely many numbers is defined not by completing infinitely many additions, but by computing finite partial sums and checking whether they approach a single limit as more terms are included. Here we derive the exact value of a geometric series and then use a known convergent series to bound an unknown one from above."
@@ -124,6 +156,38 @@
     }
   },
   "calculus": {
+    "videos": [
+      {
+        "title": "Integration By Parts",
+        "url": "https://www.youtube.com/watch?v=sWSLLO3DS1I",
+        "channel": "The Organic Chemistry Tutor",
+        "kind": "direct",
+        "summary": [
+          "通过例题演示如何选择分部积分中的两个因子。",
+          "Shows how to choose the two factors in integration by parts."
+        ]
+      },
+      {
+        "title": "Integration by parts (visualised)",
+        "url": "https://www.youtube.com/watch?v=FVeJfa5kUQE",
+        "channel": "Mathacy",
+        "kind": "direct",
+        "summary": [
+          "用面积拆分解释分部积分公式。",
+          "Explains integration by parts by splitting an area."
+        ]
+      },
+      {
+        "title": "Summation by Parts",
+        "url": "https://www.youtube.com/watch?v=CLSGu0UiFdQ",
+        "channel": "Mike, the Mathematician",
+        "kind": "direct",
+        "summary": [
+          "从部分和与指标平移推导 Abel 分部求和公式。",
+          "Derives Abel summation from partial sums and an index shift."
+        ]
+      }
+    ],
     "lead": [
       "手头如果已有逐项累加的计数序列，现在想在每一项上再乘以一个随位置变化的权重，直接逐项相加往往不易估计。分部求和把问题转化为累计计数与权重变化率的乘积积分，使求和与光滑权重分离。",
       "When a sequence has a known running count and each entry must be multiplied by a position-dependent weight, direct termwise summation can be hard to bound. Summation by parts transfers the variation from the discrete terms onto the derivative of the weight, pairing the running count with the weight's rate of change."
@@ -230,6 +294,38 @@
     }
   },
   "polar": {
+    "videos": [
+      {
+        "title": "Why π is in the normal distribution (beyond integral tricks)",
+        "url": "https://www.youtube.com/watch?v=cy8r7WSuT1I",
+        "channel": "3Blue1Brown",
+        "kind": "direct",
+        "summary": [
+          "用旋转对称性解释正态分布中的 π。",
+          "Uses rotational symmetry to explain π in the normal distribution."
+        ]
+      },
+      {
+        "title": "How Laplace solved the Gaussian integral",
+        "url": "https://www.youtube.com/watch?v=tCPQSobqFh4",
+        "channel": "blackpenredpen",
+        "kind": "background",
+        "summary": [
+          "演示 Laplace 求高斯积分的换元方法。",
+          "Demonstrates Laplace’s substitution for the Gaussian integral."
+        ]
+      },
+      {
+        "title": "The Gaussian Integral // Solved Using Polar Coordinates",
+        "url": "https://www.youtube.com/watch?v=mrcRODAx-Vk",
+        "channel": "Dr. Trefor Bazett",
+        "kind": "direct",
+        "summary": [
+          "把高斯积分平方后化为极坐标下的二重积分。",
+          "Squares the Gaussian integral and evaluates it in polar coordinates."
+        ]
+      }
+    ],
     "lead": [
       "一维高斯钟形曲线下的面积没有初等原函数，不易直接算出。把所求积分平方后，问题从直线搬到平面：二维被积函数只依赖于离原点的距离，从而可以沿同心圆环逐层积分求得精确值。",
       "The area under a one-dimensional bell curve has no elementary antiderivative and resists direct integration. Squaring the integral moves the calculation onto the plane, where the two-dimensional integrand depends only on distance from the origin and can be evaluated directly in polar coordinates."
@@ -332,6 +428,38 @@
     }
   },
   "fta": {
+    "videos": [
+      {
+        "title": "The fundamental theorem of arithmetic | Computer Science | Khan Academy",
+        "url": "https://www.youtube.com/watch?v=8CluknrLeys",
+        "channel": "Khan Academy",
+        "kind": "direct",
+        "summary": [
+          "用整数分解例子介绍素因子分解的唯一性。",
+          "Introduces unique prime factorization through integer examples."
+        ]
+      },
+      {
+        "title": "Number Theory | Fundamental Theorem of Arithmetic",
+        "url": "https://www.youtube.com/watch?v=VkhJp2Ue_r0",
+        "channel": "Michael Penn",
+        "kind": "direct",
+        "summary": [
+          "讲解素因子分解的存在性与唯一性。",
+          "Explains existence and uniqueness of prime factorizations."
+        ]
+      },
+      {
+        "title": "The Fundamental Theorem of Arithmetic",
+        "url": "https://www.youtube.com/watch?v=4N4YS5nXM4E",
+        "channel": "Dr. Will Wood",
+        "kind": "direct",
+        "summary": [
+          "推导算术基本定理，复习素数整除乘积的性质。",
+          "Proves the fundamental theorem of arithmetic using divisibility of products by primes."
+        ]
+      }
+    ],
     "lead": [
       "可以把每个大于 ⟦1⟧ 的正整数看成由不可再分的素数“原子”乘合而成。算术基本定理包含两部分：存在性说明分解总能进行到底；唯一性说明无论按何种顺序拆分，最终得到的素数因子及各自的次数都完全相同。",
       "Every integer greater than ⟦1⟧ can be decomposed into indivisible prime factors. The fundamental theorem of arithmetic consists of two parts: existence ensures that every such integer factors completely into primes, and uniqueness ensures that the resulting prime factors and their exponents are independent of how the splitting is ordered."
@@ -438,6 +566,38 @@
     }
   },
   "cs": {
+    "videos": [
+      {
+        "title": "Proof of the Cauchy-Schwarz inequality | Vectors and spaces | Linear Algebra | Khan Academy",
+        "url": "https://www.youtube.com/watch?v=r2PogGDl8_U",
+        "channel": "Khan Academy",
+        "kind": "direct",
+        "summary": [
+          "用向量和内积推导 Cauchy–Schwarz 不等式。",
+          "Derives Cauchy–Schwarz using vectors and inner products."
+        ]
+      },
+      {
+        "title": "Visual Cauchy-Schwarz Inequality",
+        "url": "https://www.youtube.com/watch?v=Xy97t7l6MYg",
+        "channel": "Mathematical Visual Proofs",
+        "kind": "direct",
+        "summary": [
+          "以图示解释 Cauchy–Schwarz 不等式。",
+          "Illustrates the Cauchy–Schwarz inequality geometrically."
+        ]
+      },
+      {
+        "title": "A Visual Proof of the Cauchy Schwarz Inequality",
+        "url": "https://www.youtube.com/watch?v=icIau4tp8_4",
+        "channel": "Mike, the Mathematician",
+        "kind": "direct",
+        "summary": [
+          "用几何证明展示内积与长度的关系。",
+          "Gives a geometric proof relating inner products and lengths."
+        ]
+      }
+    ],
     "lead": [
       "一个向量在另一个向量方向上投下的影子，长度不会超过原向量本身。Cauchy–Schwarz 不等式把这条投影不增长的几何事实写成实内积与复内积空间中的通用不等式。",
       "The shadow cast by one vector along the direction of another is never longer than the original vector itself. The Cauchy–Schwarz inequality formulates this geometric property algebraically for both real and complex inner-product spaces."
@@ -540,6 +700,38 @@
     }
   },
   "balance": {
+    "videos": [
+      {
+        "title": "Problem-Solving Trick No One Taught You: RMS-AM-GM-HM Inequality",
+        "url": "https://www.youtube.com/watch?v=_gTClIbHreI",
+        "channel": "MindYourDecisions",
+        "kind": "direct",
+        "summary": [
+          "比较四种均值，并演示怎样借它们估计表达式。",
+          "Compares four means and shows how to use them to bound expressions."
+        ]
+      },
+      {
+        "title": "AM-GM inequality visually",
+        "url": "https://www.youtube.com/watch?v=if800mpoJaY",
+        "channel": "Mathematical Visual Proofs",
+        "kind": "direct",
+        "summary": [
+          "用图形解释算术平均值和几何平均值何时相等。",
+          "Illustrates when the arithmetic and geometric means coincide."
+        ]
+      },
+      {
+        "title": "Arithmetic mean vs Geometric mean | inequality among means | visual proof",
+        "url": "https://www.youtube.com/watch?v=dUhleJQ6QV4",
+        "channel": "Think Twice",
+        "kind": "direct",
+        "summary": [
+          "通过几何构造比较算术平均值与几何平均值。",
+          "Compares arithmetic and geometric means with a geometric construction."
+        ]
+      }
+    ],
     "lead": [
       "在这个双项平衡模型中，一项代价随参数 ⟦m⟧ 增大而上升，另一项随 ⟦m⟧ 增大而下降。要使两项之和达到最小，只需让相互消长的两项恰好相等，平衡点自然落在平方根尺度上。",
       "In this two-term model, one cost increases with ⟦m⟧ while the other decreases. Total cost reaches its minimum when the two opposing terms are balanced to equal size, which places the optimal choice at the square-root scale."
@@ -642,6 +834,38 @@
     }
   },
   "taylor": {
+    "videos": [
+      {
+        "title": "Taylor series | Chapter 11, Essence of calculus",
+        "url": "https://www.youtube.com/watch?v=3d6DsjIBzJ4",
+        "channel": "3Blue1Brown",
+        "kind": "direct",
+        "summary": [
+          "从局部近似出发解释 Taylor 系数为什么由导数决定。",
+          "Explains why derivatives determine Taylor coefficients through local approximation."
+        ]
+      },
+      {
+        "title": "Taylor Series and Maclaurin Series - Calculus 2",
+        "url": "https://www.youtube.com/watch?v=LDBnS4c7YbA",
+        "channel": "The Organic Chemistry Tutor",
+        "kind": "direct",
+        "summary": [
+          "通过例题计算常见函数的 Taylor 与 Maclaurin 级数。",
+          "Computes Taylor and Maclaurin series for familiar functions."
+        ]
+      },
+      {
+        "title": "Dear Calculus 2 Students, This is why you're learning Taylor Series",
+        "url": "https://www.youtube.com/watch?v=eX1hvWxmJVE",
+        "channel": "Zach Star",
+        "kind": "background",
+        "summary": [
+          "介绍 Taylor 多项式近似在计算中的用途。",
+          "Shows how Taylor polynomial approximations are used in calculations."
+        ]
+      }
+    ],
     "lead": [
       "记下函数在一点的函数值与各阶导数，就能逐次构造出越来越贴近它的多项式。然而在实数域上具有无穷阶导数本身尚不足以保证级数收敛于原函数；在复解析条件成立时，Taylor 级数才会在距最近奇点的圆盘内严格重现原函数。",
       "Recording a function's value and successive derivatives at one point produces polynomials that approximate it locally. Infinitely many real derivatives alone do not ensure that the resulting series recovers the function, whereas complex holomorphy guarantees convergence to the function across the open disk reaching its nearest singularity."
@@ -748,6 +972,38 @@
     }
   },
   "mod": {
+    "videos": [
+      {
+        "title": "This completely changed the way I see numbers | Modular Arithmetic Visually Explained",
+        "url": "https://www.youtube.com/watch?v=lJ3CD9M3nEQ",
+        "channel": "Zach Star",
+        "kind": "background",
+        "summary": [
+          "用图形说明整数的同余类与运算。",
+          "Visualizes residue classes and arithmetic modulo an integer."
+        ]
+      },
+      {
+        "title": "Representation theory: Dirichlet's theorem",
+        "url": "https://www.youtube.com/watch?v=0eVPmva2p68",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "用有限群特征的正交性说明如何筛选同余类。",
+          "Uses finite-group character orthogonality to isolate residue classes."
+        ]
+      },
+      {
+        "title": "What are the characters of a group? | Representation theory episode 4",
+        "url": "https://www.youtube.com/watch?v=9TtLNFQB7aE",
+        "channel": "All Angles",
+        "kind": "direct",
+        "summary": [
+          "介绍群特征的定义及其在表示论中的作用。",
+          "Introduces group characters and their role in representation theory."
+        ]
+      }
+    ],
     "lead": [
       "模算术只看整数相除的余数，特征则给互素余数贴上单位圆上的可乘复数标签。对特征求和时，目标同余类得以保留，其余同余类因正反标签抵消而归零，从而筛选出所需同余类。",
       "Modular arithmetic retains only remainders upon division, while characters assign multiplicative complex numbers on the unit circle to each invertible residue class. Summing across all characters preserves the chosen residue class while canceling every other class to zero, providing an exact algebraic filter."

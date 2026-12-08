@@ -1,5 +1,37 @@
 {
   "unitary-groups": {
+    "videos": [
+      {
+        "title": "Lecture 42 : U(n) and SU(n) group",
+        "url": "https://www.youtube.com/watch?v=noBFzLMcz78",
+        "channel": "NPTEL IIT Bombay",
+        "kind": "background",
+        "summary": [
+          "介绍保持标准 Hermitian 内积的 U(n) 与 SU(n)。",
+          "Introduces U(n) and SU(n), which preserve the standard Hermitian inner product."
+        ]
+      },
+      {
+        "title": "Lie Groups and Lie Algebras: Lesson 12 - The Classical Groups Part X (redux)",
+        "url": "https://www.youtube.com/watch?v=KYivBu2eMSE",
+        "channel": "XylyXylyX",
+        "kind": "background",
+        "summary": [
+          "从经典群的矩阵定义比较不同型的酉群。",
+          "Compares types of unitary groups through their matrix definitions."
+        ]
+      },
+      {
+        "title": "Riemannian Symmetric Space-An introduction: Lecture-8 (Muna Naik)",
+        "url": "https://www.youtube.com/watch?v=J9ugz5JL6WI",
+        "channel": "MUNA NAIK (IISc Bangalore)",
+        "kind": "direct",
+        "summary": [
+          "从对称空间角度介绍不定型酉群的背景。",
+          "Introduces the symmetric-space setting for indefinite unitary groups."
+        ]
+      }
+    ],
     "lead": [
       "紧致群 ⟦\\mathrm{U}(n)⟧ 与非紧群 ⟦\\mathrm{U}(p,q)⟧ 都满足同一保型方程 ⟦G^* J G = J⟧，区别在于 Hermite 度量矩阵 ⟦J⟧ 的符号差：正定度量使群轨道落在有界球面上，从而形成紧群；正负混合符号差将不变曲面变为无界双曲面，生成非紧群并由此构建对偶对中的跷跷板结构。",
       "Why does automorphic theta correspondence pair compact groups ⟦\\mathrm{U}(n)⟧ against noncompact groups ⟦\\mathrm{U}(p,q)⟧? Both obey the same invariance equation ⟦G^* J G = J⟧ and differ only in the signature of ⟦J⟧: positive-definite signature keeps orbits bounded on Euclidean spheres, whereas mixed signature turns spheres into unbounded hyperboloids and gives rise to the continuous spectra paired with finite-dimensional representations in a dual-pair seesaw."
@@ -115,6 +147,38 @@
     }
   },
   "kernel-operators": {
+    "videos": [
+      {
+        "title": "A Surprising Way to Understand Hilbert Spaces",
+        "url": "https://www.youtube.com/watch?v=YrVF2_VsBUM",
+        "channel": "DIBEOS",
+        "kind": "background",
+        "summary": [
+          "用直观例子介绍 Hilbert 空间与内积。",
+          "Introduces Hilbert spaces and inner products through examples."
+        ]
+      },
+      {
+        "title": "Trace class and Hilbert Schmidt operators -1",
+        "url": "https://www.youtube.com/watch?v=EH9BWm7vvzk",
+        "channel": "Srinivasan Raman",
+        "kind": "direct",
+        "summary": [
+          "讲解 Hilbert–Schmidt 算子与迹类算子的定义。",
+          "Defines Hilbert–Schmidt and trace-class operators."
+        ]
+      },
+      {
+        "title": "Week 9: Lecture 44",
+        "url": "https://www.youtube.com/watch?v=tjWgz-2Erkk",
+        "channel": "NPTEL IIT Bombay",
+        "kind": "direct",
+        "summary": [
+          "通过积分算子讨论平方可积核与 Hilbert–Schmidt 性质。",
+          "Connects square-integrable kernels with Hilbert–Schmidt integral operators."
+        ]
+      }
+    ],
     "lead": [
       "在无穷维函数空间中，逐个求出特征函数往往不现实，但分析过程需要控制谱的平均规模与高频尾部。积分核与 Hilbert–Schmidt 算子把无穷维奇异值平方和表示为核函数自身的 ⟦L^2⟧ 总能量积分 ⟦\\iint|K(x,y)|^2\\mathrm{d}x\\,\\mathrm{d}y⟧，从而在不求解单个特征态的前提下整体估计谱的规模。",
       "In infinite-dimensional spaces of automorphic forms, computing every individual eigenfunction is out of reach, yet global spectral averages and tail bounds are essential. Integral kernels and Hilbert–Schmidt operators convert infinite sums of squared singular values into one explicit ⟦L^2⟧ integral ⟦\\iint|K(x,y)|^2\\mathrm{d}x\\,\\mathrm{d}y⟧ of the kernel itself, bounding eigenvalues without solving for individual eigenfunctions."
@@ -230,6 +294,39 @@
     }
   },
   "automorphic-forms": {
+    "videos": [
+      {
+        "title": "Elliptic Curves and Modular Forms | The Proof of Fermat’s Last Theorem",
+        "url": "https://www.youtube.com/watch?v=grzFM5XciAY&t=206",
+        "channel": "Aleph 0",
+        "kind": "direct",
+        "segment": "03:26–07:26",
+        "summary": [
+          "从椭圆曲线与模形式的对应切入，介绍模性的用途。",
+          "Introduces the role of modularity through the link between elliptic curves and modular forms."
+        ]
+      },
+      {
+        "title": "Modular forms: Introduction",
+        "url": "https://www.youtube.com/watch?v=f8pjt9ivjjc",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "介绍上半平面上的模群作用与模形式的变换律。",
+          "Introduces the modular group action on the upper half-plane and the modular transformation law."
+        ]
+      },
+      {
+        "title": "Counting points on the E8 lattice with modular forms (theta functions) | #SoME2",
+        "url": "https://www.youtube.com/watch?v=AxPwhJTHxSg",
+        "channel": "World Equation",
+        "kind": "direct",
+        "summary": [
+          "用 E8 格的 theta 级数给出一个具体的模形式。",
+          "Uses the theta series of the E8 lattice as a concrete modular form."
+        ]
+      }
+    ],
     "lead": [
       "模形式与自守形式是上半平面 ⟦\\mathbb{H}⟧ 上在离散群 ⟦\\Gamma\\subset\\mathrm{SL}_2(\\mathbb{Z})⟧ 作用下按权因子 ⟦(cz+d)^k⟧ 协变的函数。借助基本区域 ⟦\\mathcal{F}⟧ 将全平面轨道折叠进面积有限的区域，再配上不变测度与 Petersson 内积，尖点形式便构成有限维 Hilbert 空间。",
       "Modular and automorphic forms are functions on the upper half-plane ⟦\\mathbb{H}⟧ transforming under a discrete group ⟦\\Gamma\\subset\\mathrm{SL}_2(\\mathbb{Z})⟧ with weight factor ⟦(cz+d)^k⟧. Folding every ⟦\\Gamma⟧-orbit onto one finite-area fundamental domain ⟦\\mathcal{F}⟧ and equipping it with the invariant hyperbolic measure and Petersson inner product turns spaces of cusp forms into finite-dimensional Hilbert spaces."
@@ -352,6 +449,40 @@
     }
   },
   "poincare-series": {
+    "videos": [
+      {
+        "title": "Peter Sarnak - The Selberg Integral, Rankin Selberg Method, Arithmeticity [2008]",
+        "url": "https://www.youtube.com/watch?v=GB1C0xoa72w&t=762",
+        "channel": "Graduate Mathematics",
+        "kind": "direct",
+        "segment": "12:42–24:50",
+        "summary": [
+          "用 Rankin–Selberg 方法展示如何展开商空间上的积分。",
+          "Demonstrates unfolding of quotient-space integrals through the Rankin–Selberg method."
+        ]
+      },
+      {
+        "title": "The standard LL-function for G2G2: a \"new way\" - Nadya Gurevich",
+        "url": "https://www.youtube.com/watch?v=qVwd-RZ9InE&t=1100",
+        "channel": "Institute for Advanced Study",
+        "kind": "direct",
+        "segment": "18:20",
+        "summary": [
+          "通过自守 L 函数的积分表示展示展开法的研究应用。",
+          "Shows a research application of unfolding through an integral representation of an automorphic L-function."
+        ]
+      },
+      {
+        "title": "Sonja Žunar - On a family of Poincaré series",
+        "url": "https://www.youtube.com/watch?v=vxR6SxRmJTI",
+        "channel": "Erwin Schrödinger International Institute for Mathematics and Physics (ESI)",
+        "kind": "direct",
+        "summary": [
+          "讨论一族 Poincaré 级数及其与自守形式的关系。",
+          "Discusses a family of Poincaré series and its relation to automorphic forms."
+        ]
+      }
+    ],
     "lead": [
       "不用先求出正交基，也能构造出张满尖点空间 ⟦S_k(\\Gamma)⟧ 的显式函数，并把任一尖点形式的第 ⟦m⟧ 个 Fourier 系数写成单一内积：Poincaré 级数 ⟦P_m⟧ 将周期波 ⟦e^{2\\pi i m z}⟧ 沿陪集 ⟦\\Gamma_\\infty\\backslash\\Gamma⟧ 做权 ⟦k⟧ 平均，随后陪集展开将基本区域上的求和化为周期竖带上的积分，使 ⟦P_m⟧ 成为提取 ⟦a_m(f)⟧ 的再生核。",
       "How can one generate a cuspidal space ⟦S_k(\\Gamma)⟧ explicitly and extract any form’s ⟦m⟧th Fourier coefficient as a single inner product without solving for an eigenbasis? Poincaré series average the periodic wave ⟦e^{2\\pi i m z}⟧ over cosets ⟦\\Gamma_\\infty\\backslash\\Gamma⟧ with automorphy factor ⟦(cz+d)^{-k}⟧; Petersson unfolding then collapses the coset sum over ⟦\\mathcal{F}⟧ onto the vertical strip ⟦[0,1]\\times(0,\\infty)⟧, so that ⟦P_m⟧ acts as a reproducing kernel for ⟦a_m(f)⟧."
@@ -467,6 +598,38 @@
     }
   },
   "hecke-L": {
+    "videos": [
+      {
+        "title": "Modular forms: Hecke operators",
+        "url": "https://www.youtube.com/watch?v=sFdU-njS8uE",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "介绍 Hecke 算子的定义及其基本作用。",
+          "Introduces the definition and basic action of Hecke operators."
+        ]
+      },
+      {
+        "title": "Modular forms: Hecke operators for forms",
+        "url": "https://www.youtube.com/watch?v=i-WlIi6zTfY",
+        "channel": "Richard E Borcherds",
+        "kind": "direct",
+        "summary": [
+          "讲解 Hecke 算子怎样作用在模形式及其系数上。",
+          "Explains how Hecke operators act on modular forms and their coefficients."
+        ]
+      },
+      {
+        "title": "Lecture 26, Analytic Number Theory Rutgers Math 572 Prof. Kontorovich, 5/03/2022",
+        "url": "https://www.youtube.com/watch?v=zM3ko6EnPrs",
+        "channel": "Alex Kontorovich",
+        "kind": "direct",
+        "summary": [
+          "从课堂推导了解 Hecke 本征形式与相应的 L 函数。",
+          "Uses a classroom derivation to connect Hecke eigenforms with their L-functions."
+        ]
+      }
+    ],
     "lead": [
       "为什么尖点形式的系数（如 Ramanujan ⟦\\tau(n)⟧）与 Dirichlet 特征一样满足互素乘性 ⟦\\tau(mn)=\\tau(m)\\tau(n)⟧ 和素数幂递推，并拼成二次 Euler 乘积？原因在于一族两两对易且对 Petersson 内积自伴的 Hecke 算子 ⟦T_n⟧：将其共同对角化后，算子特征值就直接变成 Euler 乘积的局部系数。",
       "Why do Fourier coefficients of cusp forms, such as Ramanujan’s ⟦\\tau(n)⟧, satisfy coprime multiplicativity ⟦\\tau(mn)=\\tau(m)\\tau(n)⟧ and prime-power recursions forming a degree-two Euler product? The mechanism is the commuting algebra of self-adjoint Hecke operators ⟦T_n⟧ on ⟦S_k(\\Gamma)⟧: simultaneous diagonalization turns operator eigenvalues into Euler-factor coefficients obeying Deligne’s bound."
@@ -582,6 +745,38 @@
     }
   },
   "local-global-euler": {
+    "videos": [
+      {
+        "title": "Hasse Principle - Numberphile",
+        "url": "https://www.youtube.com/watch?v=d6nUVa8EtlU",
+        "channel": "Numberphile2",
+        "kind": "background",
+        "summary": [
+          "用 Hasse 原理引出从各处的局部信息研究整体问题的思路。",
+          "Uses the Hasse principle to motivate studying global questions place by place."
+        ]
+      },
+      {
+        "title": "David Loeffler, Sarah Zerbes: Euler systems and the Bloch-Kato conjecture for automorphic...",
+        "url": "https://www.youtube.com/watch?v=HqPceQ-bENw",
+        "channel": "International Mathematical Union",
+        "kind": "direct",
+        "summary": [
+          "介绍 Euler 系统如何用于自守形式的 Bloch–Kato 问题。",
+          "Introduces applications of Euler systems to Bloch–Kato questions for automorphic forms."
+        ]
+      },
+      {
+        "title": "Global Fields and Adele Rings",
+        "url": "https://www.youtube.com/watch?v=S85o4K2_b0A",
+        "channel": "By Grad For Grad",
+        "kind": "direct",
+        "summary": [
+          "介绍整体域与 adèle 环如何同时组织各处的局部数据。",
+          "Explains how adèles organize local data across the places of a global field."
+        ]
+      }
+    ],
     "lead": [
       "这一节把数域格、⟦p⟧ 进赋值、Gram 行列式缩放与 Hecke 局部 Euler 因子汇总成一条全局等式：乘积公式 ⟦\\prod_v|a|_v=1⟧ 将有限例外素数集 ⟦S⟧ 处的分母损失折算为无穷端高度增长，同时去 ⟦S⟧ 部分 Hecke 乘积 ⟦L^S⟧ 剔除例外素数因子，使算子恒等式统一在未分歧素数上成立。",
       "This bridge combines number-field lattices, ⟦p⟧-adic valuations, sublattice covolumes, and Hecke Euler factors into one global ledger. The adelic product formula ⟦\\prod_v|a|_v=1⟧ converts finite denominator losses inside an exceptional prime set ⟦S⟧ into archimedean height increments, while ⟦S⟧-depleted partial Euler products ⟦L^S(s,f)⟧ remove exceptional factors so operator identities hold uniformly across unramified primes outside ⟦S⟧."
