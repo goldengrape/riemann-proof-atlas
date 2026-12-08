@@ -75,6 +75,20 @@
         "交换双重和，才能把越过 ⟦R⟧ 的新 Taylor 级数认成原级数。",
         "It lets us interchange the double sum, identifying the new Taylor series beyond ⟦R⟧ with the original one."
       ]
+    },
+    "history": {
+      "who": [
+        "朱利奥·维万蒂（命题提出）；阿尔弗雷德·普林斯海姆（严格证明）",
+        "Giulio Vivanti (original formulation); Alfred Pringsheim (rigorous proof)"
+      ],
+      "when": [
+        "1893 年（提出）；1894 年（《数学年刊》第 44 卷证明）",
+        "1893 (formulated); 1894 (proved in Mathematische Annalen 44)"
+      ],
+      "context": [
+        "19 世纪末，复分析学者正在探明幂级数收敛圆边界上的自然边界与奇点分布规律。意大利数学家维万蒂于 1893 年注意到非负系数级数不能在正实边界点侥幸“躲过”奇性；德国数学家普林斯海姆随即在 1894 年给出严格证明，使其成为把正系数级数行为锚定到正实轴的经典判据。",
+        "During the 1890s, complex analysts investigated natural boundaries and how singularities appear on the boundary circle of a power series. Giulio Vivanti conjectured in 1893 that power series with nonnegative coefficients cannot avoid having a singularity on the positive real axis; Alfred Pringsheim supplied the rigorous double-sum proof in Mathematische Annalen in 1894, anchoring complex analyticity to real positivity."
+      ]
     }
   },
   "landau": {
@@ -162,7 +176,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "埃德蒙·朗道",
+        "Edmund Landau"
+      ],
+      "when": [
+        "1905 年（《论切比雪夫的一个定理》，《数学年刊》第 61 卷）",
+        "1905 (Über einen Satz von Tschebyschef, Mathematische Annalen 61)"
+      ],
+      "context": [
+        "20 世纪初，哥廷根与柏林数学家朗道致力于大幅简化素数定理的复分析证明并研究素数计数误差的变号震荡。1905 年，他将普林斯海姆的幂级数奇性定理推广至非负测度对应的狄利克雷级数与梅林积分，确立“最终非负被积函数的实收敛轴点必不解析”，成为反抵消推导零点自由区的利器。",
+        "In the early 1900s, Edmund Landau sought streamlined analytic proofs of the Prime Number Theorem and sharp criteria for sign changes in prime-counting remainders. In 1905 he generalized Pringsheim's singularity theorem from power series to Dirichlet series and Mellin integrals of eventually nonnegative functions, proving holomorphy fails at the real abscissa of convergence and powering positivity-based zero-free deductions."
+      ]
+    }
   },
   "mellin": {
     "lead": [
@@ -249,7 +277,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "亚尔马·梅林（积分变换）；埃德蒙·朗道与马塞尔·里斯（平滑截断）；2026 年 Lean 证明组（斜坡权）",
+        "Hjalmar Mellin (transform); Edmund Landau & Marcel Riesz (smoothing); 2026 Lean proof team (ramp weight)"
+      ],
+      "when": [
+        "1896–1902 年（梅林变换）；1905–1916 年（里斯权）；2026 年 11 月（具体斜坡形式）",
+        "1896–1902 (Mellin transform); 1905–1916 (smoothed weights); November 2026 (explicit ramp form)"
+      ],
+      "context": [
+        "芬兰数学家梅林在世纪之交创立梅林变换，把乘法尺度与复竖条函数极点精确配对；朗道与里斯（1916 年里斯均值）随后采用平滑截断以驯服狄利克雷级数在临界带的条件收敛震荡。2026 年 11 月公布的 Lean 证明（Alpöge 与 Claude；Rubinstein 提纲 §3）选用简洁的显式权 ⟦1/n-1/y⟧ 把余项极点归结为 ⟦z(z+1)⟧ 分母。",
+        "Hjalmar Mellin built the transform pairing multiplicative scaling with vertical-strip poles around 1900, while Landau and Marcel Riesz (1916 Riesz means) added smooth cutoffs to tame conditional convergence. In the November 2026 Lean proof (Alpöge & Claude; Rubinstein §3), the explicit ramp weight ⟦1/n-1/y⟧ turns the remainder transform cleanly into denominator ⟦z(z+1)⟧."
+      ]
+    }
   },
   "pnt": {
     "lead": [
@@ -350,7 +392,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "高斯与勒让德（猜想）；阿达马与德拉瓦莱普桑（首次证明）；朗道（推广与简化）",
+        "Gauss & Legendre (conjecture); Hadamard & de la Vallée Poussin (first proofs); Landau"
+      ],
+      "when": [
+        "1792–1798 年（猜想）；1896 年（素数定理）；1896–1899 年（等差数列余项）",
+        "1792–1798 (conjectured); 1896 (PNT proved); 1896–1899 (progressions & remainders)"
+      ],
+      "context": [
+        "15 岁的高斯在翻看对数表时（1792–1793 年）猜出素数密度约为 ⟦1/\\log x⟧，勒让德于 1798 年独立发表近似式，但整整百年无人能证。1896 年阿达马与德拉瓦莱普桑同时利用 ⟦\\zeta(1+it)\\ne 0⟧ 攻克素数定理；德拉瓦莱普桑（1896–1899）与朗道（1903–1909）进一步将其推进到等差数列并给出固定模误差界。",
+        "Teenage Gauss noticed around 1792–1793 from logarithm tables that primes thin out like ⟦1/\\log x⟧, a pattern Legendre published independently in 1798. A century later, Hadamard and de la Vallée Poussin independently proved the Prime Number Theorem in 1896 via ⟦\\zeta(1+it)\\ne 0⟧, and de la Vallée Poussin (1896–1899) and Landau (1903–1909) established fixed-modulus progression error bounds."
+      ]
+    }
   },
   "inert": {
     "lead": [
@@ -447,7 +503,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "高斯（二次剩余）；戴德金（素理想分解）；弗罗贝尼乌斯（伽罗瓦元素）",
+        "Carl Friedrich Gauss (quadratic residues); Richard Dedekind (prime ideals); Georg Frobenius (Galois action)"
+      ],
+      "when": [
+        "1801 年（高斯）；1871 年（戴德金理想论）；1880–1896 年（弗罗贝尼乌斯元素）",
+        "1801 (Gauss); 1871 (Dedekind ideal theory); 1880–1896 (Frobenius automorphism)"
+      ],
+      "context": [
+        "高斯在研究哪些素数能表成二次型时已发现素数按剩余类展现周期分解；1871 年戴德金在增补狄利克雷《数论讲义》第 X 篇中以素理想正式区分分裂、惰性与分歧三种命运。弗罗贝尼乌斯（1880–1896 年）随即把剩余域幂次映射归结为伽罗瓦自同构，打通 ⟦\\chi_D(p)=-1⟧ 与惰性素数的联系。",
+        "Investigating which primes represent integers via binary quadratic forms, Carl Friedrich Gauss discovered in 1801 that primes split or stay prime according to modular congruences. Richard Dedekind translated those arithmetic laws into prime ideals in Supplement X to Dirichlet's lectures (1871), separating split, inert, and ramified primes; Georg Frobenius (1880–1896) tied splitting types directly to Galois automorphisms, binding ⟦\\chi_D(p)=-1⟧ cleanly to inert primes."
+      ]
+    }
   },
   "gauss": {
     "lead": [
@@ -534,6 +604,20 @@
       "a": [
         "Parseval 给 ⟦|\\tau|=\\sqrt q⟧，而几何级数的频率界做调和求和给 ⟦\\log q⟧。",
         "Parseval gives ⟦|\\tau|=\\sqrt q⟧. Summing the geometric-series frequency bounds gives the harmonic factor ⟦\\log q⟧."
+      ]
+    },
+    "history": {
+      "who": [
+        "卡尔·弗里德里希·高斯（高斯和）；乔治·波利亚与伊万·维诺格拉多夫（特征和界）",
+        "Carl Friedrich Gauss (Gauss sums); George Pólya & Ivan Matveyevich Vinogradov (character sum bound)"
+      ],
+      "when": [
+        "1801 与 1811 年（高斯和）；1918 年（波利亚–维诺格拉多夫不等式）",
+        "1801 & 1811 (Gauss sums); 1918 (Pólya–Vinogradov interval bound)"
+      ],
+      "context": [
+        "高斯于 1801 年《算术研究》研究正十七边形尺规作图（分圆理论）时引入二次特征与单位根加权和，并在 1811 年经过四年苦思确定其符号（用正交性立得模长 ⟦\\sqrt q⟧），以此给出二次互反律新证。百余年后，波利亚与维诺格拉多夫于 1918 年在各自独立论文中把高斯和傅里叶展开化为区间特征和 ⟦O(\\sqrt q\\log q)⟧ 估计。",
+        "While developing cyclotomy for constructing regular polygons in 1801 and resolving a delicate four-year sign mystery in 1811, Carl Friedrich Gauss evaluated quadratic sums over roots of unity—whose exact modulus ⟦\\sqrt q⟧ follows from character orthogonality. More than a century later, George Pólya and Ivan Matveyevich Vinogradov independently applied finite Fourier expansion in 1918 to win the sharp ⟦O(\\sqrt q\\log q)⟧ interval bound."
       ]
     }
   },
@@ -658,7 +742,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "玻尔与朗道、卡尔松、英厄姆（经典零密度）；朱蒂拉与希思-布朗（二次扭转）；Alpöge 与 Claude（2026）",
+        "Bohr & Landau, Carlson, Ingham (classical); Jutila & Heath-Brown (quadratic twists); Alpöge & Claude (2026)"
+      ],
+      "when": [
+        "1914–1940 年（经典零密度）；1975–1995 年（二次族均值）；2026 年 11 月（固定盒存在性）",
+        "1914–1940 (classical density); 1975–1995 (quadratic twist averages); November 2026 (fixed-box existence)"
+      ],
+      "context": [
+        "面对尚未证出的黎曼猜想，玻尔与朗道（1914）、卡尔松（1920）及英厄姆（1940）开创了“零密度估计”：即使不能消灭全部临界线外零点，也要证明它们罕见到不足以扰动素数规律；朱蒂拉与希思-布朗（1995）进一步将其扩展至二次特征族。2026 年 11 月证明正是沿此脉络，针对固定小盒选取出一枚零自由的适用素数扭转 ⟦d⟧。",
+        "With the Riemann Hypothesis still open, Harald Bohr and Edmund Landau (1914), Fritz Carlson (1920), and Albert Ingham (1940) pioneered zero-density bounds proving that any off-line zeros must be extremely scarce; Matti Jutila (1975) and D. R. Heath-Brown (1995) later extended mean-value zero estimates to quadratic-twist families. The November 2026 proof specializes that heritage to select a single admissible prime twist ⟦d⟧ dodging a fixed off-line box."
+      ]
+    }
   },
   "prime-rem": {
     "lead": [
@@ -763,6 +861,20 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "狄利克雷、黎曼与冯·曼戈尔特（源流）；Alpöge、Claude 与 Sernau 等（2026 惰性余项）",
+        "Dirichlet, Riemann & von Mangoldt (roots); Levent Alpöge, Claude & Luke Sernau et al. (2026)"
+      ],
+      "when": [
+        "1837–1895 年（源流）；2026 年 11 月（模 ⟦Q=18480⟧ 惰性平滑余项构造）",
+        "1837–1895 (classical roots); November 2026 (modulus ⟦Q=18480⟧ inert remainder)"
+      ],
+      "context": [
+        "从狄利克雷（1837）筛选同余素数、黎曼（1859）写出素数振荡显式公式，到冯·曼戈尔特（1895）规范化 ⟦\\Lambda(n)⟧，数论学家一直通过减掉对数主项来追踪素数分布涨落。2026 年 11 月 Lean 证明团队与 Rubinstein 整理版（§§2–3）在此基础上专为惰性素数设计了 ⟦Q=18480⟧ 与权 ⟦(1-\\chi_d(n))(1/n-1/y)⟧ 下的单侧平滑余项 ⟦R_d(y)⟧。",
+        "Tracing back through Dirichlet's progression characters (1837), Riemann's explicit prime formula (1859), and von Mangoldt's weight function (1895), analytic number theorists isolate prime fluctuations by subtracting logarithmic main terms. In November 2026, Levent Alpöge and Claude—alongside Michael Rubinstein's exposition (§§2–3)—tailored the auxiliary modulus ⟦Q=18480⟧ and smoothed inert-prime weight ⟦(1-\\chi_d(n))(1/n-1/y)⟧ so ⟦R_d(y)⟧ becomes directly targetable from above."
+      ]
+    }
   }
 }

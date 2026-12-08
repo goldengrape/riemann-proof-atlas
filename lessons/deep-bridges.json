@@ -85,6 +85,20 @@
         "是 ⟦0⟧，因为 ⟦4=2^2⟧ 含平方因子。",
         "It is ⟦0⟧ because ⟦4=2^2⟧ has a square prime factor."
       ]
+    },
+    "history": {
+      "who": [
+        "奥古斯特·费迪南德·莫比乌斯（一般反演公式；莱昂哈德·欧拉 1748 年曾接触素因子函数）",
+        "August Ferdinand Möbius (inversion formula; preceded implicitly by Leonhard Euler in 1748)"
+      ],
+      "when": [
+        "1832 年（《克雷勒杂志》第 9 卷《论一种特殊的级数反演》）",
+        "1832 (Crelle's Journal Vol. 9, on a special inversion of series)"
+      ],
+      "context": [
+        "莱比锡天文学家与几何学家莫比乌斯（后来更因单侧曲面“莫比乌斯带”家喻户晓）在 1832 年研究三角级数与幂级数的系数反演问题时，引入了依无平方因子与素因子个数奇偶取 ⟦\\pm 1,0⟧ 的权重函数。一旦把整除求和视为一种离散卷积，他的反演公式便成数论中从合成和式反解单点值与近似 ⟦1/L(s,\\chi)⟧ 的万能起子。",
+        "Working in Leipzig in 1832—years before describing his famous one-sided surface—astronomer and geometer August Ferdinand Möbius introduced the signed square-free divisor weight ⟦\\mu(n)⟧ in Crelle's Journal to invert general trigonometric and power series (Leonhard Euler had met its reciprocal role in 1748). Treating divisor sums as Dirichlet convolutions immediately turns Möbius inversion into the universal key for recovering local values and forming truncated ⟦1/L(s,\\chi)⟧ mollifiers."
+      ]
     }
   },
   "moment": {
@@ -186,7 +200,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=39"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "柯西（不等式源头）；雷蒙德·佩利与安东尼·齐格蒙德（二阶矩下界法）；2026 年证明组",
+        "Augustin-Louis Cauchy; Raymond Paley & Antoni Zygmund (second-moment method); 2026 proof team"
+      ],
+      "when": [
+        "1821 年（柯西）；1932 年（佩利–齐格蒙德）；2026 年 11 月（定理 B 矩阵秩应用）",
+        "1821 (Cauchy); 1932 (Paley–Zygmund); November 2026 (Theorem B spectral rank bound)"
+      ],
+      "context": [
+        "一个正变量的平均值若相当大而波动（二阶矩）不太离谱，它就不可能只在极窄的角落取非零值——这一“二阶矩支撑法则”由剑桥的佩利与华沙的齐格蒙德在 1932 年研究随机傅里叶级数时清晰立稳。将其改写到正半定矩阵的特征值上（利用柯西–施瓦茨配对迹与平方迹），2026 年证明便无需逐个检验维数就一举推出定理 B 近满秩下界（Rubinstein §13）。",
+        "Whenever a nonnegative random quantity carries a substantial mean alongside a moderate second moment, it cannot collapse onto a tiny subset—a principle formalized by Cambridge analyst Raymond Paley and Polish mathematician Antoni Zygmund in 1932 while investigating random Fourier series. Applying Cauchy–Schwarz to the positive eigenvalues of a semidefinite Gram operator turns trace ratios directly into Theorem B's near-full rank floor in the November 2026 proof (Rubinstein §13)."
+      ]
+    }
   },
   "reciprocity": {
     "lead": [
@@ -282,6 +310,20 @@
         "若 ⟦pj=iq⟧，因 ⟦p\\ne q⟧ 且两者为素数，必有 ⟦p\\mid i⟧；但 ⟦1\\le i<p⟧。",
         "If ⟦pj=iq⟧, the distinct primes imply ⟦p\\mid i⟧, contradicting ⟦1\\le i<p⟧."
       ]
+    },
+    "history": {
+      "who": [
+        "欧拉与勒让德（发现并猜想）；卡尔·弗里德里希·高斯（首次完整证明，“黄金定理”）",
+        "Leonhard Euler & Adrien-Marie Legendre (conjectured); Carl Friedrich Gauss (theorema aureum)"
+      ],
+      "when": [
+        "1796 年 4 月 8 日（日记首证）；1801 年（《算术研究》正式发表）",
+        "8 April 1796 (mathematical diary proof); 1801 (Disquisitiones Arithmeticae)"
+      ],
+      "context": [
+        "18 世纪欧拉和勒让德在计算同余方程 ⟦x^2\\equiv p\\pmod q⟧ 是否有解时，通过大量数值归纳猜出了两个奇素数互为模数时的神奇互换律，却屡试不证。1796 年 4 月 8 日（正值高斯的 19 岁生日月），他在笔记本里完成第一份严谨证明，称其为“算术中的黄金定理（theorema aureum）”，一生共给出八种不同证法，成为代数数论诞生的序曲。",
+        "Studying prime tables in the eighteenth century, Leonhard Euler and Adrien-Marie Legendre uncovered the striking parity symmetry relating quadratic solvability of ⟦x^2\\equiv p\\pmod q⟧ and ⟦x^2\\equiv q\\pmod p⟧, yet a valid proof resisted every attempt. On 8 April 1796—just weeks before his nineteenth birthday—Carl Friedrich Gauss entered his first complete proof in his diary and published it in 1801, treasuring it as his 'golden theorem' with eight different proofs."
+      ]
     }
   },
   "three-lines": {
@@ -373,6 +415,20 @@
       "a": [
         "⟦4^{1/2}25^{1/2}=2\\cdot5=10⟧，不是它们的算术平均。",
         "⟦4^{1/2}25^{1/2}=2\\cdot5=10⟧, not the arithmetic mean."
+      ]
+    },
+    "history": {
+      "who": [
+        "雅克·阿达马（三圆定理）；恩斯特·弗拉格门与恩斯特·林德勒夫（竖直带形推广）",
+        "Jacques Hadamard (three-circles theorem); Ernst Phragmén & Ernst Lindelöf (vertical strip extension)"
+      ],
+      "when": [
+        "1896 年（三圆定理）；1908 年（带形极值与三线对数凸性）",
+        "1896 (three circles); 1908 (Phragmén–Lindelöf strip convexity)"
+      ],
+      "context": [
+        "1896 年阿达马在攻克素数定理和整函数最大模生长研究中发表了“三圆定理”，指出最大模的对数是半径对数的凸函数。1908 年瑞典与芬兰数学家弗拉格门和林德勒夫通过指数变换 ⟦w=e^z⟧ 将其映射到临界带式的无界竖直条带，使其变成在边界 ⟦\\Re s=0,1⟧ 控住 L 函数增长就能立即内插出临界线 ⟦\\Re s=1/2⟧ 上界的标配工具。",
+        "While sharpening growth estimates for entire functions alongside his 1896 Prime Number Theorem proof, Jacques Hadamard stated the three-circles theorem showing log-suprema vary convexly with log-radius. In 1908 Scandinavian analysts Ernst Phragmén and Ernst Lindelöf mapped that result through ⟦w=e^z⟧ onto unbounded vertical strips of finite order—creating the indispensable convexity engine bounding ⟦L⟧-functions along the critical line ⟦\\Re s=1/2⟧ from strip boundaries."
       ]
     }
   },
@@ -492,7 +548,21 @@
         ],
         "url": "https://www.ihes.fr/~rzhang/files/GRH%20note.pdf#page=53"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "苏伦·阿拉克洛夫（算术相交理论）；格尔德·法尔廷斯与让-伯努瓦·博斯特（埃尔米特格斜率）",
+        "Suren Arakelov (arithmetic intersection theory); Gerd Faltings & Jean-Benoît Bost (Hermitian slopes)"
+      ],
+      "when": [
+        "1974 年（阿拉克洛夫几何）；1983–1990 年代（法尔廷斯、博斯特）；2026 年 11 月（高度总账）",
+        "1974 (Arakelov); 1983–1990s (Faltings & Bost); November 2026 (2026 height ledger)"
+      ],
+      "context": [
+        "为了把紧致黎曼面上的精妙相交理论完整搬到整数环 ⟦\\mathrm{Spec}\\,\\mathbb{Z}⟧，苏联数学家阿拉克洛夫于 1974 年开创性地给有限素点代数结构配上一端无穷远的埃尔米特度量；法尔廷斯（1983 年攻克莫德尔猜想、1984 年建立算术曲面微积分）与博斯特发展埃尔米特格斜率理论又将其发扬光大。2026 年证明（Rubinstein §§8, 14；Robin Zhang §5）正用这种埃尔米特格高度视角把无穷远余体积与有限分母预算统合为同一条下界。",
+        "To port algebraic intersection theory from compact Riemann surfaces over to arithmetic curves on ⟦\\mathrm{Spec}\\,\\mathbb{Z}⟧, Soviet mathematician Suren Arakelov augmented finite-place schemes with archimedean Hermitian metrics in 1974—a formalism extended by Gerd Faltings (proving the Mordell conjecture in 1983 and developing arithmetic-surface calculus in 1984) and by Jean-Benoît Bost via Hermitian lattice slopes. In the November 2026 proof (Rubinstein §§8, 14; Robin Zhang §5), this Arakelov ledger balances covolumes against denominators in Theorem C."
+      ]
+    }
   },
   "euler-systems": {
     "lead": [
@@ -610,6 +680,20 @@
         ],
         "url": "https://www.ihes.fr/~rzhang/files/GRH%20note.pdf#page=53"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "维克托·科利瓦金与弗朗西斯科·泰恩（欧拉系统开创）；卡尔·鲁宾；加藤和也（模形式系统）",
+        "Victor Kolyvagin & Francisco Thaine (inventors); Karl Rubin (axiomatization); Kazuya Kato (modular forms)"
+      ],
+      "when": [
+        "1988–1990 年（科利瓦金、泰恩）；1989–2000 年（鲁宾）；2004 年（加藤系统，2026 年出处引注）",
+        "1988–1990 (Kolyvagin & Thaine); 1989–2000 (Rubin); 2004 (Kato Euler system; Nov 2026 note)"
+      ],
+      "context": [
+        "为用赫克与椭圆曲线 L 函数的特殊值直接锁住算术塞尔默群的大小并推动 BSD 猜想，苏联数学家科利瓦金（1988–1990）与泰恩独立发明了跨素数兼容的上同调类链条，随后由鲁宾系统公理化；2004 年加藤和也为模形式构造了著名的欧拉系统。据 Robin Zhang 2026 年 11 月 22 日源码史考证笔记（§5），2026 证明正借助这类塞尔默群消没与局部控制技术兜住定理 C 中的分母预算。",
+        "To bridge special ⟦L⟧-values directly to finiteness of Selmer groups toward the Birch and Swinnerton-Dyer conjecture, Victor Kolyvagin (1988–1990) and Francisco Thaine independently constructed norm-compatible families of Galois cohomology classes later axiomatized by Karl Rubin (1989/2000), while Kazuya Kato built his celebrated modular-form Euler system in 2004. Robin Zhang's 22 Nov 2026 provenance note (§5) documents how Kato-type Selmer vanishing pins down Theorem C's denominators."
+      ]
+    }
   }
 }

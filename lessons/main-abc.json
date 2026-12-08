@@ -123,7 +123,21 @@
     "why": [
       "A 给短向量与分母预算；它不保证目标空间有足够的独立向量，这由 B 补上。A 是 Lean 结果，这里推导的是上界的记账结构；完整局部整性估计需查 §12 与源码。",
       "A supplies short vectors and a denominator budget. It does not ensure enough independent target directions; B does that. A is a Lean result. This lesson walks through the size ledger, not the full local integrality proof in §12 and the source."
-    ]
+    ],
+    "history": {
+      "who": [
+        "Levent Alpöge、Claude（原始证明）；Luke Sernau 等（精简版 ShortAndEnough.lean）；Michael Rubinstein（§12 提纲）",
+        "Levent Alpöge & Claude (original); Luke Sernau et al. (ShortAndEnough.lean); Michael Rubinstein (§12)"
+      ],
+      "when": [
+        "2026 年 11 月 20 日（原始 Lean 证明公布）；11 月 25 日（精简版发布）",
+        "20 November 2026 (initial release); 25 November 2026 (compact edition)"
+      ],
+      "context": [
+        "定理 A 源于 2026 年 11 月 20 日 Alpöge 与 Claude 公布的突破性 Lean 4 形式化，并在五天后经 Sernau 团队重写精简。它在算术构想上把闵可夫斯基的短整格向量存在性与卢宾–泰特形式群的 CM 惰性整除阶梯以及库德拉跷跷板公式熔为一炉，向主不等式交付两条硬通货：带 ⟦-m\\,\\mathrm{rem}⟧ 削减的长度上界与受控的有限素点指数账本。",
+        "Theorem A originated in the 20 November 2026 Lean 4 proof by Alpöge and Claude and was streamlined on 25 November in ShortAndEnough.lean by Sernau and collaborators. Synthesizing Minkowski short-basis existence, Lubin–Tate CM inert divisibility, and Kudla seesaw identities, it supplies both the log-norm upper bound bearing ⟦-m\\,\\mathrm{rem}⟧ and the finite index budget needed for cancellation."
+      ]
+    }
   },
   "B": {
     "terms": [
@@ -235,7 +249,21 @@
     "why": [
       "B 不提供向量长度上界，它把 A 的上界带进接近满维的目标空间，使 C 的假设成立。这里说明的是从估计到张成的逻辑，自守二阶矩在 §13 和 Lean 中另证。",
       "B does not supply lengths. It moves A’s bound into a nearly full target space so C applies. This teaches the path from estimates to spanning; the automorphic second-moment calculation is in §13 and Lean."
-    ]
+    ],
+    "history": {
+      "who": [
+        "Levent Alpöge、Claude；Luke Sernau 等（ShortAndEnough.lean）；Michael Rubinstein（§13 提纲）",
+        "Levent Alpöge & Claude; Luke Sernau et al. (ShortAndEnough.lean); Michael Rubinstein (§13)"
+      ],
+      "when": [
+        "2026 年 11 月 20 日（原始发布）；11 月 25 日（精简版定型）",
+        "20 November 2026 (initial release); 25 November 2026 (compact edition)"
+      ],
+      "context": [
+        "若仅找到短源形式而其提升在目标空间只张成低维子空间，后续行列式消元仍会彻底失败。定理 B 在 2026 年 11 月证明里承担“维数保险”：将彼得森展开恒等式与佩利–齐格蒙德二阶矩迹比结合，不靠逐个构造正交基，便强制有限个群平移像张满至少 ⟦(1-4/b^2)D⟧ 个独立方向，从而保证 ⟦n/D\\ge 1/2⟧ 使主项抵消严格成立。",
+        "Short source vectors are useless if their theta lifts collapse into a low-dimensional subspace. In the November 2026 Lean proof (Alpöge & Claude; Sernau et al. ShortAndEnough.lean; Rubinstein §13), Theorem B pairs Poincaré-series unfolding with the second-moment trace inequality to guarantee a small family of translates spans dimension ⟦n\\ge(1-4/b^2)D⟧, ensuring safe baseline cancellation."
+      ]
+    }
   },
   "C": {
     "terms": [
@@ -347,6 +375,20 @@
     "why": [
       "这是证明中最深的输入。本站从整性到不等式解释作用和组装，却不把 §14 只概述的局部估计冒充已手工展开的证明。要复查该部分的全部假设，顺着 Lean 源码地图读下界相关声明。",
       "This is among the deepest inputs. The lesson explains the role and assembly of integrality estimates; it does not pretend that §14’s sketched local bounds have all been proved here. Follow the lower-bound declarations in the source map to check their full hypotheses."
-    ]
+    ],
+    "history": {
+      "who": [
+        "Alpöge、Claude；Sernau 等（LongForms.lean）；Rubinstein（§14）与 Robin Zhang（§5 出处考证）",
+        "Alpöge & Claude; Luke Sernau et al. (LongForms.lean); Michael Rubinstein (§14) & Robin Zhang (§5)"
+      ],
+      "when": [
+        "2026 年 11 月 20–25 日（Lean 证明）；11 月 22 日（Robin Zhang 源码出处考证）",
+        "20–25 November 2026 (Lean releases); 22 November 2026 (Robin Zhang provenance note)"
+      ],
+      "context": [
+        "仅凭单个整向量的乘积公式还无法对抗线性无关族之间潜在的抵消。2026 年 11 月证明的定理 C（精简于 LongForms.lean，并由 Robin Zhang 11 月 22 日手记 §5 追溯其现代算术源流）汇聚阿拉克洛夫埃尔米特格高度、赫克 L 值和加藤欧拉系统塞尔默群控制，迫使近满维整形式族的有限指数与无穷余体积之和同样不低于共同主项 ⟦D(h-3E)⟧。",
+        "Applying the product formula one vector at a time cannot rule out collinear cancellations across a large family. Formulated in the November 2026 Lean proof (LongForms.lean; provenance traced by Robin Zhang on 22 Nov 2026), Theorem C fuses Arakelov Hermitian covolumes, Hecke ⟦L⟧-values, and Euler-system Selmer bounds into a matching volume floor ⟦D(h-3E)⟧."
+      ]
+    }
   }
 }

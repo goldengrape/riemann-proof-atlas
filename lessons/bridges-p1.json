@@ -6,16 +6,34 @@
     ],
     "terms": [
       [
-        ["解析延拓与唯一性定理", "Analytic continuation & identity principle"],
-        ["若两个在连通区域解析的函数在某小开集（甚至有聚点的点列）上相等，则它们在整个连通区域上处处相等。", "If two holomorphic functions on a connected domain agree on any nonempty open subset (or even along a sequence converging to an interior point), they coincide identically on the entire domain."]
+        [
+          "解析延拓与唯一性定理",
+          "Analytic continuation & identity principle"
+        ],
+        [
+          "若两个在连通区域解析的函数在某小开集（甚至有聚点的点列）上相等，则它们在整个连通区域上处处相等。",
+          "If two holomorphic functions on a connected domain agree on any nonempty open subset (or even along a sequence converging to an interior point), they coincide identically on the entire domain."
+        ]
       ],
       [
-        ["孤立极点与 Laurent 主部", "Isolated pole & principal part"],
-        ["延拓过程中若出现 ⟦c/(s-s_0)^k⟧，函数仍称为亚纯函数；比如 ⟦\\zeta(s)-1/(s-1)⟧ 在全复平面整解析。", "When analytic continuation leaves finitely many negative-power terms ⟦c/(s-s_0)^k⟧ around isolated points, the extension is meromorphic; for example, ⟦\\zeta(s)-\\frac{1}{s-1}⟧ extends to an entire function."]
+        [
+          "孤立极点与 Laurent 主部",
+          "Isolated pole & principal part"
+        ],
+        [
+          "延拓过程中若出现 ⟦c/(s-s_0)^k⟧，函数仍称为亚纯函数；比如 ⟦\\zeta(s)-1/(s-1)⟧ 在全复平面整解析。",
+          "When analytic continuation leaves finitely many negative-power terms ⟦c/(s-s_0)^k⟧ around isolated points, the extension is meromorphic; for example, ⟦\\zeta(s)-\\frac{1}{s-1}⟧ extends to an entire function."
+        ]
       ],
       [
-        ["直接延拓 vs 函数方程延拓", "Direct continuation vs functional equation"],
-        ["利用分部求和可把 ⟦\\zeta(s)⟧ 先延拓到 ⟦\\Re s>0⟧；利用 ⟦\\theta⟧ 对称与 ⟦\\Gamma⟧ 因子则一步跨过临界带到全平面 ⟦\\mathbb C⟧。", "Summation by parts continues ⟦\\zeta(s)⟧ directly across ⟦\\Re s=1⟧ into the strip ⟦\\Re s>0⟧, while Jacobi ⟦\\theta⟧ symmetry and ⟦\\Gamma⟧ factors extend ⟦\\Lambda_\\zeta(s)⟧ meromorphically to all of ⟦\\mathbb C⟧."]
+        [
+          "直接延拓 vs 函数方程延拓",
+          "Direct continuation vs functional equation"
+        ],
+        [
+          "利用分部求和可把 ⟦\\zeta(s)⟧ 先延拓到 ⟦\\Re s>0⟧；利用 ⟦\\theta⟧ 对称与 ⟦\\Gamma⟧ 因子则一步跨过临界带到全平面 ⟦\\mathbb C⟧。",
+          "Summation by parts continues ⟦\\zeta(s)⟧ directly across ⟦\\Re s=1⟧ into the strip ⟦\\Re s>0⟧, while Jacobi ⟦\\theta⟧ symmetry and ⟦\\Gamma⟧ factors extend ⟦\\Lambda_\\zeta(s)⟧ meromorphically to all of ⟦\\mathbb C⟧."
+        ]
       ]
     ],
     "steps": [
@@ -74,10 +92,27 @@
     },
     "refs": [
       {
-        "title": ["NIST DLMF §25.2 · ζ 函数的解析延拓", "NIST DLMF §25.2 · Analytic continuation of ζ"],
+        "title": [
+          "NIST DLMF §25.2 · ζ 函数的解析延拓",
+          "NIST DLMF §25.2 · Analytic continuation of ζ"
+        ],
         "url": "https://dlmf.nist.gov/25.2"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "卡尔·魏尔斯特拉斯（幂级数链延拓）；伯恩哈德·黎曼（复曲面与 ⟦\\zeta(s)⟧ 全局延拓）",
+        "Karl Weierstrass (overlapping power-series disks); Bernhard Riemann (global extension of ⟦\\zeta(s)⟧)"
+      ],
+      "when": [
+        "1840–1860 年代（魏尔斯特拉斯柏林讲义）；1851 与 1859 年（黎曼）",
+        "1840s–1860s (Weierstrass Berlin lectures); 1851 & 1859 (Riemann memoirs)"
+      ],
+      "context": [
+        "幂级数只在有限圆盘收敛，令试图研究全局函数规律的 19 世纪数学家寸步难行。魏尔斯特拉斯借交叠圆盘与唯一性定理“沿着路径接力”来严格定义解析函数，而黎曼则于 1851 年博士论文与 1859 年素数名篇中将仅在 ⟦\\Re s>1⟧ 有定义的 ⟦\\zeta(s)⟧ 延拓至全复平面。",
+        "A single power series converges only inside a finite disk of holomorphy, blocking nineteenth-century analysts from global questions across the complex plane. In his Berlin lectures during the 1840s–1860s, Karl Weierstrass built analytic functions rigorously by chaining overlapping power-series disks via the identity theorem, while Bernhard Riemann (1851 dissertation and 1859 prime-number memoir) continued ⟦\\zeta(s)⟧ past ⟦\\Re s=1⟧ across all of ⟦\\mathbb{C}⟧, isolating its pole at ⟦s=1⟧."
+      ]
+    }
   },
   "dirichlet-series": {
     "lead": [
@@ -86,16 +121,34 @@
     ],
     "terms": [
       [
-        ["Dirichlet 级数与绝对收敛轴 ⟦\\sigma_a⟧", "Dirichlet series & abscissa of absolute convergence"],
-        ["⟦F(s)=\\sum_{n=1}^\\infty a_n n^{-s}⟧，若在 ⟦\\sigma_0⟧ 处 ⟦\\sum |a_n|n^{-\\sigma_0}<\\infty⟧，则在全部右半平面 ⟦\\Re s\\ge\\sigma_0⟧ 绝对一致收敛；其下确界记为 ⟦\\sigma_a⟧。", "For ⟦F(s)=\\sum_{n\\ge 1}a_n n^{-s}⟧, convergence of ⟦\\sum |a_n|n^{-\\sigma_0}⟧ forces uniform absolute convergence on ⟦\\Re s\\ge\\sigma_0⟧; the infimal such abscissa is denoted ⟦\\sigma_a⟧."]
+        [
+          "Dirichlet 级数与绝对收敛轴 ⟦\\sigma_a⟧",
+          "Dirichlet series & abscissa of absolute convergence"
+        ],
+        [
+          "⟦F(s)=\\sum_{n=1}^\\infty a_n n^{-s}⟧，若在 ⟦\\sigma_0⟧ 处 ⟦\\sum |a_n|n^{-\\sigma_0}<\\infty⟧，则在全部右半平面 ⟦\\Re s\\ge\\sigma_0⟧ 绝对一致收敛；其下确界记为 ⟦\\sigma_a⟧。",
+          "For ⟦F(s)=\\sum_{n\\ge 1}a_n n^{-s}⟧, convergence of ⟦\\sum |a_n|n^{-\\sigma_0}⟧ forces uniform absolute convergence on ⟦\\Re s\\ge\\sigma_0⟧; the infimal such abscissa is denoted ⟦\\sigma_a⟧."
+        ]
       ],
       [
-        ["条件收敛轴 ⟦\\sigma_c⟧", "Abscissa of convergence ⟦\\sigma_c⟧"],
-        ["级数按部分和极限收敛的最小实部边界；在 ⟦\\Re s>\\sigma_c⟧ 内 ⟦F(s)⟧ 自动解析，且按半平面分部求和得 ⟦\\sigma_a-\\sigma_c\\le 1⟧。", "The infimal real abscissa above which ⟦\\sum_{n\\ge1}a_n n^{-s}⟧ converges conditionally; on ⟦\\Re s>\\sigma_c⟧ the sum defines a holomorphic function with ⟦\\sigma_a-\\sigma_c\\le 1⟧."]
+        [
+          "条件收敛轴 ⟦\\sigma_c⟧",
+          "Abscissa of convergence ⟦\\sigma_c⟧"
+        ],
+        [
+          "级数按部分和极限收敛的最小实部边界；在 ⟦\\Re s>\\sigma_c⟧ 内 ⟦F(s)⟧ 自动解析，且按半平面分部求和得 ⟦\\sigma_a-\\sigma_c\\le 1⟧。",
+          "The infimal real abscissa above which ⟦\\sum_{n\\ge1}a_n n^{-s}⟧ converges conditionally; on ⟦\\Re s>\\sigma_c⟧ the sum defines a holomorphic function with ⟦\\sigma_a-\\sigma_c\\le 1⟧."
+        ]
       ],
       [
-        ["系数乘积（Dirichlet 卷积）", "Dirichlet convolution"],
-        ["绝对收敛区两个级数相乘，新系数为 ⟦(a*b)(n)=\\sum_{d\\mid n}a(d)b(n/d)⟧；它把 ⟦\\zeta(s)\\cdot\\zeta(s)^{-1}=1⟧ 与 Möbius 反演连在一起。", "Multiplying two Dirichlet series inside ⟦\\Re s>\\max(\\sigma_{a,1},\\sigma_{a,2})⟧ convolves their coefficients via ⟦(a*b)(n)=\\sum_{d\\mid n}a(d)b(n/d)⟧, linking ⟦\\zeta\\cdot\\zeta^{-1}=1⟧ directly to Möbius inversion."]
+        [
+          "系数乘积（Dirichlet 卷积）",
+          "Dirichlet convolution"
+        ],
+        [
+          "绝对收敛区两个级数相乘，新系数为 ⟦(a*b)(n)=\\sum_{d\\mid n}a(d)b(n/d)⟧；它把 ⟦\\zeta(s)\\cdot\\zeta(s)^{-1}=1⟧ 与 Möbius 反演连在一起。",
+          "Multiplying two Dirichlet series inside ⟦\\Re s>\\max(\\sigma_{a,1},\\sigma_{a,2})⟧ convolves their coefficients via ⟦(a*b)(n)=\\sum_{d\\mid n}a(d)b(n/d)⟧, linking ⟦\\zeta\\cdot\\zeta^{-1}=1⟧ directly to Möbius inversion."
+        ]
       ]
     ],
     "steps": [
@@ -154,10 +207,27 @@
     },
     "refs": [
       {
-        "title": ["NIST DLMF §25.1 · ζ 与 Dirichlet 级数基本性质", "NIST DLMF §25.1 · ζ and Dirichlet series"],
+        "title": [
+          "NIST DLMF §25.1 · ζ 与 Dirichlet 级数基本性质",
+          "NIST DLMF §25.1 · ζ and Dirichlet series"
+        ],
         "url": "https://dlmf.nist.gov/25.1"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "彼得·古斯塔夫·勒热纳·狄利克雷（引入级数）；尤利乌斯·延森与欧仁·卡昂（收敛轴理论）",
+        "P. G. Lejeune Dirichlet (series); Julius Jensen & Eugène Cahen (abscissae of convergence)"
+      ],
+      "when": [
+        "1837–1839 年（狄利克雷）；1884 年（延森）；1894 年（卡昂论文）",
+        "1837–1839 (Dirichlet); 1884 (Jensen); 1894 (Cahen's Paris thesis)"
+      ],
+      "context": [
+        "狄利克雷在 1837–1839 年用 ⟦\\sum a_n n^{-s}⟧ 攻克算术级数素数分布与二次型类数公式，让此类级数登上数论舞台，但当时还主要处理实变情形。在黎曼（1859）将其带入复平面后，丹麦数学家延森（1884）确立右半平面收敛规律，法国数学家卡昂（1894）系统分清条件收敛轴 ⟦\\sigma_c⟧ 与绝对收敛轴 ⟦\\sigma_a⟧，并确立两者差距至多为 1。",
+        "Peter Gustav Lejeune Dirichlet introduced series ⟦\\sum a_n n^{-s}⟧ in 1837–1839 to prove primes in progressions and establish his class-number formula, working mainly over real ⟦s⟧. After Riemann carried them into the complex plane in 1859, Danish mathematician Julius Jensen (1884) proved convergence holds in right half-planes, and French analyst Eugène Cahen (1894) separated conditional and absolute convergence abscissae, proving ⟦\\sigma_c\\le\\sigma_a\\le\\sigma_c+1⟧."
+      ]
+    }
   },
   "dirichlet-L": {
     "lead": [
@@ -166,16 +236,34 @@
     ],
     "terms": [
       [
-        ["Dirichlet 特征 ⟦\\chi\\bmod q⟧", "Dirichlet character ⟦\\chi\\bmod q⟧"],
-        ["把群特征 ⟦(\\mathbb Z/q\\mathbb Z)^\\times\\to S^1⟧ 延伸到全体整数：⟦\\chi(mn)=\\chi(m)\\chi(n)⟧，且 ⟦\\gcd(n,q)>1\\Rightarrow\\chi(n)=0⟧。", "Extending a group character of ⟦(\\mathbb Z/q\\mathbb Z)^\\times⟧ to all integers by setting ⟦\\chi(n)=0⟧ when ⟦\\gcd(n,q)>1⟧ gives a periodic, completely multiplicative sequence mod ⟦q⟧."]
+        [
+          "Dirichlet 特征 ⟦\\chi\\bmod q⟧",
+          "Dirichlet character ⟦\\chi\\bmod q⟧"
+        ],
+        [
+          "把群特征 ⟦(\\mathbb Z/q\\mathbb Z)^\\times\\to S^1⟧ 延伸到全体整数：⟦\\chi(mn)=\\chi(m)\\chi(n)⟧，且 ⟦\\gcd(n,q)>1\\Rightarrow\\chi(n)=0⟧。",
+          "Extending a group character of ⟦(\\mathbb Z/q\\mathbb Z)^\\times⟧ to all integers by setting ⟦\\chi(n)=0⟧ when ⟦\\gcd(n,q)>1⟧ gives a periodic, completely multiplicative sequence mod ⟦q⟧."
+        ]
       ],
       [
-        ["本原特征与导子（conductor）", "Primitive character & conductor"],
-        ["若 ⟦\\chi\\bmod q⟧ 不能从更小模数 ⟦q_0\\mid q⟧ 的特征通过删去几个 Euler 因子诱导而来，则称 ⟦\\chi⟧ 本原；此时对称函数方程无缺因子。", "A character mod ⟦q⟧ is primitive if it is not induced from any proper divisor ⟦q_0\\mid q⟧; primitive characters possess full local factors at every prime and satisfy symmetric completed functional equations."]
+        [
+          "本原特征与导子（conductor）",
+          "Primitive character & conductor"
+        ],
+        [
+          "若 ⟦\\chi\\bmod q⟧ 不能从更小模数 ⟦q_0\\mid q⟧ 的特征通过删去几个 Euler 因子诱导而来，则称 ⟦\\chi⟧ 本原；此时对称函数方程无缺因子。",
+          "A character mod ⟦q⟧ is primitive if it is not induced from any proper divisor ⟦q_0\\mid q⟧; primitive characters possess full local factors at every prime and satisfy symmetric completed functional equations."
+        ]
       ],
       [
-        ["对数导数分离剩余类", "Logarithmic derivative & residue filter"],
-        ["⟪-\\frac{L'(s,\\chi)}{L(s,\\chi)}=\\sum_{n=1}^\\infty\\frac{\\Lambda(n)\\chi(n)}{n^s},⟫ 按特征正交取线性组合即可挑出 ⟦n\\equiv a\\pmod{q}⟧ 的素数幂权重。", "⟪-\\frac{L'(s,\\chi)}{L(s,\\chi)}=\\sum_{n=1}^\\infty\\frac{\\Lambda(n)\\chi(n)}{n^s},⟫ so averaging across all ⟦\\varphi(q)⟧ characters modulo ⟦q⟧ isolates prime powers lying strictly inside a chosen residue class ⟦a\\bmod q⟧."]
+        [
+          "对数导数分离剩余类",
+          "Logarithmic derivative & residue filter"
+        ],
+        [
+          "⟪-\\frac{L'(s,\\chi)}{L(s,\\chi)}=\\sum_{n=1}^\\infty\\frac{\\Lambda(n)\\chi(n)}{n^s},⟫ 按特征正交取线性组合即可挑出 ⟦n\\equiv a\\pmod{q}⟧ 的素数幂权重。",
+          "⟪-\\frac{L'(s,\\chi)}{L(s,\\chi)}=\\sum_{n=1}^\\infty\\frac{\\Lambda(n)\\chi(n)}{n^s},⟫ so averaging across all ⟦\\varphi(q)⟧ characters modulo ⟦q⟧ isolates prime powers lying strictly inside a chosen residue class ⟦a\\bmod q⟧."
+        ]
       ]
     ],
     "steps": [
@@ -234,10 +322,27 @@
     },
     "refs": [
       {
-        "title": ["NIST DLMF §25.15 · Dirichlet L 函数", "NIST DLMF §25.15 · Dirichlet L-functions"],
+        "title": [
+          "NIST DLMF §25.15 · Dirichlet L 函数",
+          "NIST DLMF §25.15 · Dirichlet L-functions"
+        ],
         "url": "https://dlmf.nist.gov/25.15"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "彼得·古斯塔夫·勒热纳·狄利克雷",
+        "Peter Gustav Lejeune Dirichlet"
+      ],
+      "when": [
+        "1837 年（普鲁士科学院著名论文《关于算术级数中存在无穷多素数的证明》）",
+        "1837 (Berlin Academy memoir on primes in arithmetic progressions)"
+      ],
+      "context": [
+        "勒让德猜测“任何首项与公差互素的等差数列都有无穷多个素数”，初等方法却久攻不下。1837 年 32 岁的狄利克雷创造性地引入模特征把 ⟦\\zeta⟧ 裂变为一族 ⟦L(s,\\chi)⟧，用代数与解析极限证明非平凡特征必满足 ⟦L(1,\\chi)\\ne 0⟧，从而奠定近代解析数论。",
+        "Adrien-Marie Legendre conjectured that every arithmetic progression with coprime modulus and residue contains infinitely many primes, yet purely elementary tools repeatedly failed to prove it. In 1837, 32-year-old Peter Gustav Lejeune Dirichlet invented modular characters to twist ⟦\\zeta(s)⟧ into a whole family of ⟦L(s,\\chi)⟧ series and proved ⟦L(1,\\chi)\\ne 0⟧ so poles could not cancel, founding modern analytic number theory and framing GRH."
+      ]
+    }
   },
   "perron": {
     "lead": [
@@ -246,16 +351,34 @@
     ],
     "terms": [
       [
-        ["不连续核与截断误差", "Discontinuous kernel & truncation error"],
-        ["对完整竖线 ⟦(c-i\\infty,c+i\\infty)⟧（⟦c>0⟧），积分 ⟦\\frac{1}{2\\pi i}\\int y^s\\frac{\\mathrm ds}{s}⟧ 在 ⟦y>1⟧ 为 ⟦1⟧、⟦0<y<1⟧ 为 ⟦0⟧；截断到 ⟦|\\Im s|\\le T⟧ 引入 ⟦O(\\min(1,(T|\\log y|)^{-1}))⟧ 误差。", "Along the infinite line ⟦c+i\\mathbb{R}⟧ (⟦c>0⟧), ⟦\\frac{1}{2\\pi i}\\int y^s\\frac{\\mathrm ds}{s}⟧ equals the step indicator ⟦\\mathbf{1}_{y>1}⟧; finite truncation ⟦|\\Im s|\\le T⟧ carries an explicit error ⟦O(\\min(1,(T|\\log y|)^{-1}))⟧."]
+        [
+          "不连续核与截断误差",
+          "Discontinuous kernel & truncation error"
+        ],
+        [
+          "对完整竖线 ⟦(c-i\\infty,c+i\\infty)⟧（⟦c>0⟧），积分 ⟦\\frac{1}{2\\pi i}\\int y^s\\frac{\\mathrm ds}{s}⟧ 在 ⟦y>1⟧ 为 ⟦1⟧、⟦0<y<1⟧ 为 ⟦0⟧；截断到 ⟦|\\Im s|\\le T⟧ 引入 ⟦O(\\min(1,(T|\\log y|)^{-1}))⟧ 误差。",
+          "Along the infinite line ⟦c+i\\mathbb{R}⟧ (⟦c>0⟧), ⟦\\frac{1}{2\\pi i}\\int y^s\\frac{\\mathrm ds}{s}⟧ equals the step indicator ⟦\\mathbf{1}_{y>1}⟧; finite truncation ⟦|\\Im s|\\le T⟧ carries an explicit error ⟦O(\\min(1,(T|\\log y|)^{-1}))⟧."
+        ]
       ],
       [
-        ["平滑阶跃权重", "Smoothed weight improvement"],
-        ["把 ⟦x^s/s⟧ 换成高次分母如 ⟦y^s/(z(z+1))⟧（正是 Mellin 课里的线性斜坡核），围道积分在竖方向按 ⟦T^{-2}⟧ 绝对收敛，避免边界跳跃误差。", "Replacing ⟦s^{-1}⟧ by higher-decay denominators such as ⟦\\frac{1}{z(z+1)}⟧ turns the step indicator into the continuous Mellin ramp ⟦(1-y^{-1})_+⟧ whose vertical integral converges absolutely as ⟦T^{-2}⟧ without Gibbs ringing."]
+        [
+          "平滑阶跃权重",
+          "Smoothed weight improvement"
+        ],
+        [
+          "把 ⟦x^s/s⟧ 换成高次分母如 ⟦y^s/(z(z+1))⟧（正是 Mellin 课里的线性斜坡核），围道积分在竖方向按 ⟦T^{-2}⟧ 绝对收敛，避免边界跳跃误差。",
+          "Replacing ⟦s^{-1}⟧ by higher-decay denominators such as ⟦\\frac{1}{z(z+1)}⟧ turns the step indicator into the continuous Mellin ramp ⟦(1-y^{-1})_+⟧ whose vertical integral converges absolutely as ⟦T^{-2}⟧ without Gibbs ringing."
+        ]
       ],
       [
-        ["向左移线与留数和", "Leftward shift & residue sum"],
-        ["沿矩形把右竖线 ⟦\\sigma=c⟧ 向左推至 ⟦\\sigma'<1⟧；由 Cauchy 留数定理，右竖线积分等于盒内各极点留数总和加上左边界与上下横边。", "Deforming the right vertical segment ⟦\\sigma=c⟧ leftward across poles to ⟦\\sigma'<1⟧ exchanges the truncated prime sum for interior pole residues plus three explicitly bounded boundary edges."]
+        [
+          "向左移线与留数和",
+          "Leftward shift & residue sum"
+        ],
+        [
+          "沿矩形把右竖线 ⟦\\sigma=c⟧ 向左推至 ⟦\\sigma'<1⟧；由 Cauchy 留数定理，右竖线积分等于盒内各极点留数总和加上左边界与上下横边。",
+          "Deforming the right vertical segment ⟦\\sigma=c⟧ leftward across poles to ⟦\\sigma'<1⟧ exchanges the truncated prime sum for interior pole residues plus three explicitly bounded boundary edges."
+        ]
       ]
     ],
     "steps": [
@@ -314,10 +437,27 @@
     },
     "refs": [
       {
-        "title": ["NIST DLMF §25.16 · 显式公式与求和公式", "NIST DLMF §25.16 · Summatory formulas"],
+        "title": [
+          "NIST DLMF §25.16 · 显式公式与求和公式",
+          "NIST DLMF §25.16 · Summatory formulas"
+        ],
         "url": "https://dlmf.nist.gov/25.16"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "奥斯卡·佩龙（伯恩哈德·黎曼与欧仁·卡昂为早期先驱）",
+        "Oskar Perron (preceded by formal contour integrals of Riemann and Cahen)"
+      ],
+      "when": [
+        "1908 年 7 月（《克雷勒杂志》第 134 卷《论狄利克雷级数理论》）",
+        "July 1908 (Crelle's Journal Vol. 134, Zur Theorie der Dirichletschen Reihen)"
+      ],
+      "context": [
+        "早在 1859 年，黎曼就用竖直线围道反演把素数阶梯函数与 ⟦\\log\\zeta(s)⟧ 联系起来，卡昂在 1894 年曾尝试形式化但证明存在收敛漏洞。1908 年慕尼黑数学家佩龙在《克雷勒杂志》彻底解决了竖直积分在跳跃点上的精确收敛与有限截断误差问题，使“用复围道左移读取主项留数”变成解析数论标准工作流。",
+        "Riemann introduced vertical complex line integrals in 1859 to recover prime-counting step functions from ⟦\\log\\zeta(s)⟧, and Eugène Cahen attempted a general inversion formula in 1894 marred by convergence gaps. In July 1908 Munich mathematician Oskar Perron published a fully rigorous proof and explicit finite-truncation remainder estimates in Crelle's Journal, making leftward contour shifting the standard workhorse of analytic number theory."
+      ]
+    }
   },
   "zero-free": {
     "lead": [
@@ -326,16 +466,34 @@
     ],
     "terms": [
       [
-        ["非负三角恒等式", "Nonnegative cosine inequality"],
-        ["对任何实角度 ⟦\\theta\\in\\mathbb R⟧，⟦3+4\\cos\\theta+\\cos 2\\theta=2(1+\\cos\\theta)^2\\ge0⟧；用 ⟦\\theta=t\\log p⟧ 使三项 Euler 乘积指数同时保持非负。", "Because ⟦3+4\\cos\\theta+\\cos 2\\theta=2(1+\\cos\\theta)^2\\ge0⟧ for all real ⟦\\theta⟧, setting ⟦\\theta=t\\log p-\\alpha⟧ forces every prime contribution inside a combined Euler log-product to stay nonnegative."]
+        [
+          "非负三角恒等式",
+          "Nonnegative cosine inequality"
+        ],
+        [
+          "对任何实角度 ⟦\\theta\\in\\mathbb R⟧，⟦3+4\\cos\\theta+\\cos 2\\theta=2(1+\\cos\\theta)^2\\ge0⟧；用 ⟦\\theta=t\\log p⟧ 使三项 Euler 乘积指数同时保持非负。",
+          "Because ⟦3+4\\cos\\theta+\\cos 2\\theta=2(1+\\cos\\theta)^2\\ge0⟧ for all real ⟦\\theta⟧, setting ⟦\\theta=t\\log p-\\alpha⟧ forces every prime contribution inside a combined Euler log-product to stay nonnegative."
+        ]
       ],
       [
-        ["经典零自由区域", "Classical zero-free region"],
-        ["除了至多一个实 Siegel 零点（固定模 ⟦Q⟧ 下不影响渐近阶，仅贡献 ⟦O(x^{-c})⟧ 常数依赖）外，所有 ⟦L(s,\\chi)⟧ 在 ⟦\\sigma\\ge 1-\\frac{c}{\\log(|t|+3)}⟧ 内无零点。", "Up to at most one real exceptional zero (whose effect stays absorbed into fixed-modulus constants for fixed ⟦Q⟧), every ⟦L(s,\\chi)⟧ is zero-free throughout the region ⟦\\sigma\\ge 1-\\frac{c}{\\log(|t|+3)}⟧."]
+        [
+          "经典零自由区域",
+          "Classical zero-free region"
+        ],
+        [
+          "除了至多一个实 Siegel 零点（固定模 ⟦Q⟧ 下不影响渐近阶，仅贡献 ⟦O(x^{-c})⟧ 常数依赖）外，所有 ⟦L(s,\\chi)⟧ 在 ⟦\\sigma\\ge 1-\\frac{c}{\\log(|t|+3)}⟧ 内无零点。",
+          "Up to at most one real exceptional zero (whose effect stays absorbed into fixed-modulus constants for fixed ⟦Q⟧), every ⟦L(s,\\chi)⟧ is zero-free throughout the region ⟦\\sigma\\ge 1-\\frac{c}{\\log(|t|+3)}⟧."
+        ]
       ],
       [
-        ["最优平衡对数节省", "Balanced error saving"],
-        ["在曲线 ⟦\\sigma(T)⟧ 左移并优化截断高度 ⟦T⟧ 后，经典 PNT 误差形如 ⟦O(x\\exp(-c_1\\sqrt{\\log x}))⟧——虽远强于 ⟦x/\\log x⟧，但只有 GRH（整条右半平面无零点）才能降到 ⟦x^{1/2+\\varepsilon}⟧。", "Optimizing the shifted abscissa ⟦1-c/\\log T⟧ against height ⟦T⟧ delivers error decay ⟦O(x\\exp(-c_1\\sqrt{\\log x}))⟧—ample for fixed-modulus PNT at the huge cutoff ⟦x_1⟧, whereas full GRH is required for ⟦x^{1/2+\\varepsilon}⟧."]
+        [
+          "最优平衡对数节省",
+          "Balanced error saving"
+        ],
+        [
+          "在曲线 ⟦\\sigma(T)⟧ 左移并优化截断高度 ⟦T⟧ 后，经典 PNT 误差形如 ⟦O(x\\exp(-c_1\\sqrt{\\log x}))⟧——虽远强于 ⟦x/\\log x⟧，但只有 GRH（整条右半平面无零点）才能降到 ⟦x^{1/2+\\varepsilon}⟧。",
+          "Optimizing the shifted abscissa ⟦1-c/\\log T⟧ against height ⟦T⟧ delivers error decay ⟦O(x\\exp(-c_1\\sqrt{\\log x}))⟧—ample for fixed-modulus PNT at the huge cutoff ⟦x_1⟧, whereas full GRH is required for ⟦x^{1/2+\\varepsilon}⟧."
+        ]
       ]
     ],
     "steps": [
@@ -394,9 +552,26 @@
     },
     "refs": [
       {
-        "title": ["Rubinstein 大纲 v1.5.7，§9–10（第二截点控制）", "Rubinstein outline v1.5.7, §§9–10 (secondary cutoff)"],
+        "title": [
+          "Rubinstein 大纲 v1.5.7，§9–10（第二截点控制）",
+          "Rubinstein outline v1.5.7, §§9–10 (secondary cutoff)"
+        ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=34"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "阿达马与德拉瓦莱普桑（无零点突破）；弗朗茨·梅尔滕斯（余弦三角巧证）",
+        "Jacques Hadamard & Charles Jean de la Vallée Poussin; Franz Mertens (cosine inequality)"
+      ],
+      "when": [
+        "1896 年（⟦\\Re s=1⟧ 无零点）；1898 年（梅尔滕斯）；1899 年（零自由带）",
+        "1896 (nonvanishing on ⟦\\Re s=1⟧); 1898 (Mertens trick); 1899 (zero-free strip)"
+      ],
+      "context": [
+        "1896 年阿达马与德拉瓦莱普桑用精细的整函数分解法越过 ⟦\\Re s=1⟧ 边界证明了素数定理；两年后，维也纳数学家梅尔滕斯在 1898 年仅用初中恒等式 ⟦3+4\\cos\\theta+\\cos 2\\theta=2(1+\\cos\\theta)^2\\ge 0⟧ 瞬间化简核心不等式；1899 年德拉瓦莱普桑借此推出宽度为 ⟦c/\\log(|t|+3)⟧ 的经典无零点区域，至今仍是远截点余项控制的关键。",
+        "In 1896 Jacques Hadamard and Charles Jean de la Vallée Poussin independently proved ⟦\\zeta(1+it)\\ne 0⟧ using subtle entire-function factorizations to establish the Prime Number Theorem. Two years later, Vienna mathematician Franz Mertens replaced those pages with the elementary cosine identity ⟦3+4\\cos\\theta+\\cos 2\\theta\\ge 0⟧, which de la Vallée Poussin turned in 1899 into the classical zero-free strip ⟦\\sigma\\ge 1-c/\\log(|t|+3)⟧."
+      ]
+    }
   }
 }

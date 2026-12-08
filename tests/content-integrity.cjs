@@ -65,7 +65,7 @@ for (const [id, lab] of Object.entries(labs)) {
 const bannedZh = [
   "角色", "积分系数", "日志账", "根单位", "见证条件",
   "形状长度", "平方自由", "正交换基", "第二矩", "谐波",
-  "完成函数", "完成式", "本册", "余差", "相合"
+  "完成函数", "完成式", "本册", "余差", "相合", "张洛宾"
 ];
 const checkFiles = [
   "docs/data.js", "docs/app.js", "docs/manim-captions.js", "docs/index.html", "docs/mindmap.js",
@@ -82,8 +82,10 @@ for (const [id, cap] of Object.entries(window.MANIM_CAPTIONS)) {
   assert.ok(!cap[0].includes("integrand"), `Untranslated "integrand" in ZH caption ${id}`);
 }
 for (const [id, lesson] of Object.entries(lessons)) {
+  const h = lesson.history;
+  assert.ok(h && Array.isArray(h.who) && Array.isArray(h.when) && Array.isArray(h.context), `Missing history object in ${id}`);
   const zhTexts = [
-    lesson.lead[0], lesson.figure[0], lesson.why[0],
+    lesson.lead[0], h.who[0], h.when[0], h.context[0], lesson.figure[0], lesson.why[0],
     lesson.check.q[0], lesson.check.a[0],
     ...lesson.terms.flatMap(([t, d]) => [t[0], d[0]]),
     ...lesson.steps.map(s => s[0]), ...lesson.example.map(e => e[0])
@@ -102,8 +104,11 @@ assert.ok(!fs.readFileSync("docs/mindmap.js", "utf8").includes("Also required"),
 const sectionOrder = [];
 const outlineRegex = /rh-outline\.pdf(?:#page=(\d+))?/;
 for (const [id, lesson] of Object.entries(lessons)) {
+  const h = lesson.history;
   const texts = [
-    lesson.lead[0], lesson.lead[1], lesson.figure[0], lesson.figure[1], lesson.why[0], lesson.why[1],
+    lesson.lead[0], lesson.lead[1],
+    h.who[0], h.who[1], h.when[0], h.when[1], h.context[0], h.context[1],
+    lesson.figure[0], lesson.figure[1], lesson.why[0], lesson.why[1],
     lesson.check.q[0], lesson.check.q[1], lesson.check.a[0], lesson.check.a[1],
     ...lesson.terms.flatMap(([t, d]) => [t[0], t[1], d[0], d[1]]),
     ...lesson.steps.flat(), ...lesson.example.flat()
@@ -217,9 +222,20 @@ const countProseWords = s => (stripMath(s).match(/[A-Za-z0-9'-]+/g) || []).lengt
 const countRawWords = s => s.trim().split(/\s+/).filter(Boolean).length;
 
 for (const [id, lesson] of Object.entries(lessons)) {
+  const h = lesson.history;
+  assert.ok(Array.isArray(h.who) && h.who.length === 2, `Bad history.who in ${id}`);
+  assert.ok(Array.isArray(h.when) && h.when.length === 2, `Bad history.when in ${id}`);
+  assert.ok(Array.isArray(h.context) && h.context.length === 2, `Bad history.context in ${id}`);
+  const dateRe = /\d{3,4}|公元前|BCE|世纪|century/i;
+  assert.ok(dateRe.test(h.when[0]), `history.when[zh] lacks date/era marker in ${id}: ${h.when[0]}`);
+  assert.ok(dateRe.test(h.when[1]), `history.when[en] lacks date/era marker in ${id}: ${h.when[1]}`);
+  assert.ok(countCjk(h.context[0]) >= 55, `history.context[zh] too brief (${countCjk(h.context[0])} CJK chars < 55) in ${id}`);
+  assert.ok(countProseWords(h.context[1]) >= 35, `history.context[en] too brief (${countProseWords(h.context[1])} words < 35) in ${id}`);
+
   const termPairs = lesson.terms.flatMap(([t, d]) => [t, d]);
+  const histPairs = [h.who, h.when, h.context];
   const allPairs = [
-    lesson.lead, ...termPairs, ...lesson.steps, ...lesson.example,
+    lesson.lead, ...histPairs, ...termPairs, ...lesson.steps, ...lesson.example,
     lesson.figure, lesson.why, lesson.check.q, lesson.check.a
   ];
   const sePairs = [...lesson.steps, ...lesson.example];
@@ -231,10 +247,13 @@ for (const [id, lesson] of Object.entries(lessons)) {
     const enProse = Math.max(1, pairs.reduce((a, [, e]) => a + countProseWords(e), 0));
     return { raw: zhRaw / enRaw, prose: zhCjk / enProse };
   };
+  const histStat = ratio(histPairs);
   const allStat = ratio(allPairs);
   const stepsStat = ratio(lesson.steps);
   const seStat = ratio(sePairs);
 
+  assert.ok(histStat.raw <= 4.5, `Lesson ${id} history zhRaw/enWords=${histStat.raw.toFixed(2)} > 4.5`);
+  assert.ok(histStat.prose <= 2.15, `Lesson ${id} history zhCjk/enProse=${histStat.prose.toFixed(2)} > 2.15`);
   assert.ok(allStat.raw <= 4.5, `Lesson ${id} full zhRaw/enWords=${allStat.raw.toFixed(2)} > 4.5`);
   const stepsLimit = bridgeIds.has(id) ? 5.5 : 6.0;
   assert.ok(stepsStat.raw <= stepsLimit, `Lesson ${id} steps zhRaw/enWords=${stepsStat.raw.toFixed(2)} > ${stepsLimit}`);

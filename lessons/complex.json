@@ -89,6 +89,20 @@
         "乘积为 ⟦1\\cdot4=4⟧。残差为零，且 ⟦\\det G=1\\cdot4-2^2=0⟧。",
         "The product is ⟦1\\cdot4=4⟧. The residual vanishes, and ⟦\\det G=1\\cdot4-2^2=0⟧."
       ]
+    },
+    "history": {
+      "who": [
+        "拉普拉斯（早期原型）；约尔根·格拉姆与埃尔哈德·施密特（正交化）；雅克·阿达马（行列式不等式）",
+        "Pierre-Simon Laplace (precursor); Jørgen Pedersen Gram & Erhard Schmidt; Jacques Hadamard (determinants)"
+      ],
+      "when": [
+        "1883 年（格拉姆）；1893 年（阿达马）；1907 年（施密特）",
+        "1883 (Gram); 1893 (Hadamard determinant inequality); 1907 (Schmidt)"
+      ],
+      "context": [
+        "受拉普拉斯 1816 年天文最小二乘法启发，丹麦精算师格拉姆（1883 年）为拟合观测曲线发表了显式正交化方法，施密特（1907 年）则将其带入无限维积分方程与函数空间。1893 年阿达马研究行列式极大值与整函数分解时证明“格拉姆体积不超过各向量长度乘积”，为比较不同基底的体积给出尖锐上界。",
+        "Following Laplace's 1816 least-squares calculations, Danish actuary Jørgen Pedersen Gram published orthogonalization in 1883 to fit empirical mortality and numerical data, and Erhard Schmidt adapted the method to integral equations in 1907. Meanwhile, Jacques Hadamard proved in 1893 while studying entire functions and maximal determinants that any Gram volume is bounded above by the product of squared vector lengths."
+      ]
     }
   },
   "spectral": {
@@ -180,6 +194,20 @@
       "a": [
         "不用。⟦A⟧ 只有一个特征空间，即整个空间；换到 ⟦B⟧ 的正交单位特征基，⟦A⟧ 仍是 ⟦2I⟧。",
         "No. The entire space is one eigenspace of ⟦A⟧. In an orthonormal eigenbasis of ⟦B⟧, ⟦A⟧ is still ⟦2I⟧."
+      ]
+    },
+    "history": {
+      "who": [
+        "奥古斯丁-路易·柯西（实对称主轴）；夏尔·埃尔米特（厄米矩阵）；大卫·希尔伯特（算子谱论）",
+        "Augustin-Louis Cauchy (real symmetric); Charles Hermite (Hermitian forms); David Hilbert (spectral theory)"
+      ],
+      "when": [
+        "1829 年（实主轴定理）；1855 年（厄米矩阵）；1904–1910 年（算子谱理论）",
+        "1829 (real principal axes); 1855 (Hermitian matrices); 1904–1910 (infinite-dimensional spectra)"
+      ],
+      "context": [
+        "在解决行星轨道长期摄动微扰和二次曲面主轴化简问题时，柯西于 1829 年证明了实对称矩阵必有实特征值与正交特征基。1855 年埃尔米特在数论二次型研究中将该对称性推广至共轭转置不变的复矩阵；20 世纪初希尔伯特（1904–1910 年）进而把对角化提炼为无限维算子的“谱”理论。",
+        "Triggered by Laplace and Lagrange's equations for secular planetary perturbations and quadric-surface principal axes, Augustin-Louis Cauchy proved in 1829 that real symmetric matrices admit real eigenvalues and orthonormal eigenbases. Charles Hermite extended real eigenvalues to complex conjugate-symmetric forms in 1855 for quadratic-form arithmetic, and David Hilbert (1904–1910) generalized diagonalization into operator spectral theory."
       ]
     }
   },
@@ -314,7 +342,21 @@
         ],
         "url": "https://dlmf.nist.gov/27.4.E12"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "莱昂哈德·欧拉（乘积公式）；汉斯·冯·曼戈尔特（⟦\\Lambda(n)⟧ 素数幂权重）",
+        "Leonhard Euler (golden product); Hans von Mangoldt (⟦\\Lambda(n)⟧ prime-power counter)"
+      ],
+      "when": [
+        "1737 年宣读/1744 年发表（欧拉）；1895 年（冯·曼戈尔特）",
+        "1737 presented / 1744 published (Euler); 1895 (von Mangoldt function)"
+      ],
+      "context": [
+        "刚攻克巴塞尔级数求和不久的欧拉，在 1737 年（1744 年正式出版）发现调和幂和居然等于遍历全体素数的乘积，并据此用分析手段重证素数有无穷多，开启了解析数论。1895 年冯·曼戈尔特设计出仅在素数幂处取 ⟦\\log p⟧ 的权重 ⟦\\Lambda(n)⟧，把对数导数 ⟦-\\zeta'/\\zeta⟧ 精准转化为黎曼显式公式的计数工具。",
+        "Fresh from evaluating the Basel sum, Leonhard Euler presented in 1737 (published 1744) the remarkable product equating an infinite sum over all integers to a product over primes, proving analytically that the sum of prime reciprocals diverges. In 1895 Hans von Mangoldt introduced ⟦\\Lambda(n)⟧ — nonzero solely at prime powers — turning ⟦-\\zeta'/\\zeta⟧ into the exact analytic prime counter for Riemann's explicit formula."
+      ]
+    }
   },
   "cauchy": {
     "lead": [
@@ -405,6 +447,20 @@
       "a": [
         "是 ⟦-2\\pi i⟧；换方向让参数积分变号。",
         "It is ⟦-2\\pi i⟧ because reversing orientation changes the sign of the integral."
+      ]
+    },
+    "history": {
+      "who": [
+        "奥古斯丁-路易·柯西",
+        "Augustin-Louis Cauchy"
+      ],
+      "when": [
+        "1825–1831 年（复路径积分、留数理论与柯西公式）",
+        "1825–1831 (complex path integrals, residues, and integral formula)"
+      ],
+      "context": [
+        "18 世纪分析学家常在实定积分里大胆代入虚数变量，却缺乏严谨解释。柯西于 1825 年发表《关于取在虚限之间的定积分的报告》，次年建立留数演算（1826 年），并在 1831 年都灵流亡期间写出柯西积分公式，把闭围道内的奇点简化成对极点 ⟦(w-z)^{-1}⟧ 留数的精确抽取。",
+        "Throughout the eighteenth century, mathematicians evaluated difficult real definite integrals by substituting imaginary variables without a rigorous foundation. Augustin-Louis Cauchy established contour invariance in his 1825 memoir on complex integration, formalized residue calculus in 1826, and derived his integral formula during his 1831 Turin exile—turning interior singularities into exact algebraic readouts of ⟦(w-z)^{-1}⟧ Laurent coefficients."
       ]
     }
   },
@@ -511,7 +567,21 @@
         ],
         "url": "https://dlmf.nist.gov/1.8"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "约瑟夫·傅里叶（热传导级数）；西梅翁·德尼·泊松（求和恒等式）",
+        "Joseph Fourier (trigonometric heat series); Siméon Denis Poisson (summation identity)"
+      ],
+      "when": [
+        "1807/1822 年（傅里叶分析）；1823–1827 年（泊松求和）",
+        "1807/1822 (Fourier series); 1823–1827 (Poisson summation formula)"
+      ],
+      "context": [
+        "受傅里叶在热传导研究（1807 年提交、1822 年《热的解析理论》）中用三角级数拆解周期函数的启发，泊松在 1823–1827 年考察定积分与欧拉–麦克劳林公式误差时发现：把光滑函数周期化后按傅里叶级数展开再求原格点之和，便得到格点求和与频域对偶求和的精确互换。",
+        "Inspired by Joseph Fourier's trigonometric decompositions for heat conduction (submitted 1807, published 1822), Siméon Denis Poisson sought sharper remainder terms for numerical quadrature and the Euler–Maclaurin formula between 1823 and 1827. Periodizing a Schwartz-class function over unit intervals and expanding into Fourier modes established the exact duality between summing over integer positions and summing over dual frequencies."
+      ]
+    }
   },
   "theta": {
     "lead": [
@@ -592,6 +662,20 @@
       "a": [
         "一般不成立。修正项是 ⟦(t^{-1/2}-1)/2⟧；只在 ⟦t=1⟧ 它才等于 0。",
         "Not in general. The correction is ⟦(t^{-1/2}-1)/2⟧, which is zero only at ⟦t=1⟧."
+      ]
+    },
+    "history": {
+      "who": [
+        "卡尔·古斯塔夫·雅可比（系统理论；柯西与泊松先获特例）；黎曼（用于 ⟦\\zeta⟧）",
+        "Carl Gustav Jacob Jacobi (theory; preceded by Cauchy & Poisson); Bernhard Riemann (zeta proof)"
+      ],
+      "when": [
+        "1828–1829 年（《椭圆函数新基础》）；1859 年（黎曼）",
+        "1828–1829 (Fundamenta Nova); 1859 (Riemann's Berlin memoir)"
+      ],
+      "context": [
+        "继柯西（1817）和泊松（1823）注意到高斯函数格点级数的反演特例后，雅可比于 1828–1829 年《椭圆函数理论新基础》中创立了系统化的 ⟦\\theta⟧ 函数工具，既用于反演椭圆积分，也漂亮地证明了拉格朗日四平方和定理。三十年后，黎曼正是把 ⟦\\theta(1/t)=\\sqrt{t}\\theta(t)⟧ 送入梅林积分，才完成 ⟦\\zeta⟧ 函数方程。",
+        "Following special Gaussian sum identities noticed by Augustin-Louis Cauchy (1817) and Siméon Denis Poisson (1823), Carl Gustav Jacob Jacobi built the systematic theory of theta functions in his 1828–1829 Fundamenta Nova to invert elliptic integrals and prove his four-square theorem. Three decades later, Riemann fed ⟦\\theta(1/t)=\\sqrt{t}\\theta(t)⟧ directly into his Mellin integral to prove the symmetry of ⟦\\zeta(s)⟧."
       ]
     }
   },
@@ -705,7 +789,21 @@
         ],
         "url": "https://dlmf.nist.gov/5.8.E2"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "莱昂哈德·欧拉（积分构造）；勒让德（⟦\\Gamma⟧ 记号）；亚尔马·梅林（积分变换）",
+        "Leonhard Euler (integral); Adrien-Marie Legendre (⟦\\Gamma⟧ notation); Hjalmar Mellin (transform)"
+      ],
+      "when": [
+        "1729–1730 年（欧拉）；1809–1811 年（勒让德）；1896–1902 年（梅林）",
+        "1729–1730 (Euler); 1809–1811 (Legendre); 1896–1902 (Mellin)"
+      ],
+      "context": [
+        "1729 年应达尼埃尔·伯努利与克里斯蒂安·哥德巴赫探讨“如何把阶乘 ⟦n!⟧ 连续插值到分数和实数”的通信挑战，22 岁的欧拉在圣彼得堡给出了无穷积分表达式，并于 1730 年公开发表。勒让德于 1809–1811 年定名符号 ⟦\\Gamma⟧，而芬兰数学家梅林（1896–1902 年）把这类幂缩放积分系统化为梅林变换。",
+        "Responding in 1729 letters to Daniel Bernoulli and Christian Goldbach on how to interpolate ⟦n!⟧ smoothly to non-integers, 22-year-old Euler discovered the integral in St. Petersburg and published it in 1730. Legendre coined the symbol ⟦\\Gamma⟧ in 1809–1811, and Hjalmar Mellin (1896–1902) built the scale-invariant transform connecting it to Dirichlet series."
+      ]
+    }
   },
   "functional": {
     "lead": [
@@ -821,6 +919,20 @@
         ],
         "url": "https://dlmf.nist.gov/25.5"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "伯恩哈德·黎曼（复平面函数方程；欧拉曾于 1749 年猜测实整数情形）",
+        "Bernhard Riemann (complex functional equation; preceded by Euler's 1749 real conjecture)"
+      ],
+      "when": [
+        "1859 年 11 月（柏林科学院就职报告）",
+        "November 1859 (Berlin Academy inaugural paper)"
+      ],
+      "context": [
+        "欧拉在 1749 年研究发散交错级数时已隐约触及正负整数点间的镜像关系，但直到 1859 年 11 月，黎曼在当选柏林科学院院士提交的 8 页名篇《论不超过给定数值的素数个数》中，才用 ⟦\\theta⟧ 模变换与 ⟦\\Gamma⟧ 因子将 ⟦\\zeta(s)⟧ 解析延拓至全复平面并证明 ⟦\\Lambda_\\zeta(s)=\\Lambda_\\zeta(1-s)⟧，一举将素数规律绑上临界带零点对称性。",
+        "Leonhard Euler glimpsed a formal reflection law between positive and negative integers while summing divergent alternating series in 1749, yet he lacked complex analysis to make sense of it globally. In his landmark eight-page November 1859 Berlin Academy memoir, Bernhard Riemann continued ⟦\\zeta(s)⟧ meromorphically across ⟦\\mathbb{C}⟧ using ⟦\\theta⟧ and ⟦\\Gamma⟧, proving ⟦\\Lambda_\\zeta(s)=\\Lambda_\\zeta(1-s)⟧ and reducing prime distribution to zeros in ⟦\\Re s\\ge 1/2⟧."
+      ]
+    }
   }
 }

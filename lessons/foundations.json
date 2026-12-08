@@ -107,6 +107,20 @@
         "和是 ⟦1/(1+1/2)=2/3⟧；不递增，因为从 ⟦S_0=1⟧ 降到 ⟦S_1=1/2⟧。收敛靠余项趋零，不靠正项单调性。",
         "The sum is ⟦1/(1+1/2)=2/3⟧. It is not increasing: the total falls from ⟦S_0=1⟧ to ⟦S_1=1/2⟧. Here the vanishing remainder proves convergence, not positive-term monotonicity."
       ]
+    },
+    "history": {
+      "who": [
+        "欧几里得（有限几何和）；阿基米德（无穷和）；奥古斯丁-路易·柯西（收敛比较判别法）",
+        "Euclid (finite geometric sum); Archimedes (infinite sum); Augustin-Louis Cauchy (rigorous comparison test)"
+      ],
+      "when": [
+        "约公元前 300–前 250 年（古希腊）；1821 年（严格化）",
+        "c. 300–250 BCE (ancient Greece); 1821 (rigorous analysis in Paris)"
+      ],
+      "context": [
+        "欧几里得在《几何原本》第 IX 卷第 35 题给出有限等比数列求和，阿基米德则在《抛物线求积》中首次把公比为 ⟦1/4⟧ 的无穷级数精确相加来计算曲边面积。为清除 18 世纪形式级数留下的悖论，柯西于 1821 年《分析教程》在巴黎综合理工学院讲义中将“部分和收敛”与正项比较判别法彻底严格化。",
+        "Euclid proved the finite geometric sum formula in Proposition IX.35 of the Elements, while Archimedes summed an infinite series of ratio ⟦1/4⟧ in Quadrature of the Parabola to measure curved segments without paradox. To banish formal manipulations of divergent series from eighteenth-century calculus, Augustin-Louis Cauchy codified partial-sum limits and the nonnegative comparison test in his landmark 1821 Cours d'analyse lectures at the École Polytechnique."
+      ]
     }
   },
   "calculus": {
@@ -199,6 +213,20 @@
         "因为 ⟦f'=0⟧，积分为零；端点值 ⟦5A(x)⟧ 正好等于各项乘 5 后相加。",
         "Since ⟦f'=0⟧, the integral vanishes, and the endpoint term ⟦5A(x)⟧ equals five times the original count."
       ]
+    },
+    "history": {
+      "who": [
+        "莱布尼茨、约翰·伯努利与泰勒（分部积分）；尼尔斯·亨利克·阿贝尔（分部求和）",
+        "Gottfried Wilhelm Leibniz, Johann Bernoulli & Brook Taylor (integration); Niels Henrik Abel (summation)"
+      ],
+      "when": [
+        "1690 年代–1715 年（分部积分）；1826 年（分部求和）",
+        "1690s–1715 (integration by parts); 1826 (Abel's summation by parts)"
+      ],
+      "context": [
+        "分部积分由莱布尼茨和约翰·伯努利在 1690 年代从乘积求导法则反向推得，并在泰勒 1715 年著作中成熟。离散版本的分部求和则出自挪威数学家阿贝尔在 1826 年《克雷勒杂志》创刊卷的著名论文：他为确定幂级数在收敛圆边界上的连续性，系统利用部分和恒等式重排权函数并控制截尾误差。",
+        "Integration by parts emerged from inverting the product rule in correspondence between Gottfried Wilhelm Leibniz and Johann Bernoulli during the 1690s and reached standard textbook form in Brook Taylor's 1715 treatise. Its discrete counterpart, summation by parts, was forged by the Norwegian mathematician Niels Henrik Abel in the inaugural 1826 volume of Crelle's Journal to prove power series remain continuous up to the boundary by regrouping weights."
+      ]
     }
   },
   "polar": {
@@ -286,6 +314,20 @@
       "a": [
         "同样的小角度在半径 ⟦r⟧ 处切出的弧长是 ⟦r\\,\\mathrm d\\theta⟧，半径越大面积越大。漏掉 ⟦r⟧ 就漏了这种增长。",
         "The same change of angle cuts an arc of length ⟦r\\,\\mathrm d\\theta⟧ at radius ⟦r⟧. A larger radius gives more area; omitting ⟦r⟧ loses that growth."
+      ]
+    },
+    "history": {
+      "who": [
+        "棣莫弗（正态极限）；拉普拉斯（首次精确积分）；高斯；泊松（极坐标巧妙算法）",
+        "Abraham de Moivre; Pierre-Simon Laplace (first exact proof); Carl Friedrich Gauss; Siméon Denis Poisson (polar trick)"
+      ],
+      "when": [
+        "1733 年（极限）；1774 与 1809 年（求值）；19 世纪初（极坐标法）",
+        "1733 (limit); 1774 & 1809 (evaluations); early 19th century (polar trick)"
+      ],
+      "context": [
+        "棣莫弗于 1733 年研究硬币二项分布逼近时率先碰见钟形曲线，而首次严格算出全直线积分值的是拉普拉斯（1774 年概率论回忆录）。高斯在 1809 年《天体运动论》中借助它建立天文观测误差的正态分布（并致敬拉普拉斯）；因该被积函数没有初等原函数，泊松随后给出了广为流传的“平方转极坐标”解法。",
+        "De Moivre met the bell curve in 1733 while approximating binomial trials, and Laplace gave the first exact evaluation in his 1774 probability memoir. Gauss (1809, Theoria Motus, crediting Laplace) used it to normalize astronomical error laws. Since no elementary antiderivative exists, Poisson introduced the famous polar-coordinate squaring trick in the early 19th century."
       ]
     }
   },
@@ -379,6 +421,20 @@
         "不用。平方把每个素数的出现次数加倍，故 ⟦v_3(84^2)=2⟧、⟦v_2(84^2)=4⟧。",
         "No. Squaring doubles each prime exponent, so ⟦v_3(84^2)=2⟧ and ⟦v_2(84^2)=4⟧."
       ]
+    },
+    "history": {
+      "who": [
+        "欧几里得（素数整除核心引理）；卡尔·弗里德里希·高斯（首次完整表述与证明）",
+        "Euclid of Alexandria (core prime-divisor lemma); Carl Friedrich Gauss (first complete statement & proof)"
+      ],
+      "when": [
+        "约公元前 300 年（《几何原本》）；1801 年（《算术研究》）",
+        "c. 300 BCE (Elements); 1801 (Disquisitiones Arithmeticae)"
+      ],
+      "context": [
+        "古希腊几何学家在《几何原本》第 VII 与 IX 卷已证明“若素数整除两数之积，必整除其一”，但数百年里数学家常把质因数唯一分解视为无需证明的事实。直到 1801 年，年仅 24 岁的高斯在《算术研究》第 16 节首次给出存在性与唯一性的清晰表述与完整证明，使整除结构成为现代数论基石。",
+        "Ancient Greek mathematicians proved in Books VII and IX of Euclid's Elements that any prime dividing a product must divide one of the factors, yet later writers long treated unique prime decomposition of integers as needing no separate proof. In 1801, 24-year-old Carl Friedrich Gauss supplied the first explicit statement and rigorous proof of both existence and uniqueness in Section 16 of Disquisitiones Arithmeticae."
+      ]
     }
   },
   "cs": {
@@ -467,6 +523,20 @@
         "⟦u=2v⟧，故投影就是 ⟦u⟧，残差为零。舍去平方残差项时没有损失，所以取等号；数值上 ⟦4^2=8\\cdot2⟧。",
         "Since ⟦u=2v⟧, the projection is already ⟦u⟧ and the residual is zero. Dropping its squared norm loses nothing; numerically ⟦4^2=8\\cdot2⟧."
       ]
+    },
+    "history": {
+      "who": [
+        "奥古斯丁-路易·柯西（有限和）；维克托·布尼亚科夫斯基与赫尔曼·施瓦茨（积分形式）",
+        "Augustin-Louis Cauchy (finite sums); Viktor Bunyakovsky & Hermann Amandus Schwarz (integral forms)"
+      ],
+      "when": [
+        "1821 年（有限和）；1859 年与 1885 年（积分形式）",
+        "1821 (finite sums); 1859 & 1885 (continuous integral versions)"
+      ],
+      "context": [
+        "柯西在 1821 年《分析教程》补注 II 中为严格研究误差上界写下了有限项向量内积不等式。1859 年圣彼得堡的布尼亚科夫斯基率先将其推广至连续积分，而施瓦茨于 1885 年在哥廷根研究极小曲面与特征值问题时独立重证积分版本，使“角度不超过 1”成为跨学科泛函分析的核心不等式。",
+        "Cauchy proved the finite-sum inequality in Note II of his 1821 Cours d'analyse to govern algebraic error bounds cleanly. Viktor Bunyakovsky extended it to continuous integrals in St. Petersburg in 1859, and Hermann Amandus Schwarz independently rediscovered the integral proof in Göttingen in 1885 while tackling minimal-surface and eigenvalue problems, establishing the universal inner-product bound across geometry and analysis."
+      ]
     }
   },
   "balance": {
@@ -554,6 +624,20 @@
       "a": [
         "⟦m=\\sqrt{36}=6⟧；另一项为 ⟦36/6=6⟧，所以总价 ⟦12⟧。",
         "At ⟦m=\\sqrt{36}=6⟧. The other term is also ⟦36/6=6⟧, for a total of ⟦12⟧."
+      ]
+    },
+    "history": {
+      "who": [
+        "欧几里得（二元几何版）；奥古斯丁-路易·柯西（多元归纳证明）",
+        "Euclid (two-variable geometric form); Augustin-Louis Cauchy (n-variable proof)"
+      ],
+      "when": [
+        "约公元前 300 年（古希腊）；1821 年（《分析教程》）",
+        "c. 300 BCE (Greek antiquity); 1821 (Cours d'analyse)"
+      ],
+      "context": [
+        "二元均值不等式最早以“比例中项正方形不超周长固定矩形面积”的几何命题出现于《几何原本》第 II、VI 卷；柯西则在 1821 年以独创的“正推-反推”数学归纳法证明了一般 ⟦n⟧ 元情形。在本图谱中它仅作为“平衡线性收益与二次成本”的直观类比，真正的平方根误差还要靠双截点恒等式。",
+        "Ancient Greek geometers proved the two-variable inequality in Elements II.5 and VI.13 by comparing rectangles against squares on the mean proportional, and Augustin-Louis Cauchy supplied the famous forward–backward induction proof for ⟦n⟧ variables in his 1821 Cours d'analyse. In this atlas it serves strictly as a scale analogy balancing linear gain against quadratic cost, not as a formal proof step."
       ]
     }
   },
@@ -647,6 +731,20 @@
         "公比 ⟦(z-a)/(w-a)⟧。所有圆周点都满足 ⟦|w-a|=R⟧，故其模长都是 ⟦|z-a|/R⟧，小于 1。",
         "It is ⟦(z-a)/(w-a)⟧. Every point on the circle has ⟦|w-a|=R⟧, so the magnitude is always ⟦|z-a|/R<1⟧."
       ]
+    },
+    "history": {
+      "who": [
+        "布鲁克·泰勒（前驱为马德哈瓦与格雷戈里）；奥古斯丁-路易·柯西（复圆盘收敛）",
+        "Brook Taylor (preceded by Madhava & James Gregory); Augustin-Louis Cauchy (complex convergence disks)"
+      ],
+      "when": [
+        "1715 年（实幂级数）；1821–1831 年（复解析收敛理论）",
+        "1715 (real power series); 1821–1831 (complex analytic disk theory)"
+      ],
+      "context": [
+        "14–17 世纪马德哈瓦与格雷戈里已得出三角与反正切的级数展开；1715 年泰勒利用有限差分极限写出了高阶导数通用公式。随后柯西在 1831 年都灵回忆录中证明复可微函数的泰勒级数在距最近奇点半径内必收敛，奠定复解析奇性诊断基础。",
+        "Centuries before European calculus textbooks, Mādhava in Kerala and James Gregory in Scotland discovered special expansions for trigonometric and arctangent functions; in 1715 Brook Taylor derived the general coefficient formula from finite-difference limits. Later, in his 1831 Turin Memoir, Cauchy proved that every complex-differentiable function expands convergently across the entire open disk reaching its nearest singularity."
+      ]
     }
   },
   "mod": {
@@ -738,6 +836,20 @@
       "a": [
         "2 与 4 不互素，任何偶数乘积仍偶数，不可能模 4 等于 1。类 2 不在群里；若把特征延拓到所有整数作 Dirichlet 特征，则不可逆类取 ⟦0⟧。",
         "2 is not coprime to 4. Any multiple of 2 is even, so cannot equal 1 modulo 4. Class 2 is outside the unit group. The extension to a Dirichlet character on all integers uses ⟦0⟧ on nonunits."
+      ]
+    },
+    "history": {
+      "who": [
+        "卡尔·弗里德里希·高斯（同余算术）；狄利克雷（特征正交）；韦伯与弗罗贝尼乌斯（群论推广）",
+        "Carl Friedrich Gauss (congruences); P. G. Lejeune Dirichlet (characters); Heinrich Weber & Georg Frobenius"
+      ],
+      "when": [
+        "1801 年（《算术研究》）；1837 年（特征正交）；1882–1896 年（抽象特征理论）",
+        "1801 (congruences); 1837 (Dirichlet characters); 1882–1896 (finite abelian groups)"
+      ],
+      "context": [
+        "高斯在 1801 年《算术研究》开篇引入符号 ⟦\\equiv\\pmod m⟧，将零散的剩余计算系统化为有限环与群乘法。1837 年狄利克雷发明模特征与正交求和过滤出指定同余类中的素数；19 世纪末海因里希·韦伯（1882）与格奥尔格·弗罗贝尼乌斯（1896）又将其提炼为一般有限阿贝尔群上的标准特征理论。",
+        "Carl Friedrich Gauss introduced congruence notation ⟦\\equiv\\pmod m⟧ at the start of his 1801 Disquisitiones Arithmeticae, turning scattered remainder tricks into structured finite-ring arithmetic. In 1837 Peter Gustav Lejeune Dirichlet devised modular characters and orthogonality sums to filter arithmetic progressions, which Heinrich Weber (1882) and Georg Frobenius (1896) abstracted into general character theory for finite abelian groups."
       ]
     }
   }

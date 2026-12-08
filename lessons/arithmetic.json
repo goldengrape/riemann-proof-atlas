@@ -105,7 +105,21 @@
         ],
         "url": "https://www.ihes.fr/~rzhang/files/GRH%20note.pdf#page=3"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "埃德蒙·朗道（实轴正性原理）；Alpöge、Claude 与 Sernau 等（2026 年反抵消单扭转判据）",
+        "Edmund Landau (real-axis positivity); Levent Alpöge, Claude & Luke Sernau et al. (2026 criterion)"
+      ],
+      "when": [
+        "1905 年（朗道定理）；2026 年 11 月（从素数余项读零点的单扭转归纳）",
+        "1905 (Landau positivity); November 2026 (single-twist no-cancellation step)"
+      ],
+      "context": [
+        "朗道于 1905 年证明了非负被积函数沿实轴收敛边界必定碰到奇点，暗示只要把偏移素数计数偏差的单侧震荡压住，就能反过来迫使复平面零点消失。2026 年 11 月 20 日公布的 Lean 证明（Alpöge 与 Claude；Rubinstein 提纲 §§3–4）正是借这种“无抵消机制”，从适选二次扭转 ⟦\\chi_d⟧ 避开固定盒与实轴极点出发，把 ⟦R_d(y)\\le y^{-1/2+\\varepsilon}⟧ 翻译为右边无零点。",
+        "Edmund Landau's 1905 positivity theorem implies that bounding one-sided oscillations of prime remainders can forbid off-line complex zeros without matching two-sided bounds. In the November 2026 Lean proof (Alpöge & Claude; Rubinstein §§3–4), the no-cancellation step pairs Landau's principle with a single admissible quadratic twist ⟦\\chi_d⟧ dodging an off-line box to read ⟦\\zeta\\ne 0⟧ directly from ⟦R_d(y)\\le y^{-1/2+\\varepsilon}⟧."
+      ]
+    }
   },
   "cheby": {
     "lead": [
@@ -202,7 +216,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=10"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "帕夫努季·利沃维奇·切比雪夫",
+        "Pafnuty Lvovich Chebyshev"
+      ],
+      "when": [
+        "1850 与 1852 年（圣彼得堡科学院素数分布两篇经典论文）",
+        "1850 & 1852 (two St. Petersburg Academy memoirs on primes)"
+      ],
+      "context": [
+        "在黎曼提出复解析想法之前，彼得堡学派领袖切比雪夫于 1850–1852 年仅靠初等算术迈出了素数分布定理的第一大步。他通过精确统计中心二项式系数 ⟦\\binom{2n}{n}⟧ 的每个素因子幂次、再跟全局大小 ⟦4^n⟧ 比较（正是“整除数之和必小于对数大小”的账本原理），一举证出伯特兰猜想并锁住 ⟦\\pi(x)⟧ 与 ⟦x/\\log x⟧ 的同阶常数界。",
+        "Before Bernhard Riemann brought complex contour integrals to bear on primes, St. Petersburg mathematician Pafnuty Lvovich Chebyshev achieved in 1850–1852 the first unconditional order-of-magnitude bounds on prime distribution using pure divisibility arithmetic. By summing exact prime-power valuations dividing central binomial coefficients ⟦\\binom{2n}{n}⟧ and comparing against the upper size ceiling ⟦4^n⟧, he proved Bertrand's postulate and trapped ⟦\\pi(x)⟧ within explicit constant multiples of ⟦x/\\log x⟧."
+      ]
+    }
   },
   "hensel": {
     "lead": [
@@ -289,6 +317,20 @@
       "a": [
         "不能。一次同余要么对所有 ⟦t⟧ 成立，要么一个也不成立；还要额外信息。",
         "No. The linear congruence either holds for every ⟦t⟧ or for none. More information is needed."
+      ]
+    },
+    "history": {
+      "who": [
+        "库尔特·亨泽尔",
+        "Kurt Hensel"
+      ],
+      "when": [
+        "1904 年（首一多项式，克雷勒第 127 卷）；1908 年（一般《代数数论》专著）",
+        "1904 (monic case, Crelle's Journal 127); 1908 (general Theorie der algebraischen Zahlen)"
+      ],
+      "context": [
+        "建立 ⟦p⟧ 进数体系之后，亨泽尔需要证明经典微积分与代数里的“牛顿切线求根法”也能在整数模素数幂的世界里可靠运转。他在 1904 年论文与 1908 年专著中提出并完备了亨泽尔引理：只要模 ⟦p⟧ 根处的一阶导数不模 ⟦p⟧ 为零（单根），就能沿着精确的线形迭代阶梯逐层唯一提升到任意 ⟦p^k⟧ 乃至完备环 ⟦\\mathbb{Z}_p⟧。",
+        "After introducing the ⟦p⟧-adic number system, Kurt Hensel needed an algebraic counterpart to Newton's calculus root-finding iteration so congruences could be solved reliably over prime powers. Across his 1904 Crelle's Journal paper (monic polynomials) and 1908 monograph (general case), he proved that every simple root modulo ⟦p⟧ satisfying ⟦f'(a)\\not\\equiv 0\\pmod p⟧ lifts uniquely step by step modulo ⟦p^k⟧ into the complete ring ⟦\\mathbb{Z}_p⟧."
       ]
     }
   },
@@ -398,7 +440,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=36"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "阿道夫·胡尔维茨（双纽线系数整除）；尼古拉斯·卡茨与卢宾–泰特；2026 年 Lean 证明组",
+        "Adolf Hurwitz (lemniscate divisibility); Nicholas Katz, Lubin & Tate; 2026 Lean proof team"
+      ],
+      "when": [
+        "1899 年（胡尔维茨）；1965–1978 年（形式群与 ⟦p⟧ 进导数）；2026 年 11 月（惰性 CM 斜坡下界）",
+        "1899 (Hurwitz); 1965–1978 (formal groups & CM derivatives); November 2026 (inert-prime ramp bounds)"
+      ],
+      "context": [
+        "1899 年胡尔维茨率先发现复乘双纽线正弦幂级数的泰勒系数藏着整除性；后来卢宾–泰特形式群（1965）与卡茨的模形式 ⟦p⟧ 进微分理论（1978）揭示了惰性素点处微分算子可积累额外素因子。2026 年 11 月证明（Alpöge 与 Claude；Sernau 等；Rubinstein §§6, 12）把这套结构打磨成双变量斜坡整除下界，令只有惰性素数才会把异常幂次留在账本上。",
+        "Adolf Hurwitz spotted deep divisibility properties in lemniscatic Taylor coefficients in 1899; later Lubin–Tate formal groups (1965) and Nicholas Katz's ⟦p⟧-adic differential theory (1978) explained how CM symmetries at inert primes boost derivative valuations. The November 2026 Lean proof (Alpöge & Claude; Sernau et al.; Rubinstein §§6, 12) sharpens that mechanism into two-variable divisibility ramps."
+      ]
+    }
   },
   "period": {
     "lead": [
@@ -499,7 +555,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=16"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "马蒂亚什·莱尔希（首现恒等式）；乔拉与塞尔伯格（独立重证）；瓦伦丁·巴格曼（高斯范数空间）",
+        "Matyáš Lerch (first identity); Sarvadaman Chowla & Atle Selberg (proof); Valentine Bargmann (Fock space)"
+      ],
+      "when": [
+        "1897 年（莱尔希）；1949 与 1967 年（乔拉–塞尔伯格）；1961 年（巴格曼空间）",
+        "1897 (Lerch); 1949 PNAS & 1967 Crelle (Chowla–Selberg); 1961 (Bargmann space)"
+      ],
+      "context": [
+        "1897 年捷克数学家莱尔希最早写出用特殊 ⟦\\Gamma⟧ 乘积表达复乘周期的公式，但长期未受注意；1949 年乔拉与塞尔伯格在普林斯顿高等研究院探讨虚二次域类数问题时独立重新发现并用爱泼斯坦 ⟦\\zeta⟧ 证明（详文刊于 1967 年）。结合巴格曼 1961 年量子力学与复分析交汇处建立的归一化高斯内积（令 ⟦\\|z^j\\|^2=j!⟧），2026 年证明得以让尺寸上界精准锚定素数常数项（Rubinstein §7）。",
+        "Czech mathematician Matyáš Lerch stated an identity linking Gamma products to elliptic class-number invariants in 1897 before it was forgotten; at Princeton's Institute for Advanced Study in 1949 (published in full in 1967), Sarvadaman Chowla and Atle Selberg independently rediscovered and proved it via Epstein zeta functions. Coupled with Valentine Bargmann's 1961 complex Gaussian inner product where ⟦\\|z^j\\|^2=j!⟧, it locks the 2026 proof's linear constant directly to the prime ledger (Rubinstein §7)."
+      ]
+    }
   },
   "seesaw": {
     "lead": [
@@ -613,7 +683,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=34"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "安德烈·韦伊（韦伊表示）；罗杰·豪（对偶对）；斯蒂芬·库德拉（跷跷板恒等式）",
+        "André Weil (metaplectic representation); Roger Howe (reductive dual pairs); Stephen S. Kudla (seesaw identities)"
+      ],
+      "when": [
+        "1964 年（韦伊）；1979 年（豪）；1983–1984 年（库德拉谷口研讨会提出跷跷板对偶）",
+        "1964 (Weil); 1979 (Howe dual pairs); 1983–1984 (Kudla, Taniguchi Symposium)"
+      ],
+      "context": [
+        "1964 年韦伊用量子振子表示推广了西格尔的 ⟦\\theta⟧ 函数；1979 年豪提出在辛群里用“约化对偶对”做自守提升。1983–1984 年谷口研讨会上，库德拉发现交叉嵌进同一辛群的两对偶对服从“跷跷板恒等式”：把非紧不定群上难以算清的连续提升对偶成紧致正定空间上的有限格点求值，这正是 2026 证明落脚到 CM 有限矩阵的关键。",
+        "In 1964 André Weil built the metaplectic representation to generalize Carl Ludwig Siegel's classical theta functions, and in 1979 Roger Howe organized theta lifts between commuting reductive dual pairs inside symplectic groups. At the 1983–1984 Taniguchi Symposium, Stephen S. Kudla discovered that nested dual pairs obey a seesaw adjointness identity—exchanging intractable continuous lifts on noncompact indefinite unitary groups for finite matrix sums over definite lattice classes, directly powering the 2026 proof."
+      ]
+    }
   },
   "product": {
     "lead": [
@@ -717,6 +801,20 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=40"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "亚历山大·奥斯特罗夫斯基（绝对值分类）；埃米尔·阿廷与乔治·惠普尔斯（乘积公式公理化）",
+        "Alexander Ostrowski (classification on ⟦\\mathbb{Q}⟧); Emil Artin & George Whaples (axiomatic product formula)"
+      ],
+      "when": [
+        "1916–1918 年（奥斯特罗夫斯基）；1945 年（阿廷–惠普尔斯《美国数学会会报》）",
+        "1916–1918 (Ostrowski); 1945 (Artin & Whaples in Bull. AMS)"
+      ],
+      "context": [
+        "奥斯特罗夫斯基在 1916–1918 年证明，有理数只有实绝对值 ⟦|\\cdot|_\\infty⟧ 与各素点 ⟦|\\cdot|_p⟧ 两类度量。1945 年阿廷与惠普尔斯更反过来证明：凡是全体素点满足局部绝对值全乘积等于 1 的域，必然恰好是整体数域或函数域，使全体素点共同守恒成为体积下界的总闸门。",
+        "Between 1916 and 1918 Alexander Ostrowski proved that the usual real absolute value and the prime-indexed ⟦p⟧-adic norms exhaust every nontrivial valuation on ⟦\\mathbb{Q}⟧. In 1945 Emil Artin and George Whaples reversed that perspective in the Bulletin of the American Mathematical Society, proving that satisfying the global product conservation law ⟦|a|_\\infty\\prod_p|a|_p=1⟧ (together with archimedean or finite-residue axioms) characterizes global number and function fields uniquely—supplying the conservation bedrock behind Theorem C."
+      ]
+    }
   }
 }

@@ -6,16 +6,34 @@
     ],
     "terms": [
       [
-        ["共享维度 ⟦D⟧ 与选定维数 ⟦n⟧", "Target dimension ⟦D⟧ and span count ⟦n⟧"],
-        ["⟦D⟧ 是目标函数空间的维数，⟦n\\le D⟧ 是从源空间平移中选出的线性无关向量的个数。", "Here ⟦D⟧ is the dimension of the target space, and ⟦n\\le D⟧ is the count of linearly independent target vectors extracted from translates of the source space."]
+        [
+          "共享维度 ⟦D⟧ 与选定维数 ⟦n⟧",
+          "Target dimension ⟦D⟧ and span count ⟦n⟧"
+        ],
+        [
+          "⟦D⟧ 是目标函数空间的维数，⟦n\\le D⟧ 是从源空间平移中选出的线性无关向量的个数。",
+          "Here ⟦D⟧ is the dimension of the target space, and ⟦n\\le D⟧ is the count of linearly independent target vectors extracted from translates of the source space."
+        ]
       ],
       [
-        ["基线 ⟦h\\ge0⟧ 与误差 ⟦E=fa(\\log b)^4⟧", "Baseline ⟦h\\ge0⟧ and budget ⟦E=fa(\\log b)^4⟧"],
-        ["⟦h⟧ 汇总了与零点主项无关的巨大规模常数；⟦E⟧ 来自 CM 导数的周期误差与辅助权重预算，在最终上界中以线性倍数保留。", "The nonnegative scalar ⟦h⟧ absorbs the enormous scale constant shared by both sides; ⟦E=fa(\\log b)^4⟧ packages the CM derivative and auxiliary-weight budget, surviving only linearly in the final bound."]
+        [
+          "基线 ⟦h\\ge0⟧ 与误差 ⟦E=fa(\\log b)^4⟧",
+          "Baseline ⟦h\\ge0⟧ and budget ⟦E=fa(\\log b)^4⟧"
+        ],
+        [
+          "⟦h⟧ 汇总了与零点主项无关的巨大规模常数；⟦E⟧ 来自 CM 导数的周期误差与辅助权重预算，在最终上界中以线性倍数保留。",
+          "The nonnegative scalar ⟦h⟧ absorbs the enormous scale constant shared by both sides; ⟦E=fa(\\log b)^4⟧ packages the CM derivative and auxiliary-weight budget, surviving only linearly in the final bound."
+        ]
       ],
       [
-        ["有限素点指数总预算 ⟦\\delta\\ge0⟧", "Finite-place index budget ⟦\\delta\\ge0⟧"],
-        ["⟦\\delta\\le 10D\\log(1+2b^2)fa(\\log b)^3⟧ 记录把局部整格换回基准格时允许支付的有限素点行列式分母。", "The quantity ⟦\\delta\\le 10D\\log(1+2b^2)fa(\\log b)^3⟧ bounds the total finite-place logarithmic determinant denominator incurred when normalizing local integral lattices back to the global frame."]
+        [
+          "有限素点指数总预算 ⟦\\delta\\ge0⟧",
+          "Finite-place index budget ⟦\\delta\\ge0⟧"
+        ],
+        [
+          "⟦\\delta\\le 10D\\log(1+2b^2)fa(\\log b)^3⟧ 记录把局部整格换回基准格时允许支付的有限素点行列式分母。",
+          "The quantity ⟦\\delta\\le 10D\\log(1+2b^2)fa(\\log b)^3⟧ bounds the total finite-place logarithmic determinant denominator incurred when normalizing local integral lattices back to the global frame."
+        ]
       ]
     ],
     "steps": [
@@ -74,10 +92,27 @@
     },
     "refs": [
       {
-        "title": ["Rubinstein 大纲 v1.5.7，§9 (9.13)–(9.16)", "Rubinstein outline v1.5.7, §9 (9.13)–(9.16)"],
+        "title": [
+          "Rubinstein 大纲 v1.5.7，§9 (9.13)–(9.16)",
+          "Rubinstein outline v1.5.7, §9 (9.13)–(9.16)"
+        ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=33"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "切比雪夫（整除对比先声）；Levent Alpöge、Claude 与 Luke Sernau 等（2026 年总账蓝图）",
+        "Chebyshev (1852 precursor); Levent Alpöge, Claude & Luke Sernau et al. (2026 A/B/C ledger blueprint)"
+      ],
+      "when": [
+        "1852 年（切比雪夫先导思路）；2026 年 11 月 20–25 日（Lean 证明公布与精简）",
+        "1852 (Chebyshev precursor); 20–25 November 2026 (Lean releases & Rubinstein §9)"
+      ],
+      "context": [
+        "经典超越数论（西格尔、贝克）与阿拉克洛夫几何一直借助“同一辅助行列式的上下界相消”来抵消未知主项。2026 年 11 月 20 日 Alpöge 与 Claude 公布、25 日由 Sernau 等精简的 Lean 证明把这一策略推进到自守形式格：A 与 B 配阿达马给出上界，C 给出匹配主项 ⟦h⟧ 的下界，Rubinstein 提纲第 9 节据此画出总账蓝图。",
+        "Auxiliary-determinant arguments in transcendence theory and Arakelov geometry long eliminated huge unknown baselines between matched bounds. The Lean proof released on 20 November 2026 by Levent Alpöge and Claude—and shortened by Luke Sernau et al. on 25 November—adapts this blueprint to automorphic lattices: A and B plus Hadamard give an upper bound, C supplies the matching baseline ⟦h⟧ below (Rubinstein §9)."
+      ]
+    }
   },
   "index-budget": {
     "lead": [
@@ -86,16 +121,34 @@
     ],
     "terms": [
       [
-        ["换基矩阵 ⟦U⟧ 与格指数 ⟦[\\Lambda:\\Lambda']⟧", "Change-of-basis matrix ⟦U⟧ and lattice index"],
-        ["若整数矩阵 ⟦U\\in M_n(\\mathbb Z)⟧ 满秩，则子格 ⟦U\\Lambda_{\\mathbb Z}⟧ 在原格中的指数恰好等于 ⟦|\\det U|⟧。", "When an integral matrix ⟦U\\in M_n(\\mathbb Z)⟧ has nonzero determinant, the sublattice ⟦U\\Lambda_{\\mathbb Z}⟧ sits inside ⟦\\Lambda_{\\mathbb Z}⟧ with finite index equal to ⟦|\\det U|⟧."]
+        [
+          "换基矩阵 ⟦U⟧ 与格指数 ⟦[\\Lambda:\\Lambda']⟧",
+          "Change-of-basis matrix ⟦U⟧ and lattice index"
+        ],
+        [
+          "若整数矩阵 ⟦U\\in M_n(\\mathbb Z)⟧ 满秩，则子格 ⟦U\\Lambda_{\\mathbb Z}⟧ 在原格中的指数恰好等于 ⟦|\\det U|⟧。",
+          "When an integral matrix ⟦U\\in M_n(\\mathbb Z)⟧ has nonzero determinant, the sublattice ⟦U\\Lambda_{\\mathbb Z}⟧ sits inside ⟦\\Lambda_{\\mathbb Z}⟧ with finite index equal to ⟦|\\det U|⟧."
+        ]
       ],
       [
-        ["有限素点赋值与 ⟦2\\delta⟧", "Finite-place valuation and ⟦2\\delta⟧"],
-        ["按乘积公式，⟦\\log|\\det U|=\\sum_p v_p(\\det U)\\log p⟧；因为 Gram 变换 ⟦G'=U^*GU⟧ 出现两次 ⟦U⟧，对数 Gram 行列式改变 ⟦2\\log|\\det U|⟧，对应误差中的 ⟦2\\delta⟧。", "By the product formula, ⟦\\log|\\det U|=\\sum_p v_p(\\det U)\\log p⟧; because the Gram matrix ⟦G'=U^*GU⟧ contains both ⟦U^*⟧ and ⟦U⟧, the log Gram determinant shifts by ⟦2\\log|\\det U|⟧, accounting directly for ⟦2\\delta⟧."]
+        [
+          "有限素点赋值与 ⟦2\\delta⟧",
+          "Finite-place valuation and ⟦2\\delta⟧"
+        ],
+        [
+          "按乘积公式，⟦\\log|\\det U|=\\sum_p v_p(\\det U)\\log p⟧；因为 Gram 变换 ⟦G'=U^*GU⟧ 出现两次 ⟦U⟧，对数 Gram 行列式改变 ⟦2\\log|\\det U|⟧，对应误差中的 ⟦2\\delta⟧。",
+          "By the product formula, ⟦\\log|\\det U|=\\sum_p v_p(\\det U)\\log p⟧; because the Gram matrix ⟦G'=U^*GU⟧ contains both ⟦U^*⟧ and ⟦U⟧, the log Gram determinant shifts by ⟦2\\log|\\det U|⟧, accounting directly for ⟦2\\delta⟧."
+        ]
       ],
       [
-        ["同时整除预算", "Simultaneous local index budget"],
-        ["在每个与导子互素的有限素点，证明要求存在同一个局部矩阵 ⟦U_p⟧ 对所有允许扭转一起生效，且每个计入维数的分母指数不超过 ⟦2fa(\\log b)^3⟧。", "At each prime coprime to the conductor, one integral change-of-basis matrix ⟦U_p⟧ must clear denominators simultaneously across twists, costing at most ⟦2fa(\\log b)^3⟧ per counted dimension."]
+        [
+          "同时整除预算",
+          "Simultaneous local index budget"
+        ],
+        [
+          "在每个与导子互素的有限素点，证明要求存在同一个局部矩阵 ⟦U_p⟧ 对所有允许扭转一起生效，且每个计入维数的分母指数不超过 ⟦2fa(\\log b)^3⟧。",
+          "At each prime coprime to the conductor, one integral change-of-basis matrix ⟦U_p⟧ must clear denominators simultaneously across twists, costing at most ⟦2fa(\\log b)^3⟧ per counted dimension."
+        ]
       ]
     ],
     "steps": [
@@ -154,10 +207,27 @@
     },
     "refs": [
       {
-        "title": ["Rubinstein 大纲 v1.5.7，§12 & §14", "Rubinstein outline v1.5.7, §§12 & 14"],
+        "title": [
+          "Rubinstein 大纲 v1.5.7，§12 & §14",
+          "Rubinstein outline v1.5.7, §§12 & 14"
+        ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=36"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "赫尔曼·闵可夫斯基与阿廷–惠普尔斯（理论基石）；Alpöge、Claude 与 Sernau 等（2026 换基账本）",
+        "Hermann Minkowski & Artin–Whaples (foundations); Levent Alpöge, Claude & Luke Sernau et al. (2026)"
+      ],
+      "when": [
+        "1896 与 1945 年（格指数与乘积公式）；2026 年 11 月（§§12, 14 局部换基预算）",
+        "1896 & 1945 (Minkowski & Artin–Whaples); November 2026 (§§12, 14 basis-change budget)"
+      ],
+      "context": [
+        "闵可夫斯基在格点几何中确立了子格指数控制体积伸缩的法则，阿廷与惠普尔斯在 1945 年将其锚定在整体素点乘积守恒上。2026 年 11 月证明（Rubinstein §§12, 14）将两项工具锻造成显式局部-整体换基预算：同一矩阵 ⟦U⟧ 在无穷端按 ⟦|\\det U|^2⟧ 缩放格拉姆行列式，恰由有限素点分母指数 ⟦2\\delta⟧ 一对一精确偿付。",
+        "Hermann Minkowski showed in his geometry of numbers how finite-index sublattices scale covolumes, while Emil Artin and George Whaples anchored local valuations to global product conservation in 1945. In November 2026 (Rubinstein §§12, 14), the Lean proof sharpened both ideas into an explicit basis-change ledger where archimedean determinant dilation ⟦|\\det U|^2⟧ matches finite-place index loss ⟦2\\delta⟧ across all primes."
+      ]
+    }
   },
   "mollifier": {
     "lead": [
@@ -166,16 +236,34 @@
     ],
     "terms": [
       [
-        ["平滑逆因子 ⟦M_X(s)⟧", "Mollifier ⟦M_X(s)⟧"],
-        ["截断 Dirichlet 多项式 ⟦M_X(s)=\\sum_{n\\le X}\\mu(n)\\chi(n)P(\\frac{\\log(X/n)}{\\log X})n^{-s}⟧，其形式逆系数正是 Möbius 函数 ⟦\\mu(n)⟧。", "A truncated Dirichlet polynomial ⟦M_X(s)=\\sum_{n\\le X}\\mu(n)\\chi(n)P(\\frac{\\log(X/n)}{\\log X})n^{-s}⟧ mimicking the reciprocal ⟦L(s,\\chi)^{-1}⟧ via Möbius coefficients ⟦\\mu(n)⟧."]
+        [
+          "平滑逆因子 ⟦M_X(s)⟧",
+          "Mollifier ⟦M_X(s)⟧"
+        ],
+        [
+          "截断 Dirichlet 多项式 ⟦M_X(s)=\\sum_{n\\le X}\\mu(n)\\chi(n)P(\\frac{\\log(X/n)}{\\log X})n^{-s}⟧，其形式逆系数正是 Möbius 函数 ⟦\\mu(n)⟧。",
+          "A truncated Dirichlet polynomial ⟦M_X(s)=\\sum_{n\\le X}\\mu(n)\\chi(n)P(\\frac{\\log(X/n)}{\\log X})n^{-s}⟧ mimicking the reciprocal ⟦L(s,\\chi)^{-1}⟧ via Möbius coefficients ⟦\\mu(n)⟧."
+        ]
       ],
       [
-        ["抵消原理 ⟦L(s)\\approx M_X(s)^{-1}⟧", "Approximate inverse ⟦LM_X\\approx 1⟧"],
-        ["在绝对收敛区 ⟦\\zeta(s)\\sum_{n\\ge1}\\mu(n)n^{-s}=1⟧；平滑权 ⟦P⟧ 让截断在临界线附近继续把 ⟦L\\cdot M_X⟧ 拉向 ⟦1⟧。", "Since ⟦L(s,\\chi)\\sum_{n\\ge1}\\mu(n)\\chi(n)n^{-s}=1⟧ identically in ⟦\\Re s>1⟧, smoothing with ⟦P\\to 0⟧ keeps oscillations of ⟦LM_X⟧ damped close to ⟦1⟧ inside the strip."]
+        [
+          "抵消原理 ⟦L(s)\\approx M_X(s)^{-1}⟧",
+          "Approximate inverse ⟦LM_X\\approx 1⟧"
+        ],
+        [
+          "在绝对收敛区 ⟦\\zeta(s)\\sum_{n\\ge1}\\mu(n)n^{-s}=1⟧；平滑权 ⟦P⟧ 让截断在临界线附近继续把 ⟦L\\cdot M_X⟧ 拉向 ⟦1⟧。",
+          "Since ⟦L(s,\\chi)\\sum_{n\\ge1}\\mu(n)\\chi(n)n^{-s}=1⟧ identically in ⟦\\Re s>1⟧, smoothing with ⟦P\\to 0⟧ keeps oscillations of ⟦LM_X⟧ damped close to ⟦1⟧ inside the strip."
+        ]
       ],
       [
-        ["零点迫使偏差", "Zero forces an overshoot"],
-        ["若 ⟦L(\\rho)=0⟧，则无论 ⟦M_X(\\rho)⟧ 多好，乘积 ⟦L(\\rho)M_X(\\rho)⟧ 必为 ⟦0⟧，于是在 ⟦\\rho⟧ 周围的短竖段上产生至少 ⟦|1-0|=1⟧ 的强偏差。", "At any zero ⟦\\rho⟧, ⟦L(\\rho,\\psi\\chi_d)M_X(\\rho)=0⟧ forces the residual ⟦1-L(\\rho)M_X(\\rho)⟧ to equal ⟦1⟧, guaranteeing a large mean-square norm along the vertical theta segment."]
+        [
+          "零点迫使偏差",
+          "Zero forces an overshoot"
+        ],
+        [
+          "若 ⟦L(\\rho)=0⟧，则无论 ⟦M_X(\\rho)⟧ 多好，乘积 ⟦L(\\rho)M_X(\\rho)⟧ 必为 ⟦0⟧，于是在 ⟦\\rho⟧ 周围的短竖段上产生至少 ⟦|1-0|=1⟧ 的强偏差。",
+          "At any zero ⟦\\rho⟧, ⟦L(\\rho,\\psi\\chi_d)M_X(\\rho)=0⟧ forces the residual ⟦1-L(\\rho)M_X(\\rho)⟧ to equal ⟦1⟧, guaranteeing a large mean-square norm along the vertical theta segment."
+        ]
       ]
     ],
     "steps": [
@@ -234,10 +322,27 @@
     },
     "refs": [
       {
-        "title": ["Rubinstein 大纲 v1.5.7，§4", "Rubinstein outline v1.5.7, §4"],
+        "title": [
+          "Rubinstein 大纲 v1.5.7，§4",
+          "Rubinstein outline v1.5.7, §4"
+        ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=8"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "玻尔、朗道与哈代–利特尔伍德（先驱）；阿特勒·塞尔伯格（平滑逆因子经典构造）",
+        "Harald Bohr, Edmund Landau, Hardy & Littlewood; Atle Selberg (smooth mollifier)"
+      ],
+      "when": [
+        "1914–1921 年（早期均值研究）；1942 年（塞尔伯格临界线正比例零点论文）",
+        "1914–1921 (early moment studies); 1942 (Selberg's critical-line theorem)"
+      ],
+      "context": [
+        "二战期间在奥斯陆孤军奋战时，塞尔伯格于 1942 年发表惊世论文：为证明正比例非平凡零点落在临界线上，他巧妙将 ⟦1/\\zeta(s)⟧ 在短截点处以平滑线性权截断乘回原函数，削平常规波动并凸显零点信号。2026 年零密度引理沿用了这一平滑莫比乌斯多项式机制（Rubinstein §4）。",
+        "Working largely in academic isolation in German-occupied Oslo during World War II, Atle Selberg published his 1942 breakthrough proving that a positive proportion of zeta zeros lie on the critical line. His key invention was multiplying ⟦\\zeta(s)⟧ by a smoothly weighted truncation of ⟦1/\\zeta(s)⟧ — now called a mollifier — to flatten typical oscillations while magnifying zero signals, a mechanism directly reused in the 2026 zero-density proof (Rubinstein §4)."
+      ]
+    }
   },
   "grh-extension": {
     "lead": [
@@ -246,16 +351,34 @@
     ],
     "terms": [
       [
-        ["合模 ⟦Q'=\\mathrm{lcm}(Q,q)⟧", "Combined modulus ⟦Q'=\\mathrm{lcm}(Q,q)⟧"],
-        ["给定目标 Dirichlet 特征 ⟦\\chi\\bmod q⟧，取最小公倍数 ⟦Q'\\equiv0\\pmod{q}⟧；于是 ⟦\\chi\\bmod q⟧ 提升为模 ⟦Q'⟧ 的一个特征 ⟦\\widetilde{\\chi}⟧。", "Given a target modulus ⟦q⟧ and primitive character ⟦\\chi\\bmod q⟧, lifting to ⟦Q'=\\mathrm{lcm}(18480,q)⟧ ensures ⟦q\\mid Q'⟧ and embeds ⟦\\chi⟧ cleanly as a character ⟦\\widetilde{\\chi}\\bmod Q'⟧."]
+        [
+          "合模 ⟦Q'=\\mathrm{lcm}(Q,q)⟧",
+          "Combined modulus ⟦Q'=\\mathrm{lcm}(Q,q)⟧"
+        ],
+        [
+          "给定目标 Dirichlet 特征 ⟦\\chi\\bmod q⟧，取最小公倍数 ⟦Q'\\equiv0\\pmod{q}⟧；于是 ⟦\\chi\\bmod q⟧ 提升为模 ⟦Q'⟧ 的一个特征 ⟦\\widetilde{\\chi}⟧。",
+          "Given a target modulus ⟦q⟧ and primitive character ⟦\\chi\\bmod q⟧, lifting to ⟦Q'=\\mathrm{lcm}(18480,q)⟧ ensures ⟦q\\mid Q'⟧ and embeds ⟦\\chi⟧ cleanly as a character ⟦\\widetilde{\\chi}\\bmod Q'⟧."
+        ]
       ],
       [
-        ["同余滤子 ⟦n\\equiv1\\pmod{Q'}⟧", "Congruence filter ⟦n\\equiv1\\pmod{Q'}⟧"],
-        ["模 ⟦Q'⟧ 的特征正交能同时分离全部模 ⟦Q'⟧ 的 ⟦L(s,\\psi)⟧，于是每个模 ⟦q⟧ 特征的假想右半零点都会在 ⟦R_d(y)⟧ 的 Mellin 变换中以固定正符号极点出现。", "Character orthogonality mod ⟦Q'⟧ scans every character ⟦\\psi\\bmod Q'⟧ simultaneously (each weight ⟦\\psi(1)=1⟧), so any hypothetical right-half zero of ⟦L(s,\\chi)⟧ produces a positive residue in the Mellin transform of ⟦R_d(y)⟧."]
+        [
+          "同余滤子 ⟦n\\equiv1\\pmod{Q'}⟧",
+          "Congruence filter ⟦n\\equiv1\\pmod{Q'}⟧"
+        ],
+        [
+          "模 ⟦Q'⟧ 的特征正交能同时分离全部模 ⟦Q'⟧ 的 ⟦L(s,\\psi)⟧，于是每个模 ⟦q⟧ 特征的假想右半零点都会在 ⟦R_d(y)⟧ 的 Mellin 变换中以固定正符号极点出现。",
+          "Character orthogonality mod ⟦Q'⟧ scans every character ⟦\\psi\\bmod Q'⟧ simultaneously (each weight ⟦\\psi(1)=1⟧), so any hypothetical right-half zero of ⟦L(s,\\chi)⟧ produces a positive residue in the Mellin transform of ⟦R_d(y)⟧."
+        ]
       ],
       [
-        ["函数方程对称延拓", "Functional equation symmetry"],
-        ["对于本原特征 ⟦\\chi\\bmod q⟧，补全 ⟦\\Lambda(s,\\chi)⟧ 关于 ⟦s\\leftrightarrow1-s⟧ 与共轭 ⟦\\overline{\\chi}⟧ 配对；排除了右半临界带零点后，自动排除左半零点。", "For primitive ⟦\\chi\\bmod q⟧, the completed ⟦\\Lambda(s,\\chi)⟧ relates zeros at ⟦s⟧ to zeros of ⟦\\Lambda(1-s,\\overline{\\chi})⟧; clearing all right-half zeros across mod-⟦Q'⟧ characters simultaneously clears the left half-strip."]
+        [
+          "函数方程对称延拓",
+          "Functional equation symmetry"
+        ],
+        [
+          "对于本原特征 ⟦\\chi\\bmod q⟧，补全 ⟦\\Lambda(s,\\chi)⟧ 关于 ⟦s\\leftrightarrow1-s⟧ 与共轭 ⟦\\overline{\\chi}⟧ 配对；排除了右半临界带零点后，自动排除左半零点。",
+          "For primitive ⟦\\chi\\bmod q⟧, the completed ⟦\\Lambda(s,\\chi)⟧ relates zeros at ⟦s⟧ to zeros of ⟦\\Lambda(1-s,\\overline{\\chi})⟧; clearing all right-half zeros across mod-⟦Q'⟧ characters simultaneously clears the left half-strip."
+        ]
       ]
     ],
     "steps": [
@@ -314,9 +437,26 @@
     },
     "refs": [
       {
-        "title": ["Rubinstein 大纲 v1.5.7，§15 Dirichlet 推广", "Rubinstein outline v1.5.7, §15 Dirichlet case"],
+        "title": [
+          "Rubinstein 大纲 v1.5.7，§15 Dirichlet 推广",
+          "Rubinstein outline v1.5.7, §15 Dirichlet case"
+        ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "阿道夫·皮尔茨（广义猜想提出）；Alpöge、Claude 与 Sernau 等（2026 年 11 月 Lean 证明）",
+        "Adolf Piltz (original GRH formulation); Levent Alpöge, Claude & Luke Sernau et al. (Nov 2026 Lean proof)"
+      ],
+      "when": [
+        "1884 年（皮尔茨推广）；2026 年 11 月 20–25 日（Lean 证明含全模 GRH 与 RH）",
+        "1884 (Piltz conjecture); 20–25 November 2026 (Lean formalization of GRH and RH)"
+      ],
+      "context": [
+        "为更精准估量任意公差等差数列里的素数偏差，德国数学家皮尔茨于 1884 年最先将黎曼猜想推广至所有狄利克雷特征 ⟦L(s,\\chi)⟧（后称广义黎曼猜想 GRH），现代米勒素性检验等成果皆建于其上。2026 年 11 月 Lean 证明同步攻克全模 GRH：将辅助模升为 ⟦Q'=\\mathrm{lcm}(18480,q)⟧，无需新算术输入即可覆盖任意本原特征（Rubinstein §15）。",
+        "Seeking sharper prime-count error bounds across general residue classes, German mathematician Adolf Piltz formulated in 1884 what became the Generalized Riemann Hypothesis for every Dirichlet ⟦L(s,\\chi)⟧ — a cornerstone later assumed by Miller's deterministic primality test and algebraic class-number bounds. The November 2026 Lean proof establishes GRH directly in Section 15: lifting the auxiliary modulus from ⟦18480⟧ to ⟦Q'=\\mathrm{lcm}(18480,q)⟧ transfers the entire RH proof verbatim to any primitive character."
+      ]
+    }
   }
 }

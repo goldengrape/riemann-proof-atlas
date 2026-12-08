@@ -98,7 +98,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=23"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "夏尔·埃尔米特（埃尔米特型）；索菲斯·李、基林与埃利·嘉当（对称空间）；罗杰·豪（约化对偶对）",
+        "Charles Hermite (Hermitian forms); Lie, Killing & Élie Cartan; Roger Howe (reductive dual pairs)"
+      ],
+      "when": [
+        "1854–1855 年（埃尔米特）；1894–1927 年（嘉当分类）；1979 年（豪对偶对）",
+        "1854–1855 (Hermite); 1894–1927 (Cartan classification); 1979 (Howe dual pairs)"
+      ],
+      "context": [
+        "1854 年埃尔米特将正交保长推广为保持复共轭内积的酉群；索菲斯·李、基林与埃利·嘉当（1894–1927）分类实半单李群与对称空间时，分清了紧致欧氏型的 ⟦\\mathrm{U}(n)⟧ 与非紧双曲型的不定群 ⟦\\mathrm{U}(p,q)⟧。1970 年代末罗杰·豪进一步将互补对偶群嵌进辛群，为用紧空间算术代替非紧提升铺平几何通道。",
+        "Charles Hermite extended real orthogonality to complex conjugate-preserving Hermitian forms in 1854–1855. Later Sophus Lie, Wilhelm Killing, and Élie Cartan (1894–1927) classified real semisimple Lie groups and symmetric spaces, cleanly separating compact ⟦\\mathrm{U}(n)⟧ from noncompact hyperbolic ⟦\\mathrm{U}(p,q)⟧. In 1979 Roger Howe embedded commuting dual pairs inside symplectic groups, allowing finite definite lattice spaces to mirror continuous indefinite theta lifts."
+      ]
+    }
   },
   "kernel-operators": {
     "lead": [
@@ -199,7 +213,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=39"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "埃里克·弗雷德霍姆（积分方程）；大卫·希尔伯特与埃尔哈德·施密特（核范数）",
+        "Erik Ivar Fredholm (integral equations); David Hilbert & Erhard Schmidt (Hilbert–Schmidt theory)"
+      ],
+      "when": [
+        "1900–1903 年（弗雷德霍姆）；1904–1910 年（希尔伯特与施密特）",
+        "1900–1903 (Fredholm); 1904–1910 (Hilbert & Schmidt spectral theory)"
+      ],
+      "context": [
+        "20 世纪初物理与偏微分方程边值问题催生了对积分算子的研究。弗雷德霍姆在 1900–1903 年通过离散逼近行列式解出线性积分方程；哥廷根的希尔伯特（1904）及其博士生施密特（1907–1908）随即证明平方可积核必定义紧算子，且矩阵能量平方和等于特征值平方和，给出二阶矩迹估计的铁律。",
+        "Early-twentieth-century boundary-value problems in mathematical physics called for an infinite-dimensional analog of matrix diagonalization for linear integral operators. Swedish mathematician Erik Ivar Fredholm solved integral equations via limiting determinants in 1900–1903; in Göttingen, David Hilbert (1904) and his student Erhard Schmidt (1907–1908) proved that square-integrable kernels yield compact self-adjoint operators whose entrywise squared ⟦L^2⟧ norm equals the exact sum of squared eigenvalues."
+      ]
+    }
   },
   "automorphic-forms": {
     "lead": [
@@ -307,7 +335,21 @@
         ],
         "url": "https://dlmf.nist.gov/23.15"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "高斯与戴德金（模群基本区域）；费利克斯·克莱因与亨利·庞加莱（自守形式理论）",
+        "Gauss & Richard Dedekind (fundamental domain); Felix Klein & Henri Poincaré (automorphic forms)"
+      ],
+      "when": [
+        "1877 年（戴德金）；1878–1884 年（克莱因与庞加莱奠基论文）",
+        "1877 (Dedekind); 1878–1884 (Klein & Poincaré's foundational memoirs)"
+      ],
+      "context": [
+        "高斯（约 1805 年未发表手稿）与戴德金（1877 年）最先用双曲上半平面格点对称画出 ⟦\\mathrm{SL}_2(\\mathbb{Z})⟧ 的匙孔状基本区域。1878–1884 年克莱因与庞加莱研究富克斯线性微分方程与双曲密铺对称时激烈竞争，共同创立自守形式体系：它把离散算术对称性折叠在有限面积曲面里，成为连接格点计数的天然舞台。",
+        "Carl Friedrich Gauss (in unpublished notes around 1805) and Richard Dedekind (1877) carved the upper half-plane into keyhole fundamental domains under ⟦\\mathrm{SL}_2(\\mathbb{Z})⟧. Between 1878 and 1884, an intense creative rivalry between Felix Klein and Henri Poincaré over Fuchsian differential equations and non-Euclidean tilings birthed general automorphic forms—folding infinite discrete arithmetic symmetries neatly onto finite-area hyperbolic surfaces."
+      ]
+    }
   },
   "poincare-series": {
     "lead": [
@@ -408,7 +450,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=39"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "亨利·庞加莱（陪集级数）；汉斯·彼得森（内积与展开法，并与兰金–塞尔伯格同时期）",
+        "Henri Poincaré (coset-averaged series); Hans Petersson (inner product & unfolding; Rankin–Selberg)"
+      ],
+      "when": [
+        "1881–1882 年（庞加莱）；1939 年（彼得森《德国数学会年报》第 49 卷）",
+        "1881–1882 (Poincaré); 1939 (Petersson inner product in Jahresbericht DMV 49)"
+      ],
+      "context": [
+        "为在任意富克斯群密铺的黎曼曲面上造出非零自守函数，庞加莱（1881–1882）提出沿陪集 ⟦\\Gamma_\\infty\\backslash\\Gamma⟧ 对简单种子求平均的级数法。半世纪后彼得森（1939 年，同时期兰金与塞尔伯格也在发展展开法）引入双曲加权埃尔米特内积，利用展开恒等式干净提取出傅里叶系数，使张成维度估计有据可依。",
+        "To construct nonconstant automorphic forms on general hyperbolic Riemann surfaces, Henri Poincaré averaged simple exponential seeds across discrete group cosets in 1881–1882. Over fifty years later, Hamburg mathematician Hans Petersson—concurrently with Robert Rankin (1939) and Atle Selberg (1940)—endowed modular cusp forms with a hyperbolic Hermitian inner product whose unfolding identity swaps coset averages for vertical Fourier integrals, giving exact inner-product tests for spanning."
+      ]
+    }
   },
   "hecke-L": {
     "lead": [
@@ -509,7 +565,21 @@
         ],
         "url": "https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/1/12/a/a/"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "拉马努金（⟦\\Delta⟧ 乘性猜想）；莫德尔（特例证明）；埃里希·赫克（一般算子）",
+        "Srinivasa Ramanujan (⟦\\Delta⟧ conjecture); Louis Mordell (1917); Erich Hecke (general operators)"
+      ],
+      "when": [
+        "1916 年（拉马努金）；1917 年（莫德尔）；1937 年（赫克《数学年刊》论文）",
+        "1916 (Ramanujan); 1917 (Mordell); 1937 (Hecke, Mathematische Annalen 114)"
+      ],
+      "context": [
+        "1916 年拉马努金凭惊人数感观察到判别式尖点形式 ⟦\\Delta(z)⟧ 的系数 ⟦\\tau(n)⟧ 满足乘性递推，莫德尔于 1917 年用早期的平均算子予以证实。1937 年汉堡大学教授赫克在著名论文中把这一思想推广为可同时对角化的算子族 ⟦T_p⟧，证明尖点特征形式天然带着二次欧拉乘积，使自守理论与 L 函数合流。",
+        "In 1916 Srinivasa Ramanujan noticed experimentally from numerical tables that the Fourier coefficients ⟦\\tau(n)⟧ of the weight-12 cusp form ⟦\\Delta(z)⟧ satisfy multiplicative identities, which Louis Mordell proved in 1917 using an early averaging operator. In 1937 Hamburg mathematician Erich Hecke systematized these maps into commuting self-adjoint Hecke operators ⟦T_p⟧, proving simultaneous eigenforms automatically carry degree-2 Euler products."
+      ]
+    }
   },
   "local-global-euler": {
     "lead": [
@@ -617,6 +687,20 @@
         ],
         "url": "https://www.ihes.fr/~rzhang/files/GRH%20note.pdf#page=53"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "赫尔穆特·哈塞（局部-整体原则）；克劳德·谢瓦莱与约翰·泰特（阿代尔框架）；2026 年 Lean 证明组",
+        "Helmut Hasse (local–global principle); Claude Chevalley & John Tate (adeles); 2026 Lean proof team"
+      ],
+      "when": [
+        "1921–1950 年（哈塞、谢瓦莱、泰特）；2026 年 11 月（定理 C 素点总装账本）",
+        "1921–1950 (Hasse, Chevalley, Tate); November 2026 (Theorem C assembly ledger)"
+      ],
+      "context": [
+        "从哈塞（1921–1924）用“局部可解推整体可解”解决有理二次型问题，到谢瓦莱（1936）引入伊代尔群以及泰特在 1950 年传世博士论文里将所有素点与无穷远并置做调和分析，数学家学会了按素点逐一核算全局不变量。2026 年 11 月证明（Alpöge 与 Claude；Rubinstein §14；Robin Zhang §5）正用这枚局部-整体透镜把 ⟦p⟧ 进分母与赫克因子压出定理 C 的体积下界。",
+        "From Helmut Hasse's local–global quadratic-form principle (1921–1924) through Claude Chevalley's idèles (1936) to John Tate's 1950 thesis unifying all finite and infinite places via harmonic analysis, number theory learned to sum arithmetic over every place at once. The November 2026 proof (Alpöge & Claude; Rubinstein §14; Robin Zhang §5) assembles those ⟦p⟧-adic budgets and Hecke factors directly into Theorem C."
+      ]
+    }
   }
 }
