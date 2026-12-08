@@ -1053,12 +1053,13 @@
       },
       {
         "title": "A Proof of the Functional Equation for the Riemann Zeta Function using Mellin Transforms",
-        "url": "https://www.youtube.com/watch?v=H2fiE_G0idg",
+        "url": "https://www.youtube.com/watch?v=H2fiE_G0idg&t=2120",
         "channel": "Andrew Sotomayor",
         "kind": "direct",
+        "segment": "35:20",
         "summary": [
-          "用 Mellin 变换把 theta 函数的变换关系转成 ζ 函数方程。",
-          "Uses a Mellin transform to turn the theta transformation into the zeta functional equation."
+          "用 Mellin 变换和取小数部分的函数的 Fourier 级数推导 ζ 函数方程，后段讨论非平凡零点的对称性。",
+          "Derives the zeta functional equation using Mellin transforms and the Fourier series of the fractional-part function, then discusses the symmetry of the nontrivial zeros."
         ]
       }
     ],

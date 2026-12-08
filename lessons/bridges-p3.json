@@ -297,9 +297,10 @@
     "videos": [
       {
         "title": "Elliptic Curves and Modular Forms | The Proof of Fermat’s Last Theorem",
-        "url": "https://www.youtube.com/watch?v=grzFM5XciAY",
+        "url": "https://www.youtube.com/watch?v=grzFM5XciAY&t=206",
         "channel": "Aleph 0",
         "kind": "direct",
+        "segment": "03:26–07:26",
         "summary": [
           "从椭圆曲线与模形式的对应切入，介绍模性的用途。",
           "Introduces the role of modularity through the link between elliptic curves and modular forms."
