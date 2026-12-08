@@ -217,6 +217,12 @@ footer{background:var(--navy)}
 .knowledge-check h3{margin:0 0 .2rem;color:#154c40}
 .knowledge-check summary{color:#17584a;font-weight:700;cursor:pointer;margin-top:.35rem;padding:6px 0}
 .knowledge-check details>.step-copy{margin-top:.4rem}
+.history-card{background:#fbf8f2;border:1px solid #e6dac4;border-left:4px solid #b58338;border-radius:0 12px 12px 0;padding:1rem 1.15rem}
+.history-card h3{margin:0 0 .65rem;color:#643d09;font-size:1.15rem}
+.history-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem .9rem;margin:0 0 .75rem;padding:.6rem .78rem;background:#f3ecdf;border:1px solid #e5d8c0;border-radius:8px}
+.history-fact dt{font-size:.78rem;font-weight:750;letter-spacing:.04em;text-transform:uppercase;color:#643d09;margin:0}
+.history-fact dd{margin:.15rem 0 0;font-size:.94rem;font-weight:620;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+.history-story{color:#142449;margin:0}
 .lesson-refs{margin-top:.35rem}
 @media(max-width:500px){
  .glossary{grid-template-columns:1fr}
@@ -226,6 +232,8 @@ footer{background:var(--navy)}
  .lesson-lead{font-size:1.03rem}
  .lesson-toc>span{flex-basis:100%}
  .step-sequence li{padding-left:2.1rem}
+ .history-card{padding:.85rem .9rem}
+ .history-meta{grid-template-columns:1fr;gap:.45rem;padding:.55rem .68rem}
 }
 .wolfram-lab{background:#f6f8fd;border:1px solid #d8e3f8;border-radius:12px;padding:1rem}
 .wolfram-lab h4{margin:.8rem 0 .25rem;font-size:1rem}

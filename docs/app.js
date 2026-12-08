@@ -32,6 +32,10 @@ const ui={
  labSyntaxText:["函数用方括号，例如 Range[3] 得到 {1, 2, 3}。花括号装列表。Module[{…}, …] 把变量限制在本次实验；分号让前面的中间结果不显示，最后一行不加分号才能看到输出。(* … *) 是说明，不参与计算。","Functions use square brackets: Range[3] gives {1, 2, 3}. Curly braces make lists. Module[{…}, …] keeps variables local. Semicolons hide intermediate results; leave the final expression unsuppressed to see its output. (* … *) encloses a comment."],
  labDocs:["官方 Notebook 操作说明","Official notebook instructions"],labCloud:["打开 Wolfram Cloud","Open Wolfram Cloud"],
  slowEdition:["慢读版 · 从符号讲起","Slow reading · start with the notation"],
+ historyHead:["历史与人物","History & origins"],
+ historyJump:["历史背景","History"],
+ historyWho:["提出者","Mathematician(s)"],
+ historyWhen:["年代","Year / era"],
  terms:["先把术语和符号认清","Start with words and symbols"],
  worked:["把数字代进去，一步一步算","Work the numbers, one line at a time"],
  figread:["怎么读这张图","How to read the figure"],
@@ -51,7 +55,7 @@ const ui={
  statusHead:["已独立核验的 Lean 证明","Independently checked in Lean"],statusText:["Alpöge 与 Claude 于 2026 年 11 月公布形式证明。Rubinstein 独立核验了 Sernau 等人的精简版；Clay 研究所已发表声明，广泛的人工阐释与奖项评议并不因此自动完成。","Alpöge and Claude announced the formal proof in November 2026. Rubinstein independently checked the compact edition by Sernau and collaborators. Clay issued a statement; human exposition and prize review are separate matters."],statusLink:["Clay 声明","Clay statement"],
  routeLabel:["先有工具，再有结论","THE PROOF IN FIVE STATIONS"],routeTitle:["先看五站主线","Five stations, one route"],routeNote:["按证明正向阅读。每站可以点开看它依赖哪些节点。","Read in proof order. Open any station to see its prerequisites."],
  treeLabel:["从熟悉的定理出发","THE LEARNING MAP"],treeTitle:["最简学习知识树","The lean learning tree"],treeNote:["这是可交叉引用的学习图，不是 Lean 的全量依赖导出。节点下方列出前置知识。","This is a cross-linked learning graph, not Lean’s full dependency graph. Each lesson lists its prerequisites."],
- searchLabel:["查找节点","Find a lesson"],clearQuery:["清除搜索","Clear search"],searchPh:["定理、英文名或关键词","Search theorem or keyword"],sourceLabel:["资料与边界","SOURCES & SCOPE"],sourceTitle:["资料与阅读边界","Sources and scope"],
+ searchLabel:["查找节点","Find a lesson"],clearQuery:["清除搜索","Clear search"],searchPh:["定理、人物或年份","Theorem, author, year"],sourceLabel:["资料与边界","SOURCES & SCOPE"],sourceTitle:["资料与阅读边界","Sources and scope"],
  scope:["基础节点尽量给出推导；高阶节点给出准确用途、关键输入和源文入口，不以玩具例子冒充证明。","Foundational lessons show derivations. Advanced lessons explain the role and essential inputs, with source links. Toy models are never substitutes for proofs."],
  edTitle:["对原提纲的三处校正","Three corrections to the draft outline"],footer:["双语研读路线 · 资料核对：2026-12-07","Bilingual study route · sources checked 7 Dec 2026"],
  meaning:["含义与表述","Meaning and statement"],derivation:["证明与推导","Proof and derivation"],sketch:["证明导读","Proof guide"],example:["算例或直觉例子","Worked or illustrative example"],need:["先学这些","Prerequisites"],use:["学完可读","Used by"],first:["此节点从大一常用知识起步，无需先读本站其他课程。","This is an entry lesson; no prior course node is required."],
@@ -130,7 +134,7 @@ function figure(n){
     (showSlider?'<div class="manim-playground"><p>'+esc(toy)+'</p><div class="slider"><label for="mSlider">m</label><input id="mSlider" type="range" min="1" max="30" value="10" aria-label="m"><output id="mValue"></output></div></div>':'')+'</figure>';
 }
 function catalog(){
- const lower=q.trim().toLowerCase();const list=nodes.filter(n=>!lower||[n.id,...n.title,...n.statement].join(" ").toLowerCase().includes(lower));
+ const lower=q.trim().toLowerCase();const list=nodes.filter(n=>{if(!lower)return true;const h=window.SLOW_LESSONS?.[n.id]?.history;return [n.id,...n.title,...n.statement,...(h?[...h.who,...h.when]:[])].join(" ").toLowerCase().includes(lower);});
  $("#progress").textContent=(lang?done.size+" / "+nodes.length+" "+T("progress"):T("progress")+" "+done.size+" / "+nodes.length+" "+T("lessons"));
  $("#clearQuery").hidden=!lower;
  $("#groups").innerHTML=Object.keys(group).map(g=>{
@@ -170,7 +174,7 @@ function renderLesson(){
  const p=v=>'<div class="step-copy">'+prose(A(v))+'</div>';
  const sequence=(rows,klass)=>'<ol class="step-sequence '+klass+'">'+rows.map(x=>'<li>'+p(x)+'</li>').join('')+'</ol>';
  const section=(id,title,body)=>'<section class="reading" id="'+id+'"><h3 tabindex="-1">'+esc(T(title))+'</h3>'+body+'</section>';
- const jump=[["lesson-terms","terms"],["lesson-claim","statementJump"],["lesson-proof","proofJump"],["lesson-example","exampleJump"],["lesson-figure","graphJump"],["lesson-lab","labNav"]].filter(([id])=>id!=="lesson-lab"||window.WOLFRAM_LABS?.[n.id]);
+ const jump=[...(detailed?.history?[["lesson-history","historyJump"]]:[]),["lesson-terms","terms"],["lesson-claim","statementJump"],["lesson-proof","proofJump"],["lesson-example","exampleJump"],["lesson-figure","graphJump"],["lesson-lab","labNav"]].filter(([id])=>id!=="lesson-lab"||window.WOLFRAM_LABS?.[n.id]);
  const nav='<nav class="lesson-toc" aria-label="'+esc(T("toc"))+'"><span>'+esc(T("toc"))+'</span>'+jump.map(([id,name])=>'<button type="button" data-read-jump="'+id+'">'+esc(T(name))+'</button>').join("")+'</nav>';
  const foot='<div class="lesson-bottom"><button type="button" id="studied" aria-pressed="'+done.has(n.id)+'">'+esc(T(done.has(n.id)?"unseen":"seen"))+'</button><a href="#atlas">'+esc(T("back"))+'</a>'+(pos>=0&&pos<order.length-1?link(order[pos+1].id,esc(T("next"))):'')+'</div>';
  const intro='<span class="badge '+n.phase+'">'+esc(T("depth"+n.phase))+'</span><h2>'+esc(A(n.title))+'</h2><p class="translation" lang="'+(lang?'zh-CN':'en')+'">'+esc(n.title[1-lang])+'</p>';
@@ -184,7 +188,8 @@ function renderLesson(){
  const more=ownRefs.concat(extraRefs);
  const sourceLinks=more.length?'<h3>'+esc(T("moreReading"))+'</h3><div class="lesson-refs">'+more.join("")+'</div>':'';
  const glossary='<dl class="glossary">'+detailed.terms.map(([term,definition])=>'<dt>'+prose(A(term))+'</dt><dd>'+prose(A(definition))+'</dd>').join("")+'</dl>';
- $("#lesson").innerHTML=intro+'<div class="lesson-lead">'+p(detailed.lead)+'</div>'+nav+section("lesson-terms","terms",glossary)+claim+
+ const hist=detailed?.history?'<section class="reading history-card" id="lesson-history"><h3 tabindex="-1">'+esc(T("historyHead"))+'</h3><dl class="history-meta"><div class="history-fact"><dt>'+esc(T("historyWho"))+'</dt><dd>'+prose(A(detailed.history.who))+'</dd></div><div class="history-fact"><dt>'+esc(T("historyWhen"))+'</dt><dd>'+prose(A(detailed.history.when))+'</dd></div></dl><div class="step-copy history-story">'+prose(A(detailed.history.context))+'</div></section>':'';
+ $("#lesson").innerHTML=intro+'<div class="lesson-lead">'+p(detailed.lead)+'</div>'+nav+hist+section("lesson-terms","terms",glossary)+claim+
   section("lesson-proof",n.phase==="D"?"guide":"direct",sequence(detailed.steps,"proof"))+
   section("lesson-example","worked",sequence(detailed.example,"example"))+
   section("lesson-figure","figread",p(detailed.figure)+figure(n))+

@@ -5,12 +5,12 @@
 | Functional Requirement | Design Parameter (Single Owner) | Invariant |
 | --- | --- | --- |
 | Metadata, DAG edges, concise formulas | `docs/data.js` (`COURSE` 8/9-tuple + `COURSE_MATH`) | Zero duplicated legacy `proof`/`example` columns `[7..10]` |
-| Slow-reading prose & references | `lessons/*.json` → compiled `docs/lessons.js` | Authoring edits live in JSON only; compiled JS generated deterministically |
+| Slow-reading prose, history & references | `lessons/*.json` → compiled `docs/lessons.js` | Authoring edits live in JSON only; compiled JS generated deterministically |
 | Wolfram labs & `.wl` exports | `labs/*.json` → `docs/wolfram-labs.js` + `docs/wolfram/*.wl` | Balanced delimiters, multi-line formatting, input domain guards |
 | Course graph topology & phase rules | `tools/course-graph.cjs` (`validateGraph`, `computePhaseOrder`, `COROLLARY_IDS`) | Transitive-reduced DAG (`max fan-in <= 5`, `0` redundant edges) + phase-priority Kahn topo sort |
-| Build, parity & drift gate | `tools/build-course.cjs`, `tests/content-integrity.cjs` | Enforces KaTeX strict mode, `/i` shortcut check, HTML `[data-i]` sync, Wolfram checks, 21-bridge depth & EN/ZH parity (`<= 4.5` / `<= 2.10`) |
+| Build, parity & drift gate | `tools/build-course.cjs`, `tests/content-integrity.cjs` | Enforces KaTeX strict mode, `/i` shortcut check, HTML `[data-i]` sync, Wolfram checks, 64-node `history` integrity/parity, 21-bridge depth & EN/ZH parity (`<= 4.5` / `<= 2.10`) |
 | Reproducible mathematical graphics | `manim/render_figures.py` → `docs/manim/*.webp` (`64/64`) | Offline Chromium+KaTeX/PIL pipeline (`1056×500`), zero English banners, zero fabricated sequences |
-| Interactive web UI & mindmap | `docs/index.html`, `docs/app.js`, `docs/mindmap.js`, `docs/*.css` | L→R Reingold–Tilford contour tree, progressive `two`/`step` controls, `#mm-cor-arrow` corollary, WCAG AA |
+| Interactive web UI & mindmap | `docs/index.html`, `docs/app.js`, `docs/mindmap.js`, `docs/*.css` | Archival `#lesson-history` card + author/year catalog search, L→R Reingold–Tilford contour tree, progressive `two`/`step` controls, `#mm-cor-arrow` corollary, WCAG AA |
 
 ## 2. Phase Architecture (64 Nodes)
 - **Layers & Ranks**: `F (0) → B1 (1) → B2 (2) → D (3) → S (4)`.

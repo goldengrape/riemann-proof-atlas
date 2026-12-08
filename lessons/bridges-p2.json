@@ -98,7 +98,21 @@
         ],
         "url": "https://www.lmfdb.org/NumberField/"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "恩斯特·爱德华·库默尔（理想数）；理查德·戴德金（数域整数环与素理想唯一分解）",
+        "Ernst Eduard Kummer (ideal numbers); Richard Dedekind (rings of integers & prime ideals)"
+      ],
+      "when": [
+        "1846–1847 年（库默尔）；1871 年（戴德金理想理论）",
+        "1846–1847 (Kummer); 1871 (Dedekind ideal factorization theory)"
+      ],
+      "context": [
+        "19 世纪 40 年代拉梅试图通过分圆整数唯一分解证明费马大定理时遭遇滑铁卢——在 ⟦\\mathbb{Z}[\\sqrt{-5}]⟧ 里 ⟦6=2\\cdot 3=(1+\\sqrt{-5})(1-\\sqrt{-5})⟧ 表明元素分解并不唯一。库默尔于 1846–1847 年提出“理想数”挽救了秩序，戴德金则在 1871 年将其抽象为“理想”这一代数子集，使所有数域整数环都重新恢复唯一素理想分解。",
+        "During the 1840s, Gabriel Lamé's attempted proof of Fermat's Last Theorem collapsed when mathematicians recognized that unique element factorization fails in cyclotomic rings and in ⟦\\mathbb{Z}[\\sqrt{-5}]⟧. Ernst Eduard Kummer restored arithmetic law via 'ideal numbers' in 1846–1847, and Richard Dedekind abstracted them into ring ideals in 1871—guaranteeing unique prime-ideal factorization and multiplicative norms in every number field ⟦K⟧."
+      ]
+    }
   },
   "p-adic": {
     "lead": [
@@ -199,7 +213,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=19"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "库尔特·亨泽尔（⟦p⟧ 进数）；屈尔沙克与奥斯特罗夫斯基（超度量公理化）",
+        "Kurt Hensel (discovery); József Kürschák & Alexander Ostrowski (axiomatic classification)"
+      ],
+      "when": [
+        "1897 年（亨泽尔提出）；1913 年（屈尔沙克）；1916–1918 年（奥斯特罗夫斯基分类）",
+        "1897 (Hensel); 1913 (Kürschák); 1916–1918 (Ostrowski's valuation theorem)"
+      ],
+      "context": [
+        "受幂级数局部展开启发，马尔堡教授亨泽尔于 1897 年把素数 ⟦p⟧ 幂次当成“距零点的局部坐标”，在数论里模仿函数论洛朗级数。1913 年匈牙利学者屈尔沙克为赋值立下严格公理（修正指数符号）；亨泽尔在马尔堡指导的年轻学者奥斯特罗夫斯基随后（1916–1918）沿此框架定名非阿基米德绝对值，并证明有理数完备化除实数外唯余各 ⟦\\mathbb{Q}_p⟧。",
+        "Inspired by local Laurent-series expansions around points on algebraic curves, Marburg professor Kurt Hensel shocked number theorists in 1897 by completing the rational numbers using divisibility by high powers of a fixed prime ⟦p⟧. Hungarian mathematician József Kürschák axiomatized valuations in 1913, and Hensel's Marburg student Alexander Ostrowski (1916–1918) built on those axioms, coining 'non-archimedean' and proving that ⟦\\mathbb{R}⟧ and the ultrametric fields ⟦\\mathbb{Q}_p⟧ exhaust every completion of ⟦\\mathbb{Q}⟧."
+      ]
+    }
   },
   "elliptic-cm": {
     "lead": [
@@ -307,7 +335,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=11"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "高斯与阿贝尔（双纽线对称）；克罗内克（“青春之梦”）；马克斯·多伊林（惰性超奇异约化）",
+        "Gauss & Abel (lemniscate symmetry); Leopold Kronecker (Jugendtraum); Max Deuring (reduction)"
+      ],
+      "when": [
+        "1797–1828 年（高斯、阿贝尔）；1857–1880 年（克罗内克）；1941 年（多伊林分类）",
+        "1797–1828 (Gauss & Abel); 1857–1880 (Kronecker); 1941 (Deuring classification)"
+      ],
+      "context": [
+        "1797 年高斯在双纽线等分中意外撞见 ⟦\\mathbb{Z}[i]⟧ 的额外几何对称（复乘），阿贝尔（1827）与克罗内克（“青春之梦”）进而用复乘椭圆曲线生成虚二次域阿贝尔扩张。1941 年多伊林在研究椭圆函数域自同态环的模 ⟦p⟧ 约化时证明：凡在虚二次域惰性的素数，都迫使迹 ⟦a_p=0⟧（超奇异约化），这正是后续高度-2 形式群的开关。",
+        "Studying the lemniscate arc length in 1797, Carl Friedrich Gauss encountered unexpected extra ⟦\\mathbb{Z}[i]⟧ symmetries known as complex multiplication, which Niels Henrik Abel (1827) and Leopold Kronecker later harnessed to construct abelian extensions of imaginary quadratic fields. In 1941 Max Deuring classified mod-⟦p⟧ reductions of endomorphism rings, proving inert primes force Frobenius trace ⟦a_p=0⟧ and activate height-2 formal groups."
+      ]
+    }
   },
   "formal-groups": {
     "lead": [
@@ -408,7 +450,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=36"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "萨洛蒙·博赫纳与米歇尔·拉扎尔（形式群）；乔纳森·卢宾与约翰·泰特（高度-2 复乘形式群）",
+        "Salomon Bochner & Michel Lazard (formal laws); Jonathan Lubin & John Tate (formal CM theory)"
+      ],
+      "when": [
+        "1946 与 1955 年（形式群群律）；1965 年（卢宾–泰特局部类域论）",
+        "1946 & 1955 (formal group laws); 1965 (Lubin–Tate local class field theory)"
+      ],
+      "context": [
+        "把椭圆曲线加法在原点展开成整系数幂级数，就得到形式群：博赫纳（1946）最早研究高维形式李群，拉扎尔（1955）在有限特征下完成一维分类。1965 年卢宾与泰特在《数学年刊》为构造显式局部类域论，精妙刻画了高度为 2 的复乘形式群及其对数级数，正是它的分母估值精确控制了惰性素数处高阶导数的整除阶梯。",
+        "Expanding elliptic-curve addition locally around the origin transforms geometric group laws into power series: Salomon Bochner introduced formal Lie groups in 1946 and Michel Lazard classified one-dimensional laws in 1955. In 1965 Jonathan Lubin and John Tate constructed explicit local class field theory in Annals of Mathematics via height-2 formal CM groups, whose formal logarithms supply exact ⟦p⟧-adic denominator valuations at inert primes."
+      ]
+    }
   },
   "lattice-covolume": {
     "lead": [
@@ -509,7 +565,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=29"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "约瑟夫-路易·拉格朗日与高斯（二次型约化）；赫尔曼·闵可夫斯基（数的几何与余体积）",
+        "Joseph-Louis Lagrange & Gauss (quadratic forms); Hermann Minkowski (geometry of numbers & covolumes)"
+      ],
+      "when": [
+        "1773 与 1801 年（前驱）；1891–1896 年（《数的几何》）",
+        "1773 & 1801 (precursors); 1891–1896 (Geometrie der Zahlen treatise)"
+      ],
+      "context": [
+        "拉格朗日（1773）与高斯（1801）为分类整数能表出的二次型值域，手工研究二元格基的幺模变换，发现判别式保持不变。1891–1896 年闵可夫斯基创立“数的几何”，用基本区域余体积 ⟦\\sqrt{\\det G}⟧ 把数论丢番图逼近与类数有限性变成高维凸体体积论证，直接奠定了本研究路线用子格指数 ⟦N⟧ 控制无穷端体积变化的准则。",
+        "Joseph-Louis Lagrange (1773) and Carl Friedrich Gauss (1801) classified binary quadratic forms using unimodular integer basis changes, observing their discriminants stayed invariant. Between 1891 and 1896 Hermann Minkowski created the geometry of numbers, showing that fundamental-domain covolume ⟦\\sqrt{\\det G}⟧ turns Diophantine approximation and class-number bounds into high-dimensional convex geometry—the exact principle scaling Gram determinants by ⟦N^2⟧ under index-⟦N⟧ sublattices."
+      ]
+    }
   },
   "kronecker-epstein": {
     "lead": [
@@ -617,6 +687,20 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=16"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "利奥波德·克罗内克（极限公式）；理查德·戴德金（⟦\\eta⟧ 函数）；保罗·爱泼斯坦（多维格点 ⟦\\zeta⟧）",
+        "Leopold Kronecker (limit formula); Richard Dedekind (⟦\\eta⟧ function); Paul Epstein (lattice zeta sums)"
+      ],
+      "when": [
+        "1863 年（克罗内克）；1877 年（戴德金 ⟦\\eta⟧）；1903 年（爱泼斯坦《数学年刊》第 56 卷）",
+        "1863 (Kronecker); 1877 (Dedekind ⟦\\eta⟧); 1903 (Epstein in Math. Ann. 56)"
+      ],
+      "context": [
+        "1863 年受狄利克雷类数公式激发，克罗内克在研究正定二次型级数在 ⟦s=1⟧ 极点处留数后的“常数项”时提出极限公式，并用椭圆模函数给出了佩尔方程的解析解（1877 年戴德金随之定义 ⟦\\eta(\\tau)⟧ 使其形式极简）。1903 年德国数论家保罗·爱泼斯坦把这类级数推广至任意维度晶格正定二次型，使 ⟦\\eta(i)⟧ 与 CM 周期无缝对接。",
+        "Guided by Dirichlet's class-number formula in 1863, Leopold Kronecker evaluated the constant term left after subtracting the ⟦s=1⟧ pole of a binary quadratic series, extracting explicit solutions to Pell's equation via elliptic functions later distilled by Dedekind's ⟦\\eta⟧ function (1877). In 1903 German number theorist Paul Epstein generalized these lattice sums to higher-rank positive definite quadratic forms, linking lattice heights directly to CM periods."
+      ]
+    }
   }
 }

@@ -102,7 +102,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=33"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "Levent Alpöge、Claude 与 Luke Sernau 等（2026 Lean 证明）；Michael Rubinstein（v1.5.7 提纲 §9）",
+        "Levent Alpöge, Claude & Luke Sernau et al. (2026 Lean proof); Michael Rubinstein (§9)"
+      ],
+      "when": [
+        "2026 年 11 月 20–25 日（公式 (9.13)–(9.16) 汇总）",
+        "20–25 November 2026 (inequalities (9.13)–(9.16))"
+      ],
+      "context": [
+        "1852 年切比雪夫把素数统计变成 ⟦\\binom{2n}{n}\\le 4^n⟧ 的整除与大小比对，却受限于单步误差而停在 ⟦x/\\log x⟧ 量级。在 2026 年 11 月证明中（Rubinstein §9），主不等式 (M) 把这种思想升维到算术格行列式：A+B 配阿达马封顶，C 托底，两边都带着完全不必显式算出的巨大基线 ⟦h⟧，两式相减使其因 ⟦n\\le D⟧ 干净抵消，再由 ⟦n\\ge D/2⟧ 同除 ⟦n⟧，只留单侧界 ⟦m\\,\\mathrm{rem}\\le fa(\\log b)^5⟧。",
+        "In 1852 Chebyshev turned prime counting into divisibility vs. size bounds around ⟦\\binom{2n}{n}\\le 4^n⟧, stalling at order ⟦x/\\log x⟧ from rounding losses. In the November 2026 Lean proof (Alpöge & Claude; Rubinstein §9), the sandwich inequality (M) lifts Chebyshev's ledger to Gram determinants: A, B, and Hadamard cap ⟦c⟧ above while C bounds it below with the same uncomputed baseline ⟦h⟧, cancelling ⟦h⟧ via ⟦n\\le D⟧ and dividing by ⟦n\\ge D/2⟧ to leave only ⟦m\\,\\mathrm{rem}\\le fa(\\log b)^5⟧."
+      ]
+    }
   },
   "square-root": {
     "lead": [
@@ -222,7 +236,21 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=34"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "Alpöge、Claude 与 Sernau 等（2026 双尺度提升）；Michael Rubinstein（§§9–11 提纲）",
+        "Levent Alpöge, Claude & Luke Sernau et al. (2026 two-cutoff amplification); Michael Rubinstein (§§9–11)"
+      ],
+      "when": [
+        "2026 年 11 月 20–25 日（两尺度恒等式与 ⟦m\\asymp\\sqrt{x}⟧ 放大机制）",
+        "20–25 November 2026 (two-cutoff identity & amplification to ⟦x^{-1/2+\\varepsilon}⟧)"
+      ],
+      "context": [
+        "学者百年来明白：要把素数计数误差压到临界线所需的平方根尺度 ⟦x^{1/2+\\varepsilon}⟧，单次整除对比毫无办法。2026 年 11 月证明通过“叠塔放大”破局（Rubinstein §§9–11）：用 ⟦m\\asymp\\sqrt{x}⟧ 次提升把素数余项信号放大 ⟦m⟧ 倍，而第二截点 PNT 与指数预算不乘 ⟦m⟧，除以 ⟦m⟧ 即得平方根界。",
+        "Analytic number theorists knew for a century that single divisibility comparisons hit Chebyshev's barrier well short of the critical exponent ⟦1/2⟧. The November 2026 Lean proof breaks through via tower amplification (Rubinstein §§9–11): stacking ⟦m\\asymp\\sqrt{x}⟧ theta lifts multiplies the linear prime-remainder signal by ⟦m⟧ while secondary-cutoff PNT and index budgets stay unmultiplied, dividing down to ⟦R(x)\\le x^{-1/2+\\eta}⟧."
+      ]
+    }
   },
   "rh": {
     "lead": [
@@ -342,6 +370,20 @@
         ],
         "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=41"
       }
-    ]
+    ],
+    "history": {
+      "who": [
+        "伯恩哈德·黎曼（1859 猜想）；Alpöge 与 Claude（2026.11.20 Lean）；Sernau 等、Rubinstein、Lean FRO/Mathlib 与 Clay 声明",
+        "Bernhard Riemann (1859 conjecture); Levent Alpöge & Claude (2026 Lean); Sernau et al., Rubinstein, Lean FRO/Mathlib & Clay"
+      ],
+      "when": [
+        "1859 年 11 月（黎曼提出）；1900 年（希尔伯特第 8 问题）；2000 年（千禧年大奖）；2026 年 11–12 月（形式证明与独立核验）",
+        "Nov 1859 (Riemann); 1900 (Hilbert #8); 2000 (Millennium Problem); Nov–Dec 2026 (Lean verification & Clay note)"
+      ],
+      "context": [
+        "1859 年 11 月黎曼在柏林科学院素数论文中随笔写下：⟦\\zeta(s)⟧ 所有非平凡零点实部“很可能”都是 ⟦1/2⟧——1900 年入选希尔伯特第 8 问题、2000 年列为 Clay 千禧年七大难题之首。2026 年 11 月 20 日 Alpöge 借助内部版 Claude 公布约 1700 万行 Lean 4 证明（含 GRH），21 日获 Lean FRO 与 Mathlib 声明内核校验无误，25 日 Sernau 等发布精简版并经 Rubinstein 独立核查；12 月 4 日 Clay 研究所强调形式核验与人工评议分属不同程序。",
+        "In his November 1859 Berlin Academy paper, Bernhard Riemann remarked that all nontrivial zeros of ⟦\\zeta(s)⟧ 'very probably' lie on ⟦\\Re s=1/2⟧ — later Hilbert's 8th Problem (1900) and a Clay Millennium Prize Problem (2000). On 20 November 2026 Levent Alpöge and Claude released a 17M-line Lean 4 proof (kernel-checked by Lean FRO/Mathlib on 21 Nov), followed on 25 Nov by Luke Sernau et al.'s compact edition and Michael Rubinstein's audit; on 4 Dec Clay noted formal verification and prize review remain distinct."
+      ]
+    }
   }
 }

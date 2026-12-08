@@ -80,6 +80,8 @@ for (const id of ids) {
   if (!partial && (!n || !lab)) throw Error("Missing " + id + " lesson/lab: " + [!!n, !!lab]);
   if (n) {
     for (const key of ["lead", "figure", "why"]) pair(n[key], id + "." + key);
+    if (!n.history || typeof n.history !== "object") throw Error("Missing history " + id);
+    for (const hk of ["who", "when", "context"]) pair(n.history[hk], id + ".history." + hk);
     if (n.terms.length < 2 || n.steps.length < 5 || n.example.length < 1) throw Error("Insufficient detail " + id);
     n.terms.forEach(([name, def], i) => {
       pair(name, id + " glossary name " + i);

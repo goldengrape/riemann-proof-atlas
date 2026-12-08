@@ -177,6 +177,30 @@ def check_page_health(page, context_label: str) -> None:
     )
 
 
+def check_search_placeholder_fit(page, context_label: str) -> None:
+    res = page.evaluate(
+        """() => {
+            const el = document.querySelector('#search');
+            if (!el) return { ok: false, reason: 'missing #search' };
+            const cs = getComputedStyle(el);
+            const padL = parseFloat(cs.paddingLeft) || 0;
+            const padR = parseFloat(cs.paddingRight) || 0;
+            const innerW = el.clientWidth - padL - padR;
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            ctx.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+            const textW = ctx.measureText(el.placeholder || '').width;
+            return {
+                ok: textW <= innerW - 1,
+                placeholder: el.placeholder,
+                textWidth: Number(textW.toFixed(1)),
+                innerWidth: Number(innerW.toFixed(1))
+            };
+        }"""
+    )
+    assert res["ok"], f"[{context_label}] #search placeholder clips: {res}"
+
+
 def save_shot(page, shots_dir: Path | None, name: str, **kwargs) -> None:
     if shots_dir is None:
         return
@@ -194,6 +218,7 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     lang_attr = page.get_attribute("html", "lang")
     assert lang_attr == "zh-CN", f"Expected html[lang='zh-CN'], got {lang_attr}"
     check_page_health(page, "desktop-zh-top")
+    check_search_placeholder_fit(page, "desktop-zh-top")
 
     hero_img_w = page.evaluate("() => document.querySelector('.hero-art img')?.naturalWidth || 0")
     assert hero_img_w > 0, f"Hero image failed to load (naturalWidth={hero_img_w})"
@@ -470,6 +495,22 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     assert math_checks["maxAbsShift"] <= 8.0, f"Inline math vertically misaligned: {math_checks['maxAbsShift']}px"
     assert len(set(math_checks["refLinks"])) == len(math_checks["refLinks"]), f"Duplicate ref links: {math_checks['refLinks']}"
     assert len(set(math_checks["refBases"])) == len(math_checks["refBases"]), f"Duplicate ref base URLs: {math_checks['refBases']}"
+
+    # Verify archival #lesson-history card & TOC focus jump (ZH)
+    hist_ok = page.evaluate(
+        """() => {
+            const sec = document.querySelector('#lesson-history.history-card');
+            if (!sec) return { ok: false, reason: 'missing #lesson-history' };
+            const facts = [...sec.querySelectorAll('.history-fact')];
+            const factsOk = facts.length === 2 && facts.every(f => f.querySelector('dt')?.textContent.trim().length > 0 && f.querySelector('dd')?.textContent.trim().length > 0);
+            const storyLen = (sec.querySelector('.history-story')?.textContent || '').trim().length;
+            return { ok: factsOk && storyLen > 30, factsCount: facts.length, storyLen };
+        }"""
+    )
+    assert hist_ok["ok"], f"Desktop ZH history card invalid on sandwich: {hist_ok}"
+    page.click('.lesson-toc button[data-read-jump="lesson-history"]')
+    page.wait_for_timeout(80)
+    assert page.evaluate("() => document.activeElement === document.querySelector('#lesson-history h3')"), "History TOC jump did not focus #lesson-history h3 (ZH)"
     save_shot(page, shots_dir, "desktop_zh_lesson_sandwich.png")
 
     # Lab copy & screenshot
@@ -480,10 +521,16 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     assert copy_status in ("已复制", "已选中，请手动复制"), f"Unexpected copy status: {copy_status}"
     save_shot(page, shots_dir, "desktop_zh_lab.png")
 
-    # Search & clearQuery
+    # Search & clearQuery (including year & author search across history metadata)
     page.fill("#search", "主不等式")
     assert not page.locator("#clearQuery").is_hidden(), "#clearQuery should be visible when filtering"
     assert page.locator("#groups .node").count() >= 1
+    page.fill("#search", "1859")
+    m1859 = page.evaluate("() => [...document.querySelectorAll('#groups .node')].map(a => a.getAttribute('href'))")
+    assert "#node-rh" in m1859 and "#node-functional" in m1859, f"Search '1859' missing expected nodes: {m1859}"
+    page.fill("#search", "高斯")
+    mgauss = page.evaluate("() => [...document.querySelectorAll('#groups .node')].map(a => a.getAttribute('href'))")
+    assert {"#node-fta", "#node-mod", "#node-reciprocity", "#node-gauss"}.issubset(set(mgauss)), f"Search '高斯' missing expected nodes: {mgauss}"
     page.click("#clearQuery")
     assert page.locator("#clearQuery").is_hidden(), "#clearQuery should hide after clearing"
     assert page.locator("#groups .node").count() == 64
@@ -548,6 +595,7 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     en_font = page.evaluate("() => getComputedStyle(document.body).fontFamily")
     assert "Noto Sans CJK SC" not in en_font.split(",")[0], f"EN body font starts with CJK: {en_font}"
     check_page_health(page, "desktop-en-top")
+    check_search_placeholder_fit(page, "desktop-en-top")
     page.evaluate("() => window.scrollTo(0, 0)")
     save_shot(page, shots_dir, "desktop_en_top.png")
 
@@ -591,7 +639,31 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     page.goto(base_url + "/#node-cs", wait_until="networkidle")
     page.locator("#lesson").scroll_into_view_if_needed()
     check_page_health(page, "desktop-en-cs")
+    en_hist = page.evaluate(
+        """() => {
+            const sec = document.querySelector('#lesson-history.history-card');
+            if (!sec) return { ok: false };
+            const facts = [...sec.querySelectorAll('.history-fact')];
+            const factsOk = facts.length === 2 && facts.every(f => f.querySelector('dt')?.textContent.trim().length > 0 && f.querySelector('dd')?.textContent.trim().length > 0);
+            const storyLen = (sec.querySelector('.history-story')?.textContent || '').trim().length;
+            return { ok: factsOk && storyLen > 30 };
+        }"""
+    )
+    assert en_hist["ok"], f"Desktop EN history card invalid on cs: {en_hist}"
+    page.click('.lesson-toc button[data-read-jump="lesson-history"]')
+    page.wait_for_timeout(80)
+    assert page.evaluate("() => document.activeElement === document.querySelector('#lesson-history h3')"), "History TOC jump did not focus #lesson-history h3 (EN)"
     save_shot(page, shots_dir, "desktop_en_lesson_cs.png")
+
+    page.fill("#search", "Gauss")
+    en_gauss = page.evaluate("() => [...document.querySelectorAll('#groups .node')].map(a => a.getAttribute('href'))")
+    assert {"#node-fta", "#node-mod", "#node-reciprocity", "#node-gauss"}.issubset(set(en_gauss)), f"EN search 'Gauss' missing expected nodes: {en_gauss}"
+    page.click("#clearQuery")
+
+    page.goto(base_url + "/#node-rh", wait_until="networkidle")
+    page.locator("#lesson").scroll_into_view_if_needed()
+    check_page_health(page, "desktop-en-rh")
+    save_shot(page, shots_dir, "desktop_en_lesson_rh.png")
 
     en_contrast = check_wcag_contrast(page)
     assert not en_contrast, f"WCAG AA contrast failures (EN): {json.dumps(en_contrast, ensure_ascii=False)}"
@@ -622,6 +694,7 @@ def audit_tablet(page, base_url: str, shots_dir: Path | None) -> None:
     page.goto(base_url + "/#node-sandwich", wait_until="networkidle")
     page.evaluate("() => window.scrollTo(0, 0)")
     check_page_health(page, "tablet-zh")
+    check_search_placeholder_fit(page, "tablet-zh")
     assert page.evaluate("() => getComputedStyle(document.querySelector('.catalog')).position") == "sticky", "Expected sticky catalog on 820px tablet"
     save_shot(page, shots_dir, "tablet_zh_top.png")
 
@@ -654,6 +727,13 @@ def audit_tablet(page, base_url: str, shots_dir: Path | None) -> None:
 
     page.locator("#lesson").scroll_into_view_if_needed()
     save_shot(page, shots_dir, "tablet_zh_lesson_sandwich.png")
+
+    # Verify EN tablet search placeholder fit, then restore ZH before mobile sweep
+    page.click("#language")
+    page.wait_for_timeout(120)
+    check_search_placeholder_fit(page, "tablet-en")
+    page.click("#language")
+    page.wait_for_timeout(120)
 
 
 def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
@@ -774,6 +854,9 @@ def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
                         const sw = document.documentElement.scrollWidth;
                         const cw = document.documentElement.clientWidth;
                         const katexErr = document.querySelectorAll('.katex-error').length;
+                        const hSec = document.querySelector('#lesson-history.history-card');
+                        const hStory = (hSec?.querySelector('.history-story')?.textContent || '').trim();
+                        const histOk = !!hSec && hStory.length > 30;
                         let offender = null;
                         if (sw > cw) {
                             for (const el of document.querySelectorAll('body *')) {
@@ -790,14 +873,17 @@ def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
                                 }
                             }
                         }
-                        return {sw, cw, katexErr, imgOk, imgChecked, offender};
+                        return {sw, cw, katexErr, imgOk, imgChecked, histOk, offender};
                     }""",
                     (width == 390 and target_lang == 0),
                 )
+                if width == 390 and target_lang == 0 and nid == "rh":
+                    page.locator("#lesson").scroll_into_view_if_needed()
+                    save_shot(page, shots_dir, "mobile_zh_lesson_rh.png")
                 if info["imgChecked"]:
                     assert info["imgOk"], f"Manim figure failed to load for {nid}"
                     imgs_verified += 1
-                if info["katexErr"] > 0 or info["sw"] > info["cw"]:
+                if info["katexErr"] > 0 or info["sw"] > info["cw"] or not info["histOk"]:
                     sweep_failures.append(
                         {"id": nid, "lang": lang_name, "width": width, **info}
                     )
