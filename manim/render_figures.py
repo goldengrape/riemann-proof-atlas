@@ -569,6 +569,359 @@ def scene_zero_free() -> Canvas:
     return cv
 
 
+def scene_number_fields() -> Canvas:
+    assert (2**2 + 1**2) == 5 and (3**2 + 0**2) == 9 and (1**2 - 2 * 1**2) == -1
+    cv = Canvas(
+        r"K=\mathbb{Q}(\sqrt{d}),\quad \mathcal{O}_K,\quad N(\alpha)=\prod_{\sigma}\sigma(\alpha)",
+        r"D_{\mathbb{Q}(i)}=-4,\quad D_{\mathbb{Q}(\sqrt{2})}=8",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: Z[i] norm lattice with exact 1:1 pixel scaling (50 px/unit)
+    px, py = cv.axes(
+        (102, 132, 360, 280),
+        (-3.6, 3.6),
+        (-2.8, 2.8),
+        xlab=r"\Re z",
+        ylab=r"\Im z",
+        xticks=[(-3, "-3"), (-1, "-1"), (1, "1"), (3, "3")],
+        yticks=[(-2, "-2i"), (0, "0"), (2, "2i")],
+    )
+    unit = 50.0
+    cv.rect(px(0), py(1), unit, unit, fill=BLUE, fill_opacity=0.14, stroke=BLUE, stroke_width=1.4, rx=0)
+    for a in range(-3, 4):
+        for b in range(-2, 3):
+            cv.circle(px(a), py(b), 2.8, fill=EDGE)
+    cv.circle(px(0), py(0), math.sqrt(2.0) * unit, fill="none", stroke=PINK, stroke_width=1.8, dash="4 3")
+    cv.circle(px(0), py(0), math.sqrt(5.0) * unit, fill="none", stroke=GOLD, stroke_width=2.0, dash="5 3")
+    cv.circle(px(1), py(1), 5.5, fill=PINK)
+    cv.circle(px(2), py(1), 6.0, fill=GOLD)
+    cv.circle(px(2), py(-1), 6.0, fill=GOLD)
+    cv.circle(px(3), py(0), 6.0, fill=VIOLET)
+    cv.tex(r"1+i", px(0.88), py(1.62), color=PINK, size=15, anchor="center")
+    cv.tex(r"2+i\,(N=5)", px(2.0) + 9, py(1.05), color=GOLD, size=15, anchor="left")
+    cv.tex(r"2-i", px(2.0) + 9, py(-1.05), color=GOLD, size=15, anchor="left")
+    cv.tex(r"3\,(N=9)", px(3.05), py(0.45), color=VIOLET, size=15, anchor="center")
+    cv.tex(r"\mathcal{O}_K=\mathbb{Z}[i]", px(-2.45), py(2.25), color=BLUE, size=17)
+
+    # Right panel: real vs complex conjugate embeddings
+    cv.rect(570, 120, 428, 150, fill=BG, fill_opacity=0.82, stroke=BLUE, stroke_width=1.6, rx=10)
+    cv.tex(r"\sigma_1,\sigma_2:\mathbb{Q}(\sqrt{2})\hookrightarrow\mathbb{R}\qquad (r_1=2,\ r_2=0)", 784, 150, color=BLUE, size=17)
+    cv.tex(r"\alpha=1+\sqrt{2}\;\mapsto\;(2.414,\ -0.414)", 784, 194, color=WHITE, size=18)
+    cv.tex(r"N(\alpha)=\sigma_1(\alpha)\sigma_2(\alpha)=1^2-2=-1", 784, 238, color=GOLD, size=17)
+
+    cv.rect(570, 290, 428, 150, fill=BG, fill_opacity=0.82, stroke=MINT, stroke_width=1.6, rx=10)
+    cv.tex(r"\sigma,\bar{\sigma}:\mathbb{Q}(i)\hookrightarrow\mathbb{C}\qquad (r_1=0,\ r_2=1)", 784, 320, color=MINT, size=17)
+    cv.tex(r"\beta=2+i\;\mapsto\;(2+i,\ 2-i)", 784, 364, color=WHITE, size=18)
+    cv.tex(r"N(\beta)=|\beta|^2=(2+i)(2-i)=5", 784, 408, color=MINT, size=17)
+    return cv
+
+
+def scene_p_adic() -> Canvas:
+    assert 50 == 2 * 5**2 and 75 == 3 * 5**2 and 50 + 75 == 125 == 5**3
+    cv = Canvas(
+        r"|x|_p=p^{-v_p(x)},\qquad |x+y|_p\le\max(|x|_p,|y|_p)\qquad (p=5)",
+        r"|50+75|_5 = 5^{-3} < 5^{-2} = |50|_5 = |75|_5",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: nested ultrametric balls in Z_5
+    cx, cy = 276, 286
+    cv.circle(cx, cy, 150, fill=BLUE, fill_opacity=0.10, stroke=BLUE, stroke_width=2.0)
+    cv.circle(cx, cy, 98, fill=MINT, fill_opacity=0.12, stroke=MINT, stroke_width=2.0)
+    cv.circle(cx, cy, 46, fill=PINK, fill_opacity=0.16, stroke=PINK, stroke_width=2.0)
+    cv.circle(cx, cy, 4.5, fill=WHITE)
+    cv.tex(r"0", cx, cy - 15, color=WHITE, size=15)
+    cv.tex(r"25\mathbb{Z}_5", cx, cy + 25, color=PINK, size=14)
+    cv.tex(r"5\mathbb{Z}_5:\ |x|_5\le\tfrac15", cx, cy - 75, color=MINT, size=14)
+    cv.tex(r"\mathbb{Z}_5:\ |x|_5\le 1", cx, cy - 126, color=BLUE, size=16)
+    cv.circle(cx - 120, cy + 16, 5.5, fill=GOLD)
+    cv.tex(r"7", cx - 120, cy + 36, color=GOLD, size=15)
+    cv.circle(cx + 72, cy + 14, 5.5, fill=MINT)
+    cv.tex(r"15", cx + 72, cy + 34, color=MINT, size=15)
+    cv.circle(cx - 24, cy + 10, 5.0, fill=PINK)
+    cv.tex(r"50", cx - 24, cy - 8, color=PINK, size=14)
+
+    # Right panel: exact 5 : 1 ratio bars showing ultrametric drop
+    x0, bw = 590, 300
+    cv.line(x0, 126, x0, 366, stroke=EDGE, stroke_width=2.0)
+    cv.line(x0 + bw, 126, x0 + bw, 360, stroke=SUB, stroke_width=1.6, dash="5 4")
+    cv.tex(r"\max(|a|_5,|b|_5)=5^{-2}", x0 + bw, 114, color=SUB, size=14)
+
+    cv.tex(r"|50|_5 = |2\cdot 5^2|_5 = 5^{-2}", x0, 148, color=BLUE, size=17, anchor="left")
+    cv.rect(x0, 164, bw, 28, fill=BLUE, fill_opacity=0.82, stroke="none", rx=5)
+    cv.tex(r"0.04", x0 + bw + 10, 178, color=BLUE, size=15, anchor="left")
+
+    cv.tex(r"|75|_5 = |3\cdot 5^2|_5 = 5^{-2}", x0, 224, color=MINT, size=17, anchor="left")
+    cv.rect(x0, 240, bw, 28, fill=MINT, fill_opacity=0.82, stroke="none", rx=5)
+    cv.tex(r"0.04", x0 + bw + 10, 254, color=MINT, size=15, anchor="left")
+
+    cv.tex(r"|50+75|_5 = |125|_5 = 5^{-3}", x0, 300, color=GOLD, size=17, anchor="left")
+    cv.rect(x0, 316, bw / 5.0, 28, fill=GOLD, fill_opacity=0.92, stroke="none", rx=5)
+    cv.tex(r"0.008", x0 + bw / 5.0 + 10, 330, color=GOLD, size=15, anchor="left")
+
+    cv.tex(r"v_5(50+75)=3 > 2=\min(v_5(50),v_5(75))", 784, 412, color=WHITE, size=17)
+    return cv
+
+
+def scene_elliptic_cm() -> Canvas:
+    assert 0**3 - 0 == 0 and 1**3 - 1 == 0 and (-1)**3 - (-1) == 0
+    cv = Canvas(
+        r"E(\mathbb{C})\cong\mathbb{C}/\mathbb{Z}[i],\qquad y^2=x^3-x,\qquad [i](x,y)=(-x,iy)",
+        r"\operatorname{End}(E)\cong\mathbb{Z}[i],\quad j(E)=1728",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: torus fundamental domain C / Z[i], 200 px/unit square aspect
+    px, py = cv.axes(
+        (100, 132, 360, 288),
+        (-0.35, 1.45),
+        (-0.32, 1.12),
+        xlab=r"\Re z",
+        ylab=r"\Im z",
+        xticks=[(0, "0"), (1, "1")],
+        yticks=[(0, "0"), (1, "i")],
+    )
+    cv.rect(px(0), py(1), 200, 200, fill=BLUE, fill_opacity=0.14, stroke="none", rx=0)
+    cv.line(px(0), py(0), px(1), py(0), stroke=GOLD, stroke_width=2.8, marker_end="arr-gold")
+    cv.line(px(0), py(1), px(1), py(1), stroke=GOLD, stroke_width=2.8, marker_end="arr-gold")
+    cv.line(px(0), py(0), px(0), py(1), stroke=MINT, stroke_width=2.8, marker_end="arr-mint")
+    cv.line(px(1), py(0), px(1), py(1), stroke=MINT, stroke_width=2.8, marker_end="arr-mint")
+    # 90-degree CM rotation arc inside the square
+    arc_pts = [
+        (px(0.5 + 0.34 * math.cos(th)), py(0.5 + 0.34 * math.sin(th)))
+        for th in [0.15 + i * (1.28 / 20) for i in range(21)]
+    ]
+    cv.polyline(arc_pts, stroke=GOLD, stroke_width=2.4)
+    cv.line(arc_pts[-2][0], arc_pts[-2][1], arc_pts[-1][0], arc_pts[-1][1], stroke=GOLD, stroke_width=2.4, marker_end="arr-gold")
+    cv.tex(r"\times i", px(0.79), py(0.76), color=GOLD, size=18)
+    for tx, ty in [(0, 0), (0.5, 0), (0, 0.5), (0.5, 0.5)]:
+        cv.circle(px(tx), py(ty), 5.0, fill=PINK)
+    cv.tex(r"\tfrac{1+i}{2}", px(0.5), py(0.36), color=PINK, size=14)
+    cv.tex(r"\mathbb{C}/\mathbb{Z}[i]", px(1.16), py(0.86), color=BLUE, size=17)
+
+    # Right panel: real curve y^2 = x^3 - x
+    px2, py2 = cv.axes(
+        (616, 132, 368, 288),
+        (-1.4, 2.2),
+        (-2.4, 2.4),
+        xlab="x",
+        ylab="y",
+        xticks=[(-1, "-1"), (0, "0"), (1, "1"), (2, "2")],
+        yticks=[(-2, "-2"), (0, "0"), (2, "2")],
+    )
+    oval_top = []
+    oval_bot = []
+    for k in range(81):
+        x = -0.5 * (1.0 + math.cos(k * math.pi / 80.0))
+        y = math.sqrt(max(0.0, x**3 - x))
+        oval_top.append((px2(x), py2(y)))
+        oval_bot.append((px2(x), py2(-y)))
+    oval = oval_top + list(reversed(oval_bot))
+    cv.polyline(oval, stroke=BLUE, stroke_width=2.8, fill=BLUE, fill_opacity=0.10, close=True)
+    right_pts = []
+    for k in range(-60, 61):
+        u = (k / 60.0) * math.sqrt(0.95)
+        x = 1.0 + u * u
+        y = math.copysign(math.sqrt(max(0.0, x**3 - x)), u)
+        right_pts.append((px2(x), py2(y)))
+    cv.polyline(right_pts, stroke=MINT, stroke_width=2.8)
+    for r in (-1.0, 0.0, 1.0):
+        cv.circle(px2(r), py2(0.0), 5.2, fill=PINK)
+    cv.tex(r"y^2=x^3-x", px2(0.72), py2(1.92), color=MINT, size=17)
+    cv.tex(r"E[2]", px2(-0.5), py2(-0.82), color=PINK, size=15)
+    return cv
+
+
+def scene_formal_groups() -> Canvas:
+    def vp(n: int, p: int = 3) -> int:
+        c = 0
+        while n % p == 0:
+            n //= p
+            c += 1
+        return c
+
+    ns = list(range(1, 10))
+    v_log = [vp(n, 3) for n in ns]
+    v_exp = [sum(vp(k, 3) for k in range(1, n + 1)) for n in ns]
+    assert v_log == [0, 0, 1, 0, 0, 1, 0, 0, 2] and v_exp == [0, 0, 1, 1, 1, 2, 2, 2, 4]
+
+    cv = Canvas(
+        r"\log_{\widehat{\mathbb{G}}_m}(T)=\sum_{n\ge1}(-1)^{n-1}\frac{T^n}{n},\quad \exp_{\widehat{\mathbb{G}}_m}(T)=e^T-1=\sum_{n\ge1}\frac{T^n}{n!}\quad (p=3)",
+        r"R_3=3^{-1/2}\approx 0.577",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: p-adic denominator valuations v_3(n) vs v_3(n!)
+    px, py = cv.axes(
+        (106, 132, 376, 288),
+        (0.4, 9.6),
+        (-0.3, 4.9),
+        xlab="n",
+        ylab=r"v_3",
+        xticks=[(1, "1"), (3, "3"), (6, "6"), (9, "9")],
+        yticks=[(0, "0"), (2, "2"), (4, "4")],
+    )
+    cv.line(px(0.5), py(0.25), px(9.4), py(4.7), stroke=BLUE, stroke_width=1.8, dash="5 4")
+    cv.tex(r"\frac{n}{p-1}=\frac{n}{2}", px(7.1), py(4.35), color=BLUE, size=15)
+    cv.polyline([(px(n), py(v)) for n, v in zip(ns, v_exp)], stroke=GOLD, stroke_width=2.6)
+    cv.polyline([(px(n), py(v)) for n, v in zip(ns, v_log)], stroke=MINT, stroke_width=2.4)
+    for n, ve, vl in zip(ns, v_exp, v_log):
+        cv.circle(px(n), py(ve), 5.0, fill=GOLD)
+        cv.circle(px(n), py(vl), 4.5, fill=MINT)
+    cv.tex(r"v_3(n!)", px(6.1), py(2.55), color=GOLD, size=15)
+    cv.tex(r"v_3(n)", px(7.5), py(0.55), color=MINT, size=15)
+
+    # Right panel: p-adic convergence disks |T|_3 < 1 vs |T|_3 < 3^(-1/2)
+    cx, cy, r_out = 784, 268, 146.0
+    r_in = r_out / math.sqrt(3.0)
+    cv.circle(cx, cy, r_out, fill=BLUE, fill_opacity=0.10, stroke=BLUE, stroke_width=2.0, dash="6 4")
+    cv.circle(cx, cy, r_in, fill=GOLD, fill_opacity=0.16, stroke=GOLD, stroke_width=2.4)
+    cv.circle(cx, cy, 4.0, fill=WHITE)
+    cv.line(cx, cy, cx + r_in, cy, stroke=GOLD, stroke_width=1.8)
+    cv.tex(r"r=3^{-1/2}", cx + 42, cy - 15, color=GOLD, size=14)
+    cv.tex(r"\exp_{\widehat{\mathbb{G}}_m}", cx, cy + 28, color=GOLD, size=15)
+    cv.tex(r"|T|_3<3^{-1/2}", cx, cy + 52, color=GOLD, size=14)
+    cv.tex(r"\log_{\widehat{\mathbb{G}}_m}:\ |T|_3<1", cx, cy - 114, color=BLUE, size=16)
+    cv.tex(r"|T^n/n!|_3 = |T|_3^n\,3^{v_3(n!)} \to 0", 784, 438, color=WHITE, size=16)
+    return cv
+
+
+def scene_lattice_covolume() -> Canvas:
+    # Verify det(B1) = det(B2) = 1 and B' sublattice coset points of index 6
+    assert 1 * 1 - 3 * 0 == 1 and 2 * 3 - 1 * 0 == 6
+    Gprime = [[2 * 2 + 0, 2 * 1 + 0 * 3], [2 * 1 + 0 * 3, 1 * 1 + 3 * 3]]
+    assert Gprime == [[4, 2], [2, 10]] and Gprime[0][0] * Gprime[1][1] - Gprime[0][1] ** 2 == 36
+    cosets = []
+    for x in range(4):
+        for y in range(4):
+            # Solve x = 2s + t, y = 3t -> t = y/3, s = (x - t)/2
+            t = y / 3.0
+            s = (x - t) / 2.0
+            if 0.0 <= s < 0.999 and 0.0 <= t < 0.999:
+                cosets.append((x, y))
+    assert len(cosets) == 6
+
+    cv = Canvas(
+        r"\Lambda=B\mathbb{Z}^2,\qquad G=B^\top B,\qquad \operatorname{covol}(\Lambda)=\sqrt{\det G}=|\det B|",
+        r"\det B_1=\det B_2=1,\quad \det B'=6",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: unimodular change of basis (80 px/unit square aspect)
+    px, py = cv.axes(
+        (94, 132, 388, 288),
+        (-0.5, 4.35),
+        (-0.8, 2.8),
+        xlab="x",
+        ylab="y",
+        xticks=[(0, "0"), (1, "1"), (3, "3"), (4, "4")],
+        yticks=[(0, "0"), (1, "1"), (2, "2")],
+    )
+    cv.polyline(
+        [(px(0), py(0)), (px(1), py(0)), (px(4), py(1)), (px(3), py(1))],
+        stroke=GOLD, stroke_width=2.2, fill=GOLD, fill_opacity=0.18, close=True,
+    )
+    cv.rect(px(0), py(1), 80, 80, fill=MINT, fill_opacity=0.22, stroke=MINT, stroke_width=2.2, rx=0)
+    for x in range(5):
+        for y in range(3):
+            cv.circle(px(x), py(y), 3.0, fill=EDGE)
+    cv.line(px(0), py(0), px(1), py(0), stroke=MINT, stroke_width=2.6, marker_end="arr-mint")
+    cv.line(px(0), py(0), px(0), py(1), stroke=MINT, stroke_width=2.6, marker_end="arr-mint")
+    cv.line(px(0), py(0), px(3), py(1), stroke=GOLD, stroke_width=2.4, marker_end="arr-gold")
+    cv.tex(r"\det B_2=1", px(0.5), py(1.38), color=MINT, size=15)
+    cv.tex(r"v_2=(3,1)^\top", px(2.6), py(1.38), color=GOLD, size=15)
+    cv.tex(r"\det B_1=1", px(2.4), py(-0.42), color=GOLD, size=15)
+
+    # Right panel: finite-index sublattice B' = [[2,1],[0,3]] (80 px/unit square aspect)
+    px2, py2 = cv.axes(
+        (604, 132, 380, 288),
+        (-0.5, 4.25),
+        (-0.3, 3.3),
+        xlab="x",
+        ylab="y",
+        xticks=[(0, "0"), (1, "1"), (2, "2"), (3, "3")],
+        yticks=[(0, "0"), (1, "1"), (2, "2"), (3, "3")],
+    )
+    cv.polyline(
+        [(px2(0), py2(0)), (px2(2), py2(0)), (px2(3), py2(3)), (px2(1), py2(3))],
+        stroke=BLUE, stroke_width=2.4, fill=BLUE, fill_opacity=0.16, close=True,
+    )
+    for cx_pt, cy_pt in cosets:
+        cv.circle(px2(cx_pt), py2(cy_pt), 5.2, fill=GOLD)
+    cv.line(px2(0), py2(0), px2(2), py2(0), stroke=BLUE, stroke_width=2.6, marker_end="arr-blue")
+    cv.line(px2(0), py2(0), px2(1), py2(3), stroke=BLUE, stroke_width=2.6, marker_end="arr-blue")
+    cv.tex(r"\det B'=6", px2(3.35), py2(2.35), color=GOLD, size=17)
+    cv.tex(r"\det G'=36", px2(3.35), py2(1.75), color=BLUE, size=16)
+    return cv
+
+
+def scene_kronecker_epstein() -> Canvas:
+    def zeta_em(s: float, N: int = 2000) -> float:
+        t = sum(n ** (-s) for n in range(1, N + 1))
+        t -= N ** (1 - s) / (1 - s) + 0.5 * (N ** (-s)) - (s / 12.0) * (N ** (-s - 1))
+        return t
+
+    def l4_sum(s: float, N: int = 8000) -> float:
+        t = sum(((-1) ** k) * ((2 * k + 1) ** (-s)) for k in range(N))
+        return t + 0.5 * ((-1) ** N) * ((2 * N + 1) ** (-s))
+
+    q = math.exp(-2.0 * math.pi)
+    eta_i = q ** (1.0 / 24.0)
+    for n in range(1, 20):
+        eta_i *= 1.0 - q**n
+    gamma_e = 0.5772156649015329
+    c0_exact = 2.0 * math.pi * (gamma_e - math.log(2.0) - 2.0 * math.log(eta_i))
+    rhs_eta = math.gamma(0.25) / (2.0 * (math.pi ** 0.75))
+    assert abs(eta_i - rhs_eta) < 1e-14 and abs(c0_exact - 2.584981759579) < 1e-10
+
+    ss = [1.14 + 0.03 * i for i in range(37)]
+    e_vals = [4.0 * zeta_em(s) * l4_sum(s) for s in ss]
+    pole_vals = [math.pi / (s - 1.0) for s in ss]
+    rem_vals = [ev - pv for ev, pv in zip(e_vals, pole_vals)]
+    assert abs(rem_vals[0] - c0_exact) < 0.16
+
+    cv = Canvas(
+        r"E_{\mathbb{Z}[i]}(s)=4\zeta(s)L(s,\chi_{-4})=\frac{\pi}{s-1}+c_0+O(s-1)",
+        r"c_0\approx 2.5850",
+    )
+    cv.rect(36, 94, 480, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(548, 94, 472, 366, fill=PANEL, fill_opacity=0.62, stroke=EDGE, stroke_width=1.4, rx=14)
+
+    # Left panel: E_{Z[i]}(s), pi/(s-1), and smooth remainder approaching c_0
+    px, py = cv.axes(
+        (106, 132, 376, 288),
+        (0.95, 2.25),
+        (0.0, 26.0),
+        xlab="s",
+        ylab="",
+        xticks=[(1.0, "1"), (1.5, "1.5"), (2.0, "2.0")],
+        yticks=[(0, "0"), (10, "10"), (20, "20")],
+    )
+    cv.line(px(1.0), py(0), px(1.0), py(26), stroke=EDGE, stroke_width=1.6, dash="4 3")
+    cv.polyline([(px(s), py(min(26.0, pv))) for s, pv in zip(ss, pole_vals)], stroke=PINK, stroke_width=2.0, dash="5 4")
+    cv.polyline([(px(s), py(min(26.0, ev))) for s, ev in zip(ss, e_vals)], stroke=BLUE, stroke_width=2.8)
+    cv.polyline([(px(1.0), py(c0_exact))] + [(px(s), py(rv)) for s, rv in zip(ss, rem_vals)], stroke=MINT, stroke_width=2.6)
+    cv.circle(px(1.0), py(c0_exact), 6.0, fill=GOLD)
+    cv.tex(r"E_{\mathbb{Z}[i]}(s)", px(1.78), py(13.0), color=BLUE, size=16)
+    cv.tex(r"\frac{\pi}{s-1}", px(1.28), py(19.8), color=PINK, size=16, anchor="left")
+    cv.tex(r"c_0", px(1.04), py(c0_exact + 1.5), color=GOLD, size=16, anchor="left")
+    cv.tex(r"E_{\mathbb{Z}[i]}(s)-\frac{\pi}{s-1}", px(1.66), py(1.3), color=MINT, size=14)
+
+    # Right panel: Kronecker limit + Chowla-Selberg formulas
+    cv.rect(562, 122, 444, 310, fill=BG, fill_opacity=0.82, stroke=GOLD, stroke_width=1.6, rx=10)
+    cv.tex(r"E_{\mathbb{Z}[i]}(1+u)-\frac{\pi}{u}\xrightarrow{u\to0}2\pi\bigl(\gamma-\log 2-2\log|\eta(i)|\bigr)", 784, 174, color=WHITE, size=15)
+    cv.tex(r"|\eta(i)|=\frac{\Gamma(1/4)}{2\pi^{3/4}}\approx 0.768225", 784, 240, color=MINT, size=18)
+    cv.tex(r"c_0=2\pi\bigl(\gamma+\log 2+\tfrac32\log\pi-2\log\Gamma(\tfrac14)\bigr)\approx 2.584982", 784, 306, color=GOLD, size=14)
+    cv.tex(r"E_{\mathbb{Z}[i]}(2)=4\zeta(2)L(2,\chi_{-4})\approx 6.026812", 784, 372, color=BLUE, size=17)
+    return cv
+
+
 SCENES: dict[str, callable] = {
     "abc-blueprint": scene_abc_blueprint,
     "index-budget": scene_index_budget,
@@ -579,6 +932,12 @@ SCENES: dict[str, callable] = {
     "dirichlet-L": scene_dirichlet_L,
     "perron": scene_perron,
     "zero-free": scene_zero_free,
+    "number-fields": scene_number_fields,
+    "p-adic": scene_p_adic,
+    "elliptic-cm": scene_elliptic_cm,
+    "formal-groups": scene_formal_groups,
+    "lattice-covolume": scene_lattice_covolume,
+    "kronecker-epstein": scene_kronecker_epstein,
 }
 
 

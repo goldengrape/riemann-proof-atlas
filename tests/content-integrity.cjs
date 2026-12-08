@@ -13,7 +13,7 @@ require("../docs/lessons.js");
 require("../docs/wolfram-labs.js");
 
 const course = window.COURSE;
-assert.equal(course.length, 52, "Expected 52 course nodes after Batch P1");
+assert.equal(course.length, 58, "Expected 58 course nodes after Batch P2");
 for (const row of course) {
   assert.ok(row.length === 8 || row.length === 9, `Dead columns in data.js for ${row[0]}: len=${row.length}`);
 }
