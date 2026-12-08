@@ -13,7 +13,7 @@ require("../docs/lessons.js");
 require("../docs/wolfram-labs.js");
 
 const course = window.COURSE;
-assert.equal(course.length, 43, "Expected 43 course nodes");
+assert.equal(course.length, 47, "Expected 47 course nodes after Batch P0");
 for (const row of course) {
   assert.ok(row.length === 8 || row.length === 9, `Dead columns in data.js for ${row[0]}: len=${row.length}`);
 }
@@ -39,8 +39,8 @@ for (const file of fs.readdirSync("labs").filter(f => f.endsWith(".json")).sort(
   Object.assign(labs, JSON.parse(fs.readFileSync(path.join("labs", file), "utf8")));
 }
 
-assert.equal(Object.keys(lessons).length, 43, "Expected 43 lessons");
-assert.equal(Object.keys(labs).length, 43, "Expected 43 labs");
+assert.equal(Object.keys(lessons).length, course.length, "Lesson count must match COURSE");
+assert.equal(Object.keys(labs).length, course.length, "Lab count must match COURSE");
 assert.deepEqual(window.SLOW_LESSONS, lessons, "docs/lessons.js out of sync with lessons/*.json");
 assert.deepEqual(window.WOLFRAM_LABS, labs, "docs/wolfram-labs.js out of sync with labs/*.json");
 
