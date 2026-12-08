@@ -66,8 +66,8 @@
     ],
     "code": "Module[{qBase = 18480, qs = {1, 4, 7, 13, 25}},\n Table[\n  If[!IntegerQ[q] || q < 1, \"Use positive integers.\",\n   Module[{qLift = LCM[qBase, q]},\n    {q, qLift, EulerPhi[qLift], FactorInteger[qLift]}\n   ]\n  ],\n  {q, qs}\n ]\n]",
     "expected": [
-      "q = 1, 4, 7 整除 18480 时 Q' 不变（EulerPhi = 5760）；q = 13 时升为 240240，q = 25 时升为 92400。",
-      "For q = 1, 4, 7 (dividing 18480), Q' stays 18480 with EulerPhi = 5760; q = 13 lifts to 240240 and q = 25 lifts to 92400."
+      "q = 1, 4, 7 整除 18480 时 Q' 不变（EulerPhi = 3840）；q = 13 时升为 240240（EulerPhi = 46080），q = 25 时升为 92400（EulerPhi = 19200）。",
+      "For q = 1, 4, 7 (dividing 18480), Q' stays 18480 with EulerPhi = 3840; q = 13 lifts to 240240 (EulerPhi = 46080) and q = 25 lifts to 92400 (EulerPhi = 19200)."
     ],
     "task": [
       "检验 q = 11 与 q = 17 时的合模因子分解有什么不同，并理解为何 11 不增大 Q'。",

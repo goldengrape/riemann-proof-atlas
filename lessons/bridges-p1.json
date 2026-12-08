@@ -1,0 +1,362 @@
+{
+  "analytic-cont": {
+    "lead": [
+      "幂级数只在收敛圆盘里直接给出数值，但解析函数的真实定义域远远更大。只要新圆盘与旧圆盘有开交集，唯一性定理就能把函数安全“接力”延伸到原收敛边界之外，并显露出隔离极点。",
+      "A power series defines an analytic function only inside its disk of convergence, yet the underlying function often extends much further. Overlapping disks with open intersections uniquely propagate the function past the boundary and reveal isolated poles."
+    ],
+    "terms": [
+      [
+        ["解析延拓与唯一性定理", "Analytic continuation & identity principle"],
+        ["若两个在连通区域解析的函数在某小开集（甚至有聚点的点列）上相等，则它们在整个连通区域上处处相等。", "If two holomorphic functions on a connected domain agree on any nonempty open subset (or sequence with an interior limit point), they agree identically across the domain."]
+      ],
+      [
+        ["孤立极点与 Laurent 主部", "Isolated pole & principal part"],
+        ["延拓过程中若出现 ⟦c/(s-s_0)^k⟧，函数仍称为亚纯函数；比如 ⟦\\zeta(s)-1/(s-1)⟧ 在全复平面整解析。", "If continuation leaves only negative-power terms ⟦c/(s-s_0)^k⟧, the function is meromorphic; for example, ⟦\\zeta(s)-1/(s-1)⟧ extends entire."]
+      ],
+      [
+        ["直接延拓 vs 函数方程延拓", "Direct continuation vs functional equation"],
+        ["利用分部求和可把 ⟦\\zeta(s)⟧ 先延拓到 ⟦\\Re s>0⟧；利用 ⟦\\theta⟧ 对称与 ⟦\\Gamma⟧ 因子则一步跨过临界带到全平面 ⟦\\mathbb C⟧。", "Summation by parts extends ⟦\\zeta(s)⟧ to ⟦\\Re s>0⟧, while ⟦\\theta⟧ symmetry and ⟦\\Gamma⟧ factors extend ⟦\\Lambda_\\zeta(s)⟧ to all of ⟦\\mathbb C⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "设 ⟦f_1⟧ 在区域 ⟦U_1⟧ 解析（例如 ⟦|z|<1⟧ 内的几何级数 ⟦\\sum_{n\\ge0}z^n⟧）。在靠近边界但尚未越界的内点 ⟦z_0\\in U_1⟧ 处，计算各阶导数。",
+        "Start with ⟦f_1⟧ holomorphic on ⟦U_1⟧ (such as ⟦\\sum_{n\\ge0}z^n⟧ on ⟦|z|<1⟧), and evaluate derivatives at an interior base point ⟦z_0\\in U_1⟧."
+      ],
+      [
+        "以 ⟦z_0⟧ 为新圆心写 Taylor 级数 ⟦f_2(z)=\\sum_{k\\ge0}\\frac{f_1^{(k)}(z_0)}{k!}(z-z_0)^k⟧，它在新收敛圆 ⟦U_2⟧ 内解析，且在交集 ⟦U_1\\cap U_2⟧ 与 ⟦f_1⟧ 一致。",
+        "Expand ⟦f_2(z)=\\sum_{k\\ge0}\\frac{f_1^{(k)}(z_0)}{k!}(z-z_0)^k⟧ on its disk ⟦U_2⟧; on the overlap ⟦U_1\\cap U_2⟧, ⟦f_2\\equiv f_1⟧."
+      ],
+      [
+        "若 ⟦U_2⟧ 伸出 ⟦U_1⟧ 外部，⟦f_2⟧ 就把函数定义推到 ⟦U_1\\cup U_2⟧ 上，且因身份定理不存在第二种粘合方式。",
+        "Whenever ⟦U_2\\setminus U_1\\neq\\emptyset⟧, ⟦f_2⟧ extends the function uniquely to ⟦U_1\\cup U_2⟧ by the identity principle."
+      ],
+      [
+        "对 ⟦\\zeta(s)⟧（⟦\\Re s>1⟧），分部求和给出 ⟪\\zeta(s)=\\frac{s}{s-1}-s\\int_1^\\infty \\{t\\}\\,t^{-s-1}\\,\\mathrm dt,⟫ 因为 ⟦0\\le\\{t\\}<1⟧，右侧积分在 ⟦\\Re s>0⟧ 绝对收敛，立即延拓出单极点 ⟦s=1⟧。",
+        "For ⟦\\zeta(s)⟧ in ⟦\\Re s>1⟧, partial summation gives ⟪\\zeta(s)=\\frac{s}{s-1}-s\\int_1^\\infty \\{t\\}\\,t^{-s-1}\\,\\mathrm dt,⟫ whose integral converges on ⟦\\Re s>0⟧ and exhibits the simple pole at ⟦s=1⟧."
+      ],
+      [
+        "同理，对非主特征 ⟦\\chi\\bmod q⟧，字符部分和有界使 ⟦L(s,\\chi)⟧ 在整个 ⟦\\Re s>0⟧ 均全纯无极点；这正是 Landau、三线定理和反抵消能进入临界带的原因。",
+        "Similarly, for nonprincipal ⟦\\chi\\bmod q⟧, bounded partial sums make ⟦L(s,\\chi)⟧ entire in ⟦\\Re s>0⟧, allowing Landau positivity, three-lines bounds, and no-cancellation to operate inside the critical strip."
+      ]
+    ],
+    "example": [
+      [
+        "几何级数 ⟦f_1(z)=\\sum_{n\\ge0}z^n⟧ 在 ⟦z=-1.5⟧ 发散；但在圆心 ⟦z_0=-1⟧ 展开 ⟦f_2(z)=\\frac12\\sum_{k\\ge0}(\\frac{z+1}{2})^k⟧（收敛半径 ⟦2⟧），在重叠点 ⟦z=-0.4⟧ 与 ⟦f_1(-0.4)=5/7⟧ 一致，而在 ⟦z=-1.5⟧ 给出精确延拓值 ⟦\\frac12/(1-(-1/4))=\\frac25⟧。",
+        "At ⟦z=-1.5⟧ the series ⟦\\sum z^n⟧ diverges, yet centering at ⟦z_0=-1⟧ gives ⟦f_2(z)=\\frac12\\sum_{k\\ge0}(\\frac{z+1}{2})^k⟧ (radius ⟦2⟧). Both agree at ⟦z=-0.4⟧ (⟦5/7⟧), and at ⟦z=-1.5⟧ the extension evaluates exactly to ⟦2/5⟧."
+      ]
+    ],
+    "figure": [
+      "蓝圆 ⟦U_1:|z|<1⟧ 因 ⟦z=1⟧ 处的红叉极点被阻断；以 ⟦z_0=-1⟧ 为圆心的绿圆 ⟦U_2:|z+1|<2⟧ 在蓝绿重叠区与 ⟦f_1⟧ 完全重合，并将解析域向左侧延拓至 ⟦z=-1.5⟧（金点，值 ⟦2/5⟧）。",
+      "Blue disk ⟦U_1:|z|<1⟧ hits the pole at ⟦z=1⟧ (cross). Centered at ⟦z_0=-1⟧, the mint disk ⟦U_2:|z+1|<2⟧ agrees identically on ⟦U_1\\cap U_2⟧ and extends analytically to ⟦z=-1.5\\Rightarrow 2/5⟧."
+    ],
+    "why": [
+      "如果没有解析延拓，Euler 乘积与 Dirichlet 级数全都止步于 ⟦\\Re s>1⟧，根本无法谈论临界带 ⟦0<\\Re s<1⟧ 内的零点或 ⟦\\Re s=1/2⟧。",
+      "Without analytic continuation, Euler products and Dirichlet series stay trapped in ⟦\\Re s>1⟧, making zeros in the critical strip undefined."
+    ],
+    "check": {
+      "q": [
+        "为什么以 ⟦z_0=-1⟧ 为圆心展开 ⟦1/(1-z)⟧ 时，新圆盘的半径恰好停在 ⟦2⟧，不能再大了？",
+        "Why does the Taylor expansion of ⟦1/(1-z)⟧ centered at ⟦z_0=-1⟧ stop at radius ⟦2⟧?"
+      ],
+      "a": [
+        "因为 ⟦z_0=-1⟧ 到最近奇点（极点 ⟦z=1⟧）的欧氏距离恰好是 ⟦|1-(-1)|=2⟧。",
+        "Because the Euclidean distance from ⟦z_0=-1⟧ to the nearest singularity (the pole at ⟦z=1⟧) is ⟦|1-(-1)|=2⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["NIST DLMF §25.2 · ζ 函数的解析延拓", "NIST DLMF §25.2 · Analytic continuation of ζ"],
+        "url": "https://dlmf.nist.gov/25.2"
+      }
+    ]
+  },
+  "dirichlet-series": {
+    "lead": [
+      "如果把幂级数 ⟦\\sum a_n z^n⟧ 里的 ⟦z^n⟧ 换成 ⟦n^{-s}⟧，收敛域就从“圆盘”变成“右半平面”。绝对收敛轴 ⟦\\sigma_a⟧ 与条件收敛轴 ⟦\\sigma_c⟧ 之间至多相距 ⟦1⟧，两者之间是所有计数与 Mellin 积分展开的舞台。",
+      "Replacing ⟦z^n⟧ by ⟦n^{-s}⟧ turns disks of convergence into right half-planes. The abscissa of conditional convergence ⟦\\sigma_c⟧ and absolute convergence ⟦\\sigma_a⟧ satisfy ⟦\\sigma_c\\le\\sigma_a\\le\\sigma_c+1⟧."
+    ],
+    "terms": [
+      [
+        ["Dirichlet 级数与绝对收敛轴 ⟦\\sigma_a⟧", "Dirichlet series & abscissa of absolute convergence"],
+        ["⟦F(s)=\\sum_{n=1}^\\infty a_n n^{-s}⟧，若在 ⟦\\sigma_0⟧ 处 ⟦\\sum |a_n|n^{-\\sigma_0}<\\infty⟧，则在全部右半平面 ⟦\\Re s\\ge\\sigma_0⟧ 绝对一致收敛；其下确界记为 ⟦\\sigma_a⟧。", "For ⟦F(s)=\\sum a_n n^{-s}⟧, absolute convergence at ⟦\\sigma_0⟧ guarantees uniform absolute convergence for ⟦\\Re s\\ge\\sigma_0⟧; the infimum of such reals is ⟦\\sigma_a⟧."]
+      ],
+      [
+        ["条件收敛轴 ⟦\\sigma_c⟧", "Abscissa of convergence ⟦\\sigma_c⟧"],
+        ["级数按部分和极限收敛的最小实部边界；在 ⟦\\Re s>\\sigma_c⟧ 内 ⟦F(s)⟧ 自动解析，且按半平面分部求和得 ⟦\\sigma_a-\\sigma_c\\le 1⟧。", "The infimal real abscissa where partial sums converge; ⟦F(s)⟧ is holomorphic on ⟦\\Re s>\\sigma_c⟧, with ⟦\\sigma_a-\\sigma_c\\le 1⟧."]
+      ],
+      [
+        ["系数乘积（Dirichlet 卷积）", "Dirichlet convolution"],
+        ["绝对收敛区两个级数相乘，新系数为 ⟦(a*b)(n)=\\sum_{d\\mid n}a(d)b(n/d)⟧；它把 ⟦\\zeta(s)\\cdot\\zeta(s)^{-1}=1⟧ 与 Möbius 反演连在一起。", "Multiplying Dirichlet series in ⟦\\Re s>\\sigma_a⟧ convolves coefficients via ⟦(a*b)(n)=\\sum_{d\\mid n}a(d)b(n/d)⟧, linking ⟦\\zeta\\cdot\\zeta^{-1}=1⟧ to Möbius inversion."]
+      ]
+    ],
+    "steps": [
+      [
+        "记 ⟦s=\\sigma+it⟧，则 ⟦|n^{-s}|=n^{-\\sigma}⟧。一旦在实点 ⟦\\sigma_0⟧ 绝对收敛，对一切 ⟦\\sigma\\ge\\sigma_0⟧ 都有 ⟦|a_n n^{-s}|\\le |a_n|n^{-\\sigma_0}⟧，按 Weierstrass M 判别法在右半平面内一致收敛且解析。",
+        "Writing ⟦s=\\sigma+it⟧ gives ⟦|n^{-s}|=n^{-\\sigma}⟧. Absolute convergence at ⟦\\sigma_0⟧ bounds every term uniformly on ⟦\\Re s\\ge\\sigma_0⟧, ensuring holomorphy there."
+      ],
+      [
+        "若在 ⟦s_0=\\sigma_0+it_0⟧ 条件收敛（一般项至少有界 ⟦|a_n|n^{-\\sigma_0}=O(1)⟧），那么对任意 ⟦\\delta>1⟧，⟦\\sum |a_n|n^{-(\\sigma_0+\\delta)}\\ll\\sum n^{-\\delta}<\\infty⟧，因此 ⟦\\sigma_a\\le\\sigma_c+1⟧。",
+        "Boundedness of terms at conditional convergence gives ⟦|a_n|\\ll n^{\\sigma_0}⟧, so ⟦\\sum |a_n|n^{-(\\sigma_0+1+\\varepsilon)}<\\infty⟧, yielding ⟦\\sigma_a\\le\\sigma_c+1⟧."
+      ],
+      [
+        "利用 Abel 分部求和（令 ⟦A(x)=\\sum_{n\\le x}a_n n^{-s_0}⟧）可证明：若级数在 ⟦s_0⟧ 收敛，则在以 ⟦s_0⟧ 为顶点向右张开的任何角域（Stolz 角）内一致收敛。",
+        "Using summation by parts with ⟦A(x)=\\sum_{n\\le x}a_n n^{-s_0}⟧ shows convergence at ⟦s_0⟧ implies uniform convergence on every right Stolz sector ⟦|\\arg(s-s_0)|<\\pi/2-\\delta⟧."
+      ],
+      [
+        "对于 ⟦\\zeta(s)=\\sum n^{-s}⟧，调和级数发散而 ⟦p⟧ 级数在 ⟦\\sigma>1⟧ 收敛，因此 ⟦\\sigma_c=\\sigma_a=1⟧；非负系数时由 Landau 定理在实点 ⟦\\sigma_c⟧ 必遇奇性。",
+        "For ⟦\\zeta(s)=\\sum n^{-s}⟧, positive terms match both axes at ⟦\\sigma_c=\\sigma_a=1⟧, where Landau’s theorem predicts a singularity at ⟦s=1⟧."
+      ],
+      [
+        "对交替级数（如 ⟦\\eta(s)=\\sum(-1)^{n-1}n^{-s}=(1-2^{1-s})\\zeta(s)⟧），抵消把 ⟦\\sigma_c⟧ 降到 ⟦0⟧，而绝对收敛仍在 ⟦\\sigma_a=1⟧；非平凡 Dirichlet 特征正是通过同样机制获得临界带内收敛。",
+        "For alternating ⟦\\eta(s)=\\sum(-1)^{n-1}n^{-s}⟧, sign cancellation lowers ⟦\\sigma_c=0⟧ while keeping ⟦\\sigma_a=1⟧; nontrivial Dirichlet characters achieve ⟦\\sigma_c=0⟧ by the exact same mechanism."
+      ]
+    ],
+    "example": [
+      [
+        "交错级数 ⟦\\eta(s)=\\sum_{n=1}^\\infty(-1)^{n-1}n^{-s}⟧ 取 ⟦s=1⟧ 时收敛到 ⟦\\log 2\\approx0.69315⟧，但加绝对值后变成发散调和级数 ⟦\\sum 1/n⟧；所以 ⟦\\eta(s)⟧ 严丝合缝实现了最大间隙 ⟦\\sigma_a-\\sigma_c=1-0=1⟧。",
+        "At ⟦s=1⟧, ⟦\\eta(1)=1-1/2+1/3-\\cdots=\\log 2\\approx0.69315⟧ converges conditionally while ⟦\\sum 1/n=\\infty⟧, saturating the gap ⟦\\sigma_a-\\sigma_c=1-0=1⟧."
+      ]
+    ],
+    "figure": [
+      "用 ⟦\\eta(s)⟧ 展示复平面三条垂直分界：粉区 ⟦\\sigma<0⟧ 发散，金带 ⟦0<\\sigma<1⟧ 仅条件收敛，绿区 ⟦\\sigma>1⟧ 绝对收敛（在右边界 ⟦\\sigma_a=1⟧ 上 ⟦\\eta(1)=\\log 2⟧）。",
+      "Convergence regions for ⟦\\eta(s)⟧: divergent in pink (⟦\\sigma<0⟧), conditionally convergent in gold (⟦0<\\sigma<1⟧), and absolutely convergent in mint (⟦\\sigma>1⟧), with gold marker ⟦\\eta(1)=\\log 2⟧."
+    ],
+    "why": [
+      "把“收敛半径 ⟦R⟧”精准翻译成适用于乘法数论的“收敛轴 ⟦\\sigma_c,\\sigma_a⟧”，为 Mellin 变换、Landau 正性与 Perron 移线确立垂直参考边界。",
+      "Translates power-series radii into vertical half-planes tailored to multiplicative arithmetic, fixing exact reference lines for Mellin transforms, Landau positivity, and Perron contour shifts."
+    ],
+    "check": {
+      "q": [
+        "为什么 ⟦\\zeta(s)⟧ 的绝对收敛轴和条件收敛轴重合在 ⟦1⟧，而非平凡 Dirichlet ⟦L(s,\\chi)⟧ 的条件收敛轴能退到 ⟦0⟧？",
+        "Why do ⟦\\sigma_c⟧ and ⟦\\sigma_a⟧ coincide at ⟦1⟧ for ⟦\\zeta(s)⟧, while ⟦\\sigma_c=0<1=\\sigma_a⟧ for nontrivial Dirichlet ⟦L(s,\\chi)⟧?"
+      ],
+      "a": [
+        "因为 ⟦\\zeta(s)⟧ 系数全正 ⟦1\\ge0⟧，部分和从不抵消；而任意非平凡特征 ⟦\\chi\\bmod q⟧ 的部分和被周期性有界控制 ⟦|\\sum_{n\\le x}\\chi(n)|\\le\\varphi(q)⟧，分部求和使 ⟦\\Re s>0⟧ 收敛。",
+        "Because ⟦\\zeta⟧ has all positive coefficients with zero cancellation, whereas partial sums of any nontrivial character ⟦\\chi\\bmod q⟧ stay bounded, making ⟦L(s,\\chi)⟧ converge cleanly for ⟦\\Re s>0⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["Apostol 解析数论 · §11 Dirichlet 级数基本性质", "NIST DLMF §25.1 · ζ and Dirichlet series"],
+        "url": "https://dlmf.nist.gov/25.1"
+      }
+    ]
+  },
+  "dirichlet-L": {
+    "lead": [
+      "用完全积性周期函数（Dirichlet 特征 ⟦\\chi(n)⟧）去加权调和系数 ⟦n^{-s}⟧，就把单条 ⟦\\zeta(s)⟧ 展开成一整个 ⟦L(s,\\chi)⟧ 家族：既拥有素数 Euler 乘积，又按模 ⟦q⟧ 剩余类拆解算术信息。",
+      "Weighting ⟦n^{-s}⟧ by a completely multiplicative periodic Dirichlet character ⟦\\chi(n)⟧ unfolds ⟦\\zeta(s)⟧ into the family ⟦L(s,\\chi)⟧—preserving Euler products while isolating primes by residue class modulo ⟦q⟧."
+    ],
+    "terms": [
+      [
+        ["Dirichlet 特征 ⟦\\chi\\bmod q⟧", "Dirichlet character ⟦\\chi\\bmod q⟧"],
+        ["把群特征 ⟦(\\mathbb Z/q\\mathbb Z)^\\times\\to S^1⟧ 延伸到全体整数：⟦\\chi(mn)=\\chi(m)\\chi(n)⟧，且 ⟦\\gcd(n,q)>1\\Rightarrow\\chi(n)=0⟧。", "Extending a character of ⟦(\\mathbb Z/q\\mathbb Z)^\\times⟧ to ⟦\\mathbb Z⟧ by setting ⟦\\chi(n)=0⟧ when ⟦\\gcd(n,q)>1⟧ gives a completely multiplicative periodic sequence mod ⟦q⟧."]
+      ],
+      [
+        ["本原特征与导子（conductor）", "Primitive character & conductor"],
+        ["若 ⟦\\chi\\bmod q⟧ 不能从更小模数 ⟦q_0\\mid q⟧ 的特征通过删去几个 Euler 因子诱导而来，则称 ⟦\\chi⟧ 本原；此时对称函数方程无缺因子。", "A character mod ⟦q⟧ is primitive if it is not induced from any proper divisor ⟦q_0\\mid q⟧; primitive characters satisfy symmetric functional equations without missing Euler factors."]
+      ],
+      [
+        ["对数导数分离剩余类", "Logarithmic derivative & residue filter"],
+        ["⟪-\\frac{L'(s,\\chi)}{L(s,\\chi)}=\\sum_{n=1}^\\infty\\frac{\\Lambda(n)\\chi(n)}{n^s},⟫ 按特征正交取线性组合即可挑出 ⟦n\\equiv a\\pmod{q}⟧ 的素数幂权重。", "⟪-\\frac{L'(s,\\chi)}{L(s,\\chi)}=\\sum_{n=1}^\\infty\\frac{\\Lambda(n)\\chi(n)}{n^s},⟫ so averaging over characters modulo ⟦q⟧ isolates prime powers in a residue class ⟦a\\bmod q⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "对任意特征 ⟦\\chi\\bmod q⟧，定义级数 ⟦L(s,\\chi)=\\sum_{n=1}^\\infty\\chi(n)n^{-s}⟧；因 ⟦|\\chi(n)|\\le 1⟧，在 ⟦\\Re s>1⟧ 绝对收敛。",
+        "For any character ⟦\\chi\\bmod q⟧, define ⟦L(s,\\chi)=\\sum_{n\\ge 1}\\chi(n)n^{-s}⟧, which converges absolutely for ⟦\\Re s>1⟧ since ⟦|\\chi(n)|\\le 1⟧."
+      ],
+      [
+        "因为 ⟦\\chi⟧ 完全积性，唯一分解直接给出 Euler 乘积 ⟪L(s,\\chi)=\\prod_p\\bigl(1-\\chi(p)p^{-s}\\bigr)^{-1}\\qquad(\\Re s>1).⟫",
+        "Complete multiplicativity and unique factorization yield the Euler product ⟪L(s,\\chi)=\\prod_p\\bigl(1-\\chi(p)p^{-s}\\bigr)^{-1}\\qquad(\\Re s>1).⟫"
+      ],
+      [
+        "主特征 ⟦\\chi_0\\bmod q⟧ 在 ⟦\\gcd(n,q)=1⟧ 时取 1，所以 ⟦L(s,\\chi_0)=\\zeta(s)\\prod_{p\\mid q}(1-p^{-s})⟧，在 ⟦s=1⟧ 有简单极点。",
+        "The principal character satisfies ⟦L(s,\\chi_0)=\\zeta(s)\\prod_{p\\mid q}(1-p^{-s})⟧, inheriting a simple pole at ⟦s=1⟧."
+      ],
+      [
+        "对于非主特征 ⟦\\chi\\ne\\chi_0⟧，单周期和为零，分部求和使 ⟦L(s,\\chi)⟧ 解析延拓至整个右半平面 ⟦\\Re s>0⟧ 且无极点。",
+        "For every nonprincipal ⟦\\chi\\ne\\chi_0⟧, full-period sums vanish, so summation by parts extends ⟦L(s,\\chi)⟧ holomorphically to ⟦\\Re s>0⟧."
+      ],
+      [
+        "当 ⟦\\chi\\bmod q⟧ 为本原特征（奇偶性 ⟦\\kappa\\in\\{0,1\\}⟧ 由 ⟦\\chi(-1)=(-1)^\\kappa⟧ 定出）时，补全函数 ⟦\\Lambda(s,\\chi)=(q/\\pi)^{(s+\\kappa)/2}\\Gamma(\\frac{s+\\kappa}{2})L(s,\\chi)⟧ 满足 ⟦\\Lambda(s,\\chi)=\\varepsilon(\\chi)\\Lambda(1-s,\\overline{\\chi})⟧（⟦|\\varepsilon(\\chi)|=1⟧）。",
+        "When ⟦\\chi\\bmod q⟧ is primitive with parity ⟦\\chi(-1)=(-1)^\\kappa\\,(\\kappa\\in\\{0,1\\})⟧, ⟦\\Lambda(s,\\chi)=(q/\\pi)^{(s+\\kappa)/2}\\Gamma(\\frac{s+\\kappa}{2})L(s,\\chi)⟧ obeys ⟦\\Lambda(s,\\chi)=\\varepsilon(\\chi)\\Lambda(1-s,\\overline{\\chi})⟧ with ⟦|\\varepsilon(\\chi)|=1⟧."
+      ]
+    ],
+    "example": [
+      [
+        "模 4 唯一本原非平凡特征 ⟦\\chi_4(1)=1,\\chi_4(3)=-1,\\chi_4(2)=\\chi_4(4)=0⟧（⟦\\kappa=1⟧）。取 ⟦s=1⟧ 即得经典的 Leibniz 级数 ⟦L(1,\\chi_4)=1-\\tfrac13+\\tfrac15-\\tfrac17+\\cdots=\\frac{\\pi}{4}\\approx0.7854⟧；前 3 项部分和依次为 ⟦1,\\tfrac23,\\tfrac{13}{15}⟧，交替逼近极限。",
+        "The primitive character mod 4 takes ⟦\\chi_4(1)=1,\\chi_4(3)=-1⟧ and 0 on evens (⟦\\kappa=1⟧). At ⟦s=1⟧ it evaluates to ⟦L(1,\\chi_4)=1-\\tfrac13+\\tfrac15-\\cdots=\\frac{\\pi}{4}\\approx0.7854⟧; partial sums ⟦1,\\tfrac23,\\tfrac{13}{15},\\dots⟧ bracket the limit."
+      ]
+    ],
+    "figure": [
+      "横轴为部分和项数 ⟦N=1\\dots13⟧，蓝折线描绘 ⟦L(1,\\chi_4)⟧ 部分和 ⟦S_N=\\sum_{k=0}^{N-1}\\frac{(-1)^k}{2k+1}⟧ 交替贴向金虚线 ⟦\\pi/4\\approx0.7854⟧（高于极限用金点、低于极限用绿点）。",
+      "Partial sums ⟦S_N⟧ of ⟦L(1,\\chi_4)⟧ for ⟦N=1\\dots13⟧ alternating across the dashed limit ⟦\\pi/4\\approx0.7854⟧ (gold above, mint below)."
+    ],
+    "why": [
+      "没有 ⟦L(s,\\chi)⟧ 就无法把模 ⟦Q=18480⟧ 的素数同余和二次扭转特征 ⟦\\chi_d⟧ 同时接入复分析，也无法写下零密度或 GRH 目标表述。",
+      "⟦L(s,\\chi)⟧ is the exact bridge turning congruence arithmetic mod ⟦Q=18480⟧ and quadratic twists ⟦\\chi_d⟧ into analytic functions inside the critical strip."
+    ],
+    "check": {
+      "q": [
+        "非本原特征诱导的 ⟦L(s,\\chi)⟧ 与其本原生成元 ⟦L(s,\\chi^*)⟧ 相比，零点会出现在临界带内部不同位置吗？",
+        "Does an imprimitive character’s ⟦L(s,\\chi)⟧ introduce any new zeros inside ⟦0<\\Re s<1⟧ compared to its primitive generator ⟦L(s,\\chi^*)⟧?"
+      ],
+      "a": [
+        "不会：相差的有限个乘子 ⟦(1-\\chi^*(p)p^{-s})⟧ 的零点全部落在虚轴 ⟦\\Re s=0⟧ 上，因此临界带 ⟦0<\\Re s<1⟧ 内的所有非平凡零点完全相同。",
+        "No: the missing Euler factors ⟦(1-\\chi^*(p)p^{-s})⟧ vanish only on ⟦\\Re s=0⟧, leaving nontrivial zeros inside ⟦0<\\Re s<1⟧ identical."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["NIST DLMF §25.15 · Dirichlet L 函数", "NIST DLMF §25.15 · Dirichlet L-functions"],
+        "url": "https://dlmf.nist.gov/25.15"
+      }
+    ]
+  },
+  "perron": {
+    "lead": [
+      "怎么把垂直线 ⟦\\Re s=c>1⟧ 上的解析和 ⟦F(s)⟧ 变成有限截断算术和 ⟦\\sum_{n\\le x}a_n⟧？关键是一枚“开关核” ⟦\\frac{1}{2\\pi i}\\int_{c-iT}^{c+iT}(x/n)^s\\frac{\\mathrm ds}{s}⟧——然后把积分围道向左移过极点，留下主项与零点贡献。",
+      "How does an analytic Dirichlet series on ⟦\\Re s=c>1⟧ turn back into finite arithmetic sums ⟦\\sum_{n\\le x}a_n⟧? By integrating ⟦F(s)x^s/s⟧ on a truncated vertical segment and shifting the contour leftward across poles and zeros."
+    ],
+    "terms": [
+      [
+        ["不连续核与截断误差", "Discontinuous kernel & truncation error"],
+        ["对完整竖线 ⟦(c-i\\infty,c+i\\infty)⟧（⟦c>0⟧），积分 ⟦\\frac{1}{2\\pi i}\\int y^s\\frac{\\mathrm ds}{s}⟧ 在 ⟦y>1⟧ 为 ⟦1⟧、⟦0<y<1⟧ 为 ⟦0⟧；截断到 ⟦|\\Im s|\\le T⟧ 引入 ⟦O(\\min(1,(T|\\log y|)^{-1}))⟧ 误差。", "Along ⟦(c-i\\infty,c+i\\infty)⟧ (⟦c>0⟧), ⟦\\frac{1}{2\\pi i}\\int y^s\\frac{\\mathrm ds}{s}⟧ acts as ⟦1_{y>1}⟧; finite cutoff ⟦T⟧ yields explicit error ⟦O(\\min(1,(T|\\log y|)^{-1}))⟧."]
+      ],
+      [
+        ["平滑阶跃权重", "Smoothed weight improvement"],
+        ["把 ⟦x^s/s⟧ 换成高次分母如 ⟦y^s/(z(z+1))⟧（正是 Mellin 课里的线性斜坡核），围道积分在竖方向按 ⟦T^{-2}⟧ 绝对收敛，避免边界跳跃误差。", "Replacing ⟦s^{-1}⟧ by higher-decay denominators like ⟦(z(z+1))^{-1}⟧ turns the kernel into a continuous ramp converging as ⟦T^{-2}⟧ without boundary Gibbs terms."]
+      ],
+      [
+        ["向左移线与留数和", "Leftward shift & residue sum"],
+        ["沿矩形把右竖线 ⟦\\sigma=c⟧ 向左推至 ⟦\\sigma'<1⟧；由 Cauchy 留数定理，右竖线积分等于盒内各极点留数总和加上左边界与上下横边。", "Deforming ⟦\\sigma=c⟧ left to ⟦\\sigma'⟧ trades the arithmetic sum for residues inside the box plus three explicitly bounded boundary sides."]
+      ]
+    ],
+    "steps": [
+      [
+        "在 ⟦c>\\max(1,\\sigma_a)⟧ 上绝对一致收敛允许交换求和与有限积分：⟪\\frac{1}{2\\pi i}\\int_{c-iT}^{c+iT}F(s)\\frac{x^s}{s}\\,\\mathrm ds=\\sum_{n=1}^\\infty a_n\\,\\frac{1}{2\\pi i}\\int_{c-iT}^{c+iT}\\left(\\frac{x}{n}\\right)^s\\frac{\\mathrm ds}{s}.⟫",
+        "Absolute convergence on ⟦c>\\max(1,\\sigma_a)⟧ lets us interchange summation and finite integration: ⟪\\frac{1}{2\\pi i}\\int_{c-iT}^{c+iT}F(s)\\frac{x^s}{s}\\,\\mathrm ds=\\sum_{n=1}^\\infty a_n\\,\\frac{1}{2\\pi i}\\int_{c-iT}^{c+iT}\\left(\\frac{x}{n}\\right)^s\\frac{\\mathrm ds}{s}.⟫"
+      ],
+      [
+        "估算每一项核积分：当 ⟦x/n>1⟧ 时把微矩形向左封闭拾取 ⟦s=0⟧ 留数 ⟦1⟧；当 ⟦x/n<1⟧ 时向右封闭无极点得 ⟦0⟧，余下水平边贡献随 ⟦1/(T|\\log(x/n)|)⟧ 衰减。",
+        "When ⟦x/n>1⟧, closing left captures the pole at ⟦s=0⟧ (giving ⟦1⟧); when ⟦x/n<1⟧, closing right captures no pole (giving ⟦0⟧), up to horizontal truncation bounds decaying like ⟦(T|\\log(x/n)|)^{-1}⟧."
+      ],
+      [
+        "若用 ⟦F(s)=-\\zeta'(s)/\\zeta(s)⟧，在矩形 ⟦\\sigma'\\le\\Re s\\le c,\\,|t|\\le T⟧ 内部，主极点 ⟦s=1⟧ 的留数是主项 ⟦x⟧，每个 ⟦\\zeta⟧ 非平凡零点 ⟦\\rho⟧ 贡献 ⟦-x^\\rho/\\rho⟧。",
+        "Taking ⟦F=-\\zeta'/\\zeta⟧ inside the box ⟦\\sigma'\\le\\Re s\\le c,\\,|t|\\le T⟧, the pole at ⟦s=1⟧ contributes ⟦x⟧ while each nontrivial zero ⟦\\rho⟧ contributes ⟦-x^\\rho/\\rho⟧."
+      ],
+      [
+        "左竖边与上下横边上的 ⟦x^{\\sigma'}⟧ 和 ⟦L'/L⟧ 增长均受零自由区域或 Lindelöf 型界控制；因此“没有右侧零点”立刻压低全部 ⟦|x^\\rho|=x^{\\Re\\rho}⟧。",
+        "Bounds on the shifted vertical edge ⟦\\sigma'⟧ and horizontal caps convert zero-free regions for ⟦L(s,\\chi)⟧ directly into error control on ⟦\\sum_{n\\le x}\\Lambda(n)\\chi(n)⟧."
+      ],
+      [
+        "这阐明了为何两尺度 PNT（第二截点 ⟦x_1⟧）和显式公式都能用固定高度 ⟦T⟧ 围道移线定量证明。",
+        "This quantifies how fixed-modulus PNT at the secondary cutoff ⟦x_1⟧ extracts error savings directly from contour shifting."
+      ]
+    ],
+    "example": [
+      [
+        "对于 ⟦F(s)=\\zeta(s)⟧ 靠近极点 ⟦s=1⟧ 的奇部 ⟦\\frac{1}{s-1}⟧，被积函数 ⟦\\frac{1}{s-1}\\frac{x^s}{s}⟧ 在 ⟦s=1⟧ 处是一阶极点，其留数正是 ⟦\\left.\\frac{x^s}{s}\\right|_{s=1}=x⟧——一步提取计数主项 ⟦x⟧（同样对 ⟦-\\zeta'/\\zeta⟧ 得出素数主项 ⟦x⟧）。",
+        "Since ⟦\\zeta(s)⟧ has principal part ⟦1/(s-1)⟧ at ⟦s=1⟧, the residue of ⟦\\frac{1}{s-1}\\frac{x^s}{s}⟧ at ⟦s=1⟧ is ⟦x^1/1=x⟧—extracting the main counting term ⟦x⟧ directly from a single pole."
+      ]
+    ],
+    "figure": [
+      "复平面上的矩形围道：蓝线代表右端绝对收敛竖线 ⟦c+it\\,(\\uparrow)⟧，紫虚与左竖线将积分向左推过简单极点 ⟦s=1⟧（金虚圆），留数定理放出主项 ⟦\\mathrm{Res}_{s=1}=x⟧。",
+      "Rectangular contour deformation: the blue source line ⟦c>1⟧ (upward) shifts left across ⟦s=1⟧ (gold ring) to ⟦\\sigma'<1⟧ (downward violet), emitting the residue main term ⟦x⟧."
+    ],
+    "why": [
+      "Perron 公式是连接复平面零点与实轴素数误差和的唯一双向齿轮：本课解释等差数列 PNT 为何需要“无零点区域 + 截断移线”而不是单一三角不等式。",
+      "Perron’s formula is the precise gear linking complex zeros to prime counting errors, clarifying why PNT in progressions requires both a zero-free strip and contour shifting."
+    ],
+    "check": {
+      "q": [
+        "为什么右半平面取竖直边界 ⟦\\sigma=c>1⟧ 时，要尽量让 ⟦c=1+1/\\log x⟧ 接近 ⟦1⟧，不能选得很大？",
+        "Why choose ⟦c=1+1/\\log x⟧ just right of ⟦1⟧ in truncated Perron instead of taking ⟦c=10⟧?"
+      ],
+      "a": [
+        "因为余项大小随因子 ⟦x^c⟧ 放大；令 ⟦c=1+1/\\log x⟧ 使 ⟦x^c=e\\cdot x⟧ 只产生常数倍率 ⟦e⟧，而取 ⟦c=10⟧ 会把截断误差炸成 ⟦x^{10}⟧。",
+        "Because horizontal and truncation terms carry a factor ⟦x^c⟧; taking ⟦c=1+1/\\log x⟧ keeps ⟦x^c=e\\cdot x⟧ bounded by ⟦e x⟧ instead of blowing errors up to ⟦x^{10}⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["Davenport 乘法数论 §17 · 显式公式与 Perron 围道", "NIST DLMF §25.16 · Summatory formulas"],
+        "url": "https://dlmf.nist.gov/25.16"
+      }
+    ]
+  },
+  "zero-free": {
+    "lead": [
+      "为什么 ⟦3+4\\cos\\theta+\\cos 2\\theta\\ge0⟧ 能把 ⟦\\zeta⟧ 与 Dirichlet ⟦L⟧ 函数的零点推离直线 ⟦\\Re s=1⟧？而且零点越远离 ⟦\\Re s=1⟧，素数计数的误差余项就衰减得越快。",
+      "Why does the trigonometric inequality ⟦3+4\\cos\\theta+\\cos 2\\theta\\ge0⟧ repel zeros of ⟦\\zeta⟧ and ⟦L(s,\\chi)⟧ away from ⟦\\Re s=1⟧? Pushing zeros strictly left of ⟦1⟧ translates directly via Perron’s shift into prime-error decay."
+    ],
+    "terms": [
+      [
+        ["非负三角恒等式", "Nonnegative cosine inequality"],
+        ["对任何实角度 ⟦\\theta\\in\\mathbb R⟧，⟦3+4\\cos\\theta+\\cos 2\\theta=2(1+\\cos\\theta)^2\\ge0⟧；用 ⟦\\theta=t\\log p⟧ 使三项 Euler 乘积指数同时保持非负。", "Because ⟦3+4\\cos\\theta+\\cos 2\\theta=2(1+\\cos\\theta)^2\\ge0⟧ for all ⟦\\theta⟧, substituting ⟦\\theta=t\\log p⟧ ensures positive linear combinations in Euler products."]
+      ],
+      [
+        ["经典零自由区域", "Classical zero-free region"],
+        ["除了至多一个实 Siegel 零点（固定模 ⟦Q⟧ 下不影响渐近阶，仅贡献 ⟦O(x^{-c})⟧ 常数依赖）外，所有 ⟦L(s,\\chi)⟧ 在 ⟦\\sigma\\ge 1-\\frac{c}{\\log(|t|+3)}⟧ 内无零点。", "Up to a potential real exceptional zero (harmless as a ⟦Q⟧-constant for fixed modulus), ⟦L(s,\\chi)⟧ has no zeros in ⟦\\sigma\\ge 1-\\frac{c}{\\log(|t|+3)}⟧."]
+      ],
+      [
+        ["最优平衡对数节省", "Balanced error saving"],
+        ["在曲线 ⟦\\sigma(T)⟧ 左移并优化截断高度 ⟦T⟧ 后，经典 PNT 误差形如 ⟦O(x\\exp(-c_1\\sqrt{\\log x}))⟧——虽远强于 ⟦x/\\log x⟧，但只有 GRH（整条右半平面无零点）才能降到 ⟦x^{1/2+\\varepsilon}⟧。", "Balancing contour shift ⟦1-c/\\log T⟧ with ⟦T⟧ yields ⟦O(x\\exp(-c_1\\sqrt{\\log x}))⟧ savings—enough for fixed-modulus PNT at ⟦x_1⟧, while GRH is needed for ⟦x^{1/2+\\varepsilon}⟧."]
+      ]
+    ],
+    "steps": [
+      [
+        "由 Euler 乘积取实部对数：在 ⟦\\sigma>1⟧ 处，⟪\\log|L^3(\\sigma,\\chi_0)L^4(\\sigma+it,\\chi)L(\\sigma+2it,\\chi^2)|=\\sum_{n=2}^\\infty\\frac{\\Lambda(n)\\Re(\\cdots)}{n^\\sigma\\log n}.⟫",
+        "Taking log magnitudes in ⟦\\sigma>1⟧ gives ⟪\\log|L^3(\\sigma,\\chi_0)L^4(\\sigma+it,\\chi)L(\\sigma+2it,\\chi^2)|=\\sum_{n=2}^\\infty\\frac{\\Lambda(n)}{n^\\sigma\\log n}\\Re\\bigl(3+4\\chi(n)n^{-it}+\\chi^2(n)n^{-2it}\\bigr).⟫"
+      ],
+      [
+        "因为特征满足 ⟦|\\chi(n)|=0,1⟧，当 ⟦\\chi(n)=e^{i\\alpha}⟧ 时，括号实部为 ⟦3+4\\cos(\\alpha-t\\log n)+\\cos(2\\alpha-2t\\log n)=2(1+\\cos(\\cdot))^2\\ge0⟧。",
+        "For primes not dividing ⟦q⟧, ⟦\\chi(n)=e^{i\\alpha}⟧ yields ⟦3+4\\cos(\\alpha-t\\log n)+\\cos(2\\alpha-2t\\log n)=2(1+\\cos(\\cdot))^2\\ge0⟧."
+      ],
+      [
+        "两边取指数得关键下界：对所有 ⟦\\sigma>1⟧ 成立 ⟦|L(\\sigma,\\chi_0)|^3|L(\\sigma+it,\\chi)|^4|L(\\sigma+2it,\\chi^2)|\\ge 1⟧。",
+        "Exponentiating gives the key lower bound for all ⟦\\sigma>1⟧: ⟦|L(\\sigma,\\chi_0)|^3|L(\\sigma+it,\\chi)|^4|L(\\sigma+2it,\\chi^2)|\\ge 1⟧."
+      ],
+      [
+        "若 ⟦L(\\beta+it,\\chi)=0⟧ 而 ⟦\\beta⟧ 太靠近 ⟦1⟧（且 ⟦t\\ne0⟧），用 Jensen / Borel–Carathéodory 对导数估上界：当 ⟦\\sigma\\to 1^+⟧ 时 ⟦L^3(\\sigma)\\sim(\\sigma-1)^{-3}⟧ 与零点贡献 ⟦(\\sigma-\\beta)^4⟧ 矛盾。",
+        "If a zero ⟦\\rho=\\beta+it⟧ lies too close to ⟦1⟧ (with ⟦|t|\\gg 1⟧ or ⟦\\chi^2\\ne\\chi_0⟧), the ⟦(\\sigma-1)^{-3}⟧ pole growth cannot beat a 4th-power vanishing ⟦(\\sigma-\\beta)^4⟧ unless ⟦1-\\beta\\gg 1/\\log(|t|+3)⟧."
+      ],
+      [
+        "从而得到贴近 ⟦\\Re s=1⟧ 的狭窄绿带零自由区。它配合两尺度恒等式在极远截点 ⟦x_1\\approx\\exp(x^{\\varepsilon/6})⟧ 给出精确幂次节省：⟦\\exp(-c_1\\sqrt{\\log x_1})\\le x^{-c'}⟧！",
+        "This establishes the narrow zero-free corridor left of ⟦\\Re s=1⟧. Evaluated at the huge secondary cutoff ⟦x_1\\approx\\exp(x^{\\varepsilon/6})⟧, ⟦\\exp(-c_1\\sqrt{\\log x_1})⟧ turns logarithmic savings into genuine powers of ⟦x⟧."
+      ]
+    ],
+    "example": [
+      [
+        "当两尺度第二截点取为 ⟦x_1=\\exp(x^{\\varepsilon/6})⟧ 时，⟦\\sqrt{\\log x_1}=x^{\\varepsilon/12}⟧，所以经典素数定理误差 ⟦\\exp(-c_1\\sqrt{\\log x_1})=\\exp(-c_1 x^{\\varepsilon/12})⟧ 在充分大 ⟦x⟧ 时比任意负幂 ⟦x^{-1}⟧ 都衰减得更快。",
+        "At the huge secondary cutoff ⟦x_1=\\exp(x^{\\varepsilon/6})⟧, ⟦\\sqrt{\\log x_1}=x^{\\varepsilon/12}⟧, so the classical PNT factor ⟦\\exp(-c_1\\sqrt{\\log x_1})=\\exp(-c_1 x^{\\varepsilon/12})⟧ beats every power ⟦x^{-A}⟧ for large ⟦x⟧."
+      ]
+    ],
+    "figure": [
+      "复平面竖带 ⟦1/2\\le\\Re s\\le 1⟧：金曲线 ⟦\\sigma=1-\\frac{c}{\\log(|t|+3)}⟧ 与右边界绿线 ⟦\\Re s=1⟧ 之间夹出的青绿阴影即是经典零自由区；此处 ⟦L(s,\\chi)\\ne0⟧。",
+      "Vertical strip ⟦1/2\\le\\Re s\\le 1⟧: the mint shaded corridor bounded on the left by the gold curve ⟦\\sigma=1-c/\\log(|t|+3)⟧ and on the right by ⟦\\Re s=1⟧ is the classical zero-free region."
+    ],
+    "why": [
+      "解答了两尺度课中最巧妙的一个疑问：为什么固定模 ⟦Q⟧ 的经典 PNT 没有任何未证明猜想，却能在极大第二截点 ⟦x_1⟧ 上压出远胜幂次的误差控制。",
+      "Explains why fixed-modulus PNT needs zero unproved conjectures yet yields super-polynomial error savings when applied at the huge secondary cutoff ⟦x_1⟧."
+    ],
+    "check": {
+      "q": [
+        "如果在 ⟦\\sigma=1⟧ 处证明 ⟦L(1,\\chi)\\ne0⟧（实二次特征），还能继续只靠 ⟦3+4\\cos\\theta+\\cos 2\\theta⟧ 在 ⟦t=0⟧ 推出矛盾吗？",
+        "Can ⟦3+4\\cos\\theta+\\cos 2\\theta⟧ alone prove ⟦L(1,\\chi)\\ne0⟧ for a real quadratic character at ⟦t=0⟧?"
+      ],
+      "a": [
+        "不能：当 ⟦\\chi^2=\\chi_0⟧ 且 ⟦t=0⟧ 时，三个因子在 ⟦s=1⟧ 重叠为同一个实点，需要额外的非负系数论证（如 Landau / Dirichlet 类数公式）排除实点 ⟦s=1⟧ 的零点。",
+        "No: when ⟦\\chi^2=\\chi_0⟧ and ⟦t=0⟧, the pole and putative zero collide at ⟦s=1⟧; separate real-character arguments (e.g., nonnegative Dirichlet series or class-number lower bounds) show ⟦L(1,\\chi)\\ne0⟧."
+      ]
+    },
+    "refs": [
+      {
+        "title": ["Rubinstein 大纲 v1.5.7，§9–10（第二截点控制）", "Rubinstein outline v1.5.7, §§9–10 (secondary cutoff)"],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf#page=34"
+      }
+    ]
+  }
+}

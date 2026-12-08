@@ -42,8 +42,8 @@
     ],
     "example": [
       [
-        "在 ⟦n=9,D=10,h=100,E=2,\\delta=1⟧ 时，下界提供 ⟦10(100-6)-2=938⟧，上界为 ⟦9(100-m\\,\\mathrm{rem}+2)=918-9m\\,\\mathrm{rem}⟧，相减立即得 ⟦9m\\,\\mathrm{rem}\\le-20+78+2=60⟧；无论 ⟦h⟧ 取 ⟦100⟧ 还是 ⟦10^{50}⟧，⟦-h\\le0⟧ 都不使误差项变大。",
-        "With ⟦n=9,D=10,h=100,E=2,\\delta=1⟧, C gives ⟦938⟧ while A+B+Hadamard gives ⟦918-9m\\,\\mathrm{rem}⟧. Subtracting yields ⟦9m\\,\\mathrm{rem}\\le-20+78+2=60⟧; whether ⟦h=100⟧ or ⟦10^{50}⟧, dropping ⟦(n-D)h=-h\\le0⟧ only relaxes toward safety."
+        "在 ⟦n=9,D=10,h=100,E=2,\\delta=1⟧ 时，下界提供 ⟦10(100-6)-2=938⟧，上界为 ⟦9(100-m\\,\\mathrm{rem}+2)=918-9m\\,\\mathrm{rem}⟧，相减得 ⟦9m\\,\\mathrm{rem}\\le-100+78+2=-20⟧；丢去负项 ⟦-100\\le0⟧ 放宽为 ⟦9m\\,\\mathrm{rem}\\le80⟧，无论 ⟦h⟧ 取 ⟦100⟧ 还是 ⟦10^{50}⟧，右侧都不含 ⟦h⟧。",
+        "With ⟦n=9,D=10,h=100,E=2,\\delta=1⟧, C gives ⟦938⟧ while A+B+Hadamard gives ⟦918-9m\\,\\mathrm{rem}⟧. Subtracting yields ⟦9m\\,\\mathrm{rem}\\le-100+78+2=-20⟧; dropping the negative ⟦-100\\le0⟧ relaxes to ⟦9m\\,\\mathrm{rem}\\le80⟧, independent of whether ⟦h=100⟧ or ⟦10^{50}⟧."
       ]
     ],
     "figure": [

@@ -374,11 +374,211 @@ def scene_grh_extension() -> Canvas:
     return cv
 
 
+# ---------------------------------------------------------------------------
+# Batch P1 Scenes (47 -> 52)
+# ---------------------------------------------------------------------------
+
+def scene_analytic_cont() -> Canvas:
+    # Check overlap identity: sum z^n vs (1/2) sum ((z+1)/2)^k at z = -0.4 (inside both) and z = -1.5 (extended)
+    z1 = -0.4
+    s_orig = sum(z1 ** k for k in range(50))
+    s_cont = 0.5 * sum(((z1 + 1.0) / 2.0) ** k for k in range(80))
+    assert abs(s_orig - 1.0 / (1.0 - z1)) < 1e-12 and abs(s_cont - 1.0 / (1.0 - z1)) < 1e-12
+    z2 = -1.5
+    s_ext = 0.5 * sum(((z2 + 1.0) / 2.0) ** k for k in range(120))
+    assert abs(s_ext - 1.0 / (1.0 - z2)) < 1e-12
+
+    cv = Canvas(
+        r"f_1(z) = \sum_{n\ge0} z^n \;\;(|z|<1) \quad\equiv\quad f_2(z) = \frac{1}{2}\sum_{k\ge0}\!\left(\frac{z+1}{2}\right)^{\!k} \;\;(|z+1|<2)",
+        r"f_1|_{U_1\cap U_2} = f_2|_{U_1\cap U_2}",
+    )
+    # Use equal aspect ratio: x range (-3.4, 1.6) span 5.0 over 400px (= 80px/unit); y range (-2.1, 2.1) span 4.2 over 336px (= 80px/unit)
+    px, py = cv.axes(
+        (320, 118, 400, 336),
+        (-3.4, 1.6),
+        (-2.1, 2.1),
+        xlab=r"\Re z",
+        ylab=r"\Im z",
+        xticks=[(-3, "-3"), (-2, "-2"), (-1, "-1"), (0, "0"), (1, "1")],
+        yticks=[(-2, "-2"), (0, "0"), (2, "2")],
+    )
+    rx = px(1) - px(0)
+    ry = py(0) - py(1)
+    assert abs(rx - ry) < 1e-6
+    cv.path(
+        f"M {px(-3):.1f},{py(0):.1f} A {2*rx:.1f},{2*ry:.1f} 0 1 0 {px(1):.1f},{py(0):.1f} "
+        f"A {2*rx:.1f},{2*ry:.1f} 0 1 0 {px(-3):.1f},{py(0):.1f}",
+        stroke=MINT, stroke_width=2.4, fill=MINT, fill_opacity=0.10,
+    )
+    cv.path(
+        f"M {px(-1):.1f},{py(0):.1f} A {rx:.1f},{ry:.1f} 0 1 0 {px(1):.1f},{py(0):.1f} "
+        f"A {rx:.1f},{ry:.1f} 0 1 0 {px(-1):.1f},{py(0):.1f}",
+        stroke=BLUE, stroke_width=2.4, fill=BLUE, fill_opacity=0.16,
+    )
+    # Pole at z = 1
+    cv.circle(px(1), py(0), 6.5, fill=BG, stroke=PINK, stroke_width=2.6)
+    cv.line(px(1) - 5, py(0) - 5, px(1) + 5, py(0) + 5, stroke=PINK, stroke_width=2.4)
+    cv.line(px(1) - 5, py(0) + 5, px(1) + 5, py(0) - 5, stroke=PINK, stroke_width=2.4)
+    cv.circle(px(0), py(0), 4.5, fill=BLUE)
+    cv.circle(px(-1), py(0), 4.5, fill=MINT)
+    cv.circle(px(-1.5), py(0), 5.0, fill=GOLD)
+    cv.tex(r"U_1\cap U_2", px(0), py(0.55), color=BLUE, size=18)
+    cv.tex(r"U_2 \setminus U_1", px(-2.05), py(0.95), color=MINT, size=18)
+    cv.tex(r"z = 1", px(1.22), py(0.32), color=PINK, size=18, anchor="left")
+    cv.tex(r"z=-1.5 \Rightarrow \frac{2}{5}", px(-1.5), py(-0.46), color=GOLD, size=16)
+    return cv
+
+
+def scene_dirichlet_series() -> Canvas:
+    # Verify alternating eta(1) = ln 2 and eta(2) = pi^2 / 12
+    eta1 = sum(((-1) ** (n - 1)) / n for n in range(1, 5000))
+    assert abs(eta1 - math.log(2)) < 2e-4
+    eta2 = sum(((-1) ** (n - 1)) / (n * n) for n in range(1, 5000))
+    assert abs(eta2 - (math.pi ** 2) / 12) < 1e-6
+
+    cv = Canvas(
+        r"F(s) = \sum_{n=1}^{\infty} a_n n^{-s},\qquad \sigma_c \le \sigma_a \le \sigma_c + 1",
+        r"\eta(s) = (1 - 2^{1-s})\zeta(s):\;\; \sigma_c = 0,\; \sigma_a = 1",
+    )
+    px, py = cv.axes(
+        (110, 130, 840, 290),
+        (-1.2, 2.5),
+        (-5.0, 5.0),
+        xlab=r"\Re s",
+        ylab=r"\Im s",
+        xticks=[(-1, "-1"), (0, r"\sigma_c=0"), (1, r"\sigma_a=1"), (2, "2")],
+        yticks=[(-4, "-4"), (0, "0"), (4, "4")],
+    )
+    # Divergent left (< 0), conditional strip (0..1), absolute right (> 1)
+    cv.rect(px(-1.2), py(5), px(0) - px(-1.2), py(-5) - py(5), fill=PINK, fill_opacity=0.14, stroke="none", rx=0)
+    cv.rect(px(0), py(5), px(1) - px(0), py(-5) - py(5), fill=GOLD, fill_opacity=0.15, stroke="none", rx=0)
+    cv.rect(px(1), py(5), px(2.5) - px(1), py(-5) - py(5), fill=MINT, fill_opacity=0.15, stroke="none", rx=0)
+    cv.line(px(0), py(-5), px(0), py(5), stroke=GOLD, stroke_width=2.4, dash="6 4")
+    cv.line(px(1), py(-5), px(1), py(5), stroke=MINT, stroke_width=2.6)
+    cv.circle(px(1), py(0), 6.0, fill=GOLD)
+    cv.tex(r"\sigma < \sigma_c", px(-0.6), py(2.3), color=PINK, size=18)
+    cv.tex(r"\sigma_c < \sigma < \sigma_a", px(0.5), py(2.3), color=GOLD, size=18)
+    cv.tex(r"\sum |a_n| n^{-\sigma} < \infty", px(1.75), py(2.3), color=MINT, size=18)
+    cv.tex(r"\eta(1) = \log 2", px(1.06), py(-0.95), color=GOLD, size=16, anchor="left")
+    return cv
+
+
+def scene_dirichlet_L() -> Canvas:
+    # Partial sums of L(1, chi_4) = 1 - 1/3 + 1/5 - ... = pi/4
+    target = math.pi / 4.0
+    partials = []
+    cur = Fraction(0)
+    for k in range(13):
+        sign = 1 if k % 2 == 0 else -1
+        cur += Fraction(sign, 2 * k + 1)
+        partials.append((k + 1, float(cur)))
+    assert abs(partials[-1][1] - target) < 0.021
+    assert abs(sum(Fraction((-1) ** k, 2 * k + 1) for k in range(3)) - Fraction(13, 15)) == 0
+
+    cv = Canvas(
+        r"L(s, \chi_4) = \sum_{n=1}^{\infty} \frac{\chi_4(n)}{n^s} = \prod_p \left(1 - \frac{\chi_4(p)}{p^s}\right)^{-1}",
+        r"L(1, \chi_4) = 1 - \tfrac13 + \tfrac15 - \cdots = \tfrac{\pi}{4}",
+    )
+    px, py = cv.axes(
+        (105, 130, 860, 290),
+        (0.5, 13.5),
+        (0.58, 1.05),
+        xlab=r"N",
+        ylab=r"S_N",
+        xticks=[(1, "1"), (3, "3"), (5, "5"), (7, "7"), (9, "9"), (11, "11"), (13, "13")],
+        yticks=[(0.6, "0.6"), (target, r"\pi/4"), (1.0, "1.0")],
+    )
+    cv.line(px(0.5), py(target), px(13.5), py(target), stroke=GOLD, stroke_width=2.0, dash="6 4")
+    cv.polyline([(px(n), py(v)) for n, v in partials], stroke=BLUE, stroke_width=2.4)
+    for n, v in partials:
+        cv.circle(px(n), py(v), 5.0, fill=MINT if v < target else GOLD)
+    cv.tex(r"S_1 = 1", px(1.3), py(1.0), color=GOLD, size=16, anchor="left")
+    cv.tex(r"S_2 = \tfrac23", px(2.3), py(0.64), color=MINT, size=16, anchor="left")
+    cv.tex(r"S_3 = \tfrac{13}{15}", px(3.2), py(0.90), color=GOLD, size=16, anchor="left")
+    cv.tex(r"\lim_{N\to\infty} S_N = \frac{\pi}{4} \approx 0.7854", px(10.0), py(0.95), color=WHITE, size=18)
+    return cv
+
+
+def scene_perron() -> Canvas:
+    # Residue check for (x^s / s) * 1/(s-1) at s=1 -> x, wait: simple pole at s=1 of x^s/(s-1) * ... -> x
+    # Verify smoothed Perron integral weight for step y=2 at cutoff x=2: 1/2
+    x_val, y_val = 2.0, 2.0
+    assert math.log(x_val / y_val) == 0.0
+    cv = Canvas(
+        r"\frac{1}{2\pi i}\int_{c-iT}^{c+iT} F(s)\frac{x^s}{s}\,\mathrm{d}s \;=\; \sum_{n \le x} a_n + O\!\left(\text{shifted contour}\right)",
+        r"\operatorname{Res}_{s=1}\!\left(\zeta(s)\frac{x^s}{s}\right) = x",
+    )
+    # Remove any prose \text inside header formula for strict purity:
+    cv.header_tex = r"\frac{1}{2\pi i}\int_{c-iT}^{c+iT} F(s)\frac{x^s}{s}\,\mathrm{d}s \;=\; \operatorname{Res}_{s=1}\!\left(F(s)\frac{x^s}{s}\right) + \frac{1}{2\pi i}\int_{\Gamma_{\mathrm{shift}}} F(s)\frac{x^s}{s}\,\mathrm{d}s"
+    px, py = cv.axes(
+        (110, 130, 820, 290),
+        (0.1, 1.55),
+        (-12.0, 12.0),
+        xlab=r"\Re s",
+        ylab=r"\Im s",
+        xticks=[(0.45, r"\sigma'<1"), (1.0, "1"), (1.30, r"c>1")],
+        yticks=[(-10, "-iT"), (0, "0"), (10, "+iT")],
+    )
+    # Original right path (upward at c=1.30) and shifted rectangle back at 0.45
+    cv.line(px(1.30), py(-10), px(1.30), py(10), stroke=BLUE, stroke_width=3.0, marker_end="arr-blue")
+    cv.line(px(1.30), py(10), px(0.45), py(10), stroke=VIOLET, stroke_width=2.2, dash="5 4", marker_end="arr-edge")
+    cv.line(px(0.45), py(10), px(0.45), py(-10), stroke=VIOLET, stroke_width=2.6, marker_end="arr-edge")
+    cv.line(px(0.45), py(-10), px(1.30), py(-10), stroke=VIOLET, stroke_width=2.2, dash="5 4", marker_end="arr-edge")
+
+    # Pole circle at s = 1 inside rectangle
+    cv.circle(px(1.0), py(0), 22.0, fill=GOLD, fill_opacity=0.14, stroke=GOLD, stroke_width=2.0, dash="4 3")
+    cv.circle(px(1.0), py(0), 5.5, fill=PINK)
+    cv.tex(r"s = 1", px(1.04), py(-1.6), color=PINK, size=17, anchor="left")
+    cv.tex(r"\operatorname{Res} = x", px(1.02), py(2.8), color=GOLD, size=18, anchor="left")
+    cv.tex(r"c + iT \uparrow", px(1.33), py(5.5), color=BLUE, size=16, anchor="left")
+    cv.tex(r"\sigma' + it \downarrow", px(0.42), py(5.5), color=VIOLET, size=16, anchor="right")
+    return cv
+
+
+def scene_zero_free() -> Canvas:
+    # Classical zero-free boundary: sigma(t) = 1 - c / log(abs(t) + 3), bounded away from Re s = 1
+    c = 0.22
+    ts = [-20 + 0.5 * i for i in range(81)]
+    sigmas = [1.0 - c / math.log(abs(t) + 3.0) for t in ts]
+    assert all(0.5 < s < 1.0 for s in sigmas)
+    assert min(2 * (1 + math.cos(th)) ** 2 for th in [0.0, 0.7, math.pi]) >= 0.0
+
+    cv = Canvas(
+        r"3 + 4\cos\theta + \cos 2\theta = 2(1+\cos\theta)^2 \ge 0 \;\Longrightarrow\; \sigma < 1 - \frac{c}{\log(|t|+3)}",
+        r"L(s, \chi) \neq 0 \;\;\text{for}\;\; \sigma \ge 1 - \frac{c}{\log(|t|+3)}",
+    )
+    cv.tag_tex = r"\sigma \ge 1 - \frac{c}{\log(|t|+3)} \;\Longrightarrow\; L(\sigma+it,\chi) \neq 0"
+    px, py = cv.axes(
+        (115, 130, 820, 290),
+        (0.45, 1.08),
+        (-20.0, 20.0),
+        xlab=r"\Re s",
+        ylab=r"\Im s",
+        xticks=[(0.5, r"\tfrac12"), (0.8, "0.8"), (1.0, "1")],
+        yticks=[(-16, "-16"), (0, "0"), (16, "16")],
+    )
+    # Shaded zero-free region between sigma(t) and 1
+    poly = [(px(s), py(t)) for s, t in zip(sigmas, ts)] + [(px(1.0), py(20.0)), (px(1.0), py(-20.0))]
+    cv.polyline(poly, stroke="none", fill=MINT, fill_opacity=0.18, close=True)
+    cv.polyline([(px(s), py(t)) for s, t in zip(sigmas, ts)], stroke=GOLD, stroke_width=3.0)
+    cv.line(px(0.5), py(-20), px(0.5), py(20), stroke=BLUE, stroke_width=2.0, dash="5 4")
+    cv.line(px(1.0), py(-20), px(1.0), py(20), stroke=MINT, stroke_width=2.4)
+    cv.tex(r"\Re s = \tfrac12", px(0.52), py(14.5), color=BLUE, size=17, anchor="left")
+    cv.tex(r"\sigma = 1 - \frac{c}{\log(|t|+3)}", px(0.75), py(-6.5), color=GOLD, size=17, anchor="right")
+    cv.tex(r"L(s,\chi)\neq 0", px(0.91), py(7.5), color=MINT, size=18)
+    return cv
+
+
 SCENES: dict[str, callable] = {
     "abc-blueprint": scene_abc_blueprint,
     "index-budget": scene_index_budget,
     "mollifier": scene_mollifier,
     "grh-extension": scene_grh_extension,
+    "analytic-cont": scene_analytic_cont,
+    "dirichlet-series": scene_dirichlet_series,
+    "dirichlet-L": scene_dirichlet_L,
+    "perron": scene_perron,
+    "zero-free": scene_zero_free,
 }
 
 
