@@ -151,6 +151,25 @@
       "There are no roots modulo 7, so it remains an irreducible quadratic."
     ]
   },
+  "galois-groups": {
+    "goal": [
+      "⟦5=(2+i)(2-i)⟧ 时共轭交换两个素理想，选定其一所得分解群为 ⟦\\{1\\}⟧；⟦3⟧ 惰性时只有一个素理想，分解群为 ⟦\\{1,c\\}⟧。",
+      "For ⟦5=(2+i)(2-i)⟧, conjugation exchanges the two primes, so either decomposition group is ⟦\\{1\\}⟧. At inert prime ⟦3⟧ there is one prime, and its decomposition group is ⟦\\{1,c\\}⟧."
+    ],
+    "code": "Module[{primes, split, stabilizer},\n primes = {2, 3, 5, 7, 13};\n split = If[# == 2, \"ramified\", If[Mod[#, 4] == 1, \"split\", \"inert\"]] & /@ primes;\n stabilizer = If[# == \"split\", 1, 2] & /@ split;\n Transpose[{primes, split, stabilizer}]\n]",
+    "expected": [
+      "输出 ⟦2,3,5,7,13⟧ 的类型依次为分歧、惰性、分裂、惰性、分裂；选定素理想的分解群阶数依次是 2、2、1、2、1。",
+      "For ⟦2,3,5,7,13⟧ the types are ramified, inert, split, inert, split; the decomposition group orders are 2, 2, 1, 2, 1."
+    ],
+    "task": [
+      "在列表中加入 17 和 19，用 ⟦p\\bmod4⟧ 判断类型与分解群阶数。",
+      "Add 17 and 19; determine their types and decomposition group orders using ⟦p\\bmod4⟧."
+    ],
+    "solution": [
+      "17 模 4 余 1，分裂且阶数为 1；19 模 4 余 3，惰性且阶数为 2。",
+      "The prime 17 is 1 modulo 4, so it splits and the order is 1. The prime 19 is 3 modulo 4, so it is inert and the order is 2."
+    ]
+  },
   "hyperbolic-plane": {
     "goal": [
       "⟦z=1/4+i/4⟧ 在单位圆内。应用 ⟦S⟧ 得 ⟦-2+2i⟧，再平移两次到 ⟦2i⟧。",

@@ -1666,6 +1666,19 @@ def scene_splitting_law() -> Canvas:
     return bridge_calculation(("p = 5: two linear factors", "p = 3: one quadratic factor", "p = 2: a repeated factor"))
 
 
+def scene_galois_groups() -> Canvas:
+    cv = Canvas(r"\operatorname{Gal}(\mathbb Q(i)/\mathbb Q)=\{1,c\},\qquad c(i)=-i")
+    cv.rect(46, 100, 466, 354, fill=PANEL, stroke=EDGE, stroke_width=1.5, rx=14)
+    cv.rect(544, 100, 466, 354, fill=PANEL, stroke=EDGE, stroke_width=1.5, rx=14)
+    cv.tex(r"5=(2+i)(2-i)", 279, 157, color=BLUE, size=22)
+    cv.tex(r"c:\ (2+i)\longleftrightarrow(2-i)", 279, 244, color=GOLD, size=18)
+    cv.tex(r"D_{(2+i)}=\{1\}", 279, 362, color=MINT, size=21)
+    cv.tex(r"3:\ \mathbb F_3[i]\cong\mathbb F_9", 777, 157, color=BLUE, size=20)
+    cv.tex(r"c:\ (3)\longmapsto(3)", 777, 244, color=GOLD, size=19)
+    cv.tex(r"D_{(3)}=\{1,c\}", 777, 362, color=MINT, size=21)
+    return cv
+
+
 def scene_hyperbolic_plane() -> Canvas:
     return bridge_calculation(("z = 1/4 + i/4", "S z = −2 + 2i", "T² S z = 2i"))
 
@@ -2812,6 +2825,7 @@ SCENES: dict[str, callable] = {
     "explicit-formula": scene_explicit_formula,
     "pnt-fixed-modulus": scene_pnt_fixed_modulus,
     "splitting-law": scene_splitting_law,
+    "galois-groups": scene_galois_groups,
     "hyperbolic-plane": scene_hyperbolic_plane,
     "mean-square": scene_mean_square,
     "zero-counting": scene_zero_counting,
