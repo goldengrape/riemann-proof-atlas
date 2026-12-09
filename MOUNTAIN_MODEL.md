@@ -10,9 +10,17 @@ For each node `v`, assign a tier floor `b(v)` of 0.06 (F), 0.23 (B1), 0.43 (B2),
 
 Set the RH endpoint to 1. Heights are heuristic course difficulty scores; the tiers and increment are explicit tuning parameters, not measured student outcomes. Tests verify that all 153 prerequisite edges rise strictly and RH is the unique summit.
 
-## Horizontal position
+## Horizontal position and natural communities
 
-Build token sets from bilingual titles and statements (English words and overlapping Chinese character bigrams). Discard tokens present in over 55% of lessons. Weight each remaining token by `log((N+1)/(df+1))` and take cosine similarity. Connect each node to its three strongest peers above similarity 0.065; their attraction is proportional to similarity. Prerequisite edges exert a stronger attraction, while all node pairs repel one another. A radial force targets radius `0.08 + 0.89(1-h)` around RH. Starting angles are deterministic hashes of node IDs; 240 iterations give a reproducible layout. Neighbors in the graph and in the vocabulary tend to occupy nearby slopes, while earlier lessons spread toward the foothills.
+Build token sets from bilingual titles and statements (English words and overlapping Chinese character bigrams). Discard tokens present in over 55% of lessons. Weight remaining terms by `log((N+1)/(df+1))`, then use cosine similarity. Keep each node's three strongest peers above 0.065.
+
+Construct an undirected affinity graph with weight 0.7 for a direct prerequisite, twice the cosine similarity for semantic neighbors, and 0.6 times the Jaccard similarity of prerequisite sets. This graph is used for layout only; it never changes directed prerequisites.
+
+Starting with individual nodes, greedily merge communities while the weighted modularity gain is positive. No number of communities or discipline labels is prescribed. On the current course data this produces seven groups, modularity approximately 0.488. A representative course (maximum internal weighted degree) names each group; these labels are navigation aids, not asserted discipline classifications.
+
+Place community centers using attraction proportional to inter-community affinity and pairwise repulsion. Within communities, nodes attract along affinity edges, repel one another, and are weakly drawn to their community center. More advanced nodes receive a weak pull toward the summit, while low nodes avoid a small summit neighborhood; there is no fixed target ring for every difficulty. Larger height differences increase preferred horizontal separation. RH is fixed at the origin. Deterministic starting coordinates and iteration order make the result reproducible.
+
+Node colors distinguish communities; terrain colors encode difficulty independently. Community buttons open their representative lessons. Cross-community prerequisite edges remain available when their endpoint is selected.
 
 ## Surface and reading
 

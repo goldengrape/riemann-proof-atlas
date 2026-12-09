@@ -281,3 +281,5 @@ footer{background:var(--navy)}
 .mountain-tooltip{position:absolute;bottom:12px;left:18px;background:#243d39;color:white;padding:7px 12px;border-radius:8px;font-size:.82rem;pointer-events:none}
 .mountain-note{padding:8px 24px 22px}
 @media(max-width:640px){.mountain-head{display:block;padding:16px 16px 8px}.mountain-actions{margin-top:10px}.mountain-view{height:380px}.mountain-note{padding:8px 16px 17px}}
+
+.mountain-communities{display:flex;flex-wrap:wrap;gap:8px;padding:6px 24px}.mountain-communities button{border:1px solid;border-left-width:5px;border-radius:8px;background:#fff9;padding:6px 10px;font:inherit;font-size:.78rem;color:#344b48;cursor:pointer}
