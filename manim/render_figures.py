@@ -1690,6 +1690,18 @@ def scene_galois_reps() -> Canvas:
     return bridge_calculation(("Hecke data: aₚ, χ(p)p^(k−1)", "Frobenius: trace, determinant", "reduce coefficients modulo λ"))
 
 
+def scene_galois_cohomology() -> Canvas:
+    cv = Canvas(r"H^1(C_5\times C_5,\mathbb F_5)=\operatorname{Hom}(C_5^2,\mathbb F_5)")
+    cv.rect(64, 98, 928, 350, fill=PANEL, stroke=EDGE, stroke_width=1.5, rx=14)
+    cv.tex(r"c_{a,b}(x,y)=ax+by", 528, 150, color=BLUE, size=23)
+    cv.line(528, 182, 528, 229, stroke=GOLD, stroke_width=2.4, marker_end="arr-gold")
+    cv.tex(r"\operatorname{res}_{\langle(1,0)\rangle}(c_{a,b})=a", 528, 256, color=GOLD, size=20)
+    cv.line(528, 286, 528, 330, stroke=MINT, stroke_width=2.4, marker_end="arr-mint")
+    cv.tex(r"a=0\;\Longrightarrow\;\{c_{0,b}:b\in\mathbb F_5\}", 528, 356, color=MINT, size=20)
+    cv.tex(r"25\ \longrightarrow\ 5", 528, 411, color=WHITE, size=22)
+    return cv
+
+
 def scene_cm_values() -> Canvas:
     return bridge_calculation(("Θ = 1 + 2q + 2q⁴ + …", "DΘ = 2q + 8q⁴ + …", "D²Θ = 2q + 32q⁴ + …"))
 
@@ -2806,6 +2818,7 @@ SCENES: dict[str, callable] = {
     "twist-averaging": scene_twist_averaging,
     "minkowski-space": scene_minkowski_space,
     "galois-reps": scene_galois_reps,
+    "galois-cohomology": scene_galois_cohomology,
     "cm-values": scene_cm_values,
     "theta-lift-toy": scene_theta_lift_toy,
     "selmer-toy": scene_selmer_toy,

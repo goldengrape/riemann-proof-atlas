@@ -1762,6 +1762,158 @@
       ]
     }
   },
+  "galois-cohomology": {
+    "lead": [
+      "1-余循环把群作用与加法联系起来。一个两维的有限群例子会展示：限制到子群如何筛去上同调类。",
+      "A 1-cocycle connects a group action to addition. A two-dimensional finite-group example shows how restriction to a subgroup filters cohomology classes."
+    ],
+    "terms": [
+      [
+        [
+          "1-余循环",
+          "1-cocycle"
+        ],
+        [
+          "在群 ⟦G⟧ 作用的加法模 ⟦M⟧ 上，满足 ⟦c(gh)=c(g)+g\\cdot c(h)⟧ 的映射。",
+          "A map on an additive ⟦G⟧-module ⟦M⟧ satisfying ⟦c(gh)=c(g)+g\\cdot c(h)⟧."
+        ]
+      ],
+      [
+        [
+          "余边界与上同调类",
+          "Coboundary and cohomology class"
+        ],
+        [
+          "对 ⟦m\\in M⟧，⟦b_m(g)=g\\cdot m-m⟧ 是余边界；⟦H^1(G,M)=Z^1(G,M)/B^1(G,M)⟧。",
+          "For ⟦m\\in M⟧, the map ⟦b_m(g)=g\\cdot m-m⟧ is a coboundary; ⟦H^1(G,M)=Z^1(G,M)/B^1(G,M)⟧."
+        ]
+      ],
+      [
+        [
+          "限制映射",
+          "Restriction map"
+        ],
+        [
+          "把一个余循环只看在子群 ⟦D\\subset G⟧ 上，给出 ⟦\\operatorname{res}_D:H^1(G,M)\\to H^1(D,M)⟧。",
+          "Restricting a cocycle to a subgroup ⟦D\\subset G⟧ induces ⟦\\operatorname{res}_D:H^1(G,M)\\to H^1(D,M)⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "给定 Galois 表示 ⟦\\rho:G_K\\to\\operatorname{GL}(M)⟧，把 ⟦M⟧ 当作带群作用的模；本课先用有限群和有限模计算，正式 Galois 上同调还要求余循环连续。",
+        "A Galois representation ⟦\\rho:G_K\\to\\operatorname{GL}(M)⟧ makes ⟦M⟧ a module with group action. We calculate first with finite groups and modules; continuous cocycles are required for the actual Galois group."
+      ],
+      [
+        "1-余循环是映射 ⟦c:G\\to M⟧，满足 ⟦c(gh)=c(g)+g\\cdot c(h)⟧。作用若平凡，等式变为 ⟦c(gh)=c(g)+c(h)⟧，即群同态。",
+        "A 1-cocycle is a map ⟦c:G\\to M⟧ with ⟦c(gh)=c(g)+g\\cdot c(h)⟧. With trivial action it becomes ⟦c(gh)=c(g)+c(h)⟧, an ordinary group homomorphism."
+      ],
+      [
+        "每个 ⟦m\\in M⟧ 产生余边界 ⟦b_m(g)=g\\cdot m-m⟧。代入等式，右边为 ⟦g\\cdot m-m+g\\cdot(h\\cdot m-m)=gh\\cdot m-m⟧，故它确实是余循环。",
+        "Every ⟦m\\in M⟧ gives a coboundary ⟦b_m(g)=g\\cdot m-m⟧. Substitution gives ⟦g\\cdot m-m+g\\cdot(h\\cdot m-m)=gh\\cdot m-m⟧, verifying the cocycle identity."
+      ],
+      [
+        "把相差余边界的余循环视为同一类，得到 ⟦H^1(G,M)=Z^1(G,M)/B^1(G,M)⟧。平凡作用时余边界全为零，因而可以直接按同态计数。",
+        "Quotienting cocycles by coboundaries gives ⟦H^1(G,M)=Z^1(G,M)/B^1(G,M)⟧. For a trivial action all coboundaries vanish, so homomorphisms directly count the classes."
+      ],
+      [
+        "对子群 ⟦D\\subset G⟧，把 ⟦c⟧ 限制为 ⟦c|_D⟧。余循环恒等式仍成立，余边界限制后仍是余边界，所以限制给出上同调类之间定义良好的映射。",
+        "For a subgroup ⟦D\\subset G⟧, restrict ⟦c⟧ to ⟦c|_D⟧. The cocycle identity still holds, and a coboundary remains a coboundary under restriction; thus the operation is well defined on classes."
+      ],
+      [
+        "数域 ⟦K⟧ 的局部 Galois 群经选定嵌入视为全局 Galois 群的分解子群，得到 ⟦\\operatorname{res}_v:H^1(K,M)\\to H^1(K_v,M)⟧。这一层把有限群的限制运算接到各处局部信息。",
+        "After choosing an embedding, a local Galois group at a place of a number field ⟦K⟧ is a decomposition subgroup of the global Galois group. This yields ⟦\\operatorname{res}_v:H^1(K,M)\\to H^1(K_v,M)⟧ and connects the finite calculation to local arithmetic."
+      ],
+      [
+        "在每处选允许的子群 ⟦L_v\\subset H^1(K_v,M)⟧；Selmer 型条件要求 ⟦\\operatorname{res}_v(c)\\in L_v⟧。把所有限制映射复合到商 ⟦H^1(K_v,M)/L_v⟧，同时为零的类就是相应的核。",
+        "Choose an allowed subgroup ⟦L_v\\subset H^1(K_v,M)⟧ at each place. A Selmer-type condition requires ⟦\\operatorname{res}_v(c)\\in L_v⟧. Composing restriction with the quotient by ⟦L_v⟧ at every place gives a map whose kernel consists of the permitted global classes."
+      ]
+    ],
+    "example": [
+      [
+        "令 ⟦G=C_5\\times C_5⟧ 平凡作用在 ⟦M=\\mathbb F_5⟧ 上。此时 ⟦H^1(G,M)=\\operatorname{Hom}(G,M)⟧；每个类由 ⟦c_{a,b}(x,y)=ax+by⟧ 唯一表示，所以有 ⟦5^2=25⟧ 个类。",
+        "Let ⟦G=C_5\\times C_5⟧ act as the identity on ⟦M=\\mathbb F_5⟧. Then ⟦H^1(G,M)=\\operatorname{Hom}(G,M)⟧. Every class has the unique form ⟦c_{a,b}(x,y)=ax+by⟧, giving ⟦5^2=25⟧ classes."
+      ],
+      [
+        "取 ⟦D=\\langle(1,0)\\rangle\\subset G⟧，限制后 ⟦c_{a,b}|_D(x,0)=ax⟧。若只允许零局部类，就须 ⟦a=0⟧，保留 ⟦c_{0,b}⟧ 五类；再取 ⟦D\\!'=\\langle(0,1)\\rangle⟧ 并也要求零，则只剩 ⟦c_{0,0}⟧。",
+        "Take ⟦D=\\langle(1,0)\\rangle\\subset G⟧. Restriction gives ⟦c_{a,b}|_D(x,0)=ax⟧. Allowing only the zero local class forces ⟦a=0⟧ and leaves five ⟦c_{0,b}⟧. Requiring zero also on ⟦D\\!'=\\langle(0,1)\\rangle⟧ leaves only ⟦c_{0,0}⟧."
+      ],
+      [
+        "让 ⟦C_2=\\langle s\\rangle⟧ 以 ⟦s\\cdot m=-m⟧ 作用于 ⟦\\mathbb F_5⟧。余循环由 ⟦u=c(s)⟧ 决定；因 ⟦c(s^2)=u-u=0⟧，五个 ⟦u⟧ 都可行。又 ⟦b_m(s)=-2m⟧ 遍历 ⟦\\mathbb F_5⟧，所以 ⟦H^1(C_2,\\mathbb F_5)=0⟧。",
+        "Let ⟦C_2=\\langle s\\rangle⟧ act on ⟦\\mathbb F_5⟧ by ⟦s\\cdot m=-m⟧. A cocycle is determined by ⟦u=c(s)⟧; ⟦c(s^2)=u-u=0⟧ allows all five values. Since ⟦b_m(s)=-2m⟧ runs through ⟦\\mathbb F_5⟧, all cocycles are coboundaries and ⟦H^1(C_2,\\mathbb F_5)=0⟧."
+      ]
+    ],
+    "figure": [
+      "取 ⟦D=\\langle(1,0)\\rangle\\subset G⟧，限制后 ⟦c_{a,b}|_D(x,0)=ax⟧。若只允许零局部类，就须 ⟦a=0⟧，保留 ⟦c_{0,b}⟧ 五类；再取 ⟦D\\!'=\\langle(0,1)\\rangle⟧ 并也要求零，则只剩 ⟦c_{0,0}⟧。",
+      "Take ⟦D=\\langle(1,0)\\rangle\\subset G⟧. Restriction gives ⟦c_{a,b}|_D(x,0)=ax⟧. Allowing only the zero local class forces ⟦a=0⟧ and leaves five ⟦c_{0,b}⟧. Requiring zero also on ⟦D\\!'=\\langle(0,1)\\rangle⟧ leaves only ⟦c_{0,0}⟧."
+    ],
+    "why": [
+      "这一步解释 Selmer 定义中的 ⟦H^1⟧、限制和局部商，并把后续的有限矩阵核与真实的上同调对象对应起来。",
+      "This step explains ⟦H^1⟧, restriction and local quotients in the Selmer definition, linking the later finite matrix kernel to actual cohomology classes."
+    ],
+    "check": {
+      "q": [
+        "在 ⟦C_5\\times C_5⟧ 的算例中，只要求限制到第一条坐标轴为零，还剩多少上同调类？",
+        "In the ⟦C_5\\times C_5⟧ example, how many classes remain if the restriction vanishes on the first coordinate axis?"
+      ],
+      "a": [
+        "限制读出 ⟦a⟧，故 ⟦a=0⟧；⟦b⟧ 可以取五个值，所以剩五类。",
+        "The restriction reads off ⟦a⟧, so ⟦a=0⟧; the five choices of ⟦b⟧ leave five classes."
+      ]
+    },
+    "videos": [
+      {
+        "title": "An introduction to group (and Galois) cohomology (part 1)",
+        "url": "https://www.youtube.com/watch?v=oyhqUFmueLs",
+        "channel": "Alvaro Lozano-Robledo",
+        "kind": "direct",
+        "summary": [
+          "从群上同调的基本构造讲到 Galois 上同调，适合配合本课的余循环算例。",
+          "Introduces group cohomology and its Galois setting alongside the cocycle calculation in this lesson."
+        ]
+      },
+      {
+        "title": "An introduction to group (and Galois) cohomology (part 2)",
+        "url": "https://www.youtube.com/watch?v=oZqNtOqFk24",
+        "channel": "Alvaro Lozano-Robledo",
+        "kind": "background",
+        "summary": [
+          "接续第一讲，并讨论椭圆曲线相关应用，帮助辨认局部条件的算术背景。",
+          "Continues the introductory lecture toward elliptic-curve applications, supplying arithmetic context for local conditions."
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "title": [
+          "Brian Conrad · Galois representations and cohomology notes",
+          "Brian Conrad · Galois representations and cohomology notes"
+        ],
+        "url": "https://math.stanford.edu/~conrad/252Page/handouts/galoisrep.pdf#page=45"
+      },
+      {
+        "title": [
+          "Stanford 模形式研讨班 · Galois 上同调定理",
+          "Stanford modularity seminar · Theorems from Galois cohomology"
+        ],
+        "url": "https://math.stanford.edu/~conrad/modseminar/pdf/L07.pdf#page=10"
+      }
+    ],
+    "history": {
+      "who": [
+        "Gerhard Hochschild 与 John Tate",
+        "Gerhard Hochschild and John Tate"
+      ],
+      "when": [
+        "20 世纪中叶",
+        "Mid-20th century"
+      ],
+      "context": [
+        "20 世纪中叶，Hochschild 与 Tate 将群上同调的方法用于 Galois 群和类域论。余循环模余边界形成的第一上同调群，把群作用中的等价类组织成可计算的对象。后来，数域的全局类逐处限制到局部群、再施加许可条件，成为 Selmer 群描述算术信息的标准语言。",
+        "In the middle of the twentieth century, Hochschild and Tate applied group cohomology to Galois groups and class field theory. First cohomology organizes cocycles modulo coboundaries into classes that can be compared. Restricting global classes to local Galois groups and imposing permitted local conditions later became the language used to describe Selmer groups."
+      ]
+    }
+  },
   "selmer-toy": {
     "terms": [
       [
@@ -1797,8 +1949,8 @@
     ],
     "steps": [
       [
-        "在正式定义中，通常从 Galois 上同调的全局类出发，逐处限制并模掉允许的局部条件。所有商分量同时为零的类构成 Selmer 群。",
-        "The standard definition starts with global Galois cohomology classes. Restrict at every place and quotient by its allowed local classes. The simultaneous kernel is the Selmer group."
+        "上一步的 ⟦H^1(K,M)⟧ 已把余循环按余边界归类；这里把这些全局类当作线性空间中的向量，再逐处限制并模掉允许的局部条件。所有商分量同时为零的类构成 Selmer 群。",
+        "The preceding ⟦H^1(K,M)⟧ organizes cocycles modulo coboundaries. Here we represent global classes as vectors, restrict at every place and quotient by its allowed local classes. Their simultaneous kernel is the Selmer group."
       ],
       [
         "玩具计算取 ⟦V=\\mathbb F_5^3⟧，两个局部商都是 ⟦\\mathbb F_5⟧。设两个条件分别是 ⟦x+y=0⟧ 与 ⟦y+z=0⟧。",

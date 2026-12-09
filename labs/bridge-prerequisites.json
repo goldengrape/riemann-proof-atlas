@@ -340,5 +340,24 @@
       "两列都只排除 7，保留 23、31。",
       "Both columns exclude only 7, leaving 23 and 31."
     ]
+  },
+  "galois-cohomology": {
+    "goal": [
+      "取 ⟦D=\\langle(1,0)\\rangle\\subset G⟧，限制后 ⟦c_{a,b}|_D(x,0)=ax⟧。若只允许零局部类，就须 ⟦a=0⟧，保留 ⟦c_{0,b}⟧ 五类；再取 ⟦D\\!'=\\langle(0,1)\\rangle⟧ 并也要求零，则只剩 ⟦c_{0,0}⟧。",
+      "Take ⟦D=\\langle(1,0)\\rangle\\subset G⟧. Restriction gives ⟦c_{a,b}|_D(x,0)=ax⟧. Allowing only the zero local class forces ⟦a=0⟧ and leaves five ⟦c_{0,b}⟧. Requiring zero also on ⟦D\\!'=\\langle(0,1)\\rangle⟧ leaves only ⟦c_{0,0}⟧."
+    ],
+    "code": "Module[{classes, restricted, allowed},\n classes = Tuples[Range[0, 4], 2];\n restricted = Mod[First[#], 5] & /@ classes;\n allowed = Pick[classes, Unitize[restricted], 0];\n {Length[classes], allowed, Length[allowed]}\n]",
+    "expected": [
+      "先得到 25 个 ⟦(a,b)⟧，再留下 ⟦(0,0)⟧ 到 ⟦(0,4)⟧ 共五类。",
+      "There are initially 25 pairs ⟦(a,b)⟧, then five allowed classes from ⟦(0,0)⟧ through ⟦(0,4)⟧."
+    ],
+    "task": [
+      "再对第二坐标轴要求限制为零，计算保留的类。",
+      "Also require zero restriction along the second coordinate axis and count the remaining classes."
+    ],
+    "solution": [
+      "两次条件分别令 ⟦a=0⟧ 和 ⟦b=0⟧，因此只留下 ⟦(0,0)⟧。",
+      "The two conditions force ⟦a=0⟧ and ⟦b=0⟧, leaving only ⟦(0,0)⟧."
+    ]
   }
 }
