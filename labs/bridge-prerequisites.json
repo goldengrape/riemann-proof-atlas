@@ -1,8 +1,8 @@
 {
   "complex-basics": {
     "goal": [
-      "取单位圆 ⟦\\gamma(t)=e^{it}⟧。积分 ⟦\\int_0^{2\\pi}(1/\\gamma)\\gamma'\\,dt=2\\pi i⟧。原点的奇点解释了它为何不满足圆盘版定理的条件。",
-      "On the unit circle ⟦\\gamma(t)=e^{it}⟧, the parameter integral ⟦\\int_0^{2\\pi}(1/\\gamma)\\gamma'\\,dt=2\\pi i⟧. The singularity at zero prevents application of the disk theorem."
+      "用定积分计算单位圆上 ⟦1/z⟧ 化简后的参数被积式 ⟦i⟧，核对闭路积分结果 ⟦2\\pi i⟧。",
+      "Evaluate the simplified parameter integrand ⟦i⟧ for ⟦1/z⟧ on the unit circle and verify the contour integral ⟦2\\pi i⟧."
     ],
     "code": "Module[{result},\n result = Integrate[I, {t, 0, 2 Pi}];\n result\n]",
     "expected": [
@@ -20,8 +20,8 @@
   },
   "uniform-convergence": {
     "goal": [
-      "逐项比较得到在整个区间上有效的尾和上界。",
-      "Termwise comparison gives a tail bound valid over the whole interval."
+      "计算几何优级数 ⟦\\sum_{k>n}2^{-k}⟧ 在截点 ⟦n=1,\\ldots,5⟧ 的精确尾和，观察一致上界的衰减速度。",
+      "Compute the exact geometric majorant tails ⟦\\sum_{k>n}2^{-k}⟧ for cutoffs ⟦n=1,\\ldots,5⟧ and observe the uniform decay rate."
     ],
     "code": "Module[{result},\n result = Table[{n, Sum[2^-k, {k, n + 1, Infinity}]}, {n, 1, 5}];\n result\n]",
     "expected": [
@@ -39,8 +39,8 @@
   },
   "groups-rings": {
     "goal": [
-      "模 5 的非零平方是 1 与 4，另一个陪集是 2 与 3。两个非平方相乘落在平方陪集，因此负号相乘为正。",
-      "The nonzero squares modulo 5 are 1 and 4, and the other coset is 2 and 3. Multiplying two nonsquares lands in the square coset, accounting for the product of two negative signs."
+      "列出整数 ⟦-1⟧ 在模 ⟦2^k⟧（⟦k=1,\\ldots,6⟧）下的最小非负代表元，验证各级约化之间的相容性。",
+      "List the least nonnegative representatives of ⟦-1⟧ modulo ⟦2^k⟧ for ⟦k=1,\\ldots,6⟧ and verify their compatibility across levels."
     ],
     "code": "Module[{result},\n result = Table[Mod[-1, 2^k], {k, 1, 6}];\n result\n]",
     "expected": [
@@ -58,8 +58,8 @@
   },
   "matrix-groups": {
     "goal": [
-      "模长为一的圆是紧的；双曲旋转保持符号为一正一负的型，并沿无界双曲线移动。",
-      "The unit circle is compact. A boost preserves the form of signature one plus and one minus and moves along an unbounded hyperbola."
+      "用有理双曲旋转矩阵 ⟦A⟧ 验证等式 ⟦A^\\top J A=J⟧，直接核对不定型 ⟦J=\\operatorname{diag}(1,-1)⟧ 保持不变。",
+      "Check ⟦A^\\top J A=J⟧ for a rational hyperbolic boost matrix ⟦A⟧ to verify invariance of ⟦J=\\operatorname{diag}(1,-1)⟧."
     ],
     "code": "Module[{j = DiagonalMatrix[{1, -1}], a = {{5/3, 4/3}, {4/3, 5/3}}},\n Transpose[a].j.a]",
     "expected": [
@@ -77,8 +77,8 @@
   },
   "l2-spaces": {
     "goal": [
-      "在 ⟦[0,1]⟧ 上把 ⟦f(x)=x⟧ 投影到常数，得到 1/2，余项的范数平方为 1/12。",
-      "On ⟦[0,1]⟧ the projection of ⟦f(x)=x⟧ onto constants is 1/2, and the squared residual norm is 1/12."
+      "在 ⟦[0,1]⟧ 上直接积分 ⟦(x-1/2)^2⟧，核对 ⟦f(x)=x⟧ 投影到常数 ⟦1/2⟧ 后的最小均方误差。",
+      "Integrate ⟦(x-1/2)^2⟧ on ⟦[0,1]⟧ to verify the minimal squared residual after projecting ⟦f(x)=x⟧ onto ⟦1/2⟧."
     ],
     "code": "Module[{result},\n result = Integrate[(x - 1/2)^2, {x, 0, 1}];\n result\n]",
     "expected": [
@@ -96,8 +96,8 @@
   },
   "explicit-formula": {
     "goal": [
-      "前两行比较极点和零点贡献的留数，末行给出平衡围道误差的高度尺度。",
-      "The first two lines compare the residues at a pole and a zero. The last line gives the contour height that balances the error terms."
+      "对 ⟦1⟧ 到 ⟦10⟧ 的 von Mangoldt 函数求和并化简，核对 Chebyshev 函数值 ⟦\\psi(10)=\\log 2520⟧。",
+      "Sum the von Mangoldt function from ⟦1⟧ to ⟦10⟧ and simplify to verify ⟦\\psi(10)=\\log 2520⟧."
     ],
     "code": "Module[{result},\n result = Total[MangoldtLambda /@ Range[10]] // FullSimplify;\n result\n]",
     "expected": [
@@ -115,8 +115,8 @@
   },
   "pnt-fixed-modulus": {
     "goal": [
-      "固定模数使特征表和例外零点固定。把例外项与线性主项相比，其比例按负幂衰减。",
-      "Fixing the modulus fixes the characters and any exceptional zero. Relative to the linear main term, its contribution decays by a negative power."
+      "列出模 8 的四个约化剩余类及其主项密度比例 ⟦1/\\varphi(8)⟧，核对固定模数下各类等分主项。",
+      "List the four reduced residue classes modulo 8 together with their main-term share ⟦1/\\varphi(8)⟧, verifying equal distribution across classes."
     ],
     "code": "Module[{result},\n result = Table[{a, EulerPhi[8], 1/EulerPhi[8]}, {a, {1, 3, 5, 7}}];\n result\n]",
     "expected": [
@@ -134,8 +134,8 @@
   },
   "galois-groups": {
     "goal": [
-      "⟦5=(2+i)(2-i)⟧ 时共轭交换两个素理想，选定其一所得分解群为 ⟦\\{1\\}⟧；⟦3⟧ 惰性时只有一个素理想，分解群为 ⟦\\{1,c\\}⟧。",
-      "For ⟦5=(2+i)(2-i)⟧, conjugation exchanges the two primes, so either decomposition group is ⟦\\{1\\}⟧. At inert prime ⟦3⟧ there is one prime, and its decomposition group is ⟦\\{1,c\\}⟧."
+      "按 ⟦p\\bmod 4⟧ 分类 ⟦\\mathbb Q(i)/\\mathbb Q⟧ 中前五个素数的分裂类型，并输出对应分解群的阶数。",
+      "Classify the splitting type of the first five primes in ⟦\\mathbb Q(i)/\\mathbb Q⟧ by ⟦p\\bmod 4⟧ and output each decomposition group's order."
     ],
     "code": "Module[{primes, split, stabilizer},\n primes = {2, 3, 5, 7, 13};\n split = If[# == 2, \"ramified\", If[Mod[#, 4] == 1, \"split\", \"inert\"]] & /@ primes;\n stabilizer = If[# == \"split\", 1, 2] & /@ split;\n Transpose[{primes, split, stabilizer}]\n]",
     "expected": [
@@ -153,8 +153,8 @@
   },
   "splitting-law": {
     "goal": [
-      "模 5 得 ⟦X^2+1=(X-2)(X+2)⟧，对应两个范数为 5 的素理想。",
-      "Modulo 5, ⟦X^2+1=(X-2)(X+2)⟧ gives two prime ideals of norm 5."
+      "分别在模 2、3、5 下因式分解 ⟦x^2+1⟧，直接对照分歧、惰性与分裂三种分解型。",
+      "Factor ⟦x^2+1⟧ modulo 2, 3, and 5 to compare ramified, inert, and split factorization types directly."
     ],
     "code": "Module[{result},\n result = Table[{p, Factor[x^2 + 1, Modulus -> p]}, {p, {2, 3, 5}}];\n result\n]",
     "expected": [
@@ -172,8 +172,8 @@
   },
   "hyperbolic-plane": {
     "goal": [
-      "⟦z=1/4+i/4⟧ 在单位圆内。应用 ⟦S⟧ 得 ⟦-2+2i⟧，再平移两次到 ⟦2i⟧。",
-      "The point ⟦z=1/4+i/4⟧ is inside the unit circle. Applying ⟦S⟧ gives ⟦-2+2i⟧, and two translations give ⟦2i⟧."
+      "在 ⟦[-1/2,1/2]⟧ 上积分 ⟦(1-x^2)^{-1/2}⟧，核对 ⟦\\mathrm{SL}_2(\\mathbb Z)⟧ 基本域的双曲面积 ⟦\\pi/3⟧。",
+      "Integrate ⟦(1-x^2)^{-1/2}⟧ over ⟦[-1/2,1/2]⟧ to verify the hyperbolic area ⟦\\pi/3⟧ of the modular fundamental domain."
     ],
     "code": "Module[{result},\n result = Integrate[1/Sqrt[1-x^2], {x, -1/2, 1/2}];\n result\n]",
     "expected": [
@@ -191,8 +191,8 @@
   },
   "mean-square": {
     "goal": [
-      "对 ⟦D(t)=1+2^{-it}⟧，积分恰为 ⟦2T+2\\sin(T\\log2)/\\log2⟧。",
-      "For ⟦D(t)=1+2^{-it}⟧ the integral is exactly ⟦2T+2\\sin(T\\log2)/\\log2⟧."
+      "在一个完整振荡周期 ⟦[0,2\\pi/\\log 2]⟧ 上积分 ⟦\\lvert 1+2^{-it}\\rvert^2⟧，核对交叉项恰好抵消而只留对角主项。",
+      "Integrate ⟦\\lvert 1+2^{-it}\\rvert^2⟧ over one full period ⟦[0,2\\pi/\\log 2]⟧ to verify that the cross term cancels and leaves only the diagonal main term."
     ],
     "code": "Module[{result},\n result = Integrate[2 + 2 Cos[t Log[2]], {t, 0, 2 Pi/Log[2]}];\n result\n]",
     "expected": [
@@ -210,8 +210,8 @@
   },
   "zero-counting": {
     "goal": [
-      "对 ⟦f(z)=z-1/2⟧、⟦R=1⟧，圆周对数平均为 0，中心值为 ⟦-\\log2⟧，故 Jensen 和为 ⟦\\log2⟧。",
-      "For ⟦f(z)=z-1/2⟧ and ⟦R=1⟧ the boundary mean is zero and the center log modulus is ⟦-\\log2⟧, so the Jensen sum is ⟦\\log2⟧."
+      "数值计算 ⟦\\log\\lvert e^{it}-1/2\\rvert⟧ 在单位圆周上的平均值，核对圆内零点 ⟦1/2⟧ 处的圆周平均为零。",
+      "Numerically evaluate the unit-circle average of ⟦\\log\\lvert e^{it}-1/2\\rvert⟧ and confirm it vanishes for the interior zero ⟦1/2⟧."
     ],
     "code": "Module[{result},\n result = NIntegrate[Log[Abs[Exp[I t] - 1/2]], {t, 0, 2 Pi}]/(2 Pi);\n result\n]",
     "expected": [
@@ -229,8 +229,8 @@
   },
   "twist-averaging": {
     "goal": [
-      "用同一张 Jacobi 符号表核对先按参数求和再平方，与按指标对展开后求和的结果。",
-      "Use the same Jacobi-symbol table to compare squaring the sum for each parameter with expanding into sums over index pairs."
+      "构造 ⟦6\\times 6⟧ 的 Jacobi 符号表 ⟦(-v/n)⟧，并从按行求和与按指标对展开两种方式核对二阶矩总和 ⟦29⟧。",
+      "Build the ⟦6\\times 6⟧ table of Jacobi symbols ⟦(-v/n)⟧ and verify the second-moment total ⟦29⟧ both by row sums and by index-pair expansion."
     ],
     "code": "Module[{ns = {1, 3, 5, 7, 9, 11}, vals, sums, pairs},\n vals = Table[JacobiSymbol[-v, n], {v, 1, 6}, {n, ns}];\n sums = Total /@ vals;\n pairs = Transpose[vals].vals;\n {sums, Total[sums^2], Total[Flatten[pairs]]}\n]",
     "expected": [
@@ -248,8 +248,8 @@
   },
   "minkowski-space": {
     "goal": [
-      "在 ⟦\\mathbb Q(i)⟧ 中只有一个复处，⟦1+i⟧ 的模长平方为 2，所生成素理想的范数也为 2，有限处因子为 1/2。",
-      "In ⟦\\mathbb Q(i)⟧ there is one complex place. The element ⟦1+i⟧ has squared modulus 2, and its prime ideal has norm 2, giving finite factor 1/2."
+      "同时计算 ⟦1+i⟧ 的复素点归一化值 ⟦\\lvert 1+i\\rvert^2⟧ 与 ⟦3+2\\sqrt2⟧ 的实嵌入范数乘积，核对两类阿基米德计算。",
+      "Compute both the normalized complex-place value ⟦\\lvert 1+i\\rvert^2⟧ and the real-embedding norm product of ⟦3+2\\sqrt2⟧."
     ],
     "code": "Module[{result},\n result = FullSimplify[{Abs[1 + I]^2, (3 + 2 Sqrt[2]) (3 - 2 Sqrt[2])}];\n result\n]",
     "expected": [
@@ -267,8 +267,8 @@
   },
   "galois-reps": {
     "goal": [
-      "一个示意 Frobenius 多项式 ⟦X^2-7X+11⟧ 模 5 后为 ⟦X^2-2X+1⟧，迹记为 2，行列式记为 1。",
-      "The illustrative Frobenius polynomial ⟦X^2-7X+11⟧ reduces modulo 5 to ⟦X^2-2X+1⟧ with trace 2 and determinant 1."
+      "将特征多项式 ⟦x^2-7x+11⟧ 模 5 约化，读出剩余表示在良素点处的迹与行列式。",
+      "Reduce the characteristic polynomial ⟦x^2-7x+11⟧ modulo 5 to read off the residual trace and determinant at a good prime."
     ],
     "code": "Module[{result},\n result = PolynomialMod[x^2 - 7 x + 11, 5];\n result\n]",
     "expected": [
@@ -286,8 +286,8 @@
   },
   "cm-values": {
     "goal": [
-      "⟦\\Theta(q)=1+2q+2q^4+\\cdots⟧。一次归一化导数的前两项是 ⟦2q+8q^4⟧，二次的前两项是 ⟦2q+32q^4⟧。",
-      "From ⟦\\Theta(q)=1+2q+2q^4+\\cdots⟧ the first normalized derivative starts ⟦2q+8q^4⟧ and the second starts ⟦2q+32q^4⟧."
+      "对截断 theta 级数 ⟦1+2q+2q^4+2q^9⟧ 连续两次施加归一化导数 ⟦q\\,d/dq⟧，核对整系数展开。",
+      "Apply the normalized derivative ⟦q\\,d/dq⟧ twice to ⟦1+2q+2q^4+2q^9⟧ and verify the resulting integral coefficients."
     ],
     "code": "Module[{result},\n result = Expand[q D[q D[1 + 2 q + 2 q^4 + 2 q^9, q], q]];\n result\n]",
     "expected": [
@@ -305,8 +305,8 @@
   },
   "theta-lift-toy": {
     "goal": [
-      "取普通求和内积。先把核作用到第一个向量，或先把共轭转置作用到第二个向量，两边的配对都等于 4。",
-      "With ordinary sum inner products, apply the kernel to the first vector or its conjugate transpose to the second. Both pairings give 4."
+      "用二阶实矩阵 ⟦K⟧ 分别计算 ⟦(Kf)\\cdot g⟧ 与 ⟦f\\cdot(K^\\top g)⟧，验证有限核配对换序后数值相等。",
+      "Evaluate both ⟦(Kf)\\cdot g⟧ and ⟦f\\cdot(K^\\top g)⟧ for a 2-by-2 matrix ⟦K⟧ to verify equality of the two pairing orders."
     ],
     "code": "Module[{result},\n result = Module[{k = {{1, 2}, {3, 4}}, f = {1, 0}, g = {1, 1}}, {(k.f).g,\n  f.(Transpose[k].g)}];\n result\n]",
     "expected": [
@@ -324,8 +324,8 @@
   },
   "selmer-toy": {
     "goal": [
-      "第一式给 ⟦x=-y⟧，第二式给 ⟦z=-y⟧。取 ⟦t=-y⟧ 后，核就是所有 ⟦t(1,-1,1)⟧，共五个元素。",
-      "The first equation gives ⟦x=-y⟧ and the second gives ⟦z=-y⟧. Setting ⟦t=-y⟧ shows the kernel consists of all ⟦t(1,-1,1)⟧, five vectors."
+      "枚举 ⟦\\mathbb F_5^3⟧ 中全部向量并筛选同时满足两条模 5 线性约束的解，列出五元核空间。",
+      "Enumerate all vectors in ⟦\\mathbb F_5^3⟧ and select those satisfying both modulo-5 linear constraints to list the five-element kernel."
     ],
     "code": "Module[{result},\n result = Select[Tuples[Range[0, 4], 3], Mod[{{1, 1, 0}, {0, 1, 1}}.#, 5] == {0, 0} &];\n result\n]",
     "expected": [
@@ -343,8 +343,8 @@
   },
   "density-toy": {
     "goal": [
-      "图中每列的平方和为 27，阈值为 4。只有候选 31 在两列都低于阈值。",
-      "Each model column has square sum 27 and threshold 4. Only candidate 31 is below the threshold in both columns."
+      "计算两行示意统计量的平方和，并按阈值 ⟦<4⟧ 筛选出两行同时合格的候选素数标签。",
+      "Compute the squared sums of both model rows and filter out the candidate labels that stay below threshold ⟦4⟧ in both rows."
     ],
     "code": "Module[{d = {7, 23, 31}, j = {{5, 1, 1}, {1, 5, 1}}},\n {Total[#^2] & /@ j, Pick[d, Max /@ Transpose[j], _?(# < 4 &)]}]",
     "expected": [
@@ -362,8 +362,8 @@
   },
   "galois-cohomology": {
     "goal": [
-      "取 ⟦D=\\langle(1,0)\\rangle\\subset G⟧，限制后 ⟦c_{a,b}|_D(x,0)=ax⟧。若只允许零局部类，就须 ⟦a=0⟧，保留 ⟦c_{0,b}⟧ 五类；再取 ⟦D\\!'=\\langle(0,1)\\rangle⟧ 并也要求零，则只剩 ⟦c_{0,0}⟧。",
-      "Take ⟦D=\\langle(1,0)\\rangle\\subset G⟧. Restriction gives ⟦c_{a,b}|_D(x,0)=ax⟧. Allowing only the zero local class forces ⟦a=0⟧ and leaves five ⟦c_{0,b}⟧. Requiring zero also on ⟦D\\!'=\\langle(0,1)\\rangle⟧ leaves only ⟦c_{0,0}⟧."
+      "枚举 ⟦C_5\\times C_5\\to\\mathbb F_5⟧ 的全部 25 个上同调类，再施加第一坐标轴限制为零的条件筛出剩余五类。",
+      "Enumerate all 25 classes in ⟦\\operatorname{Hom}(C_5^2,\\mathbb F_5)⟧ and filter by vanishing restriction on the first axis to isolate the 5 surviving classes."
     ],
     "code": "Module[{classes, restricted, allowed},\n classes = Tuples[Range[0, 4], 2];\n restricted = Mod[First[#], 5] & /@ classes;\n allowed = Pick[classes, Unitize[restricted], 0];\n {Length[classes], allowed, Length[allowed]}\n]",
     "expected": [

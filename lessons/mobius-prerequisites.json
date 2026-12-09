@@ -73,8 +73,8 @@
       "The three rows list the divisors of 12 by prime exponents and evaluate their sum for ⟦f(d)=d⟧."
     ],
     "why": [
-      "容斥一课会解释为什么重叠项要加回，以及怎样按素因子的个数安排符号。",
-      "The inclusion–exclusion lesson explains why overlaps must be added back and how the number of prime factors determines the sign."
+      "容斥一课将把这里对 6 的手工加减推广到任意整数，解释为何重叠约数必须加回，以及素因子个数如何决定每项的正负号。",
+      "The inclusion–exclusion lesson generalizes this manual recovery for 6 to arbitrary integers, explaining why overlapping divisors must be added back and how the count of prime factors fixes every sign."
     ],
     "check": {
       "q": [
@@ -88,7 +88,7 @@
     },
     "history": {
       "who": [
-        "Leonhard Euler；Carl Friedrich Gauss",
+        "莱昂哈德·欧拉；卡尔·弗里德里希·高斯",
         "Leonhard Euler and Carl Friedrich Gauss"
       ],
       "when": [
@@ -96,8 +96,8 @@
         "18th century to 1801"
       ],
       "context": [
-        "Euler 用小于给定整数且与它互素的正整数个数研究同余问题，这个计数后来通常记作 φ。Gauss 在《算术研究》中进一步研究了相关计数。把一个整数的所有约数对应的 φ 值相加，会恰好得到原整数，是约数求和的经典例子。",
-        "Euler studied congruences using the count of positive integers coprime to a given integer, now denoted phi. Gauss went on to study related counts in Disquisitiones Arithmeticae. Summing phi over all divisors of an integer gives the integer itself, a classical example of a divisor sum."
+        "18 世纪欧拉引入小于给定正整数且与之互素的整数个数（后记作 ⟦\\varphi(n)⟧）以研究同余问题；1801 年高斯在《算术研究》中系统推进了相关计数。把 ⟦n⟧ 的全部正约数对应的 ⟦\\varphi(d)⟧ 相加恰好还原为 ⟦n⟧，正是约数和恒等式的经典范例。",
+        "In the eighteenth century Euler introduced the count of positive integers coprime to ⟦n⟧ (now written ⟦\\varphi(n)⟧) to study congruences, and Gauss developed it further in his 1801 Disquisitiones Arithmeticae. Summing ⟦\\varphi(d)⟧ over all positive divisors of ⟦n⟧ recovers ⟦n⟧ itself, providing a classical example of a divisor sum."
       ]
     },
     "videos": [
@@ -191,8 +191,8 @@
       "The top row uses ⟦F(12),F(6),F(4),F(2)⟧ to recover ⟦f(12)⟧. The bottom row lists the Möbius weights of the divisors of 12."
     ],
     "why": [
-      "把这些权重用于任意约数和，就能逐项抵消所有较小约数的贡献。下一课用有限求和写出证明。",
-      "Applying these weights to a general divisor sum cancels the contributions from smaller divisors. The next lesson proves this using finite sums."
+      "把这组 ⟦+1,-1,0⟧ 权重施于任意约数和，就能系统抵消所有真约数的贡献并单独留下目标项；下一课将用有限二重求和写出完整的 Möbius 反演证明。",
+      "Applying these ⟦+1,-1,0⟧ weights to any divisor sum cancels every proper divisor systematically and isolates the target term; the next lesson turns that cancellation into the full finite-sum proof of Möbius inversion."
     ],
     "check": {
       "q": [
@@ -206,7 +206,7 @@
     },
     "history": {
       "who": [
-        "August Ferdinand Möbius",
+        "奥古斯特·费迪南德·莫比乌斯",
         "August Ferdinand Möbius"
       ],
       "when": [
@@ -214,8 +214,8 @@
         "1832"
       ],
       "context": [
-        "Möbius 在研究级数关系时使用了后来以他命名的整数权重。用容斥来看，素数是否被选入决定符号。重复的素因子仍只对应同一组约数，因此带平方的索引在权重表中记为零。",
-        "Möbius used the integer weights that now bear his name while studying relations between series. Inclusion–exclusion explains the signs by tracking which primes are selected. A repeated prime still defines just one group of divisors, so indices containing a prime square receive weight zero."
+        "1832 年莫比乌斯在研究幂级数系数反演关系时，引入了后来以他命名的算术函数 ⟦\\mu(n)⟧。从容斥视角看，每个互异素因子对应一次集合选取并翻转一次符号，而重复素因子不会产生新集合，因此含素数平方的约数权重为零。",
+        "In 1832 Möbius introduced the arithmetic weights now denoted ⟦\\mu(n)⟧ while studying inversion formulas for power series. From the inclusion–exclusion viewpoint, each distinct prime selects one divisor set and flips the sign, whereas a repeated prime defines no new set and receives weight zero."
       ]
     },
     "videos": [
