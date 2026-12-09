@@ -264,3 +264,20 @@ footer{background:var(--navy)}
 .wolfram-lab details pre{border:1px solid #d8e3f8;border-radius:7px;background:white}
 .lab-status:empty{display:none}
 .lab-status{color:#185847;font-size:.87rem;margin:.25rem .05rem}
+
+/* Difficulty terrain: a separate way to browse the same directed course graph. */
+.course-mountain{margin:24px 0 38px;border:1px solid #d7ded5;border-radius:22px;overflow:hidden;background:#f7f8f4;box-shadow:0 12px 36px #263a3010}
+.mountain-head{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 24px 12px}
+.mountain-kicker{font:700 11px/1.4 system-ui;letter-spacing:.17em;color:#587d72}
+.mountain-title{margin:4px 0;font-size:1.35rem;color:#263936}
+.mountain-help,.mountain-note{margin:0;color:#596c65;font-size:.86rem;line-height:1.6}
+.mountain-actions{display:flex;flex-wrap:wrap;gap:8px}
+.mountain-actions button{border:1px solid #a7bcb1;background:#fff;color:#26463f;border-radius:999px;padding:8px 13px;cursor:pointer;font:inherit;font-size:.82rem}
+.mountain-actions button:hover,.mountain-actions button:focus-visible{background:#e2eee6;outline:2px solid #537a65;outline-offset:1px}
+.mountain-view{height:min(58vw,560px);min-height:340px;position:relative;overflow:hidden}
+.mountain-view canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.mountain-view canvas:active{cursor:grabbing}
+.mountain-view canvas:focus-visible{outline:3px solid #5c806a;outline-offset:-3px}
+.mountain-tooltip{position:absolute;bottom:12px;left:18px;background:#243d39;color:white;padding:7px 12px;border-radius:8px;font-size:.82rem;pointer-events:none}
+.mountain-note{padding:8px 24px 22px}
+@media(max-width:640px){.mountain-head{display:block;padding:16px 16px 8px}.mountain-actions{margin-top:10px}.mountain-view{height:380px}.mountain-note{padding:8px 16px 17px}}
