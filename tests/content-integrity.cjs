@@ -66,7 +66,8 @@ const bannedZh = [
   "值得",
   "角色", "积分系数", "日志账", "根单位", "见证条件",
   "形状长度", "平方自由", "正交换基", "第二矩", "谐波",
-  "完成函数", "完成式", "本册", "余差", "相合", "张洛宾"
+  "完成函数", "完成式", "本册", "余差", "相合", "张洛宾",
+  "签名", "余循环", "处的集合"
 ];
 const checkFiles = [
   "docs/data.js", "docs/app.js", "docs/manim-captions.js", "docs/index.html", "docs/mindmap.js",
@@ -92,6 +93,19 @@ for (const [id, lesson] of Object.entries(lessons)) {
     ...lesson.steps.map(s => s[0]), ...lesson.example.map(e => e[0])
   ];
   for (const s of zhTexts) assert.ok(!s.includes("integrand"), `Untranslated "integrand" in ZH lesson ${id}`);
+}
+// Prevent verbatim copy-paste between lesson example/steps, figure captions, and lab goals
+for (const [id, lesson] of Object.entries(lessons)) {
+  const figZh = lesson.figure[0].trim();
+  for (const ex of lesson.example) {
+    assert.notEqual(figZh, ex[0].trim(), `Verbatim figure === example duplication in ${id}`);
+  }
+  for (const st of lesson.steps) {
+    assert.notEqual(figZh, st[0].trim(), `Verbatim figure === step duplication in ${id}`);
+  }
+  if (labs[id]) {
+    assert.notEqual(labs[id].goal[0].trim(), figZh, `Verbatim lab.goal === figure duplication in ${id}`);
+  }
 }
 for (const [id, lab] of Object.entries(labs)) {
   for (const k of ["goal", "expected", "task", "solution"]) {
