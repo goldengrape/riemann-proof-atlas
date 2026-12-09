@@ -32,11 +32,19 @@ function model(course){
   }
   nodes.forEach((n,i)=>{if(n.id==="rh"){n.x=0;n.z=0;return}const r=Math.hypot(n.x,n.z)||.001,target=.08+.89*(1-n.h),f=.1*(target-r)/r;n.x=clamp(n.x+dx[i]+n.x*f,-1,1);n.z=clamp(n.z+dz[i]+n.z*f,-1,1)});
  }
- // Shepard interpolation passes through each course node and stays within [min(h), max(h)].
- const surface=(x,z)=>{let sum=.008,weighted=.008*.025;for(const n of nodes){const d2=(n.x-x)**2+(n.z-z)**2;if(d2<1e-9)return n.h;const w=1/(d2*d2+.000035);sum+=w;weighted+=w*n.h}return weighted/sum};
+ // Positive smooth Shepard weights avoid radial-basis overshoot between lessons.
+ const surface=(x,z)=>{
+  let sum=14,weighted=14*.82*Math.exp(-2.2*(x*x+z*z));
+  for(const n of nodes){const d2=(n.x-x)**2+(n.z-z)**2;if(d2<1e-14)return n.h;const weight=Math.exp(-d2/.32)/d2;sum+=weight;weighted+=weight*n.h}
+  return weighted/sum;
+ };
  return {nodes,by,surface,similarityLinks:semantic.size};
 }
 const colors={F:"#85c6b0",B1:"#8bc8dd",B2:"#e6bf82",D:"#e79c94",S:"#f5da8e"};
+function elevationColor(h){
+ const stops=[[219,239,224],[110,183,157],[244,212,131],[214,135,102],[246,242,232]],t=clamp(h,0,1)*4,i=Math.min(3,Math.floor(t)),f=t-i;
+ return `rgb(${stops[i].map((v,k)=>Math.round(v*(1-f)+stops[i+1][k]*f)).join(",")})`;
+}
 const states=new WeakMap();
 function render(host,{lang,selected,done,onSelect}){
  let st=states.get(host);
@@ -57,14 +65,21 @@ function render(host,{lang,selected,done,onSelect}){
  }
  Object.assign(st,{lang,selected,done,onSelect});labels(st);draw(st);
 }
-function labels(st){const en=st.lang,host=st.host;host.querySelector(".mountain-kicker").textContent=en?"DIFFICULTY TERRAIN":"难度地形";host.querySelector(".mountain-title").textContent=en?"Choose your ascent":"选择自己的登山路线";host.querySelector(".mountain-help").textContent=en?"Drag to rotate · Scroll to zoom · Select a point to open its lesson":"拖动旋转 · 滚轮缩放 · 点击节点打开课程";host.querySelector('[data-action="reset"]').textContent=en?"Reset view":"复位视角";host.querySelector('[data-action="route"]').textContent=en?(st.route?"Hide prerequisites":"Show prerequisites"):(st.route?"隐藏前置路径":"显示前置路径");host.querySelector(".mountain-note").textContent=en?"Height is a heuristic difficulty score from course tiers and prerequisite chains; horizontal distance blends text similarity and prerequisite links. The RH summit excludes the optional analogy and GRH corollary.":"高度是按课程层级与前置链计算的启发式难度；水平距离结合文字相似度与依赖关系。山顶为 RH，选读类比和 GRH 推论不计入登山路线。"}
+function labels(st){const en=st.lang,host=st.host;host.querySelector(".mountain-kicker").textContent=en?"DIFFICULTY TERRAIN":"难度地形";host.querySelector(".mountain-title").textContent=en?"Choose your ascent":"选择自己的登山路线";host.querySelector(".mountain-help").textContent=en?"Drag to rotate · Scroll to zoom · Select a point to open its lesson":"拖动旋转 · 滚轮缩放 · 点击节点打开课程";host.querySelector('[data-action="reset"]').textContent=en?"Reset view":"复位视角";host.querySelector('[data-action="route"]').textContent=en?(st.route?"Hide adjacent routes":"Show adjacent routes"):(st.route?"隐藏相邻路线":"显示相邻路线");host.querySelector(".mountain-note").textContent=en?"Height is a heuristic difficulty score from course tiers and prerequisite chains; horizontal distance blends text similarity and prerequisite links. Terrain color encodes height; arrows point from prerequisites to successors and show only adjacent routes.":"高度是按课程层级与前置链计算的启发式难度；水平距离结合文字相似度与依赖关系。色带从浅绿到金黄、赭红、雪白表示由低到高；箭头从前置指向后继，仅显示当前节点的相邻路线。"}
 function draw(st){const c=st.canvas,box=c.parentElement,w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const dpr=Math.min(window.devicePixelRatio||1,2);if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}const ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle="#f7f8f4";ctx.fillRect(0,0,w,h);
  const scale=Math.min(w*.42,h*.47)*st.zoom,cy=h*.59;const project=(x,z,y)=>{const side=x*Math.cos(st.yaw)-z*Math.sin(st.yaw),depth=x*Math.sin(st.yaw)+z*Math.cos(st.yaw);return {u:w/2+side*scale,v:cy+(depth*Math.sin(st.tilt)-y*1.12)*scale,dist:depth}};
- const N=39,verts=[];for(let j=0;j<=N;j++){const row=[];for(let i=0;i<=N;i++){const x=-1+2*i/N,z=-1+2*j/N,r=Math.hypot(x,z),y=r>1.04?0:st.surface(x,z)*clamp((1.07-r)/.12,0,1);row.push({...project(x,z,y),y})}verts.push(row)}
+ const N=95,verts=[];for(let j=0;j<=N;j++){const row=[];for(let i=0;i<=N;i++){const x=-1.35+2.7*i/N,z=-1.35+2.7*j/N,r=Math.hypot(x,z),t=clamp((1.55-r)/.3,0,1),y=st.surface(x,z)*t*t*(3-2*t);row.push({...project(x,z,y),y})}verts.push(row)}
  const faces=[];for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=verts[j][i],b=verts[j][i+1],d=verts[j+1][i],e=verts[j+1][i+1];faces.push([a,b,e],[a,e,d])}faces.sort((a,b)=>(a[0].dist+a[1].dist+a[2].dist)-(b[0].dist+b[1].dist+b[2].dist));
- for(const f of faces){const y=(f[0].y+f[1].y+f[2].y)/3,light=clamp(75-y*35,29,75);ctx.beginPath();ctx.moveTo(f[0].u,f[0].v);ctx.lineTo(f[1].u,f[1].v);ctx.lineTo(f[2].u,f[2].v);ctx.closePath();ctx.fillStyle=`hsl(${148-y*111} 29% ${light}%)`;ctx.fill()}
- const active=new Set();function trace(id){if(active.has(id))return;active.add(id);st.by[id]?.deps.forEach(trace)}if(st.route)trace(st.selected);
- for(const n of st.nodes){const p=project(n.x,n.z,n.h+.012);for(const dep of n.deps){const a=st.by[dep];if(!a)continue;const q=project(a.x,a.z,a.h+.012),highlight=active.has(n.id)&&active.has(dep);ctx.beginPath();ctx.moveTo(q.u,q.v);ctx.lineTo(p.u,p.v);ctx.strokeStyle=highlight?"rgba(102,45,42,.92)":"rgba(36,67,65,.19)";ctx.lineWidth=highlight?2.3:1;ctx.stroke()}}
+ for(const f of faces){const y=(f[0].y+f[1].y+f[2].y)/3;ctx.beginPath();ctx.moveTo(f[0].u,f[0].v);ctx.lineTo(f[1].u,f[1].v);ctx.lineTo(f[2].u,f[2].v);ctx.closePath();ctx.fillStyle=elevationColor(y);ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=.6;ctx.stroke();ctx.fill()}
+ // Only immediate incoming/outgoing edges: shared prerequisites form diamonds,
+ // but the strictly increasing heights ensure there are no directed cycles.
+ if(st.route){const selected=st.hover?.id||st.selected;
+ for(const n of st.nodes){for(const dep of n.deps){if(n.id!==selected&&dep!==selected)continue;const a=st.by[dep];if(!a)continue;
+  const q=project(a.x,a.z,a.h+.02),p=project(n.x,n.z,n.h+.02);
+  ctx.beginPath();ctx.moveTo(q.u,q.v);ctx.lineTo(p.u,p.v);ctx.strokeStyle="#344b58";ctx.lineWidth=2;ctx.stroke();
+  const t=.72,x=q.u+(p.u-q.u)*t,y=q.v+(p.v-q.v)*t,angle=Math.atan2(p.v-q.v,p.u-q.u);
+  ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-8*Math.cos(angle-.4),y-8*Math.sin(angle-.4));ctx.lineTo(x-8*Math.cos(angle+.4),y-8*Math.sin(angle+.4));ctx.closePath();ctx.fillStyle="#344b58";ctx.fill();
+ }}}
  st.points=st.nodes.map(node=>({node,...project(node.x,node.z,node.h+.015)})).sort((a,b)=>a.dist-b.dist);
  for(const p of st.points){const n=p.node,s=n.id===st.selected||n===st.hover,r=s?7:4.1;ctx.beginPath();ctx.arc(p.u,p.v,r,0,2*Math.PI);ctx.fillStyle=colors[n.phase];ctx.fill();ctx.strokeStyle=s?"#392b31":"#fff";ctx.lineWidth=s?2.6:1.4;ctx.stroke();if(st.done.has(n.id)){ctx.beginPath();ctx.arc(p.u,p.v,1.3,0,7);ctx.fillStyle="#253a39";ctx.fill()}}
  const focus=st.hover||st.by[st.selected];if(focus){const p=st.points.find(p=>p.node===focus);if(p){ctx.font="600 13px system-ui";const title=focus.title[st.lang],tw=ctx.measureText(title).width,x=clamp(p.u-tw/2-9,8,w-tw-26),y=clamp(p.v-39,15,h-32);ctx.fillStyle="rgba(24,43,43,.94)";ctx.fillRect(x,y,tw+18,27);ctx.fillStyle="#fff";ctx.fillText(title,x+9,y+18)}}

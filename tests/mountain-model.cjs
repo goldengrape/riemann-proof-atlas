@@ -15,5 +15,6 @@ for(const n of a.nodes){
  assert.deepEqual([n.x,n.z,n.h],[b.by[n.id].x,b.by[n.id].z,b.by[n.id].h],`unstable layout for ${n.id}`);
  for(const d of n.deps)if(a.by[d])assert.ok(n.h>a.by[d].h,`${d} does not climb to ${n.id}`);
 }
+for(let x=-1.3;x<=1.3;x+=.08)for(let z=-1.3;z<=1.3;z+=.08){const h=a.surface(x,z);assert.ok(Number.isFinite(h)&&h>=0&&h<=1,"terrain overshoot")}
 assert.ok(!a.by.balance&&!a.by["grh-extension"]);
 console.log(`Mountain model: ${a.nodes.length} nodes, ${a.similarityLinks} semantic links, monotone dependency ascent and exact node heights passed.`);

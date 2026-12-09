@@ -16,6 +16,8 @@ Build token sets from bilingual titles and statements (English words and overlap
 
 ## Surface and reading
 
-At horizontal point `p`, interpolate node heights by positive inverse-distance weights `w_i = 1/(distance(p,node_i)^4 + 0.000035)`, plus a small foothill baseline. Return the exact node height at a node coordinate. This Shepard surface cannot exceed the range of its input heights; points outside the radius fade to the floor. Draw the 3D height field with Canvas triangles and project it orthographically for rotation. The course graph's real prerequisite edges overlay the terrain; selecting a lesson highlights all its ancestors. Canvas uses no third-party script or network request.
+At horizontal point `p`, interpolate node heights with positive Shepard weights `w_i = exp(-distance²/0.32) / distance²`, plus a broad low-weight radial hill. The singularity is removable: return the exact node height at a node coordinate. Unlike the previous fixed denominator offset, this agrees continuously with the node heights. Positive weights keep the surface within the range of its inputs and prevent interpolation overshoot. The enlarged terrain fades smoothly to the floor outside the lesson positions.
+
+Draw a denser 95×95 grid with continuous green–gold–terracotta–snow elevation colors. Only edges incident to the selected or hovered node are shown, with arrows pointing from prerequisite to successor. Shared prerequisites can form closed undirected outlines in the full graph; they are not directed cycles. The underlying 153 prerequisite edges remain unchanged and are checked to rise strictly. Canvas uses no third-party script or network request.
 
 The layout is a way to browse a prerequisite graph, not an optimal hiking route or a claim that conceptual distance is known objectively. Readers can still open lessons through the original directory and dependency tree.
