@@ -1,0 +1,1982 @@
+{
+  "complex-basics": {
+    "terms": [
+      [
+        [
+          "复可微",
+          "Complex differentiability"
+        ],
+        [
+          "差商沿复平面任意方向趋于同一个极限。",
+          "The difference quotient approaches the same limit from every direction in the complex plane."
+        ]
+      ],
+      [
+        [
+          "围道",
+          "Contour"
+        ],
+        [
+          "由分段连续可微的参数曲线给出的有向积分路径。",
+          "An oriented path given by a piecewise continuously differentiable parametrization."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "写 ⟦f(x+iy)=u(x,y)+iv(x,y)⟧。分别沿实轴和虚轴取差商，得到 ⟦u_x+iv_x=v_y-iu_y⟧。",
+        "Write ⟦f(x+iy)=u(x,y)+iv(x,y)⟧. The difference quotients along the real and imaginary axes give ⟦u_x+iv_x=v_y-iu_y⟧."
+      ],
+      [
+        "比较实部虚部得 Cauchy–Riemann 方程。若两个分量有连续偏导，实的一阶近似就能反向推出复可微。",
+        "Comparing real and imaginary parts gives the Cauchy–Riemann equations. With continuous partial derivatives, the real first-order expansion also proves the converse."
+      ],
+      [
+        "把曲线写成 ⟦z=\\gamma(t)⟧。沿曲线的每一小段位移是 ⟦\\gamma'(t)\\,dt⟧，代入得到普通的参数积分。",
+        "Write the path as ⟦z=\\gamma(t)⟧. Each differential displacement is ⟦\\gamma'(t)\\,dt⟧, which turns the contour integral into an ordinary parameter integral."
+      ],
+      [
+        "若曲线上 ⟦\\lvert f\\rvert\\le M⟧，取绝对值并应用三角不等式，积分至多为 ⟦M\\int\\lvert\\gamma'\\rvert\\,dt=ML⟧。",
+        "If ⟦\\lvert f\\rvert\\le M⟧ on the path, the triangle inequality bounds the integral by ⟦M\\int\\lvert\\gamma'\\rvert\\,dt=ML⟧."
+      ],
+      [
+        "Goursat 定理先处理三角形。四等分后保留积分模最大的子三角形并迭代，在共同极限点用复可微的一阶近似。常数项和线性项的闭路积分为零，余项是直径平方的高阶小量。",
+        "Goursat’s theorem starts with a triangle. Subdivide into four and retain the child with the largest integral in modulus. At the limiting point, the affine approximation integrates to zero on a closed contour, and the remainder is little-oh of the squared diameter."
+      ],
+      [
+        "子三角形积分至少为原积分模的四分之一，反复迭代后仍只能是零。在圆盘内用三角形的零积分构造路径无关的原函数，于是圆盘内任意闭路积分为零。",
+        "At each step the child integral has at least one quarter of the parent’s modulus, so the remainder estimate forces the original integral to vanish. Path integration over segments in a disk then constructs a primitive, and all closed contours there integrate to zero."
+      ]
+    ],
+    "example": [
+      [
+        "取 ⟦f(z)=\\bar z⟧。实方向的差商为 1，虚方向的差商为 −1，因此它处处不复可微。",
+        "For ⟦f(z)=\\bar z⟧ the horizontal quotient is 1 and the vertical quotient is −1, so it is nowhere complex differentiable."
+      ],
+      [
+        "取单位圆 ⟦\\gamma(t)=e^{it}⟧。积分 ⟦\\int_0^{2\\pi}(1/\\gamma)\\gamma'\\,dt=2\\pi i⟧。原点的奇点解释了它为何不满足圆盘版定理的条件。",
+        "On the unit circle ⟦\\gamma(t)=e^{it}⟧, the parameter integral ⟦\\int_0^{2\\pi}(1/\\gamma)\\gamma'\\,dt=2\\pi i⟧. The singularity at zero prevents application of the disk theorem."
+      ]
+    ],
+    "check": {
+      "q": [
+        "若曲线长 3，且被积函数模至多 2，积分模至多多少？",
+        "If the contour has length 3 and the integrand has modulus at most 2, how large can the integral's modulus be?"
+      ],
+      "a": [
+        "ML 估计给出上界 6。",
+        "The ML estimate gives the bound 6."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Complex integration, Cauchy and residue theorems | Essence of Complex Analysis #6",
+        "url": "https://www.youtube.com/watch?v=EyBDtUtyshk",
+        "channel": "Mathemaniac",
+        "kind": "background",
+        "summary": [
+          "复积分部分演示了如何沿参数曲线积分，可在读留数前先看。",
+          "The complex integration section shows how to integrate along a parametrized curve before introducing residues."
+        ]
+      }
+    ],
+    "why": [
+      "围道的参数积分和 ML 界随即用于 Cauchy 公式和留数估计。",
+      "The parametrization and ML bound carry directly into Cauchy’s formula and residue estimates."
+    ],
+    "lead": [
+      "先把复函数看成平面上的两个实函数，再沿一条曲线积分。方向无关的导数是围道积分理论的起点。",
+      "Treat a complex function as two real functions on the plane, then integrate it along a curve. A derivative independent of direction is the starting point for contour integration."
+    ],
+    "figure": [
+      "取单位圆 ⟦\\gamma(t)=e^{it}⟧。积分 ⟦\\int_0^{2\\pi}(1/\\gamma)\\gamma'\\,dt=2\\pi i⟧。原点的奇点解释了它为何不满足圆盘版定理的条件。",
+      "On the unit circle ⟦\\gamma(t)=e^{it}⟧, the parameter integral ⟦\\int_0^{2\\pi}(1/\\gamma)\\gamma'\\,dt=2\\pi i⟧. The singularity at zero prevents application of the disk theorem."
+    ],
+    "history": {
+      "who": [
+        "A.-L. Cauchy 与 É. Goursat",
+        "A.-L. Cauchy and É. Goursat"
+      ],
+      "when": [
+        "19 世纪末",
+        "Late 19th century"
+      ],
+      "context": [
+        "Cauchy 把复积分和全纯性联系起来。Goursat 的三角形论证用局部的一阶近似证明闭路积分消失，省去导数连续的假设。这个改进说明复可微本身就能强制相当强的积分性质。",
+        "Cauchy connected contour integration with holomorphicity. Goursat’s triangle argument used local first-order approximations to prove vanishing of closed integrals without assuming continuity of the derivative. This improvement shows how a pointwise differentiability condition can force a strong integral statement."
+      ]
+    }
+  },
+  "uniform-convergence": {
+    "terms": [
+      [
+        [
+          "一致收敛",
+          "Uniform convergence"
+        ],
+        [
+          "误差小于给定容差所需的截点与区间内的位置无关。",
+          "The cutoff needed to make the error smaller than a given tolerance is independent of position in the interval."
+        ]
+      ],
+      [
+        [
+          "绝对收敛",
+          "Absolute convergence"
+        ],
+        [
+          "将各项换成绝对值之后，求和仍然有限。",
+          "The sum stays finite after replacing every term by its absolute value."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "若在集合上 ⟦\\lvert f_n(x)\\rvert\\le M_n⟧ 且 ⟦\\sum M_n<\\infty⟧，每段尾和都由数列尾和控制。这就是 Weierstrass M 判别法。",
+        "If ⟦\\lvert f_n(x)\\rvert\\le M_n⟧ on the set and ⟦\\sum M_n<\\infty⟧, every function tail is bounded by the numerical tail. This proves the Weierstrass M-test."
+      ],
+      [
+        "在有限区间上把积分误差界成区间长度乘最大误差。连续函数的级数若一致收敛，极限可逐项积分。",
+        "On a finite interval bound the integral error by its length times the maximum error. A uniformly convergent series of continuous functions can therefore be integrated termwise."
+      ],
+      [
+        "求导时先控制导数。若各项连续可微、导数级数一致收敛、原级数在一点收敛，就从这一点积分导数级数，恢复原级数并得到极限的导数。",
+        "For differentiation control the derivatives first. If the summands are continuously differentiable, their derivative series converges uniformly, and the original converges at one point, integrate the derivative series from that point to recover the sum and its derivative."
+      ],
+      [
+        "二重和若绝对可和，取一个有限矩形，把矩形外的绝对值总和压低。两种迭代顺序都可用同一矩形近似。",
+        "For an absolutely summable double series, choose a finite rectangle with small absolute mass outside it. Both orders of iterated summation are approximated by the same rectangle."
+      ],
+      [
+        "写有限乘积 ⟦P_N=\\prod_{n\\le N}(1+a_n)⟧，它等于按有限子集选择因子的展开。若 ⟦\\sum\\lvert a_n\\rvert<\\infty⟧，绝对展开由 ⟦\\exp(\\sum\\lvert a_n\\rvert)⟧ 有界。",
+        "Expand ⟦P_N=\\prod_{n\\le N}(1+a_n)⟧ by choosing finite subsets of factors. If ⟦\\sum\\lvert a_n\\rvert<\\infty⟧, the full absolute expansion is bounded by ⟦\\exp(\\sum\\lvert a_n\\rvert)⟧."
+      ],
+      [
+        "因此可以让有限素数集合逐渐增大，并按整数唯一分解整理乘积展开。Euler 乘积就是这种操作的一种。",
+        "One can therefore enlarge a finite set of primes and organize the expansion by unique factorization of integers. Euler products use this operation."
+      ]
+    ],
+    "example": [
+      [
+        "在 ⟦[0,1/2]⟧ 上，⟦x^n\\le 2^{-n}⟧。逐项积分得 ⟦\\int_0^{1/2}(1-x)^{-1}\\,dx=\\sum_{n\\ge0}2^{-n-1}/(n+1)=\\log2⟧。",
+        "On ⟦[0,1/2]⟧ we have ⟦x^n\\le 2^{-n}⟧. Integrating termwise gives ⟦\\int_0^{1/2}(1-x)^{-1}\\,dx=\\sum_{n\\ge0}2^{-n-1}/(n+1)=\\log2⟧."
+      ],
+      [
+        "⟦x^n⟧ 在 ⟦[0,1)⟧ 逐点趋于零，但每一项的上确界都是 1，因此不一致收敛。",
+        "The functions ⟦x^n⟧ converge pointwise to zero on ⟦[0,1)⟧, but every supremum is 1, so convergence is not uniform."
+      ]
+    ],
+    "check": {
+      "q": [
+        "在 ⟦[0,1/2]⟧，从第 ⟦N+1⟧ 项开始的几何级数尾项至多多大？",
+        "On ⟦[0,1/2]⟧, how large can the geometric tail starting at term ⟦N+1⟧ be?"
+      ],
+      "a": [
+        "用公比 1/2 求和，得到上界 ⟦2^{-N}⟧。",
+        "Summing the geometric majorant of ratio 1/2 gives ⟦2^{-N}⟧."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Calculus 2 - Geometric Series, P-Series, Ratio Test, Root Test, Alternating Series, Integral Test",
+        "url": "https://www.youtube.com/watch?v=0YeON4p0ogw",
+        "channel": "The Organic Chemistry Tutor",
+        "kind": "background",
+        "summary": [
+          "复习数项几何级数与比较判别，便于理解 M 判别法里的数列上界。",
+          "Reviews numerical geometric series and comparison tests, the ingredients in the numerical majorant for the M-test."
+        ]
+      }
+    ],
+    "why": [
+      "这套尾项估计在 Euler 乘积、Poisson 求和与 Gamma–Mellin 积分中反复使用。",
+      "The same tail estimates recur in Euler products, Poisson summation and gamma–Mellin integrals."
+    ],
+    "lead": [
+      "要交换求和与积分，先控制整段区间上的尾项。用同一个数列界住所有点，就能把几何级数的尾项估计移到函数上。",
+      "To exchange summation and integration, control the tail across the entire interval. Bounding every point by the same numerical sequence transfers a geometric tail estimate to functions."
+    ],
+    "figure": [
+      "逐项比较得到在整个区间上有效的尾和上界。",
+      "Termwise comparison gives a tail bound valid over the whole interval."
+    ],
+    "history": {
+      "who": [
+        "Karl Weierstrass",
+        "Karl Weierstrass"
+      ],
+      "when": [
+        "19 世纪",
+        "19th century"
+      ],
+      "context": [
+        "十九世纪的函数级数理论需要解释逐点极限为何可能失去连续性或无法交换积分。Weierstrass 判别法用一个可和的数列统一控制整个定义域的尾项，特别适合幂级数、Fourier 级数附近的收敛论证。",
+        "Nineteenth-century work on function series had to explain why pointwise limits can lose continuity or resist interchange with integration. The Weierstrass test controls the tails across the whole domain by a summable sequence, a method especially suited to power series and Fourier arguments."
+      ]
+    }
+  },
+  "groups-rings": {
+    "terms": [
+      [
+        [
+          "陪集与理想",
+          "Coset and ideal"
+        ],
+        [
+          "陪集是子群的平移。交换环中的理想还对乘以任意环元素封闭，所以模理想乘法有定义。",
+          "A coset is a translate of a subgroup. An ideal in a commutative ring is also closed under multiplication by arbitrary ring elements, so multiplication descends to the quotient."
+        ]
+      ],
+      [
+        [
+          "逆极限",
+          "Inverse limit"
+        ],
+        [
+          "由每一级的元素组成的序列，满足高一级约化回低一级后原样一致。",
+          "A sequence of elements at every level with higher levels reducing to the specified lower ones."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "子群 ⟦H\\le G⟧ 的不同左陪集不相交，而且每个有 ⟦\\lvert H\\rvert⟧ 个元素。有限群被陪集划分，所以 ⟦\\lvert H\\rvert\\mid\\lvert G\\rvert⟧。",
+        "Distinct left cosets of ⟦H\\le G⟧ are disjoint and each has ⟦\\lvert H\\rvert⟧ elements. They partition a finite group, giving ⟦\\lvert H\\rvert\\mid\\lvert G\\rvert⟧."
+      ],
+      [
+        "把整数按相差 ⟦m\\mathbb Z⟧ 分组。换代表元时，加法和乘法只改变 ⟦m\\mathbb Z⟧ 中的项，所以在 ⟦\\mathbb Z/m\\mathbb Z⟧ 中有定义。",
+        "Group integers whose difference lies in ⟦m\\mathbb Z⟧. Changing representatives changes sums and products only by a multiple of ⟦m⟧, so both operations descend."
+      ],
+      [
+        "对环同态 ⟦\\phi:R\\to S⟧，两个元素有同一像当且仅当差在核里。因而 ⟦R/\\ker\\phi\\to\\operatorname{im}\\phi⟧ 是同构。",
+        "For a ring map ⟦\\phi:R\\to S⟧, equal images are equivalent to a difference in its kernel. This gives the isomorphism ⟦R/\\ker\\phi\\to\\operatorname{im}\\phi⟧."
+      ],
+      [
+        "奇素数模下，平方映射的核是 ⟦\\{1,-1\\}⟧，所以平方子群指数为 2。对两个陪集分别赋值 1 和 −1，就得到 Legendre 特征。",
+        "For an odd prime modulus, the squaring map has kernel ⟦\\{1,-1\\}⟧. Its image has index two, and assigning 1 and −1 to the two cosets gives the Legendre character."
+      ],
+      [
+        "有限阿贝尔群的循环分解可从整数关系得到。选生成元得到 ⟦\\mathbb Z^r\\twoheadrightarrow G⟧，把核的整数基写成矩阵。Smith 标准形以可逆整数行列变换把关系对角化，每个非单位对角元给一个循环因子。",
+        "The cyclic decomposition comes from integer relations. Choose generators to get ⟦\\mathbb Z^r\\twoheadrightarrow G⟧ and form the matrix of a basis of its kernel. Smith normal form diagonalizes the relations by invertible integral row and column operations, giving a cyclic factor for each nonunit diagonal entry."
+      ],
+      [
+        "对每个 ⟦k\\ge1⟧ 取 ⟦a_k\\bmod p^k⟧，要求 ⟦a_{k+1}\\equiv a_k\\pmod{p^k}⟧。逐级相加、相乘仍然相容，这就是整数环 ⟦\\mathbb Z_p⟧。",
+        "Choose residues ⟦a_k\\bmod p^k⟧ for all ⟦k\\ge1⟧ with ⟦a_{k+1}\\equiv a_k\\pmod{p^k}⟧. Coordinatewise addition and multiplication preserve compatibility and define ⟦\\mathbb Z_p⟧."
+      ]
+    ],
+    "example": [
+      [
+        "模 5 的非零平方是 1 与 4，另一个陪集是 2 与 3。两个非平方相乘落在平方陪集，因此负号相乘为正。",
+        "The nonzero squares modulo 5 are 1 and 4, and the other coset is 2 and 3. Multiplying two nonsquares lands in the square coset, accounting for the product of two negative signs."
+      ],
+      [
+        "模 ⟦2,4,8,16⟧ 的相容剩余 ⟦1,3,7,15⟧ 来自整数 −1。它们也是每一级最大代表元。",
+        "The compatible residues ⟦1,3,7,15⟧ modulo ⟦2,4,8,16⟧ come from the integer −1. Each is also the largest nonnegative representative at its level."
+      ]
+    ],
+    "check": {
+      "q": [
+        "模 8 的剩余 5 在模 4 和模 2 下分别是什么？",
+        "What does the residue 5 modulo 8 become modulo 4 and 2?"
+      ],
+      "a": [
+        "两级都是 1。",
+        "Both reductions are 1."
+      ]
+    },
+    "videos": [
+      {
+        "title": "What are the characters of a group? | Representation theory episode 4",
+        "url": "https://www.youtube.com/watch?v=9TtLNFQB7aE",
+        "channel": "All Angles",
+        "kind": "background",
+        "summary": [
+          "从有限群特征入手看群结构怎样产生乘法符号。",
+          "Introduces finite-group characters and how group structure produces multiplicative labels."
+        ]
+      }
+    ],
+    "why": [
+      "商环进入数域与局部数，平方陪集给二次互反和 Gauss 和里的特征。",
+      "Quotient rings enter number fields and local arithmetic, while square cosets give characters for reciprocity and Gauss sums."
+    ],
+    "lead": [
+      "同余类能相加，部分同余类还能相乘和取逆。把这两种结构分开，再看同余精度一层层提高时怎样拼成一个数。",
+      "Residue classes can be added, and some also have multiplicative inverses. Distinguish these structures before assembling a number from compatible residues of increasing precision."
+    ],
+    "figure": [
+      "模 5 的非零平方是 1 与 4，另一个陪集是 2 与 3。两个非平方相乘落在平方陪集，因此负号相乘为正。",
+      "The nonzero squares modulo 5 are 1 and 4, and the other coset is 2 and 3. Multiplying two nonsquares lands in the square coset, accounting for the product of two negative signs."
+    ],
+    "history": {
+      "who": [
+        "J.-L. Lagrange 与 Kurt Hensel",
+        "J.-L. Lagrange and Kurt Hensel"
+      ],
+      "when": [
+        "18 至 20 世纪",
+        "18th century to early 20th century"
+      ],
+      "context": [
+        "Lagrange 定理用陪集划分解释有限群中的整除性。Hensel 后来用逐级相容的素数幂剩余发展局部数的思想。本课把两个层次连起来，从一个模的商环走到所有素数幂模的相容系统。",
+        "Lagrange’s theorem explains divisibility in finite groups by partition into cosets. Hensel later developed local arithmetic through compatible prime-power residues. The lesson connects the two levels, moving from the quotient at one modulus to compatible data at every power."
+      ]
+    }
+  },
+  "matrix-groups": {
+    "terms": [
+      [
+        [
+          "群作用",
+          "Group action"
+        ],
+        [
+          "每个群元素给空间上的一个变换，矩阵相乘对应先后应用。",
+          "Each group element gives a transformation of a space, and matrix multiplication corresponds to composition."
+        ]
+      ],
+      [
+        [
+          "惯性指数",
+          "Inertia indices"
+        ],
+        [
+          "Hermitian 型中正、负、零方向的个数，在可逆换基后保持不变。",
+          "The counts of positive, negative and zero directions of a Hermitian form are invariant under invertible changes of basis."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "保持 ⟦J⟧ 的矩阵满足 ⟦A^*JA=J⟧。若 ⟦J⟧ 非退化，该等式推出 ⟦A⟧ 可逆，而且乘积和逆矩阵都满足同一等式。",
+        "A matrix preserving ⟦J⟧ satisfies ⟦A^*JA=J⟧. If ⟦J⟧ is nondegenerate, this forces invertibility and is preserved by products and inverses."
+      ],
+      [
+        "当 ⟦J=I⟧ 时得到酉群。限制为实矩阵便得到正交群，矩阵的列向量构成一组标准正交基。",
+        "For ⟦J=I⟧ this is the unitary group. Restricting to real matrices gives the orthogonal group, whose columns form an orthonormal basis."
+      ],
+      [
+        "用谱定理把 Hermitian 矩阵对角化，再把非零特征值缩放成 1 或 −1。零特征值保留。",
+        "Diagonalize the Hermitian matrix by the spectral theorem, then rescale each nonzero eigenvalue to 1 or −1. Zero eigenvalues remain unchanged."
+      ],
+      [
+        "最大正定子空间维数等于正特征值数。维数更大的子空间必与非正方向子空间相交；负方向同理。这说明正负计数与选基无关。",
+        "The maximal dimension of a positive subspace is the number of positive eigenvalues. A larger subspace must intersect the nonpositive subspace. The analogous negative argument makes both counts basis-independent."
+      ],
+      [
+        "在 ⟦U(1)⟧ 中元素的模都是 1，因此是紧圆。对 ⟦J=\\operatorname{diag}(1,-1)⟧，实的双曲旋转由 ⟦\\cosh t,\\sinh t⟧ 作对角和非对角项，利用 ⟦\\cosh^2t-\\sinh^2t=1⟧ 验证保持型。",
+        "The elements of ⟦U(1)⟧ form the compact unit circle. For ⟦J=\\operatorname{diag}(1,-1)⟧ the real boosts have diagonal entries ⟦\\cosh t⟧ and off-diagonal entries ⟦\\sinh t⟧, and preserve the form by ⟦\\cosh^2t-\\sinh^2t=1⟧."
+      ],
+      [
+        "双曲旋转的矩阵元可任意大，给出 ⟦U(1,1)⟧ 不紧的证据。它的实轨道之一是双曲线，完整酉群还包含复方向。",
+        "Boost entries grow arbitrarily large, proving noncompactness of ⟦U(1,1)⟧. Their real orbit can be a hyperbola, while the full unitary group also contains complex directions."
+      ]
+    ],
+    "example": [
+      [
+        "⟦\\operatorname{diag}(4,-9)⟧ 用换基矩阵 ⟦\\operatorname{diag}(1/2,1/3)⟧ 化为 ⟦\\operatorname{diag}(1,-1)⟧。",
+        "The change-of-basis matrix ⟦\\operatorname{diag}(1/2,1/3)⟧ takes ⟦\\operatorname{diag}(4,-9)⟧ to ⟦\\operatorname{diag}(1,-1)⟧."
+      ],
+      [
+        "把 ⟦(1,0)⟧ 作用成 ⟦(\\cosh t,\\sinh t)⟧，它们始终满足 ⟦x^2-y^2=1⟧。",
+        "The vector ⟦(1,0)⟧ is sent to ⟦(\\cosh t,\\sinh t)⟧, which lies on ⟦x^2-y^2=1⟧ for every real parameter."
+      ]
+    ],
+    "check": {
+      "q": [
+        "⟦\\operatorname{diag}(2,-1,0)⟧ 的正、负、零计数分别是多少？",
+        "What are the positive, negative and zero counts for ⟦\\operatorname{diag}(2,-1,0)⟧?"
+      ],
+      "a": [
+        "各有一个。",
+        "The signature has one of each."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Lecture 42 : U(n) and SU(n) group",
+        "url": "https://www.youtube.com/watch?v=noBFzLMcz78",
+        "channel": "NPTEL IIT Bombay",
+        "kind": "background",
+        "summary": [
+          "讲解 U(n) 和 SU(n) 的具体矩阵定义，可配合正定情形阅读。",
+          "Explains the concrete matrix definitions of U(n) and SU(n), complementing the positive-definite case."
+        ]
+      }
+    ],
+    "why": [
+      "惯性指数和双曲旋转的算例给正定与不定酉群提供入口。",
+      "Inertia indices and the boost example prepare the comparison of definite and indefinite unitary groups."
+    ],
+    "lead": [
+      "一个矩阵群可以由它保持的内积来定义。把正定内积换成不定型，矩阵等式依旧相似，群的几何却发生变化。",
+      "A matrix group can be defined by the form it preserves. Replacing a positive-definite form by an indefinite one leaves a similar equation but changes the geometry of the group."
+    ],
+    "figure": [
+      "模长为一的圆是紧的；双曲旋转保持符号为一正一负的型，并沿无界双曲线移动。",
+      "The unit circle is compact. A boost preserves the form of signature one plus and one minus and moves along an unbounded hyperbola."
+    ],
+    "history": {
+      "who": [
+        "J. J. Sylvester",
+        "J. J. Sylvester"
+      ],
+      "when": [
+        "19 世纪",
+        "19th century"
+      ],
+      "context": [
+        "Sylvester 的惯性定律说明，在实二次型中决定正负方向数量的是型本身，而非坐标。Hermitian 型有相同的维数论证。换基保持签名，便可比较不同签名下保持该型的矩阵群。",
+        "Sylvester’s law of inertia says that the counts of positive and negative directions belong to a real quadratic form independently of coordinates. Hermitian forms admit the same dimension argument. Invariant signatures let us compare the matrix groups preserving different forms."
+      ]
+    }
+  },
+  "l2-spaces": {
+    "terms": [
+      [
+        [
+          "平方可积",
+          "Square integrable"
+        ],
+        [
+          "模的平方有有限积分。相差一个零测集的函数代表同一个向量。",
+          "The squared modulus has finite integral. Functions that agree almost everywhere represent the same vector."
+        ]
+      ],
+      [
+        [
+          "正交基",
+          "Orthonormal basis"
+        ],
+        [
+          "范数为一、两两正交且有限线性组合在空间中稠密的一族向量。",
+          "A family of pairwise orthogonal unit vectors whose finite linear combinations are dense."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "用 ⟦\\langle f,g\\rangle=\\int f\\bar g⟧ 计算内积，积分存在来自 Cauchy–Schwarz 不等式。连续函数和阶梯函数都能提供简单例子。",
+        "Use ⟦\\langle f,g\\rangle=\\int f\\bar g⟧ as the inner product. Its integrability follows from Cauchy–Schwarz. Continuous and step functions supply examples."
+      ],
+      [
+        "对 Cauchy 列选子列使相邻差的 L² 范数至多 ⟦2^{-k}⟧。有限个差的绝对值和的范数由三角不等式有界。",
+        "From a Cauchy sequence choose a subsequence whose successive differences have L² norms at most ⟦2^{-k}⟧. The triangle inequality bounds the norms of the finite sums of absolute differences."
+      ],
+      [
+        "单调收敛定理说明绝对差之和仍平方可积，故子列几乎处处收敛。尾和的 L² 范数也趋于零，原 Cauchy 列同样在范数下收敛。",
+        "Monotone convergence shows that the sum of absolute differences is square integrable, so the subsequence converges almost everywhere. The tails tend to zero in L², and the entire Cauchy sequence converges in norm."
+      ],
+      [
+        "对有限正交族写 ⟦P_m f=\\sum_{j\\le m}\\langle f,e_j\\rangle e_j⟧。余项正交于每个基向量，勾股恒等式给出 Bessel 不等式。",
+        "For a finite orthonormal family write ⟦P_m f=\\sum_{j\\le m}\\langle f,e_j\\rangle e_j⟧. The residual is orthogonal to every basis vector, giving Bessel’s inequality by Pythagoras."
+      ],
+      [
+        "Bessel 不等式使投影部分和成为 Cauchy 列。在完备空间中它们收敛。若向量族张成稠密，极限余项既正交于稠密子空间又属于整个空间，只能为零，这给出 Parseval 等式。",
+        "Bessel’s inequality makes the projection sums Cauchy. They converge by completeness. If the family spans densely, the limiting residual is orthogonal to a dense subspace and must vanish, which gives Parseval’s identity."
+      ],
+      [
+        "对任意闭子空间，可取逼近最短距离的一列向量。平行四边形恒等式使它成为 Cauchy 列，极限属于闭子空间，且沿其中任意方向的距离一阶变化为零。",
+        "For a closed subspace take a sequence approaching the shortest distance. The parallelogram identity makes it Cauchy, the limit lies in the subspace, and the first variation of the distance in each subspace direction vanishes."
+      ]
+    ],
+    "example": [
+      [
+        "在 ⟦[0,1]⟧ 上把 ⟦f(x)=x⟧ 投影到常数，得到 1/2，余项的范数平方为 1/12。",
+        "On ⟦[0,1]⟧ the projection of ⟦f(x)=x⟧ onto constants is 1/2, and the squared residual norm is 1/12."
+      ],
+      [
+        "⟦1,e^{2\\pi ix}⟧ 在单位区间内互相正交。两个系数都为 1 时，和的平方范数等于 2。",
+        "The functions ⟦1,e^{2\\pi ix}⟧ are orthogonal on the unit interval. Their sum with both coefficients equal to 1 has squared norm 2."
+      ]
+    ],
+    "check": {
+      "q": [
+        "若 ⟦\\lVert f\\rVert^2=7⟧，两个正交归一方向的系数分别为 1 和 2，余项平方范数是多少？",
+        "If ⟦\\lVert f\\rVert^2=7⟧ and two orthonormal coefficients are 1 and 2, what is the squared residual norm?"
+      ],
+      "a": [
+        "用勾股恒等式相减，得到 ⟦7-1-4=2⟧。",
+        "Pythagoras gives ⟦7-1-4=2⟧."
+      ]
+    },
+    "videos": [
+      {
+        "title": "A Surprising Way to Understand Hilbert Spaces",
+        "url": "https://www.youtube.com/watch?v=YrVF2_VsBUM",
+        "channel": "DIBEOS",
+        "kind": "background",
+        "summary": [
+          "从几何直觉介绍 Hilbert 空间与内积。",
+          "Introduces Hilbert spaces and inner products through geometric intuition."
+        ]
+      }
+    ],
+    "why": [
+      "正交系数与核的平方积分在 Hilbert–Schmidt 课里合到一起。",
+      "Orthonormal coefficients and the squared integral of the kernel come together in the Hilbert–Schmidt lesson."
+    ],
+    "lead": [
+      "把向量的坐标平方和换成函数的模平方积分。有限维的投影公式还能用，极限是否仍在空间内则由完备性回答。",
+      "Replace the sum of squared coordinates by the integral of a squared function. The finite-dimensional projection formula still works, and completeness determines whether its limit stays in the space."
+    ],
+    "figure": [
+      "在 ⟦[0,1]⟧ 上把 ⟦f(x)=x⟧ 投影到常数，得到 1/2，余项的范数平方为 1/12。",
+      "On ⟦[0,1]⟧ the projection of ⟦f(x)=x⟧ onto constants is 1/2, and the squared residual norm is 1/12."
+    ],
+    "history": {
+      "who": [
+        "Frigyes Riesz 与 Ernst Fischer",
+        "Frigyes Riesz and Ernst Fischer"
+      ],
+      "when": [
+        "1907 年",
+        "1907"
+      ],
+      "context": [
+        "Riesz 与 Fischer 的完备性结果使平方可积函数可以视作真正的无穷维内积空间。有限正交展开因此能够取范数极限。处理积分核时，算子的平方和就能与核函数的平方积分相联系。",
+        "The completeness result of Riesz and Fischer makes square-integrable functions an infinite-dimensional inner-product space in which finite orthogonal expansions have norm limits. For integral operators, that framework then connects the sum of squared coefficients with the squared integral of the kernel."
+      ]
+    }
+  },
+  "explicit-formula": {
+    "terms": [
+      [
+        [
+          "Chebyshev 函数",
+          "Chebyshev function"
+        ],
+        [
+          "⟦\\psi(x)=\\sum_{n\\le x}\\Lambda(n)⟧ 对每个素数幂赋权 ⟦\\log p⟧。",
+          "The sum ⟦\\psi(x)=\\sum_{n\\le x}\\Lambda(n)⟧ weights each prime power by ⟦\\log p⟧."
+        ]
+      ],
+      [
+        [
+          "截断 Perron 积分",
+          "Truncated Perron integral"
+        ],
+        [
+          "在有限高度对 Dirichlet 级数乘 ⟦x^s/s⟧ 作竖线积分，并保留截断误差。",
+          "Integrate the Dirichlet series times ⟦x^s/s⟧ along a finite vertical segment and keep the truncation error."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "在 ⟦\\Re s>1⟧ 展开 ⟦-\\zeta'/\\zeta⟧，其第 ⟦n⟧ 个系数是 ⟦\\Lambda(n)⟧，所以 Perron 公式给出 ⟦\\psi(x)⟧。",
+        "In ⟦\\Re s>1⟧ expand ⟦-\\zeta'/\\zeta⟧ into its Dirichlet series with coefficients ⟦\\Lambda(n)⟧. Perron’s formula then gives ⟦\\psi(x)⟧."
+      ],
+      [
+        "左移围道时，⟦s=1⟧ 是留数 1 的极点，贡献 ⟦x⟧。若穿过重数为 ⟦m⟧ 的零点 ⟦\\rho⟧，对数导数前的负号给出 ⟦-mx^\\rho/\\rho⟧。",
+        "When shifting left, the pole at ⟦s=1⟧ has residue 1 in the logarithmic derivative and contributes ⟦x⟧. A zero ⟦\\rho⟧ of multiplicity ⟦m⟧ contributes ⟦-mx^\\rho/\\rho⟧."
+      ],
+      [
+        "把围道推到更左并对高度取对称极限，可得完整显式公式。平凡零点给出对数项，因子 ⟦1/s⟧ 在零处给出常数项。跳点采用左右平均。",
+        "Shifting farther left and taking the symmetric height limit yields the full explicit formula. Trivial zeros give the logarithmic term and the factor ⟦1/s⟧ gives the constant at zero. At jumps use the midpoint value."
+      ],
+      [
+        "证明经典素数定理时可改走无零围道。高度 ⟦T⟧ 内取左边界 ⟦1-c_1/\\log T⟧，其中 ⟦c_1⟧ 比零自由区域的常数小，所以只跨过极点 1。",
+        "For the classical PNT one can instead choose a zero-free contour. Up to height ⟦T⟧ take the left edge at ⟦1-c_1/\\log T⟧, with ⟦c_1⟧ smaller than the zero-free constant, so only the pole at 1 is crossed."
+      ],
+      [
+        "在半整数 ⟦x⟧ 处使用截断公式。零自由区域内的对数导数界与三条边积分给出两类误差，分别是 ⟦x\\exp(-c_1\\log x/\\log T)⟧ 和 ⟦x/T⟧ 乘对数幂。",
+        "Apply the truncated formula at a half-integer ⟦x⟧. Bounds for the logarithmic derivative and the three sides give errors of sizes ⟦x\\exp(-c_1\\log x/\\log T)⟧ and ⟦x/T⟧, both up to logarithmic factors."
+      ],
+      [
+        "令 ⟦\\log T=\\sqrt{\\log x}⟧，两类误差同阶。缩小指数常数可吸收对数幂，单调性再把半整数结果推广到任意 ⟦x⟧。",
+        "Set ⟦\\log T=\\sqrt{\\log x}⟧ to balance the errors. A smaller exponential constant absorbs logarithmic powers, and monotonicity extends the half-integer result to all ⟦x⟧."
+      ]
+    ],
+    "example": [
+      [
+        "对 ⟦x=10⟧，直接相加各素数幂得到 ⟦\\psi(10)=\\log(2^3\\cdot3^2\\cdot5\\cdot7)⟧。",
+        "At ⟦x=10⟧, summing the prime powers gives ⟦\\psi(10)=\\log(2^3\\cdot3^2\\cdot5\\cdot7)⟧."
+      ],
+      [
+        "若示意图中 ⟦\\log x=100⟧，取 ⟦T=e^{10}⟧，则第一项衰减因子为 ⟦e^{-10c_1}⟧，第二项为 ⟦e^{-10}⟧。",
+        "When ⟦\\log x=100⟧, take ⟦T=e^{10}⟧. The decay factors are then ⟦e^{-10c_1}⟧ and ⟦e^{-10}⟧."
+      ]
+    ],
+    "check": {
+      "q": [
+        "对数导数在一个二重零点贡献哪一项？",
+        "What term comes from a double zero?"
+      ],
+      "a": [
+        "其留数为 −2，乘 Perron 核后是 ⟦-2x^\\rho/\\rho⟧。",
+        "The residue is −2, so with the Perron kernel it is ⟦-2x^\\rho/\\rho⟧."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Zeta Explained #48: Proof of the Prime Number Theorem",
+        "url": "https://www.youtube.com/watch?v=tam5Gjo5Z5k",
+        "channel": "Zeta Explained",
+        "kind": "background",
+        "summary": [
+          "讲解经典素数定理的一条证明路线，可与本课的围道估计对照。",
+          "Walks through a proof of the classical prime number theorem to compare with the contour estimates here."
+        ]
+      }
+    ],
+    "why": [
+      "固定模的下一课用同一种留数方法处理多条 L 函数。",
+      "The fixed-modulus lesson applies the same residue mechanism to several L-functions."
+    ],
+    "lead": [
+      "素数定理的主项来自一个极点，误差来自零点和围道边界。先跟踪留数，再看零自由区域能把误差推到多小。",
+      "The prime number theorem gets its main term from a pole and its error from zeros and contour boundaries. Track the residues first, then use a zero-free region to bound the remainder."
+    ],
+    "figure": [
+      "前两行比较极点和零点贡献的留数，末行给出平衡围道误差的高度尺度。",
+      "The first two lines compare the residues at a pole and a zero. The last line gives the contour height that balances the error terms."
+    ],
+    "history": {
+      "who": [
+        "Bernhard Riemann；Hadamard 与 de la Vallée Poussin",
+        "Riemann, Hadamard and de la Vallée Poussin"
+      ],
+      "when": [
+        "1859–1896 年",
+        "1859–1896"
+      ],
+      "context": [
+        "Riemann 在 1859 年的工作把素数计数与 ζ 函数零点联系起来。十九世纪末的经典素数定理进一步用无零区域控制误差；显式公式与无零围道分别保留和避开零点留数。",
+        "Riemann’s 1859 work connected prime counting with zeros of the zeta function. At the end of the nineteenth century the classical prime number theorem used zero-free information to control the error. The full explicit formula records zero residues, while a zero-free contour avoids them."
+      ]
+    }
+  },
+  "pnt-fixed-modulus": {
+    "terms": [
+      [
+        [
+          "例外零点",
+          "Exceptional zero"
+        ],
+        [
+          "某些实本原特征的 L 函数在靠近 1 的实轴上可能有一个简单零点。",
+          "Some real primitive characters may have a simple real zero of their L-function close to 1."
+        ]
+      ],
+      [
+        [
+          "常数的模数依赖",
+          "Dependence on the modulus"
+        ],
+        [
+          "固定模数的估计允许常数随模数变化。模数随截点增长时，则需要一致估计。",
+          "Fixed-modulus estimates allow constants to depend on the modulus. A growing modulus requires uniform bounds."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "对互素剩余类 ⟦a\\bmod q⟧ 用特征正交性展开指标。每个扭转 Chebyshev 和对应一个 ⟦-L'/L⟧ 的 Perron 积分。",
+        "Expand the indicator of a reduced class ⟦a\\bmod q⟧ by character orthogonality. Each twisted Chebyshev sum has a Perron integral of ⟦-L'/L⟧."
+      ],
+      [
+        "移动各积分，只有主特征的极点给出主项，除以 ⟦\\varphi(q)⟧ 后得到 ⟦x/\\varphi(q)⟧。有限个坏素数产生的修正可并入误差。",
+        "Shift the integrals. Only the principal-character pole gives the main term, scaled to ⟦x/\\varphi(q)⟧. Corrections from finitely many bad primes fit within the error."
+      ],
+      [
+        "若穿过例外零点 ⟦\\beta⟧，对应项为 ⟦-\\chi(a)x^\\beta/(\\beta\\varphi(q))⟧。符号由该剩余类上的实特征决定。",
+        "If a real exceptional zero ⟦\\beta⟧ is crossed, its contribution is ⟦-\\chi(a)x^\\beta/(\\beta\\varphi(q))⟧. Its sign is determined by the real character on the class."
+      ],
+      [
+        "固定 ⟦q⟧ 时，若 ⟦\\beta<1⟧ 已固定，⟦x^{\\beta-1}⟧ 比 ⟦\\exp(-c\\sqrt{\\log x})⟧ 衰减快。于是可把例外项并入允许依赖 ⟦q⟧ 的误差。",
+        "For fixed ⟦q⟧, a fixed ⟦\\beta<1⟧ yields ⟦x^{\\beta-1}⟧ decaying faster than ⟦\\exp(-c\\sqrt{\\log x})⟧, so the exceptional term fits in the modulus-dependent error."
+      ],
+      [
+        "若要统一处理不断增长的模数，吸收例外项就需要控制它与 1 的距离。Siegel 下界中的常数一般无有效计算保证，使用该下界所得的一致估计也继承这一限制。",
+        "Uniform treatment of growing moduli needs control of the exceptional zero’s distance from 1. The constant in Siegel’s lower bound is ineffective in general, and a uniform estimate obtained from it inherits this limitation."
+      ],
+      [
+        "双截点论证先固定辅助模数，再让两个截点各自趋于无穷。对某个固定 Dirichlet 模数的推广也是先固定该模数，因此两次都只需要固定模估计。",
+        "The two-cutoff argument fixes its auxiliary modulus before taking limits in both cutoffs. Its extension to a given Dirichlet modulus also fixes that modulus first, so both uses require only fixed-modulus estimates."
+      ]
+    ],
+    "example": [
+      [
+        "模 4 的约化剩余类是 1 与 3，各自主项为 ⟦x/2⟧。奇特征在两类取相反号，所以同一个实零点会让两类的偏差方向相反。",
+        "The reduced classes modulo 4 are 1 and 3, each with main term ⟦x/2⟧. The odd character has opposite signs on them, so an exceptional term would affect the two classes in opposite directions."
+      ],
+      [
+        "作尺度比较，取示意值 ⟦\\beta=0.99⟧，当 ⟦\\log x=10^4⟧ 时相对项 ⟦x^{\\beta-1}=e^{-100}⟧。",
+        "For a scale comparison, take the illustrative value ⟦\\beta=0.99⟧. At ⟦\\log x=10^4⟧ the relative factor is ⟦x^{\\beta-1}=e^{-100}⟧."
+      ]
+    ],
+    "check": {
+      "q": [
+        "两个截点都增大是否必然要求模数增大？",
+        "Does increasing both cutoffs force the modulus to increase?"
+      ],
+      "a": [
+        "无需。模数先固定，两个截点的估计都可使用同一组模数依赖常数。",
+        "No. The modulus is fixed first, so both estimates can use the same modulus-dependent constants."
+      ]
+    },
+    "videos": [
+      {
+        "title": "James Maynard | Primes in arithmetic progressions: The Riemann Hypothesis - and beyond!",
+        "url": "https://www.youtube.com/watch?v=wwJTF7xHab4",
+        "channel": "Jared ONGARO (African Mathematics Seminar)",
+        "kind": "background",
+        "summary": [
+          "专题报告以等差数列中的素数为主题，可用来比较固定模数与更强的分布问题。",
+          "A talk on primes in progressions that puts fixed-modulus results alongside stronger distribution problems."
+        ]
+      }
+    ],
+    "why": [
+      "这里固定模数的做法会用于等差数列的统一表述和双截点估计。",
+      "Fixing the modulus here prepares the progression statement and the estimates at both cutoffs."
+    ],
+    "lead": [
+      "把显式公式用于固定模数的每个 Dirichlet 特征，观察主项怎样出现，以及单个实零点怎样改变中等尺度的误差。",
+      "Apply the explicit formula to the Dirichlet characters of one fixed modulus and see how the main term arises and how a real zero can affect intermediate scales."
+    ],
+    "figure": [
+      "固定模数使特征表和例外零点固定。把例外项与线性主项相比，其比例按负幂衰减。",
+      "Fixing the modulus fixes the characters and any exceptional zero. Relative to the linear main term, its contribution decays by a negative power."
+    ],
+    "history": {
+      "who": [
+        "P. G. L. Dirichlet 与 Carl Ludwig Siegel",
+        "Dirichlet and Carl Ludwig Siegel"
+      ],
+      "when": [
+        "19 至 20 世纪",
+        "19th century to early 20th century"
+      ],
+      "context": [
+        "Dirichlet 的特征把剩余类的计数拆成不同的 L 函数。其后对实特征在 1 附近的困难产生了 Siegel 型估计。固定模和增长模需要不同的常数控制，这个分别直接关系到后续误差论证。",
+        "Dirichlet characters disassemble progression counts into contributions from distinct L-functions. Difficulties with real characters near one later led to Siegel-type estimates. Fixed and growing moduli impose different demands on the constants, a distinction used directly in later error estimates."
+      ]
+    }
+  },
+  "splitting-law": {
+    "terms": [
+      [
+        [
+          "剩余次数",
+          "Residue degree"
+        ],
+        [
+          "素理想的剩余域对原素域的扩张次数。",
+          "The degree of a prime ideal’s residue field over the original prime field."
+        ]
+      ],
+      [
+        [
+          "Frobenius",
+          "Frobenius"
+        ],
+        [
+          "在特征 ⟦p⟧ 的有限域上，映射 ⟦x\\mapsto x^p⟧ 是自同构。",
+          "On a finite field of characteristic ⟦p⟧, the map ⟦x\\mapsto x^p⟧ is an automorphism."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "设 ⟦K=\\mathbb Q(\\alpha)⟧，⟦\\alpha⟧ 整，最小多项式为 ⟦f⟧。若 ⟦p⟧ 不整除指数 ⟦[\\mathcal O_K:\\mathbb Z[\\alpha]]⟧，两整数环模 ⟦p⟧ 同构。",
+        "Let ⟦K=\\mathbb Q(\\alpha)⟧ with integral ⟦\\alpha⟧ and minimal polynomial ⟦f⟧. If ⟦p⟧ is prime to ⟦[\\mathcal O_K:\\mathbb Z[\\alpha]]⟧, the two orders give isomorphic reductions modulo ⟦p⟧."
+      ],
+      [
+        "将 ⟦f\\bmod p⟧ 写成互异不可约因子的幂。中国剩余定理把商环拆成对应的局部商环，每个因子决定一个素理想。",
+        "Write ⟦f\\bmod p⟧ as powers of distinct irreducibles. The Chinese remainder theorem splits the quotient into the corresponding local quotients, each defining one prime ideal."
+      ],
+      [
+        "Dedekind 分解中，不可约因子的次数给剩余次数，幂指数给分歧指数。不同因子的理想写成 ⟦(p,g_i(\\alpha))⟧。",
+        "In Dedekind’s factorization the irreducible degrees are residue degrees and their exponents are ramification indices. The corresponding ideals are ⟦(p,g_i(\\alpha))⟧."
+      ],
+      [
+        "在未分歧处，Frobenius 在根上的轨道长度等于模 ⟦p⟧ 不可约因子的次数，因为最小归还次数就是根所在有限域的次数。",
+        "At unramified primes, the lengths of Frobenius orbits on roots equal the degrees of the irreducibles modulo ⟦p⟧, because the first returning power gives the degree of the root’s finite field."
+      ],
+      [
+        "在 ⟦\\mathbb Q(i)⟧ 中，整数环是 ⟦\\mathbb Z[i]⟧，可直接分解 ⟦X^2+1⟧。奇素数处由 ⟦-1⟧ 的 Legendre 符号判别是否有根。",
+        "In ⟦\\mathbb Q(i)⟧ the integers are ⟦\\mathbb Z[i]⟧, so factor ⟦X^2+1⟧ directly. At odd primes the Legendre symbol of −1 determines whether it has a root."
+      ],
+      [
+        "有两个根时分裂，无根时惰性。模 2 出现重根，且 ⟦2=-i(1+i)^2⟧，所以 2 分歧。",
+        "Two roots give splitting and no root gives inertia. Modulo 2 there is a repeated root, and ⟦2=-i(1+i)^2⟧ verifies ramification."
+      ]
+    ],
+    "example": [
+      [
+        "模 5 得 ⟦X^2+1=(X-2)(X+2)⟧，对应两个范数为 5 的素理想。",
+        "Modulo 5, ⟦X^2+1=(X-2)(X+2)⟧ gives two prime ideals of norm 5."
+      ],
+      [
+        "模 3 的平方只有 0 与 1，商域有 9 个元素。Frobenius 把 ⟦i⟧ 变成 ⟦i^3=-i⟧，产生长度二的轨道。",
+        "Modulo 3 the squares are 0 and 1, giving a quotient field of size 9. Frobenius takes ⟦i⟧ to ⟦i^3=-i⟧ in an orbit of length two."
+      ]
+    ],
+    "check": {
+      "q": [
+        "为什么不能忽略指数条件？",
+        "Why does the index condition matter?"
+      ],
+      "a": [
+        "模掉一个整除指数的素数后，整系数幂基生成的子环可能不能恢复整个整数环。",
+        "At a prime dividing the index, the order generated by powers of the chosen element need not recover the full ring of integers after reduction."
+      ]
+    },
+    "videos": [
+      {
+        "title": "[ANT10] Prime decomposition in Z[√2]",
+        "url": "https://www.youtube.com/watch?v=m-9Fjgp8BH0",
+        "channel": "Billy Woods",
+        "kind": "background",
+        "summary": [
+          "用另一个二次整数环展示素数分解，可与本课 Gaussian 整数的算例对照。",
+          "Works through prime splitting in another quadratic integer ring for comparison with the Gaussian example."
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "title": [
+          "Keith Conrad · Dedekind’s index theorem",
+          "Keith Conrad · Dedekind’s index theorem"
+        ],
+        "url": "https://kconrad.math.uconn.edu/blurbs/gradnumthy/dedekind-index-thm.pdf"
+      }
+    ],
+    "why": [
+      "分裂、惰性和分歧的数值例子会用于惰性素数筛选。",
+      "The numerical examples of splitting, inertia and ramification prepare the selection of inert primes."
+    ],
+    "lead": [
+      "把整数环模掉一个素数，观察乘法环拆成几个部分。这一步把多项式模素数的因式分解变成素理想分裂。",
+      "Reduce a ring of integers modulo a prime and examine the resulting factors. This translates polynomial factorization modulo a prime into prime-ideal splitting."
+    ],
+    "figure": [
+      "模 5 得 ⟦X^2+1=(X-2)(X+2)⟧，对应两个范数为 5 的素理想。",
+      "Modulo 5, ⟦X^2+1=(X-2)(X+2)⟧ gives two prime ideals of norm 5."
+    ],
+    "history": {
+      "who": [
+        "Richard Dedekind 与 Ferdinand Georg Frobenius",
+        "Richard Dedekind and Ferdinand Georg Frobenius"
+      ],
+      "when": [
+        "19 世纪",
+        "19th century"
+      ],
+      "context": [
+        "Dedekind 用多项式的模素数分解描述整数环内的素理想，但要注意所选幂基的指数。Frobenius 的有限域作用补充了同一图景：一个不可约因子的根正好组成一条轨道。",
+        "Dedekind related polynomial factorization modulo a prime to prime ideals in the ring of integers, with a qualification involving the chosen order's index. Frobenius supplies the finite-field perspective: the roots of one irreducible factor form an orbit."
+      ]
+    }
+  },
+  "hyperbolic-plane": {
+    "terms": [
+      [
+        [
+          "分式线性变换",
+          "Fractional linear transformation"
+        ],
+        [
+          "行列式为 1 的实矩阵作用为 ⟦z\\mapsto(az+b)/(cz+d)⟧。",
+          "A real determinant-one matrix acts by ⟦z\\mapsto(az+b)/(cz+d)⟧."
+        ]
+      ],
+      [
+        [
+          "基本域",
+          "Fundamental domain"
+        ],
+        [
+          "除去边界配对与稳定点，给每条群轨道留下一个代表的区域。",
+          "A region giving one representative per orbit apart from boundary identifications and stabilizers."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "将分式的分母乘以共轭，得到虚部公式。其正性说明这个作用保持上半平面。",
+        "Multiply the denominator by its conjugate to get the imaginary-part formula. Positivity shows that the action preserves the upper half-plane."
+      ],
+      [
+        "导数等于 ⟦(cz+d)^{-2}⟧。虚部和长度元都缩放为原来的 ⟦\\lvert cz+d\\rvert^{-2}⟧，所以商 ⟦\\lvert dz\\rvert/y⟧ 不变。",
+        "The derivative is ⟦(cz+d)^{-2}⟧. Both the height and length scale by ⟦\\lvert cz+d\\rvert^{-2}⟧, leaving ⟦\\lvert dz\\rvert/y⟧ invariant."
+      ],
+      [
+        "普通面积的 Jacobian 是导数模的平方，恰和 ⟦y^2⟧ 的缩放相同。因此不变面积元是 ⟦dx\\,dy/y^2⟧。",
+        "The usual area Jacobian is the squared derivative modulus, equal to the scaling of ⟦y^2⟧. The invariant area is ⟦dx\\,dy/y^2⟧."
+      ],
+      [
+        "令 ⟦T:z\\mapsto z+1⟧、⟦S:z\\mapsto-1/z⟧。用整数初等行变换对矩阵第一列做欧几里得算法，可用这两个生成元把它还原。",
+        "Let ⟦T:z\\mapsto z+1⟧ and ⟦S:z\\mapsto-1/z⟧. The Euclidean algorithm on the first column uses the elementary operations furnished by these generators."
+      ],
+      [
+        "平移使实部进入 ⟦[-1/2,1/2]⟧。若模小于 1，倒数增大高度。对固定起点只有有限多个较高的可能高度，因为满足条件的整数对 ⟦(c,d)⟧ 有限，迭代于是到达基本域。",
+        "Translate the real part into ⟦[-1/2,1/2]⟧. If the modulus is below 1, inversion raises the height. Only finitely many integer pairs ⟦(c,d)⟧ give greater heights than the starting point, so the iteration reaches the domain."
+      ],
+      [
+        "域内点对每个互素整数底行有 ⟦\\lvert cz+d\\rvert\\ge1⟧。对逆变换也检查此式，可知内部的两个等价点只可能相差整数平移，域的宽度排除非零平移。边界由 ⟦S,T⟧ 配对。",
+        "For points in the region, ⟦\\lvert cz+d\\rvert\\ge1⟧ for every primitive integral bottom row. Applying this also to the inverse shows interior identifications can only be translations, and the width excludes nonzero translations. The boundary is paired by ⟦S,T⟧."
+      ]
+    ],
+    "example": [
+      [
+        "⟦z=1/4+i/4⟧ 在单位圆内。应用 ⟦S⟧ 得 ⟦-2+2i⟧，再平移两次到 ⟦2i⟧。",
+        "The point ⟦z=1/4+i/4⟧ is inside the unit circle. Applying ⟦S⟧ gives ⟦-2+2i⟧, and two translations give ⟦2i⟧."
+      ],
+      [
+        "基本域面积为 ⟦\\int_{-1/2}^{1/2}dx/\\sqrt{1-x^2}=\\pi/3⟧，其中已先对高度从圆弧积分到无穷高。",
+        "The domain area is ⟦\\int_{-1/2}^{1/2}dx/\\sqrt{1-x^2}=\\pi/3⟧ after integrating height from the circular arc to infinity."
+      ]
+    ],
+    "check": {
+      "q": [
+        "为什么倒数变换会把小模点抬高？",
+        "Why does inversion raise a point of small modulus?"
+      ],
+      "a": [
+        "变换后高度为 ⟦y/\\lvert z\\rvert^2⟧，当模小于 1 时严格增加。",
+        "The new height is ⟦y/\\lvert z\\rvert^2⟧, strictly larger when the modulus is less than one."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Modular forms: Introduction",
+        "url": "https://www.youtube.com/watch?v=f8pjt9ivjjc",
+        "channel": "Richard E Borcherds",
+        "kind": "background",
+        "summary": [
+          "介绍模形式的上半平面背景和变换规律。",
+          "Introduces the upper-half-plane setting and transformation laws of modular forms."
+        ]
+      }
+    ],
+    "why": [
+      "不变面积元和基本域会用于自守形式及其商空间积分。",
+      "The invariant measure and domain are used for automorphic forms and integration on the quotient."
+    ],
+    "lead": [
+      "在上半平面，直线平移和倒数变换都保持双曲距离。它们生成的整数矩阵群把上半平面拼成基本域的副本。",
+      "Translations and inversion preserve hyperbolic distance on the upper half-plane. The integer matrix group they generate tiles the plane with copies of a fundamental domain."
+    ],
+    "figure": [
+      "⟦z=1/4+i/4⟧ 在单位圆内。应用 ⟦S⟧ 得 ⟦-2+2i⟧，再平移两次到 ⟦2i⟧。",
+      "The point ⟦z=1/4+i/4⟧ is inside the unit circle. Applying ⟦S⟧ gives ⟦-2+2i⟧, and two translations give ⟦2i⟧."
+    ],
+    "history": {
+      "who": [
+        "August Ferdinand Möbius 与 Henri Poincaré",
+        "August Ferdinand Möbius and Henri Poincaré"
+      ],
+      "when": [
+        "19 世纪",
+        "19th century"
+      ],
+      "context": [
+        "十九世纪的双曲几何与分式线性变换相遇后，上半平面上的整数矩阵作用给出了可显式计算的例子。用平移和倒数选代表点，就能看见基本域和边界配对分别起什么作用。",
+        "Nineteenth-century hyperbolic geometry and fractional linear transformations meet in the explicit action of integral matrices on the upper half-plane. Choosing a representative by translation and inversion shows separately how a fundamental domain works and how its boundaries are identified."
+      ]
+    }
+  },
+  "mean-square": {
+    "terms": [
+      [
+        [
+          "对角项",
+          "Diagonal term"
+        ],
+        [
+          "平方展开中指标相等的一项，频率为零。",
+          "A term with equal indices and hence zero frequency in the squared expansion."
+        ]
+      ],
+      [
+        [
+          "非对角项",
+          "Off-diagonal term"
+        ],
+        [
+          "两指标不同，振荡频率是其对数之差。",
+          "A term with unequal indices whose frequency is the difference between their logarithms."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "令 ⟦D(t)=\\sum_{n\\le N}a_nn^{-it}⟧，乘其共轭得到 ⟦a_n\\bar a_m e^{it\\log(m/n)}⟧。",
+        "Multiply ⟦D(t)=\\sum_{n\\le N}a_nn^{-it}⟧ by its conjugate to get ⟦a_n\\bar a_m e^{it\\log(m/n)}⟧."
+      ],
+      [
+        "指标相等时积分给 ⟦T\\lvert a_n\\rvert^2⟧，相加便是系数平方和乘区间长度。",
+        "Equal indices integrate to ⟦T\\lvert a_n\\rvert^2⟧, giving the interval length times the sum of squared coefficients."
+      ],
+      [
+        "对频率 ⟦\\omega\\ne0⟧，积分为 ⟦(e^{iT\\omega}-1)/(i\\omega)⟧，模至多 ⟦2/\\lvert\\omega\\rvert⟧。",
+        "For ⟦\\omega\\ne0⟧ the integral is ⟦(e^{iT\\omega}-1)/(i\\omega)⟧, whose modulus is at most ⟦2/\\lvert\\omega\\rvert⟧."
+      ],
+      [
+        "当 ⟦m,n\\le N⟧ 时，均值定理给 ⟦\\lvert\\log(m/n)\\rvert\\ge\\lvert m-n\\rvert/N⟧。用 ⟦2\\lvert a_ma_n\\rvert\\le\\lvert a_m\\rvert^2+\\lvert a_n\\rvert^2⟧ 和调和和，得误差 ⟦O(N\\log(2N)\\sum\\lvert a_n\\rvert^2)⟧。",
+        "For ⟦m,n\\le N⟧ the mean value theorem gives ⟦\\lvert\\log(m/n)\\rvert\\ge\\lvert m-n\\rvert/N⟧. Apply ⟦2\\lvert a_ma_n\\rvert\\le\\lvert a_m\\rvert^2+\\lvert a_n\\rvert^2⟧ and sum the harmonic weights for error ⟦O(N\\log(2N)\\sum\\lvert a_n\\rvert^2)⟧."
+      ],
+      [
+        "较精细的 Montgomery–Vaughan 均值定理用 Hilbert 型不等式去掉对数。这里的初等界已能说明为什么选短多项式。",
+        "The sharper Montgomery–Vaughan theorem removes the logarithm via a Hilbert-type inequality. The elementary bound already explains why short polynomials are useful."
+      ],
+      [
+        "若要比较两条竖线之间的全纯函数界，还需三线定理。均方展开本身只控制给定竖线上可写成多项式的部分。",
+        "To compare bounds on separate vertical lines for a holomorphic function one also uses the three-lines theorem. The mean-square expansion itself controls the polynomial part on a specified line."
+      ]
+    ],
+    "example": [
+      [
+        "对 ⟦D(t)=1+2^{-it}⟧，积分恰为 ⟦2T+2\\sin(T\\log2)/\\log2⟧。",
+        "For ⟦D(t)=1+2^{-it}⟧ the integral is exactly ⟦2T+2\\sin(T\\log2)/\\log2⟧."
+      ],
+      [
+        "只留一项 ⟦a_3 3^{-it}⟧ 时，模恒定，积分恰为 ⟦T\\lvert a_3\\rvert^2⟧。",
+        "With only ⟦a_3 3^{-it}⟧ the modulus is constant, so the integral is exactly ⟦T\\lvert a_3\\rvert^2⟧."
+      ]
+    ],
+    "check": {
+      "q": [
+        "何时初等误差相对主项趋于零？",
+        "When does the elementary error become negligible relative to the main term?"
+      ],
+      "a": [
+        "当 ⟦N\\log(2N)=o(T)⟧。",
+        "It suffices that ⟦N\\log(2N)=o(T)⟧."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Twisted moments by Brian Conrey",
+        "url": "https://www.youtube.com/watch?v=u6_RicLqQJw",
+        "channel": "matsciencechannel",
+        "kind": "background",
+        "summary": [
+          "研究扭转矩时同样需分离主项与交叉项。",
+          "The talk on twisted moments gives research context for separating main and cross terms."
+        ]
+      }
+    ],
+    "why": [
+      "平方展开和交叉项界用于平滑逆因子及扭转族平均。",
+      "The squared expansion and its cross terms carry into mollifiers and twist averages."
+    ],
+    "lead": [
+      "平方展开会产生相等指标与不等指标。相等指标累积能量，其余项因振荡可能变小，但需要检查长度和积分区间。",
+      "Squaring creates equal-index and unequal-index terms. Equal indices accumulate energy, while the other terms can oscillate away depending on the polynomial length and the integration interval."
+    ],
+    "figure": [
+      "对 ⟦D(t)=1+2^{-it}⟧，积分恰为 ⟦2T+2\\sin(T\\log2)/\\log2⟧。",
+      "For ⟦D(t)=1+2^{-it}⟧ the integral is exactly ⟦2T+2\\sin(T\\log2)/\\log2⟧."
+    ],
+    "history": {
+      "who": [
+        "Hugh Montgomery 与 Robert Vaughan",
+        "Hugh Montgomery and Robert Vaughan"
+      ],
+      "when": [
+        "20 世纪",
+        "20th century"
+      ],
+      "context": [
+        "长 Dirichlet 多项式的均方需要控制大量接近的频率。Montgomery 与 Vaughan 用 Hilbert 型不等式提高了常见的逐项绝对值估计。先把对角项和交叉项写开，就能定位改进发生在哪一步。",
+        "Mean squares of long Dirichlet polynomials require control of many nearby frequencies. Montgomery and Vaughan used a Hilbert-type inequality to improve on estimates obtained by taking absolute values term by term. Writing out the diagonal and cross terms shows precisely where that improvement acts."
+      ]
+    }
+  },
+  "zero-counting": {
+    "terms": [
+      [
+        [
+          "Jensen 权重",
+          "Jensen weight"
+        ],
+        [
+          "半径 ⟦R⟧ 内零点 ⟦a⟧ 按 ⟦\\log(R/\\lvert a\\rvert)⟧ 加权。",
+          "A zero ⟦a⟧ inside radius ⟦R⟧ receives the weight ⟦\\log(R/\\lvert a\\rvert)⟧."
+        ]
+      ],
+      [
+        [
+          "盒内计数",
+          "Box count"
+        ],
+        [
+          "在给定高度带内数实部超过门槛的零点，重数计入。",
+          "Count zeros with real part exceeding a threshold in a prescribed height band, including multiplicity."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "设函数在闭圆盘邻域全纯，中心和边界无零点。先提取圆盘内带重数的线性因子，剩余函数在圆盘上没有零点。",
+        "Assume holomorphicity near the closed disk, with no center or boundary zeros. Factor out the interior zeros with multiplicity, leaving a nonvanishing function on the disk."
+      ],
+      [
+        "剩余函数模长的对数是调和函数，圆周平均等于中心值。每个线性因子的圆周对数平均是 ⟦\\log R⟧。",
+        "The logarithm of the remaining modulus is harmonic, so its boundary average equals its center value. Each linear factor contributes boundary mean ⟦\\log R⟧."
+      ],
+      [
+        "在圆心，每个线性因子贡献 ⟦\\log\\lvert a\\rvert⟧。把中心值从边界平均中扣除，就得到 Jensen 的加权和。",
+        "At the center each linear factor contributes ⟦\\log\\lvert a\\rvert⟧. Subtracting the center value from the boundary average gives the Jensen sum."
+      ],
+      [
+        "若只数半径 ⟦r<R⟧ 的零点，每一项至少贡献 ⟦\\log(R/r)⟧。于是把上界除以这个常数便得到普通计数界。",
+        "For zeros within ⟦r<R⟧ each contribution is at least ⟦\\log(R/r)⟧. Divide the weighted bound by this constant to bound the ordinary count."
+      ],
+      [
+        "矩形版用 Littlewood 引理。边界无零点时，把左右边的 ⟦\\log\\lvert f\\rvert⟧ 积分与上下边相容选支的辐角积分相加，得到 ⟦2\\pi\\sum(\\Re\\rho-a)⟧，其中 ⟦a⟧ 是左边界。",
+        "For a rectangle use Littlewood’s lemma. With no boundary zeros, combine the left-minus-right log-modulus integrals with the top-minus-bottom compatible argument integrals to obtain ⟦2\\pi\\sum(\\Re\\rho-a)⟧, where ⟦a⟧ is the left edge."
+      ],
+      [
+        "目标计数 ⟦N(\\sigma,T)⟧ 可取 ⟦a<\\sigma⟧，每个目标零点至少贡献 ⟦\\sigma-a⟧。需要边界估计才能将恒等式变成零点密度上界。",
+        "For a target count ⟦N(\\sigma,T)⟧ take ⟦a<\\sigma⟧. Each target zero contributes at least ⟦\\sigma-a⟧, and boundary bounds turn the identity into a density estimate."
+      ]
+    ],
+    "example": [
+      [
+        "对 ⟦f(z)=z-1/2⟧、⟦R=1⟧，圆周对数平均为 0，中心值为 ⟦-\\log2⟧，故 Jensen 和为 ⟦\\log2⟧。",
+        "For ⟦f(z)=z-1/2⟧ and ⟦R=1⟧ the boundary mean is zero and the center log modulus is ⟦-\\log2⟧, so the Jensen sum is ⟦\\log2⟧."
+      ],
+      [
+        "盒子左边取 ⟦a=0.6⟧，计数门槛是 ⟦0.8⟧。若加权和至多 0.6，则过门槛的零点至多三个。",
+        "Set the box’s left edge to ⟦a=0.6⟧ and the threshold to ⟦0.8⟧. A weighted sum at most 0.6 allows at most three target zeros."
+      ]
+    ],
+    "check": {
+      "q": [
+        "为什么计数门槛不要与左边界重合？",
+        "Why place the counting threshold strictly to the right of the left edge?"
+      ],
+      "a": [
+        "才能给每个目标零点一个共同的正权重下界。",
+        "It gives a shared positive lower bound for the weight of every target zero."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Zeta Explained #104: The Density Hypothesis",
+        "url": "https://www.youtube.com/watch?v=wFkEA5XFBUw",
+        "channel": "Zeta Explained",
+        "kind": "background",
+        "summary": [
+          "讲解零点密度假设的意义，为本课的计数门槛提供背景。",
+          "Explains what the density hypothesis asks for and gives context for the counting threshold."
+        ]
+      }
+    ],
+    "why": [
+      "这节解释为什么要先固定盒与计数门槛，再考虑有多少扭转失败。",
+      "This explains why the box and counting threshold are fixed before estimating how many twists fail."
+    ],
+    "lead": [
+      "先用圆周上模长的平均值约束圆内零点，再读懂竖直盒子的计数方法。两种方法都给较深处的零点更高权重。",
+      "Use the average modulus on a circle to control zeros inside it, then compare the corresponding method for vertical boxes. Both weight zeros more heavily away from the counting boundary."
+    ],
+    "figure": [
+      "对 ⟦f(z)=z-1/2⟧、⟦R=1⟧，圆周对数平均为 0，中心值为 ⟦-\\log2⟧，故 Jensen 和为 ⟦\\log2⟧。",
+      "For ⟦f(z)=z-1/2⟧ and ⟦R=1⟧ the boundary mean is zero and the center log modulus is ⟦-\\log2⟧, so the Jensen sum is ⟦\\log2⟧."
+    ],
+    "history": {
+      "who": [
+        "Johan Jensen 与 J. E. Littlewood",
+        "Johan Jensen and J. E. Littlewood"
+      ],
+      "when": [
+        "19 世纪末至 20 世纪",
+        "Late 19th to 20th century"
+      ],
+      "context": [
+        "Jensen 公式把圆内零点与边界模长联系起来。解析数论中的 Littlewood 引理则沿矩形边积分，让临界带中的实部与零点权重直接相连。两种方法都需要先选好计数区域。",
+        "Jensen’s formula relates interior zeros to boundary modulus on a circle. Littlewood’s lemma integrates around a rectangle and makes the real parts of zeros directly visible in their weights, a form convenient in analytic number theory. Both methods start by choosing the counting region."
+      ]
+    }
+  },
+  "twist-averaging": {
+    "terms": [
+      [
+        [
+          "二次扭转",
+          "Quadratic twist"
+        ],
+        [
+          "以二次特征乘原系数。系数在与模数不互素处可以为零。",
+          "Multiply the original coefficients by a quadratic character, which may be zero at nonunits."
+        ]
+      ],
+      [
+        [
+          "坏集",
+          "Bad set"
+        ],
+        [
+          "估计量超过阈值的参数集合，或需要通过这种阈值控制的失败集合。",
+          "The parameters whose statistic crosses a threshold, or the failure set controlled by that threshold."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "在固定剩余类中选候选素数 ⟦d\\equiv7\\pmod8⟧。特征 ⟦\\chi_d(n)=(n/d)⟧，与原本原特征的导子互素时可相乘构成本原扭转。",
+        "Choose candidate primes ⟦d\\equiv7\\pmod8⟧ in a fixed class. The character ⟦\\chi_d(n)=(n/d)⟧ can be multiplied by the original primitive character when their conductors are coprime."
+      ],
+      [
+        "对 ⟦n⟧ 的奇数部分 ⟦n^\\circ⟧，互反律给 ⟦(n/d)=(-d/n^\\circ)⟧，因为 ⟦(2/d)=1⟧。将 ⟦d⟧ 换成任意整数 ⟦v⟧ 即得便于平均的族。",
+        "For the odd part ⟦n^\\circ⟧, reciprocity gives ⟦(n/d)=(-d/n^\\circ)⟧ since ⟦(2/d)=1⟧. Replacing ⟦d⟧ by integers ⟦v⟧ produces a family convenient for averaging."
+      ],
+      [
+        "扩大参数集合只会增大非负的平方和。展开后，每对指标产生一个模数为 ⟦(nm)^\\circ⟧ 的 Jacobi 特征。",
+        "Enlarging the parameter set only increases the nonnegative sum of squares. Expanding produces a Jacobi character of modulus ⟦(nm)^\\circ⟧ for each pair of indices."
+      ],
+      [
+        "若奇模数是平方，特征可能不振荡，用区间长度界。否则使用 Pólya–Vinogradov 给出与模数平方根及其对数有关的界。",
+        "If the odd modulus is a square there may be no oscillation, so use the interval length. Otherwise Pólya–Vinogradov bounds the character sum in terms of the square root of the modulus and its logarithm."
+      ],
+      [
+        "先对指标求和，得到平均平方界。若定义的失败量是积分的一阶量，可再用 Cauchy–Schwarz，把参数上的二阶矩变成一阶矩。",
+        "Sum over the indices to obtain a second-moment bound. If the failure statistic is a first-power integral, Cauchy–Schwarz converts the second moment across parameters into a first moment."
+      ],
+      [
+        "若坏参数必有 ⟦J_v\\ge K⟧，每个坏参数向平方和至少贡献 ⟦K^2⟧。跨多个固定特征时，将各自的坏集大小相加即可界住并集。",
+        "If bad parameters satisfy ⟦J_v\\ge K⟧, each contributes at least ⟦K^2⟧ to the square sum. Across several fixed characters the sum of the individual bounds controls their union."
+      ]
+    ],
+    "example": [
+      [
+        "比较奇数指标 3 与 27，乘积 81 是平方，不能按不同指标就断言发生抵消。",
+        "The odd indices 3 and 27 give the square product 81. Distinct indices alone do not guarantee cancellation."
+      ],
+      [
+        "若 100 个参数的平方和至多 60，且坏值至少为 4，最多只有 ⟦\\lfloor60/16\\rfloor=3⟧ 个坏参数。",
+        "If the sum of squares for 100 parameters is at most 60 and a bad value is at least 4, there are at most ⟦\\lfloor60/16\\rfloor=3⟧ bad parameters."
+      ]
+    ],
+    "check": {
+      "q": [
+        "为什么用所有整数平均还能约束素数子族？",
+        "Why does averaging over all integers also bound the prime subfamily?"
+      ],
+      "a": [
+        "平方项非负，素数子族只是从总和中删去一些非负项。",
+        "The squares are nonnegative, and the prime subfamily only removes nonnegative terms from the larger sum."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Ertan Elma - The Pólya-Vinogradov Inequality",
+        "url": "https://www.youtube.com/watch?v=W1-lI0B9KqM",
+        "channel": "Kurt Mahler (University of Waterloo Colloquium)",
+        "kind": "background",
+        "summary": [
+          "讲解如何用 Pólya–Vinogradov 估计不完整特征和。",
+          "Explains how Pólya–Vinogradov bounds incomplete character sums."
+        ]
+      }
+    ],
+    "why": [
+      "把平均量转换成坏集的做法会在有限零密度算例中完整跑一遍。",
+      "The finite density example runs through the conversion of moment bounds into a bad-set estimate."
+    ],
+    "lead": [
+      "单个二次扭转的估计可能很差。先把它们放入一个较大的整数族，再用二阶矩限制有多少扭转越过阈值。",
+      "An individual quadratic twist may have a large error. Embed the twists in a larger integer family and use a second moment to bound how many cross a threshold."
+    ],
+    "figure": [
+      "若 100 个参数的平方和至多 60，且坏值至少为 4，最多只有 ⟦\\lfloor60/16\\rfloor=3⟧ 个坏参数。",
+      "If the sum of squares for 100 parameters is at most 60 and a bad value is at least 4, there are at most ⟦\\lfloor60/16\\rfloor=3⟧ bad parameters."
+    ],
+    "history": {
+      "who": [
+        "Pólya 与 Vinogradov",
+        "Pólya and Vinogradov"
+      ],
+      "when": [
+        "20 世纪初",
+        "Early 20th century"
+      ],
+      "context": [
+        "Pólya–Vinogradov 不等式估计不完整特征和。在扭转族的平方展开中，它能压住带非主特征的交叉项。带主特征的项必须另数，正是这种区分决定了平均界的量级。",
+        "The Pólya–Vinogradov inequality bounds incomplete character sums. In a squared expansion over twists it controls cross terms with nonprincipal characters. Principal terms have to be counted separately, and the resulting balance determines the size of the average bound."
+      ]
+    }
+  },
+  "minkowski-space": {
+    "terms": [
+      [
+        [
+          "无穷远处",
+          "Archimedean place"
+        ],
+        [
+          "一个实嵌入，或一对互为共轭的复嵌入。",
+          "A real embedding or a conjugate pair of complex embeddings."
+        ]
+      ],
+      [
+        [
+          "归一化绝对值",
+          "Normalized absolute value"
+        ],
+        [
+          "实处用通常绝对值，复处用模长平方，有限处用素理想范数的负估值次幂。",
+          "Use ordinary absolute value at a real place, squared modulus at a complex place, and a negative valuation power of the prime ideal norm at a finite place."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "选数域的一个本原元，将最小多项式在实数上分解。实根给一次因子，共轭复根对给不可约二次因子。",
+        "Choose a primitive element and factor its minimal polynomial over the reals. Real roots give linear factors and conjugate pairs give irreducible quadratics."
+      ],
+      [
+        "把商代数逐因子拆开，得到实数与复数的直积；每个复坐标贡献两个实维数。",
+        "Split the quotient algebra into its factors to obtain a product of real and complex fields. Each complex coordinate contributes two real dimensions."
+      ],
+      [
+        "实嵌入在范数中出现一次。共轭复嵌入的乘积恰为模长平方，因此归一化时在一个复处记录平方。",
+        "A real embedding appears once in the norm. A conjugate pair contributes the squared complex modulus, which is recorded at its single complex place."
+      ],
+      [
+        "在有限处定义 ⟦\\lvert\\alpha\\rvert_{\\mathfrak p}=(N\\mathfrak p)^{-v_{\\mathfrak p}(\\alpha)}⟧。主分式理想的范数与元素范数匹配，所以有限处与无穷远处的乘积相抵。",
+        "At a finite place define ⟦\\lvert\\alpha\\rvert_{\\mathfrak p}=(N\\mathfrak p)^{-v_{\\mathfrak p}(\\alpha)}⟧. The norm of the principal fractional ideal matches the element norm, so the finite and infinite products cancel."
+      ],
+      [
+        "在 ⟦\\mathbb Q(i)⟧ 中只有一个复处，⟦1+i⟧ 的模长平方为 2，所生成素理想的范数也为 2，有限处因子为 1/2。",
+        "In ⟦\\mathbb Q(i)⟧ there is one complex place. The element ⟦1+i⟧ has squared modulus 2, and its prime ideal has norm 2, giving finite factor 1/2."
+      ],
+      [
+        "算 Hermitian 格的高度时，应分别控制各无穷远处并加入有限处信息。单个坐标小，并不能界住其余嵌入。",
+        "Height estimates for Hermitian lattices control the archimedean places separately and incorporate finite-place data. A small coordinate gives no bound on the other embeddings."
+      ]
+    ],
+    "example": [
+      [
+        "⟦\\mathbb Q(\\sqrt2)⟧ 有两个实处。元素 ⟦3+2\\sqrt2⟧ 一个共轭大于 1，另一个小于 1，乘积恰为 1。",
+        "The field ⟦\\mathbb Q(\\sqrt2)⟧ has two real places. One conjugate of ⟦3+2\\sqrt2⟧ is above 1 and the other below 1, with product 1."
+      ],
+      [
+        "⟦2+i⟧ 的复处绝对值是 5，生成的素理想范数是 5，所以总乘积是 ⟦5\\cdot(1/5)=1⟧。",
+        "The complex-place absolute value of ⟦2+i⟧ is 5 and its prime ideal has norm 5, so the total is ⟦5\\cdot(1/5)=1⟧."
+      ]
+    ],
+    "check": {
+      "q": [
+        "一个复处应该按一个还是两个实维数计算？",
+        "Does a complex place account for one or two real dimensions?"
+      ],
+      "a": [
+        "它在处的集合里算一个，在实向量空间里占两个维数。",
+        "It is one place and contributes two real dimensions."
+      ]
+    },
+    "videos": [
+      {
+        "title": "What's the Geometry of Numbers? - Minkowski's Theorem #SoME2",
+        "url": "https://www.youtube.com/watch?v=RquUIXUMLcc",
+        "channel": "Euler's Basement",
+        "kind": "background",
+        "summary": [
+          "从格和凸体入手介绍几何数论，可与本课实向量空间的坐标表示连起来看。",
+          "Introduces the geometry of numbers through lattices and convex bodies, complementing the real coordinate model."
+        ]
+      }
+    ],
+    "why": [
+      "Hermitian 格的高度估计需要同时控制所有无穷远处，而这个坐标表示把要求写得具体。",
+      "This coordinate description makes explicit which archimedean quantities the Hermitian height estimates must control."
+    ],
+    "lead": [
+      "同一个代数数在不同嵌入下的大小可以差得很远。Minkowski 空间把所有无穷远嵌入摆在同一个实向量空间里。",
+      "An algebraic number can have very different sizes under its embeddings. Minkowski space places all archimedean embeddings in one real vector space."
+    ],
+    "figure": [
+      "在 ⟦\\mathbb Q(i)⟧ 中只有一个复处，⟦1+i⟧ 的模长平方为 2，所生成素理想的范数也为 2，有限处因子为 1/2。",
+      "In ⟦\\mathbb Q(i)⟧ there is one complex place. The element ⟦1+i⟧ has squared modulus 2, and its prime ideal has norm 2, giving finite factor 1/2."
+    ],
+    "history": {
+      "who": [
+        "Hermann Minkowski",
+        "Hermann Minkowski"
+      ],
+      "when": [
+        "19 世纪末",
+        "Late 19th century"
+      ],
+      "context": [
+        "Minkowski 将数域的各嵌入放进实向量空间，使理想和整数环给出可计算的格。将共轭复嵌入成对处理后，实维数与数域次数一致，范数和有限素点估值也可以直接比较。",
+        "Minkowski placed the embeddings of a number field in a real vector space, turning its integers and ideals into lattices. Pairing conjugate complex embeddings preserves the field degree as a real dimension and makes the norm comparable with valuations at finite places."
+      ]
+    }
+  },
+  "galois-reps": {
+    "terms": [
+      [
+        [
+          "Galois 表示",
+          "Galois representation"
+        ],
+        [
+          "从 Galois 群到可逆矩阵群的同态，常要求适当拓扑下连续。",
+          "A homomorphism from a Galois group to invertible matrices, usually continuous in the relevant topologies."
+        ]
+      ],
+      [
+        [
+          "剩余表示",
+          "Residual representation"
+        ],
+        [
+          "先选稳定整数格，再将表示矩阵模系数域的素理想约化。",
+          "Choose a stable integral lattice, then reduce representation matrices modulo a prime of the coefficient field."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "对权 ⟦k\\ge2⟧ 的归一化尖点新形式，Deligne 定理给出二维表示。其构造依赖上同调，本课使用定理的良素点结论。",
+        "For a normalized cuspidal newform of weight ⟦k\\ge2⟧, Deligne’s theorem attaches a two-dimensional representation. Its construction uses cohomology, and the good-prime consequence is the input here."
+      ],
+      [
+        "在 ⟦p\\nmid N\\ell⟧ 处，惯性作用平凡，可以取算术 Frobenius，其特征多项式是 ⟦X^2-a_p X+\\chi(p)p^{k-1}⟧。",
+        "At ⟦p\\nmid N\\ell⟧ the inertia action is the identity, so arithmetic Frobenius has characteristic polynomial ⟦X^2-a_p X+\\chi(p)p^{k-1}⟧."
+      ],
+      [
+        "矩阵的迹由多项式一次项读出，行列式由常数项读出。这正是同一个 Hecke Euler 因子的两项数据。",
+        "The linear coefficient gives the trace and the constant gives the determinant. These are the two pieces of data in the Hecke Euler factor."
+      ],
+      [
+        "选 Galois 稳定格后模素理想约化，良素点的特征多项式也逐项约化。因而表示同余推出良素点 Hecke 迹同余。",
+        "After choosing a stable lattice and reducing modulo the prime ideal, the good-prime polynomials reduce coefficientwise. Thus congruent representations give congruent Hecke traces at those primes."
+      ],
+      [
+        "反方向需要几乎所有良素点上的特征多项式资料。借 Chebotarev 和 Brauer–Nesbitt 可识别半单化的剩余表示，扩张类还需要另外的信息。",
+        "The converse uses characteristic polynomials at almost all good primes. Chebotarev and Brauer–Nesbitt identify the semisimplified residual representations, while extension classes need further information."
+      ],
+      [
+        "局部 Galois 作用还决定上同调中的限制条件。Selmer 群把这些局部条件同时施加在全局类上。",
+        "Local Galois actions also determine restrictions in cohomology. A Selmer group imposes those local conditions simultaneously on global classes."
+      ]
+    ],
+    "example": [
+      [
+        "一个示意 Frobenius 多项式 ⟦X^2-7X+11⟧ 模 5 后为 ⟦X^2-2X+1⟧，迹记为 2，行列式记为 1。",
+        "The illustrative Frobenius polynomial ⟦X^2-7X+11⟧ reduces modulo 5 to ⟦X^2-2X+1⟧ with trace 2 and determinant 1."
+      ],
+      [
+        "单位矩阵与非平凡幺幂 Jordan 块有同一特征多项式，却并不共轭。这个例子解释了为什么反方向说的是半单化。",
+        "The identity and a nontrivial unipotent Jordan block have the same characteristic polynomial but are not conjugate, illustrating why the converse concerns semisimplifications."
+      ]
+    ],
+    "check": {
+      "q": [
+        "知道一个素点的迹同余，能否确定剩余表示同构？",
+        "Does one congruent trace identify the residual representation?"
+      ],
+      "a": [
+        "不能。需要在足够多素点比较特征多项式，并且这里识别的是半单化。",
+        "No. One compares characteristic polynomials at sufficiently many primes, and the conclusion here identifies semisimplifications."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Modular forms: Hecke operators for forms",
+        "url": "https://www.youtube.com/watch?v=i-WlIi6zTfY",
+        "channel": "Richard E Borcherds",
+        "kind": "background",
+        "summary": [
+          "先复习 Hecke 算子作用在 Fourier 系数上的方式，为辨认 Frobenius 的迹作准备。",
+          "Reviews how Hecke operators act on Fourier coefficients before identifying Frobenius traces."
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "title": [
+          "Stanford modular forms seminar · Modular Galois representations",
+          "Stanford modular forms seminar · Modular Galois representations"
+        ],
+        "url": "https://math.stanford.edu/~conrad/modseminar/pdf/L01.pdf"
+      }
+    ],
+    "why": [
+      "局部表示的数据为 Selmer 群中的限制映射提供输入。",
+      "Local representation data supply input for restriction maps in the Selmer setting."
+    ],
+    "lead": [
+      "Hecke 本征值既出现在 Fourier 系数中，也能出现在 Galois 作用矩阵的迹中。把矩阵按素理想约化，就可以比较不同形式的同余。",
+      "Hecke eigenvalues occur both in Fourier coefficients and as traces of Galois actions. Reducing the matrices at a prime ideal lets us compare congruences between forms."
+    ],
+    "figure": [
+      "一个示意 Frobenius 多项式 ⟦X^2-7X+11⟧ 模 5 后为 ⟦X^2-2X+1⟧，迹记为 2，行列式记为 1。",
+      "The illustrative Frobenius polynomial ⟦X^2-7X+11⟧ reduces modulo 5 to ⟦X^2-2X+1⟧ with trace 2 and determinant 1."
+    ],
+    "history": {
+      "who": [
+        "Pierre Deligne",
+        "Pierre Deligne"
+      ],
+      "when": [
+        "20 世纪后半叶",
+        "Late 20th century"
+      ],
+      "context": [
+        "Deligne 把权至少为二的 Hecke 新形式与 Galois 表示相联系。良素点上的特征多项式提供了一组可以在两边逐项比较的数据，随后还可在剩余域里研究模形式的同余。",
+        "Deligne attached Galois representations to Hecke newforms of weight at least two. Their good-prime characteristic polynomials give data that can be compared coefficient by coefficient on both sides. Reduction to a residue field then gives a way to study congruences of modular forms."
+      ]
+    }
+  },
+  "cm-values": {
+    "terms": [
+      [
+        [
+          "奇异模",
+          "Singular modulus"
+        ],
+        [
+          "椭圆模函数 j 在虚二次上半平面点的值。",
+          "A value of the elliptic modular function j at an imaginary quadratic point in the upper half-plane."
+        ]
+      ],
+      [
+        [
+          "归一化导数",
+          "Normalized derivative"
+        ],
+        [
+          "变量 ⟦q=e^{2\\pi i\\tau}⟧ 下使用 ⟦q\\,d/dq⟧，等于将对 ⟦\\tau⟧ 的导数除以 ⟦2\\pi i⟧。",
+          "Use ⟦q\\,d/dq⟧ for ⟦q=e^{2\\pi i\\tau}⟧, equivalent to dividing the derivative in ⟦\\tau⟧ by ⟦2\\pi i⟧."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "CM 点对应具有额外自同态的椭圆曲线。经典复乘定理说明 ⟦j(\\tau)⟧ 在这样的点是代数整数。",
+        "A CM point corresponds to an elliptic curve with extra endomorphisms. Classical complex multiplication shows that ⟦j(\\tau)⟧ there is an algebraic integer."
+      ],
+      [
+        "普通模形式的 CM 值往往需要除以合适的周期再谈代数性。导数还可能涉及权修正，不能仅从 j 的结论推出。",
+        "For modular forms, CM algebraicity generally comes after dividing by suitable periods. Derivatives can also require weight corrections, which do not follow just from the assertion for j."
+      ],
+      [
+        "取整数幂变量下的 theta 级数，例如 ⟦\\Theta(q)=\\sum_{n\\in\\mathbb Z}q^{n^2}⟧。系数数具有给定平方的整数，因此是整数。",
+        "Take a theta series in an integral-power variable, for example ⟦\\Theta(q)=\\sum_{n\\in\\mathbb Z}q^{n^2}⟧. The coefficients count integers with a given square and are integral."
+      ],
+      [
+        "反复施加 ⟦q\\,d/dq⟧ 会把第 ⟦m⟧ 项系数乘以 ⟦m⟧ 的相应次幂，整个形式级数仍是整数系数。",
+        "Repeated applications of ⟦q\\,d/dq⟧ multiply the coefficient of index ⟦m⟧ by a power of ⟦m⟧, preserving integral coefficients."
+      ],
+      [
+        "具体点的整除则要把周期与分母纳入目标整数环再查估值。对 ⟦\\mathbb Z[i]⟧ 可先在惰性素数 3 处做有限小例子。",
+        "Divisibility at a specific value instead requires tracking periods and denominators in the target ring and checking valuations. The inert prime 3 in ⟦\\mathbb Z[i]⟧ gives a finite illustration."
+      ],
+      [
+        "若 ⟦u=1+i⟧，其范数为 2，在素点 ⟦(3)⟧ 处是单位。因而 ⟦3^2/u⟧ 的估值是 2，虽然它含有别处的分母。",
+        "For ⟦u=1+i⟧ the norm is 2, so it is a unit at ⟦(3)⟧. Thus ⟦3^2/u⟧ has valuation 2 there despite a denominator elsewhere."
+      ]
+    ],
+    "example": [
+      [
+        "⟦\\Theta(q)=1+2q+2q^4+\\cdots⟧。一次归一化导数的前两项是 ⟦2q+8q^4⟧，二次的前两项是 ⟦2q+32q^4⟧。",
+        "From ⟦\\Theta(q)=1+2q+2q^4+\\cdots⟧ the first normalized derivative starts ⟦2q+8q^4⟧ and the second starts ⟦2q+32q^4⟧."
+      ],
+      [
+        "经典值 ⟦j(i)=1728⟧ 给出奇异模的例子。它与 theta 导数的系数计算回答的是不同问题。",
+        "The classical value ⟦j(i)=1728⟧ illustrates a singular modulus. This addresses a different question from computing theta derivative coefficients."
+      ]
+    ],
+    "check": {
+      "q": [
+        "整数系数的 q 级数在任意复数 q 处取值一定是代数整数吗？",
+        "Does every value at complex q of an integral-coefficient q-series have to be an algebraic integer?"
+      ],
+      "a": [
+        "不一定。系数整性控制形式展开，特殊值的代数性还需要额外的定理与归一化。",
+        "No. Coefficient integrality controls the formal expansion, while algebraicity of a special value requires additional theorems and normalization."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Elliptic curves with complex multiplication: history and perspectives",
+        "url": "https://www.youtube.com/watch?v=E_iSWkrUPbE",
+        "channel": "Microsoft Research",
+        "kind": "background",
+        "summary": [
+          "介绍有复乘的椭圆曲线与相关数论背景。",
+          "Introduces elliptic curves with complex multiplication and their arithmetic setting."
+        ]
+      }
+    ],
+    "why": [
+      "级数系数与特殊值分开处理后，就可以在 CM 导数课里集中检查惰性素点的估值。",
+      "Separating series coefficients from special values makes it possible to focus on inert-place valuations in the CM derivatives lesson."
+    ],
+    "lead": [
+      "CM 点上的代数性与级数系数的整性是两条不同线索。用一个 Gaussian 整数账本把代数单位、分母和素点整除放在同一处比较。",
+      "Algebraicity at CM points and integrality of series coefficients are separate facts. A Gaussian-integer example lets us compare algebraic units, denominators and divisibility at a prime."
+    ],
+    "figure": [
+      "⟦\\Theta(q)=1+2q+2q^4+\\cdots⟧。一次归一化导数的前两项是 ⟦2q+8q^4⟧，二次的前两项是 ⟦2q+32q^4⟧。",
+      "From ⟦\\Theta(q)=1+2q+2q^4+\\cdots⟧ the first normalized derivative starts ⟦2q+8q^4⟧ and the second starts ⟦2q+32q^4⟧."
+    ],
+    "history": {
+      "who": [
+        "Leopold Kronecker 与 David Hilbert",
+        "Leopold Kronecker and David Hilbert"
+      ],
+      "when": [
+        "19 至 20 世纪",
+        "19th century to early 20th century"
+      ],
+      "context": [
+        "经典复乘理论研究虚二次点处的模函数取值。Kronecker 和 Hilbert 讨论的特殊值问题着眼于这些代数数，而形式导数的整系数性质只取决于级数本身。把两者并列，才能看出周期归一化还承担了什么。",
+        "Classical complex multiplication studies special values of modular functions at imaginary quadratic arguments. The special-value questions associated with Kronecker and Hilbert concern algebraic numbers, while integrality of formal derivatives is a property of a series. Juxtaposing them shows where period normalization is needed."
+      ]
+    }
+  },
+  "theta-lift-toy": {
+    "terms": [
+      [
+        [
+          "平均算子",
+          "Averaging operator"
+        ],
+        [
+          "对群作用下的函数取平均，落到群不变函数的子空间。",
+          "Average a function over a group action to project onto the invariant functions."
+        ]
+      ],
+      [
+        [
+          "伴随核",
+          "Adjoint kernel"
+        ],
+        [
+          "复数核转置后取共轭，交换输入与输出空间。",
+          "Transpose and conjugate a kernel to exchange its input and output spaces."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "取有限群作用在有限集合上，以平均值作内积的测度。群平均算子满足 ⟦P^2=P⟧，因为再平移平均不会改变总和。",
+        "Let a finite group act on a finite set and normalize counting measure in the inner product. The group average satisfies ⟦P^2=P⟧ because translating an average does not change it."
+      ],
+      [
+        "给定两个有限集合 ⟦X,Y⟧，设提升 ⟦Tf(y)=\\lvert X\\rvert^{-1}\\sum_x K(y,x)f(x)⟧。求伴随时交换两次和，得到共轭转置按 ⟦Y⟧ 上的测度取平均。",
+        "For finite sets ⟦X,Y⟧ define ⟦Tf(y)=\\lvert X\\rvert^{-1}\\sum_x K(y,x)f(x)⟧. Swapping the two sums gives a conjugate-transpose adjoint averaged over ⟦Y⟧."
+      ],
+      [
+        "若只在特定不变子空间比较，可在两边加入相应平均投影。投影自伴，能从一个因子移到配对中的另一个因子。",
+        "To compare only on invariant subspaces, insert the two averaging projections. They are self-adjoint, so each may move across its pairing."
+      ],
+      [
+        "用实核矩阵 ⟦K=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}⟧ 取普通求和内积。对 ⟦f=(1,0)⟧、⟦g=(1,1)⟧，左边先得 ⟦Kf=(1,3)⟧，再配对得 4。",
+        "With ordinary sum inner products use ⟦K=\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix}⟧, ⟦f=(1,0)⟧ and ⟦g=(1,1)⟧. On one side ⟦Kf=(1,3)⟧, so the pairing is 4."
+      ],
+      [
+        "右边先得 ⟦K^*g=(4,6)⟧，与 ⟦f⟧ 配对仍为 4。这一等式只用了有限和的交换。",
+        "On the other side ⟦K^*g=(4,6)⟧ pairs with ⟦f⟧ to give 4 again. This identity only uses interchange of finite sums."
+      ],
+      [
+        "Kudla 的跷跷板恒等式在相容的对偶对及收敛或适当正则化条件下，把同一 theta 核的双重积分用两个次序解释成不同群上的配对。有限等式只展示换序。",
+        "Under compatible dual-pair and convergence or regularization hypotheses, Kudla’s seesaw identity interprets the same double integral of the theta kernel as pairings on different groups. The finite calculation illustrates the interchange."
+      ]
+    ],
+    "example": [
+      [
+        "二阶群交换两坐标，平均把 ⟦(2,6)⟧ 变成 ⟦(4,4)⟧。再平均一次仍是同一向量。",
+        "Let the order-two group swap coordinates. Averaging takes ⟦(2,6)⟧ to ⟦(4,4)⟧, which another average leaves unchanged."
+      ],
+      [
+        "若上例改用两边均匀概率内积，两个提升各多一个 1/2，配对也多一个 1/2，因此两边都变成 1。",
+        "With uniform probability inner products instead, both lifts gain a factor of 1/2 and the pairings gain another 1/2. Both sides become 1."
+      ]
+    ],
+    "check": {
+      "q": [
+        "若把核换成复数矩阵，伴随仍只是转置吗？",
+        "For a complex matrix, is the adjoint merely the transpose?"
+      ],
+      "a": [
+        "还要取共轭；若两边使用不同测度，伴随也须计入测度。",
+        "Conjugation is also needed, and when the measures differ the adjoint must account for the weights."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Mini-course on Theta correspondences (1/5)",
+        "url": "https://www.youtube.com/watch?v=RPsMtyM7l4k",
+        "channel": "Institute for Mathematical Sciences",
+        "kind": "background",
+        "summary": [
+          "小课第一讲介绍正式的 theta 对应，可与有限核模型对照。",
+          "The first lecture introduces the genuine theta correspondence for comparison with the finite kernel model."
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "title": [
+          "Stephen Kudla · Seesaw dual reductive pairs",
+          "Stephen Kudla · Seesaw dual reductive pairs"
+        ],
+        "url": "https://wiki.epfl.ch/tan/documents/1984%20kudla-1.pdf"
+      }
+    ],
+    "why": [
+      "有限核配对的等式给下一课识别跷跷板的两个积分次序。",
+      "The finite pairing identity prepares the two orders of integration in the seesaw lesson."
+    ],
+    "lead": [
+      "把 theta 核暂时换成一个有限矩阵。两边的提升都只需取加权和，跷跷板恒等式便成为同一个配对按两个方向计算。",
+      "Replace a theta kernel by a finite matrix. Each lift is then a weighted sum, and the seesaw identity becomes two ways to evaluate one pairing."
+    ],
+    "figure": [
+      "取普通求和内积。先把核作用到第一个向量，或先把共轭转置作用到第二个向量，两边的配对都等于 4。",
+      "With ordinary sum inner products, apply the kernel to the first vector or its conjugate transpose to the second. Both pairings give 4."
+    ],
+    "history": {
+      "who": [
+        "Stephen Kudla 与 Roger Howe",
+        "Stephen Kudla and Roger Howe"
+      ],
+      "when": [
+        "20 世纪后半叶",
+        "Late 20th century"
+      ],
+      "context": [
+        "Howe 的对偶对理论和 Kudla 的跷跷板方法使 theta 核的同一积分有了两种表示。有限核保留了先后求和的那一步，给读者一个可手算的入口，再去理解真正的群、测度和 Weil 表示。",
+        "Howe’s theory of dual pairs and Kudla’s seesaw method allow a single theta integral to be expressed in two ways. A finite kernel retains the interchange of summation so that readers can calculate the core pairing by hand before meeting the groups, measures and Weil representation."
+      ]
+    }
+  },
+  "selmer-toy": {
+    "terms": [
+      [
+        [
+          "局部条件",
+          "Local condition"
+        ],
+        [
+          "在每个局部空间中指定一个允许的子空间。",
+          "A specified subspace of allowed classes at each place."
+        ]
+      ],
+      [
+        [
+          "余商映射",
+          "Map to the quotient"
+        ],
+        [
+          "将全局向量限制到局部空间，再投到允许子空间的商空间，零恰好表示条件满足。",
+          "Restrict a global vector locally and pass to the quotient by the allowed subspace. Zero means that the local condition is satisfied."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "在正式定义中，通常从 Galois 上同调的全局类出发，逐处限制并模掉允许的局部条件。所有商分量同时为零的类构成 Selmer 群。",
+        "The standard definition starts with global Galois cohomology classes. Restrict at every place and quotient by its allowed local classes. The simultaneous kernel is the Selmer group."
+      ],
+      [
+        "玩具计算取 ⟦V=\\mathbb F_5^3⟧，两个局部商都是 ⟦\\mathbb F_5⟧。设两个条件分别是 ⟦x+y=0⟧ 与 ⟦y+z=0⟧。",
+        "For the toy calculation take ⟦V=\\mathbb F_5^3⟧ with two local quotients ⟦\\mathbb F_5⟧. The conditions are ⟦x+y=0⟧ and ⟦y+z=0⟧."
+      ],
+      [
+        "第一式给 ⟦x=-y⟧，第二式给 ⟦z=-y⟧。取 ⟦t=-y⟧ 后，核就是所有 ⟦t(1,-1,1)⟧，共五个元素。",
+        "The first equation gives ⟦x=-y⟧ and the second gives ⟦z=-y⟧. Setting ⟦t=-y⟧ shows the kernel consists of all ⟦t(1,-1,1)⟧, five vectors."
+      ],
+      [
+        "加条件 ⟦x-z=0⟧ 时它是前两行的差，秩不变。加条件 ⟦x=0⟧ 则限制最后一个自由参数，所以核只剩零。",
+        "The condition ⟦x-z=0⟧ is the difference of the first two rows and leaves the rank unchanged. The condition ⟦x=0⟧ fixes the last free parameter and leaves only zero."
+      ],
+      [
+        "Euler 系统在扩张塔中给出一族上同调类。在适当的良素点增添一层时，上层类的余限制是下层类乘上对应 Euler 因子所给的群环算子。",
+        "An Euler system provides compatible cohomology classes along a tower. At an appropriate good auxiliary prime, corestriction of the upper class equals the lower class acted on by the group-ring operator from the corresponding Euler factor."
+      ],
+      [
+        "这种范数相容性提供能用于控制局部条件的算术信息。有限矩阵模型只演示局部条件取交与冗余条件的区别，实际界还用局部性质、非消失与相应定理。",
+        "Norm compatibility supplies arithmetic information for controlling local conditions. The finite matrix models their intersection and redundancy. Actual bounds require local properties, nonvanishing and the relevant theorems."
+      ]
+    ],
+    "example": [
+      [
+        "⟦(2,3,2)⟧ 满足两式，因为 ⟦2+3\\equiv0\\pmod5⟧，是 ⟦t=2⟧ 的核向量。",
+        "The vector ⟦(2,3,2)⟧ satisfies both equations since ⟦2+3\\equiv0\\pmod5⟧. It is the kernel vector with ⟦t=2⟧."
+      ],
+      [
+        "只保留第一行时，自由选 ⟦y,z⟧，有 25 个向量，加入第二行后剩 5 个。",
+        "With only the first row, choose ⟦y,z⟧ freely and get 25 vectors. The second row leaves five."
+      ]
+    ],
+    "check": {
+      "q": [
+        "任意一条新局部条件都能把维数减少一吗？",
+        "Does every new local condition lower dimension by one?"
+      ],
+      "a": [
+        "只有它把原核中至少一个向量排除，并且商条件是一维时，维数才下降一。",
+        "For a one-dimensional quotient, dimension drops by one exactly when the new condition excludes a vector of the old kernel."
+      ]
+    },
+    "videos": [
+      {
+        "title": "David Loeffler, Sarah Zerbes: Euler systems and the Bloch-Kato conjecture for automorphic...",
+        "url": "https://www.youtube.com/watch?v=HqPceQ-bENw",
+        "channel": "International Mathematical Union",
+        "kind": "background",
+        "summary": [
+          "研究报告介绍自守形式的 Euler 系统及 Bloch–Kato 问题，给出有限线性模型的背景。",
+          "A research talk on Euler systems for automorphic forms and the Bloch–Kato conjecture gives context for the finite model."
+        ]
+      }
+    ],
+    "why": [
+      "这个有限核为从 Euler 系统读出局部约束提供线性代数模型。",
+      "This finite kernel models the linear algebra of extracting local constraints from an Euler system."
+    ],
+    "lead": [
+      "在有限域里把全局类写成向量，把每个局部条件写成线性限制。逐条求交就能看见 Selmer 型条件怎样减少可选空间。",
+      "Represent global classes by vectors over a finite field and each local condition by a linear constraint. Intersecting them shows how Selmer-type conditions reduce the space."
+    ],
+    "figure": [
+      "第一式给 ⟦x=-y⟧，第二式给 ⟦z=-y⟧。取 ⟦t=-y⟧ 后，核就是所有 ⟦t(1,-1,1)⟧，共五个元素。",
+      "The first equation gives ⟦x=-y⟧ and the second gives ⟦z=-y⟧. Setting ⟦t=-y⟧ shows the kernel consists of all ⟦t(1,-1,1)⟧, five vectors."
+    ],
+    "history": {
+      "who": [
+        "Ernst Selmer 与 Victor Kolyvagin",
+        "Ernst Selmer and Victor Kolyvagin"
+      ],
+      "when": [
+        "20 世纪后半叶",
+        "Late 20th century"
+      ],
+      "context": [
+        "Selmer 群把算术对象的各处局部限制加在同一组全局类上。Kolyvagin 的方法发展了利用范数相容类控制某些 Selmer 群的思路。有限域算例把局部条件本身与提供这些类的深层定理区分开来。",
+        "Selmer groups impose local arithmetic conditions on a common space of global classes. Kolyvagin’s methods developed ways to use norm-compatible classes to control certain Selmer groups. The finite-field example separates the linear task of imposing conditions from the deeper arithmetic that supplies the classes."
+      ]
+    }
+  },
+  "density-toy": {
+    "terms": [
+      [
+        [
+          "固定盒",
+          "Fixed box"
+        ],
+        [
+          "示意盒取 ⟦7/8\\le\\Re s\\le1⟧，⟦\\lvert\\Im s\\rvert\\le1⟧，对所有候选都用同一个盒。",
+          "Use the same box ⟦7/8\\le\\Re s\\le1⟧ and ⟦\\lvert\\Im s\\rvert\\le1⟧ for every candidate."
+        ]
+      ],
+      [
+        [
+          "平滑残差",
+          "Mollified residual"
+        ],
+        [
+          "原论证用 theta 的 Mellin 变换及截断逆因子构造残差，在 L 函数零点处留下一项非零基准。",
+          "The argument builds a residual from a theta Mellin transform and a truncated reciprocal. At an L-function zero only a nonzero baseline remains."
+        ]
+      ]
+    ],
+    "steps": [
+      [
+        "固定三个标签 ⟦d=7,23,31⟧，都在模 8 的 7 类内。示意比较两个固定特征；原论证固定模数并对其有限多个特征一一检查。",
+        "Choose candidate labels ⟦d=7,23,31⟧ in the class 7 modulo 8. Compare two fixed characters in the model. The original argument fixes its modulus and checks each of its finitely many characters."
+      ],
+      [
+        "在每个模型中设 ⟦E=LM-1⟧。其中 ⟦M⟧ 对应截断的平滑逆因子。若 ⟦L(\\rho)=0⟧，则 ⟦\\lvert E(\\rho)\\rvert=1⟧。原论证此处有 Gamma 因子，在固定盒上有正下界。",
+        "In each model set ⟦E=LM-1⟧, with ⟦M⟧ standing for the truncated smoothed reciprocal. At an L-zero ⟦\\lvert E(\\rho)\\rvert=1⟧. The original argument has gamma factors here with a positive lower bound on the fixed box."
+      ],
+      [
+        "在整个条带上，假定右边界 ⟦\\Re s=2⟧ 有界 ⟦1/4096⟧，左边界 ⟦\\Re s=1/2⟧ 有界 ⟦J^2⟧ 且 ⟦J\\ge1⟧。三线定理给 ⟦\\lvert E(s)\\rvert\\le J^{3/2}/8⟧ 于示意盒中。",
+        "Assume bounded holomorphic residuals on the strip with right-edge bound ⟦1/4096⟧ at ⟦\\Re s=2⟧ and left-edge bound ⟦J^2⟧ at ⟦\\Re s=1/2⟧, with ⟦J\\ge1⟧. Three lines bounds the residual by ⟦J^{3/2}/8⟧ throughout the box."
+      ],
+      [
+        "因此盒内有零点必推出 ⟦J\\ge4⟧。给两个特征的示意量依次为 ⟦(5,1,1)⟧ 和 ⟦(1,5,1)⟧，可看成单位质量离散积分中的绝对值。每列的平方和都为 27。",
+        "Thus a zero in the box requires ⟦J\\ge4⟧. Supply model statistics ⟦(5,1,1)⟧ and ⟦(1,5,1)⟧, viewed as absolute values integrated against unit point mass. Each column has square sum 27."
+      ],
+      [
+        "每列的坏候选最多 ⟦\\lfloor27/16\\rfloor=1⟧，两列并集最多 2。逐项查看可丢掉 7 和 23，选 31；它在两列都只有 1，因而示意盒内两列均无零点。",
+        "Each column has at most ⟦\\lfloor27/16\\rfloor=1⟧ bad candidate and their union at most two. Checking entries discards 7 and 23 and selects 31, with value 1 in both columns and hence no model zero in either box."
+      ],
+      [
+        "第 4 节真正的矩界来自扩大扭转族、分离平方对与非平方对、估计高斯核并积分。再用固定模素数定理让候选数大于坏集上界，并在后续分析中固定选出的扭转。",
+        "Section 4 derives its moment bound by enlarging the family, separating square and nonsquare pairs, estimating the Gaussian kernels and integrating. A fixed-modulus PNT then makes the candidate set larger than the bad-set bound, and the chosen twist is held fixed thereafter."
+      ]
+    ],
+    "example": [
+      [
+        "在左边缘为 ⟦1/2⟧、右边缘为 2 的条带中，盒左端 ⟦7/8⟧ 的插值指数恰为 ⟦(7/8-1/2)/(2-1/2)=1/4⟧。",
+        "Between strip edges ⟦1/2⟧ and 2, the left box edge ⟦7/8⟧ has interpolation exponent ⟦(7/8-1/2)/(2-1/2)=1/4⟧."
+      ],
+      [
+        "当 ⟦J=1⟧ 时残差模至多 1/8。若 ⟦J=5⟧，所得上界大于 1，只能说这项检查无法排除零点。",
+        "When ⟦J=1⟧, the modulus is at most 1/8. For ⟦J=5⟧ the bound exceeds 1, so this check cannot rule out a zero."
+      ]
+    ],
+    "check": {
+      "q": [
+        "两个特征各有一个候选可能失败，是否必定有两个不同候选失败？",
+        "If each character has one potential failure, must there be two distinct failures?"
+      ],
+      "a": [
+        "不一定。两列可能在同一候选上失败，取并集只提供上界。",
+        "No. Their failures can occur at the same candidate, and the union argument supplies an upper bound."
+      ]
+    },
+    "videos": [
+      {
+        "title": "Riemann Hypothesis, Step 3: The Reduction (One Side Is Enough)",
+        "url": "https://www.youtube.com/watch?v=jqnc_DdItyU",
+        "channel": "jasperkentzz",
+        "kind": "background",
+        "summary": [
+          "证明导读介绍单侧归约；本课的三候选模型可用来读其中筛选扭转的动机。",
+          "A proof overview of the one-sided reduction gives motivation for the toy selection among three twists."
+        ]
+      }
+    ],
+    "refs": [
+      {
+        "title": [
+          "Michael Rubinstein · §4",
+          "Michael Rubinstein · §4"
+        ],
+        "url": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf"
+      }
+    ],
+    "why": [
+      "手算一遍后，研究级零密度课的每道估计都有对应的逻辑位置。",
+      "The calculation gives a place in the argument for each estimate in the research-level density lesson."
+    ],
+    "lead": [
+      "用三个候选和两列模拟扭转走一遍第 4 节的逻辑。盒子、边界界和矩数据在本课中是示意输入，计算只说明这些输入怎样排除坏候选。",
+      "Use three candidates and two columns of toy twists to follow the logic of Section 4. The box, boundary estimates and moment data are illustrative inputs, and the calculation shows how they remove bad candidates."
+    ],
+    "figure": [
+      "图中每列的平方和为 27，阈值为 4。只有候选 31 在两列都低于阈值。",
+      "Each model column has square sum 27 and threshold 4. Only candidate 31 is below the threshold in both columns."
+    ],
+    "history": {
+      "who": [
+        "Alpöge 与 Claude；Michael Rubinstein 的提纲",
+        "Alpöge and Claude, with Michael Rubinstein’s outline"
+      ],
+      "when": [
+        "2026 年",
+        "2026"
+      ],
+      "context": [
+        "Rubinstein 的提纲第 4 节把可疑零点转成对单个扭转的大残差条件，再通过平均找一个好的辅助素数。这里缩小候选集并给出示意数据，保留排除、取并集与选取的完整顺序。",
+        "Section 4 of Rubinstein’s outline turns a possible zero into a large residual condition on a single twist, then uses averaging to select a good auxiliary prime. This small example retains the order of exclusion, union and selection while supplying illustrative numerical data."
+      ]
+    }
+  }
+}

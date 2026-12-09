@@ -256,7 +256,7 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     page.click('#mindmap button[data-label="all"]')
     page.wait_for_timeout(120)
     count_txt = page.locator("#mindmap .mm-count").inner_text().strip()
-    assert count_txt == "证明图已显示 65 / 65", f"Unexpected ZH mindmap count: {count_txt}"
+    assert count_txt == "证明图已显示 83 / 83", f"Unexpected ZH mindmap count: {count_txt}"
 
     mm_metrics = page.evaluate(
         """() => {
@@ -283,14 +283,14 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
             };
         }"""
     )
-    assert mm_metrics["cardCount"] == 65, f"Expected 65 cards on expand-all, got {mm_metrics['cardCount']}"
+    assert mm_metrics["cardCount"] == 83, f"Expected 83 cards on expand-all, got {mm_metrics['cardCount']}"
     assert 0.8 <= mm_metrics["aspect"] <= 2.5, f"Mindmap bbox aspect out of range: {mm_metrics}"
     assert mm_metrics["zoom"] >= 0.44, f"Mindmap desktop expand-all zoom too tiny (<0.44): {mm_metrics}"
     assert not mm_metrics["overlaps"], f"Overlapping mindmap cards found: {mm_metrics['overlaps']}"
     summary["zh_all_aspect"] = mm_metrics["aspect"]
     summary["zh_all_zoom"] = mm_metrics["zoom"]
 
-    # Zero 1-char widows, zero Unicode Latin splits, and zero text-vs-toggle/card overlap across all 65 nodes (ZH)
+    # Zero 1-char widows, zero Unicode Latin splits, and zero text-vs-toggle/card overlap across all 83 nodes (ZH)
     zh_text_issues = page.evaluate(
         """() => {
             const bad = [];
@@ -367,17 +367,17 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     two_info = page.evaluate(
         """() => {
             const svg = document.querySelector('#mindmap svg.mm-canvas');
-            const m = (document.querySelector('#mindmap .mm-count')?.textContent || '').match(/(\\d+)\\s*\\/\\s*65/);
+            const m = (document.querySelector('#mindmap .mm-count')?.textContent || '').match(/(\\d+)\\s*\\/\\s*83/);
             return { count: m ? parseInt(m[1], 10) : 0, zoom: parseFloat(svg?.dataset.zoom || '0') };
         }"""
     )
-    assert 5 < two_info["count"] < 65, f"Unexpected 'two' tier visible count: {two_info}"
+    assert 5 < two_info["count"] < 83, f"Unexpected 'two' tier visible count: {two_info}"
     assert two_info["zoom"] >= 0.65, f"Unexpectedly small zoom in 'two' view: {two_info}"
     page.click('#mindmap button[data-label="step"]')
     page.wait_for_timeout(100)
     step_count = page.evaluate(
         """() => {
-            const m = (document.querySelector('#mindmap .mm-count')?.textContent || '').match(/(\\d+)\\s*\\/\\s*65/);
+            const m = (document.querySelector('#mindmap .mm-count')?.textContent || '').match(/(\\d+)\\s*\\/\\s*83/);
             return m ? parseInt(m[1], 10) : 0;
         }"""
     )
@@ -431,7 +431,7 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     page.wait_for_timeout(120)
     page.click("#studied")
     assert page.get_attribute("#studied", "aria-pressed") == "true"
-    assert "1 / 66" in page.locator("#progress").inner_text()
+    assert "1 / 84" in page.locator("#progress").inner_text()
     page.click('#mindmap button[data-label="all"]')
     page.wait_for_timeout(150)
     studied_node = page.locator('#mindmap .mm-node:has(.mm-node-link[data-id="sandwich"])')
@@ -533,7 +533,7 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     assert {"#node-fta", "#node-mod", "#node-reciprocity", "#node-gauss"}.issubset(set(mgauss)), f"Search '高斯' missing expected nodes: {mgauss}"
     page.click("#clearQuery")
     assert page.locator("#clearQuery").is_hidden(), "#clearQuery should hide after clearing"
-    assert page.locator("#groups .node").count() == 66
+    assert page.locator("#groups .node").count() == 84
 
     # showGraph() 3-branch check (RH main tree, post-RH corollary-grh, and isolated balance intuition)
     dep_branch = page.evaluate(
@@ -602,7 +602,7 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     page.click('#mindmap button[data-label="all"]')
     page.wait_for_timeout(120)
     en_count = page.locator("#mindmap .mm-count").inner_text().strip()
-    assert en_count == "Proof graph 65 / 65", f"Unexpected EN mindmap count: {en_count}"
+    assert en_count == "Proof graph 83 / 83", f"Unexpected EN mindmap count: {en_count}"
     en_extra = page.locator("#mindmap .mm-extra").inner_text()
     assert "not a proof dependency" in en_extra and "Also required" not in en_extra, f"Unexpected EN .mm-extra: {en_extra}"
     en_trunc = page.evaluate(
@@ -810,9 +810,9 @@ def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
     save_shot(page, shots_dir, "mobile_en_top.png")
     page.click("#language")
 
-    # Exhaustive 66 x 2 x 2 width sweep (390px & 360px, ZH & EN) + verify all 66 Manim .webp images
+    # Exhaustive 84 x 2 x 2 width sweep (390px & 360px, ZH & EN) + verify all 84 Manim .webp images
     node_ids = page.evaluate("() => COURSE.map(r => r[0])")
-    assert len(node_ids) == 66, f"Expected 66 COURSE nodes, got {len(node_ids)}"
+    assert len(node_ids) == 84, f"Expected 84 COURSE nodes, got {len(node_ids)}"
     imgs_verified = 0
     sweep_failures = []
 
@@ -888,10 +888,10 @@ def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
                         {"id": nid, "lang": lang_name, "width": width, **info}
                     )
 
-    assert not sweep_failures, "Mobile 66x2 sweep failures:\n" + json.dumps(
+    assert not sweep_failures, "Mobile 84x2 sweep failures:\n" + json.dumps(
         sweep_failures, ensure_ascii=False, indent=2
     )
-    assert imgs_verified == 66, f"Expected 66 Manim figures verified, got {imgs_verified}"
+    assert imgs_verified == 84, f"Expected 84 Manim figures verified, got {imgs_verified}"
     return imgs_verified
 
 
@@ -942,8 +942,8 @@ def run_audit(screenshots_dir: str | None) -> int:
                 assert not bad_responses, f"HTTP >= 400 responses: {bad_responses}"
 
                 print(
-                    f"UI audit passed: 66x2 lessons x 2 mobile widths (390px, 360px) clean, "
-                    f"{imgs_verified}/66 Manim figures loaded, {summary['cross_edges_checked']} cross-edge checks passed, "
+                    f"UI audit passed: 84x2 lessons x 2 mobile widths (390px, 360px) clean, "
+                    f"{imgs_verified}/84 Manim figures loaded, {summary['cross_edges_checked']} cross-edge checks passed, "
                     f"5-phase WCAG AA contrast, 0% EN truncation, 0 ZH wrap defects & reduced-motion verified, 0 console/page/HTTP errors."
                 )
                 return 0

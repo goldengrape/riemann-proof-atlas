@@ -204,12 +204,32 @@
       ],
       [
         [
-          "⟦x,x_1,a,b,m,\\varepsilon,\\eta⟧",
-          "⟦x,x_1,a,b,m,\\varepsilon,\\eta⟧"
+          "主截点与远截点 ⟦x,x_1⟧",
+          "Near and far cutoffs ⟦x,x_1⟧"
         ],
         [
-          "⟦x⟧ 是主截点大整数，⟦x_1=\\lfloor\\exp(x^{\\varepsilon/6})\\rfloor⟧ 是远截点，且 ⟦a=xb⟧。构造将 ⟦b⟧ 取为 ⟦qx_1⟧ 的倍数，同时保持 ⟦x^\\varepsilon\\le\\log b\\le x^\\varepsilon+1⟧ 与 ⟦\\sqrt x\\le m\\le2\\sqrt x⟧。⟦\\eta>0⟧ 是结论允许的指数余量，证明内部再据 ⟦\\eta⟧ 选定更小的参数 ⟦\\varepsilon⟧。",
-          "Here ⟦x⟧ is a large integer cutoff, ⟦x_1=\\lfloor\\exp(x^{\\varepsilon/6})\\rfloor⟧ is the far cutoff, and ⟦a=xb⟧. The construction chooses ⟦b⟧ as a multiple of ⟦qx_1⟧ while keeping ⟦x^\\varepsilon\\le\\log b\\le x^\\varepsilon+1⟧ and ⟦\\sqrt x\\le m\\le2\\sqrt x⟧. The target exponent slack is ⟦\\eta>0⟧, from which an internal parameter ⟦\\varepsilon⟧ is chosen small enough."
+          "⟦x⟧ 是要求界的整数截点。令 ⟦x_1=\\lfloor\\exp(x^{\\varepsilon/6})\\rfloor⟧，在远处应用固定模素数定理压低余项。",
+          "⟦x⟧ is the integer cutoff to be bounded. Set ⟦x_1=\\lfloor\\exp(x^{\\varepsilon/6})\\rfloor⟧ and apply the fixed-modulus PNT at the far cutoff to reduce its remainder."
+        ]
+      ],
+      [
+        [
+          "尺度与提升次数 ⟦a,b,m⟧",
+          "Scales and lift count ⟦a,b,m⟧"
+        ],
+        [
+          "⟦a=xb⟧。取 ⟦b⟧ 为 ⟦qx_1⟧ 的倍数，使 ⟦x^\\varepsilon\\le\\log b\\le x^\\varepsilon+1⟧。提升次数取 ⟦\\sqrt x\\le m\\le2\\sqrt x⟧。",
+          "⟦a=xb⟧. Choose ⟦b⟧ divisible by ⟦qx_1⟧ with ⟦x^\\varepsilon\\le\\log b\\le x^\\varepsilon+1⟧. The lift count satisfies ⟦\\sqrt x\\le m\\le2\\sqrt x⟧."
+        ]
+      ],
+      [
+        [
+          "误差指数 ⟦\\varepsilon,\\eta⟧",
+          "Error exponents ⟦\\varepsilon,\\eta⟧"
+        ],
+        [
+          "⟦\\eta>0⟧ 是结论允许的指数余量。证明先按它选 ⟦\\varepsilon⟧，再让 ⟦x⟧ 增大，并用 ⟦6\\varepsilon<\\eta⟧ 吸收常数。",
+          "⟦\\eta>0⟧ is the allowed loss in the exponent of the final bound. Choose ⟦\\varepsilon⟧ in terms of it before taking large ⟦x⟧ and use ⟦6\\varepsilon<\\eta⟧ to absorb the constant."
         ]
       ],
       [

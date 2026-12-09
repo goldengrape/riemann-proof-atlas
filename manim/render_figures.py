@@ -1626,6 +1626,97 @@ def scene_product() -> Canvas:
     return cv
 
 
+def bridge_calculation(lines: tuple[str, str, str]) -> Canvas:
+    cv = Canvas("")
+    for y, line, color in zip((126, 250, 374), lines, (BLUE, WHITE, MINT)):
+        cv.rect(72, y - 45, 912, 90, fill=PANEL, stroke=EDGE, stroke_width=1.4, rx=14)
+        cv.text(line, W / 2, y, color=color, size=34)
+    return cv
+
+
+def scene_complex_basics() -> Canvas:
+    return bridge_calculation(("z = exp(it)", "dz = i exp(it) dt", "∮ dz/z = 2πi"))
+
+
+def scene_uniform_convergence() -> Canvas:
+    return bridge_calculation(("0 ≤ x ≤ 1/2", "xⁿ ≤ 2⁻ⁿ", "sup tail ≤ 2⁻ᴺ"))
+
+
+def scene_groups_rings() -> Canvas:
+    return bridge_calculation(("15 mod 16 → 7 mod 8", "7 mod 8 → 3 mod 4", "3 mod 4 → 1 mod 2"))
+
+
+def scene_matrix_groups() -> Canvas:
+    return bridge_calculation(("U(1): modulus one", "J = diag(1, −1)", "Boost orbit: x² − y² = 1"))
+
+
+def scene_l2_spaces() -> Canvas:
+    return bridge_calculation(("f(x) = x on [0,1]", "projection = 1/2", "squared residual = 1/12"))
+
+
+def scene_explicit_formula() -> Canvas:
+    return bridge_calculation(("pole at 1 → main term x", "zero ρ → term −x^ρ / ρ", "log T = √(log x)"))
+
+
+def scene_pnt_fixed_modulus() -> Canvas:
+    return bridge_calculation(("fixed q → fixed characters", "real zero β → signed term", "x^(β−1) → 0"))
+
+
+def scene_splitting_law() -> Canvas:
+    return bridge_calculation(("p = 5: two linear factors", "p = 3: one quadratic factor", "p = 2: a repeated factor"))
+
+
+def scene_hyperbolic_plane() -> Canvas:
+    return bridge_calculation(("z = 1/4 + i/4", "S z = −2 + 2i", "T² S z = 2i"))
+
+
+def scene_mean_square() -> Canvas:
+    return bridge_calculation(("D(t) = 1 + 2^(−it)", "diagonal: 2T", "off diagonal: 2 sin(T log 2) / log 2"))
+
+
+def scene_zero_counting() -> Canvas:
+    return bridge_calculation(("R = 1, zero at 1/2", "boundary mean = 0", "Jensen weight = log 2"))
+
+
+def scene_twist_averaging() -> Canvas:
+    return bridge_calculation(("nm = 81: square term", "nm = 15: character sum", "60 / 4² → at most 3 bad"))
+
+
+def scene_minkowski_space() -> Canvas:
+    return bridge_calculation(("1 + i → complex modulus √2", "normalized infinite value: 2", "finite factor 1/2 → product 1"))
+
+
+def scene_galois_reps() -> Canvas:
+    return bridge_calculation(("Hecke data: aₚ, χ(p)p^(k−1)", "Frobenius: trace, determinant", "reduce coefficients modulo λ"))
+
+
+def scene_cm_values() -> Canvas:
+    return bridge_calculation(("Θ = 1 + 2q + 2q⁴ + …", "DΘ = 2q + 8q⁴ + …", "D²Θ = 2q + 32q⁴ + …"))
+
+
+def scene_theta_lift_toy() -> Canvas:
+    return bridge_calculation(("K f = (1, 3)", "K* g = (4, 6)", "both pairings = 4"))
+
+
+def scene_selmer_toy() -> Canvas:
+    return bridge_calculation(("x + y = 0 mod 5", "y + z = 0 mod 5", "kernel = { t(1, −1, 1) }"))
+
+
+def scene_density_toy() -> Canvas:
+    cv = Canvas("")
+    cv.rect(72, 65, 912, 360, fill=PANEL, stroke=EDGE, stroke_width=1.4, rx=14)
+    cv.rect(767, 91, 124, 246, fill=BG, stroke=MINT, stroke_width=2, rx=10)
+    cv.line(130, 172, 924, 172, stroke=EDGE, stroke_width=1.4)
+    for x, candidate, scores in zip((385, 607, 829), (7, 23, 31), ((5, 1), (1, 5), (1, 1))):
+        cv.text(str(candidate), x, 132, color=BLUE, size=36)
+        for y, score in zip((225, 291), scores):
+            cv.text(str(score), x, y, color=PINK if score >= 4 else MINT, size=36)
+    for y, label in zip((132, 225, 291), ("d", "J₁", "J₂")):
+        cv.text(label, 210, y, color=WHITE, size=36)
+    cv.text("J ≥ 4     •     Σ J² = 27     •     27 / 16 < 2", W / 2, 384, color=MINT, size=32)
+    return cv
+
+
 def scene_divisor_sums() -> Canvas:
     cv = Canvas(r"12=2^2\cdot 3")
     cv.rect(76, 112, 904, 324, fill=PANEL, stroke=EDGE, stroke_width=1.4, rx=14)
@@ -2701,6 +2792,24 @@ SCENES: dict[str, callable] = {
     "no-cancel": scene_no_cancel,
     "hensel": scene_hensel,
     "product": scene_product,
+    "complex-basics": scene_complex_basics,
+    "uniform-convergence": scene_uniform_convergence,
+    "groups-rings": scene_groups_rings,
+    "matrix-groups": scene_matrix_groups,
+    "l2-spaces": scene_l2_spaces,
+    "explicit-formula": scene_explicit_formula,
+    "pnt-fixed-modulus": scene_pnt_fixed_modulus,
+    "splitting-law": scene_splitting_law,
+    "hyperbolic-plane": scene_hyperbolic_plane,
+    "mean-square": scene_mean_square,
+    "zero-counting": scene_zero_counting,
+    "twist-averaging": scene_twist_averaging,
+    "minkowski-space": scene_minkowski_space,
+    "galois-reps": scene_galois_reps,
+    "cm-values": scene_cm_values,
+    "theta-lift-toy": scene_theta_lift_toy,
+    "selmer-toy": scene_selmer_toy,
+    "density-toy": scene_density_toy,
     "divisor-sums": scene_divisor_sums,
     "mobius-weights": scene_mobius_weights,
     "mobius": scene_mobius,
