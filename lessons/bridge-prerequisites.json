@@ -517,8 +517,8 @@
       }
     ],
     "why": [
-      "在后续的 Hilbert–Schmidt 算子与谱展开中，积分核的平方可积性直接对应算子特征值的平方和有限。没有完备性与 Parseval 等式，无穷正交级数的范数极限与核函数的积分计算就无法建立精确等号。",
-      "In the Hilbert–Schmidt and spectral-expansion lessons, square integrability of an integral kernel translates directly into a finite sum of squared eigenvalues. Without completeness and Parseval's identity, infinite orthogonal series cannot be matched rigorously to kernel integrals."
+      "后续的 Hilbert–Schmidt 算子与谱展开要用到精确等式：积分核的模平方积分等于算子的奇异值平方和；在自伴情形，才可改写为特征值的模平方和。完备性与 Parseval 等式保证这些无穷求和与积分的对应。",
+      "Hilbert–Schmidt operators and spectral expansions use an exact identity: the squared integral-kernel norm equals the sum of squared singular values; for a self-adjoint operator, these are the squared moduli of its eigenvalues. Completeness and Parseval’s identity justify matching the infinite sum with the kernel integral."
     ],
     "lead": [
       "把向量的坐标平方和换成函数的模平方积分。有限维的投影公式还能用，极限是否仍在空间内则由完备性回答。",
@@ -625,7 +625,7 @@
       }
     ],
     "why": [
-      "下一课固定模素数定理与后续的双截点估计，都会复用这里建立的同一套留数与截断平衡框架：把单个 ⟦\\zeta⟧ 换成一族 Dirichlet ⟦L⟧ 函数，并额外隔离可能靠近 1 的实例外零点。",
+      "下一课固定模素数定理与后续的双截点估计，都会复用这里建立的同一套留数与截断平衡框架：把单个 ⟦\\zeta⟧ 换成一族 Dirichlet ⟦L⟧ 函数，并额外隔离可能靠近 1 的例外零点。",
       "The fixed-modulus prime number theorem and later two-cutoff estimates reuse this exact residue and truncation balance, replacing the single ⟦\\zeta⟧ function by a family of Dirichlet L-functions while isolating any real exceptional zero near 1."
     ],
     "lead": [
@@ -1152,8 +1152,8 @@
         "19th century"
       ],
       "context": [
-        "19 世纪中叶莫比乌斯系统研究了复平面上的分式线性变换，庞加莱则在 1880 年代将上半平面赋以非欧双曲度量，发现实线性群 ⟦\\mathrm{SL}_2(\\mathbb R)⟧ 恰好充当其保向等距群。模群 ⟦\\mathrm{SL}_2(\\mathbb Z)⟧ 的基本域及其有限面积 ⟦\\pi/3⟧ 由此成为自守形式几何理论的标准模型。",
-        "In the mid-nineteenth century Möbius systematically studied fractional linear transformations, and in the 1880s Poincaré endowed the upper half-plane with its hyperbolic metric, identifying ⟦\\mathrm{SL}_2(\\mathbb R)⟧ as its orientation-preserving isometries. The fundamental domain of ⟦\\mathrm{SL}_2(\\mathbb Z)⟧ and its finite area ⟦\\pi/3⟧ became the standard geometric model for automorphic forms."
+        "19 世纪中叶莫比乌斯系统研究了复平面上的分式线性变换，庞加莱则在 1880 年代将上半平面赋以非欧双曲度量，发现实线性群 ⟦\\mathrm{SL}_2(\\mathbb R)⟧ 通过分式线性变换作用，模去 ⟦\\{\\pm I\\}⟧ 后的 ⟦\\mathrm{PSL}_2(\\mathbb R)⟧ 是保向等距群。模群 ⟦\\mathrm{SL}_2(\\mathbb Z)⟧ 的基本域及其有限面积 ⟦\\pi/3⟧ 由此成为自守形式几何理论的标准模型。",
+        "In the mid-nineteenth century Möbius systematically studied fractional linear transformations, and in the 1880s Poincaré endowed the upper half-plane with its hyperbolic metric, identifying the quotient ⟦\\mathrm{PSL}_2(\\mathbb R)=\\mathrm{SL}_2(\\mathbb R)/\\{\\pm I\\}⟧ as its orientation-preserving isometry group. The fundamental domain of ⟦\\mathrm{SL}_2(\\mathbb Z)⟧ and its finite area ⟦\\pi/3⟧ became the standard geometric model for automorphic forms."
       ]
     }
   },
@@ -1571,7 +1571,7 @@
       "Hermitian lattice height estimates must control every archimedean place simultaneously while accounting for finite-place denominators. Placing real and conjugate complex embeddings into one coordinate space shows why bounding a single embedding leaves the others unconstrained."
     ],
     "lead": [
-      "同一个代数数在不同嵌入下的大小可能相差悬殊。Minkowski 空间把数域的所有阿基米德嵌入并置到同一个实向量空间中，使无穷远大小与有限素点估值能够在在乘积公式下统一核算。",
+      "同一个代数数在不同嵌入下的大小可能相差悬殊。Minkowski 空间把数域的所有阿基米德嵌入并置到同一个实向量空间中，使无穷远大小与有限素点估值能够在乘积公式下统一核算。",
       "An algebraic number can have vastly different sizes under its different embeddings. Minkowski space places all archimedean embeddings inside one real vector space, aligning infinite sizes with finite-place valuations under the product formula."
     ],
     "figure": [
@@ -2021,8 +2021,8 @@
       "Reading top to bottom, the diagram filters ⟦H^1(C_5\\times C_5,\\mathbb F_5)⟧: restriction reads off the first coordinate ⟦a⟧ from all 25 classes ⟦c_{a,b}(x,y)=ax+by⟧, and imposing ⟦a=0⟧ narrows the space to 5 classes ⟦\\{c_{0,b}\\}⟧."
     ],
     "why": [
-      "Selmer 群的正式定义要求全局类在 ⟦H^1(K,M)⟧ 中满足各素点的局部限制条件。先在有限群里把上循环、上边缘、限制映射与局部商算透，下一课的有限矩阵核才能与真实算术上同调一一对上号。",
-      "The formal definition of a Selmer group imposes local restriction conditions on global classes in ⟦H^1(K,M)⟧. Working out cocycles, coboundaries, restriction, and local quotients on finite groups first lets the next lesson's matrix kernel match the actual arithmetic cohomology."
+      "Selmer 群的正式定义要求全局类在 ⟦H^1(K,M)⟧ 中满足各素点的局部限制条件。有限群算例把上循环、上边缘与限制映射逐一算出，下一课则用矩阵核演示施加局部条件后的筛选。",
+      "A Selmer group imposes local restriction conditions on global classes in ⟦H^1(K,M)⟧. This finite-group example computes cocycles, coboundaries, and restriction explicitly; the next lesson uses a matrix kernel to model how local conditions filter global classes."
     ],
     "check": {
       "q": [

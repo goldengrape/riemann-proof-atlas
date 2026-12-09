@@ -214,8 +214,8 @@
         "1832"
       ],
       "context": [
-        "1832 年莫比乌斯在研究幂级数系数反演关系时，引入了后来以他命名的算术函数 ⟦\\mu(n)⟧。从容斥视角看，每个互异素因子对应一次集合选取并翻转一次符号，而重复素因子不会产生新集合，因此含素数平方的约数权重为零。",
-        "In 1832 Möbius introduced the arithmetic weights now denoted ⟦\\mu(n)⟧ while studying inversion formulas for power series. From the inclusion–exclusion viewpoint, each distinct prime selects one divisor set and flips the sign, whereas a repeated prime defines no new set and receives weight zero."
+        "1832 年莫比乌斯在研究级数的反演关系时，引入了后来以他命名的算术函数 ⟦\\mu(n)⟧。从容斥视角看，每个互异素因子对应一次集合选取并翻转一次符号，而重复素因子不会产生新集合，因此含素数平方的约数权重为零。",
+        "In 1832 Möbius introduced the arithmetic weights now denoted ⟦\\mu(n)⟧ while studying a series inversion formula. From the inclusion–exclusion viewpoint, each distinct prime selects one divisor set and flips the sign, whereas a repeated prime defines no new set and receives weight zero."
       ]
     },
     "videos": [
