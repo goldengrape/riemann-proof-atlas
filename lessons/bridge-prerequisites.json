@@ -460,16 +460,20 @@
         "Use ⟦\\langle f,g\\rangle=\\int f\\bar g⟧ as the inner product. Its integrability follows from Cauchy–Schwarz. Continuous and step functions supply examples."
       ],
       [
+        "对有限正交族写 ⟦P_m f=\\sum_{j\\le m}\\langle f,e_j\\rangle e_j⟧。余项正交于每个基向量，勾股恒等式给出 Bessel 不等式。",
+        "For a finite orthonormal family write ⟦P_m f=\\sum_{j\\le m}\\langle f,e_j\\rangle e_j⟧. The residual is orthogonal to every basis vector, giving Bessel’s inequality by Pythagoras."
+      ],
+      [
+        "若只关心有限个方向，前一步已经给出误差。接下来要让方向数趋于无穷，需要完备性。这里用到积分理论的单调收敛定理：对一列逐点递增的非负函数，极限的积分等于积分的极限。",
+        "For finitely many directions the preceding calculation already gives the error. Sending the number of directions to infinity requires completeness. The proof uses monotone convergence: for nonnegative functions increasing pointwise, the integral of the limit is the limit of the integrals."
+      ],
+      [
         "对 Cauchy 列选子列使相邻差的 L² 范数至多 ⟦2^{-k}⟧。有限个差的绝对值和的范数由三角不等式有界。",
         "From a Cauchy sequence choose a subsequence whose successive differences have L² norms at most ⟦2^{-k}⟧. The triangle inequality bounds the norms of the finite sums of absolute differences."
       ],
       [
         "单调收敛定理说明绝对差之和仍平方可积，故子列几乎处处收敛。尾和的 L² 范数也趋于零，原 Cauchy 列同样在范数下收敛。",
         "Monotone convergence shows that the sum of absolute differences is square integrable, so the subsequence converges almost everywhere. The tails tend to zero in L², and the entire Cauchy sequence converges in norm."
-      ],
-      [
-        "对有限正交族写 ⟦P_m f=\\sum_{j\\le m}\\langle f,e_j\\rangle e_j⟧。余项正交于每个基向量，勾股恒等式给出 Bessel 不等式。",
-        "For a finite orthonormal family write ⟦P_m f=\\sum_{j\\le m}\\langle f,e_j\\rangle e_j⟧. The residual is orthogonal to every basis vector, giving Bessel’s inequality by Pythagoras."
       ],
       [
         "Bessel 不等式使投影部分和成为 Cauchy 列。在完备空间中它们收敛。若向量族张成稠密，极限余项既正交于稠密子空间又属于整个空间，只能为零，这给出 Parseval 等式。",
@@ -1247,8 +1251,12 @@
     ],
     "example": [
       [
-        "比较奇数指标 3 与 27，乘积 81 是平方，不能按不同指标就断言发生抵消。",
-        "The odd indices 3 and 27 give the square product 81. Distinct indices alone do not guarantee cancellation."
+        "先取奇指标 ⟦1,3,5,7,9,11⟧。乘积为平方当且仅当无平方因子的部分相同。只有 1 与 9 共属一组，其余各自成组，因此 36 个有序对中有 ⟦2^2+4=8⟧ 个平方对。其中 ⟦(1,9),(9,1)⟧ 也要计入。",
+        "Start with odd indices ⟦1,3,5,7,9,11⟧. The product is square exactly when the squarefree parts agree. Only 1 and 9 share a group. The four other groups are singletons, so ⟦2^2+4=8⟧ of the 36 ordered pairs give squares, including ⟦(1,9),(9,1)⟧."
+      ],
+      [
+        "检查 ⟦v=1,\\ldots,6⟧。平方对 ⟦(1,9)⟧ 给 ⟦(-v/9)⟧，依次为 ⟦1,1,0,1,1,0⟧，和为 4。非平方对 ⟦(1,3)⟧ 给 ⟦(-v/3)⟧，依次是 ⟦-1,1,0,-1,1,0⟧，和为零。这里恰好跨两个完整周期。短区间上的非平方对由不完整特征和估计控制。",
+        "For ⟦v=1,\\ldots,6⟧ the square pair ⟦(1,9)⟧ gives ⟦(-v/9)⟧ with values ⟦1,1,0,1,1,0⟧, summing to 4. The nonsquare pair ⟦(1,3)⟧ gives ⟦(-v/3)⟧ with values ⟦-1,1,0,-1,1,0⟧, summing to zero. The interval covers two full periods. Short intervals require an incomplete character-sum bound."
       ],
       [
         "若 100 个参数的平方和至多 60，且坏值至少为 4，最多只有 ⟦\\lfloor60/16\\rfloor=3⟧ 个坏参数。",
@@ -1257,12 +1265,12 @@
     ],
     "check": {
       "q": [
-        "为什么用所有整数平均还能约束素数子族？",
-        "Why does averaging over all integers also bound the prime subfamily?"
+        "若给这六个指标的每项系数都取 1，记 ⟦S_v=\\sum_n(-v/n)⟧，计算 ⟦v=1,\\ldots,6⟧ 对应的六个 ⟦S_v⟧，再求平方和。",
+        "Give each of the six indices coefficient 1 and set ⟦S_v=\\sum_n(-v/n)⟧. Compute the six values for ⟦v=1,\\ldots,6⟧ and sum their squares."
       ],
       "a": [
-        "平方项非负，素数子族只是从总和中删去一些非负项。",
-        "The squares are nonnegative, and the prime subfamily only removes nonnegative terms from the larger sum."
+        "逐列用各模数的平方剩余表求得 ⟦(0,2,0,0,3,4)⟧，平方和为 ⟦29⟧。完整复算见下方实验。",
+        "Use the quadratic residue table for each modulus. The values are ⟦(0,2,0,0,3,4)⟧ and the sum of squares is ⟦29⟧. The lab computes the individual terms."
       ]
     },
     "videos": [
@@ -1775,6 +1783,16 @@
           "将全局向量限制到局部空间，再投到允许子空间的商空间，零恰好表示条件满足。",
           "Restrict a global vector locally and pass to the quotient by the allowed subspace. Zero means that the local condition is satisfied."
         ]
+      ],
+      [
+        [
+          "有限模的长度",
+          "Length of a finite module"
+        ],
+        [
+          "对有限的 5 幂挠模，把它逐层拆成简单商 ⟦\\mathbb F_5⟧，长度是这样的商的个数。每层大小是 5，因此长度为 ⟦\\log_5\\lvert M\\rvert⟧。",
+          "For a finite module killed by a power of 5, length counts the simple quotients ⟦\\mathbb F_5⟧ in a composition series. Each layer has size 5, so length is ⟦\\log_5\\lvert M\\rvert⟧."
+        ]
       ]
     ],
     "steps": [
@@ -1811,6 +1829,14 @@
       [
         "只保留第一行时，自由选 ⟦y,z⟧，有 25 个向量，加入第二行后剩 5 个。",
         "With only the first row, choose ⟦y,z⟧ freely and get 25 vectors. The second row leaves five."
+      ],
+      [
+        "把原方程移到 ⟦R=\\mathbb Z/25\\mathbb Z⟧，解仍为 ⟦t(1,-1,1)⟧，共有 25 个。再加条件 ⟦5x=0\\pmod{25}⟧，只能取 ⟦t=0,5,10,15,20⟧，还剩 5 个。在模 5 下，新条件的左边恒为零，故只看模 5 的方程看不出这次缩小。",
+        "Over ⟦R=\\mathbb Z/25\\mathbb Z⟧ the original equations still give ⟦t(1,-1,1)⟧, now with 25 solutions. Adding ⟦5x=0\\pmod{25}⟧ restricts ⟦t⟧ to ⟦0,5,10,15,20⟧. Modulo 5 the new equation is identically zero, so the equations reduced modulo 5 miss this restriction."
+      ],
+      [
+        "用长度记录这两种解空间：⟦R\\supset5R\\supset0⟧ 的两个相邻商都同构于 ⟦\\mathbb F_5⟧，所以自由解线长 2，受限解线长 1。对应的整数线性模型中，乘 5 的余核为 ⟦\\mathbb Z/5\\mathbb Z⟧，乘 25 的余核为 ⟦\\mathbb Z/25\\mathbb Z⟧。两张矩阵模 5 都为零，但余核长度分别是 1 和 2，恰好记录 5 的赋值。",
+        "Use length to record these solution spaces. The two consecutive quotients of ⟦R\\supset5R\\supset0⟧ are both ⟦\\mathbb F_5⟧, so the full line has length 2 and the restricted line length 1. In the corresponding integral model, multiplication by 5 and 25 has cokernels ⟦\\mathbb Z/5\\mathbb Z⟧ and ⟦\\mathbb Z/25\\mathbb Z⟧. Both matrices become zero modulo 5, but their cokernel lengths are 1 and 2, recording the valuations."
       ]
     ],
     "check": {

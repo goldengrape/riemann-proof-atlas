@@ -918,6 +918,10 @@
         "When ⟦(nn\\prime)^\\circ⟧ is not a square, the Jacobi character is nonprincipal and Pólya–Vinogradov bounds each pair by ⟦O(\\sqrt{nn\\prime}\\log(2nn\\prime))⟧. In the Gaussian range ⟦Y\\asymp1/u⟧, the combined prefactor is ⟦u⟧, yielding ⟦uT^2Y\\log(2Y)⟧ from square pairs and ⟦uY^3\\log(2Y)⟧ from nonsquare pairs; summing over dyadic shells controlled by the Gaussian decay shows both contributions are ⟦O(T^2\\log(2T))⟧ for ⟦u\\ge1/T⟧, and inserting ⟦\\mu(n)⟧ preserves the bound."
       ],
       [
+        "先看单个有效尺度，暂取 ⟦Y=1/u⟧。平方对的估计化为 ⟦T^2\\log(2Y)⟧，因为 ⟦uY=1⟧。非平方对化为 ⟦Y^2\\log(2Y)⟧，由于 ⟦u\\ge1/T⟧ 有 ⟦Y\\le T⟧。完整估计再对指标超过这个尺度的区间加总，高斯权重使远端的贡献可和。",
+        "First isolate the effective scale ⟦Y=1/u⟧. The square pairs give ⟦T^2\\log(2Y)⟧ because ⟦uY=1⟧. The nonsquare bound becomes ⟦Y^2\\log(2Y)⟧, and ⟦u\\ge1/T⟧ implies ⟦Y\\le T⟧. The full bound then sums over ranges beyond this scale, where Gaussian weights make the tails summable."
+      ],
+      [
         "对 ⟦v\\le T^2⟧ 用 Cauchy–Schwarz 将二阶矩化为一阶和；在 ⟦1/T\\le u\\le1⟧ 上对 ⟦du/u⟧ 积分带来 ⟦\\log T⟧，⟦u\\ge1⟧ 由高斯尾控制，得 ⟪\\sum_{v\\le T^2}J(c_v,T)\\ll T^2(\\log(2T))^{3/2}\\ll_\\delta T^{2+\\delta}.⟫ 每个坏 ⟦d⟧ 至少占 ⟦T^{2\\delta}⟧，故坏素数至多 ⟦O(T^{2-\\delta})=O(X^{1-\\delta/2})⟧ 个。",
         "Applying Cauchy–Schwarz over ⟦v\\le T^2⟧ converts the second moment into a first-moment bound; integrating against ⟦du/u⟧ contributes ⟦\\log T⟧ on ⟦1/T\\le u\\le1⟧ while the Gaussian tail bounds ⟦u\\ge1⟧, giving ⟪\\sum_{v\\le T^2}J(c_v,T)\\ll T^2(\\log(2T))^{3/2}\\ll_\\delta T^{2+\\delta}.⟫ Since each bad ⟦d⟧ contributes at least ⟦T^{2\\delta}⟧, at most ⟦O(T^{2-\\delta})=O(X^{1-\\delta/2})⟧ primes are bad."
       ],

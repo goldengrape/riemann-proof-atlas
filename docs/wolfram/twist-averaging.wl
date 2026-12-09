@@ -1,7 +1,8 @@
 (* Riemann Proof Atlas: twist-averaging *)
 
-Module[{result},
- result = Module[{values = {1, 1, 5}, threshold = 4}, {Total[values^2],
-  Floor[Total[values^2]/threshold^2]}];
- result
+Module[{ns = {1, 3, 5, 7, 9, 11}, vals, sums, pairs},
+ vals = Table[JacobiSymbol[-v, n], {v, 1, 6}, {n, ns}];
+ sums = Total /@ vals;
+ pairs = Transpose[vals].vals;
+ {sums, Total[sums^2], Total[Flatten[pairs]]}
 ]

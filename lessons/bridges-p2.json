@@ -33,8 +33,8 @@
       }
     ],
     "lead": [
-      "把算术从有理整数环 ⟦\\mathbb{Z}⟧ 推广到有限次代数数域 ⟦K/\\mathbb{Q}⟧ 后，单位群可能成为无穷群，有理素数在其中会分裂、保持惰性或分歧，整数环 ⟦\\mathcal{O}_K⟧ 中的元素唯一分解也可能失效。因此需要改用素理想唯一分解，并借助域范数 ⟦N_{K/\\mathbb{Q}}⟧ 与判别式 ⟦D_K⟧ 在所有实嵌入与复嵌入上度量代数整数的尺度。",
-      "Extending arithmetic from ⟦\\mathbb{Z}⟧ to a finite algebraic number field ⟦K/\\mathbb{Q}⟧ alters three familiar properties: the unit group can become infinite, rational primes can split, stay inert, or ramify, and unique factorization into irreducible elements can fail inside ⟦\\mathcal{O}_K⟧. One restores unique factorization by working with prime ideals instead, while measuring elements across all real and complex embeddings via the field norm ⟦N_{K/\\mathbb{Q}}(\\alpha)⟧ and discriminant ⟦D_K⟧."
+      "先把有理数扩成 ⟦\\mathbb Q(i)⟧，即所有 ⟦a+bi⟧（⟦a,b\\in\\mathbb Q⟧）。它有两种保持加法和乘法的复嵌入，对应 ⟦i\\mapsto i⟧ 和 ⟦i\\mapsto-i⟧。例如 ⟦2+i⟧ 的两个像相乘得 5。先把这个具体计算叫作范数，再看一般数域怎样用嵌入、范数和理想记录素数分解。",
+      "Start with ⟦\\mathbb Q(i)⟧, the numbers ⟦a+bi⟧ with ⟦a,b\\in\\mathbb Q⟧. Its two complex embeddings preserve addition and multiplication and send ⟦i⟧ to ⟦i⟧ or ⟦-i⟧. The two images of ⟦2+i⟧ multiply to 5. Call this product a norm before seeing how general fields use embeddings, norms and ideals to record prime splitting."
     ],
     "terms": [
       [

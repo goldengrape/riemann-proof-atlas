@@ -210,21 +210,21 @@
   },
   "twist-averaging": {
     "goal": [
-      "若 100 个参数的平方和至多 60，且坏值至少为 4，最多只有 ⟦\\lfloor60/16\\rfloor=3⟧ 个坏参数。",
-      "If the sum of squares for 100 parameters is at most 60 and a bad value is at least 4, there are at most ⟦\\lfloor60/16\\rfloor=3⟧ bad parameters."
+      "用同一张 Jacobi 符号表核对先按参数求和再平方，与按指标对展开后求和的结果。",
+      "Use the same Jacobi-symbol table to compare squaring the sum for each parameter with expanding into sums over index pairs."
     ],
-    "code": "Module[{result},\n result = Module[{values = {1, 1, 5}, threshold = 4}, {Total[values^2],\n  Floor[Total[values^2]/threshold^2]}];\n result\n]",
+    "code": "Module[{ns = {1, 3, 5, 7, 9, 11}, vals, sums, pairs},\n vals = Table[JacobiSymbol[-v, n], {v, 1, 6}, {n, ns}];\n sums = Total /@ vals;\n pairs = Transpose[vals].vals;\n {sums, Total[sums^2], Total[Flatten[pairs]]}\n]",
     "expected": [
-      "平方和为 27，坏集上界为 1。",
-      "The sum of squares is 27 and the bound is one."
+      "六个和值依次为 0、2、0、0、3、4。两种平方和算法都得到 29。",
+      "The six sums are 0, 2, 0, 0, 3 and 4. Both calculations of the second moment give 29."
     ],
     "task": [
-      "把阈值改成 3，观察上界如何变化。",
-      "Change the threshold to 3 and observe how the bound changes."
+      "把参数上限改为 5。最后一项被删去后，平方和差多少？",
+      "Change the parameter limit to 5. How much does the second moment lose when the last row is omitted?"
     ],
     "solution": [
-      "上界从 1 变成 3。",
-      "The bound grows from one to three."
+      "少了最后的 4²，平方和降到 13。",
+      "The omitted term is the last square, 4², leaving 13."
     ]
   },
   "minkowski-space": {

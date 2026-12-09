@@ -816,12 +816,12 @@
         "Consider first a finite table: given a kernel matrix ⟦K_{ij}⟧ and arrays ⟦u_i,v_j⟧, summing ⟦\\sum_{i,j}u_iK_{ij}v_j⟧ by rows first or by columns first gives the same total, since each cell contributes with the same weight once; summing over one index models lifting a function to the opposite space."
       ],
       [
-        "在真正的跷跷板构造中，两对偶对呈交叉嵌套关系 ⟦G_2\\subset G_1⟧ 与 ⟦G'_1\\subset G'_2⟧。借助 Weil 表示的兼容性，同一个 theta 核得以同时作用于两条嵌套路径之上，使两边的配对积分保持一致。",
-        "In the actual seesaw, two dual pairs cross in opposite inclusions ⟦G_2\\subset G_1⟧ and ⟦G'_1\\subset G'_2⟧. The Weil representation provides a single compatible theta kernel along both nested routes so that the resulting pairings coincide."
+        "同一 Weil 表示中有两对对偶群。先把四个群放在各自位置，其中同行的双箭头表示对偶配对，两个包含关系正好朝相反方向。⟪\\begin{array}{ccc}G_1&\\longleftrightarrow&G^{\\prime}_1\\\\\\uparrow&&\\downarrow\\\\G_2&\\longleftrightarrow&G^{\\prime}_2\\end{array}⟫ 此处包含关系为 ⟦G_2\\subset G_1⟧ 与 ⟦G^{\\prime}_1\\subset G^{\\prime}_2⟧。",
+        "Locate the four groups in the same Weil representation. A horizontal double arrow marks a dual pair, and the two vertical inclusions point in opposite directions. ⟪\\begin{array}{ccc}G_1&\\longleftrightarrow&G^{\\prime}_1\\\\\\uparrow&&\\downarrow\\\\G_2&\\longleftrightarrow&G^{\\prime}_2\\end{array}⟫ The inclusions are ⟦G_2\\subset G_1⟧ and ⟦G^{\\prime}_1\\subset G^{\\prime}_2⟧."
       ],
       [
-        "于是可以把一侧函数提升后再与另一侧配对，或改由另一侧先提升再配对；在适当的收敛与归一化条件下，Fubini 换序保证了两个伴随内积相等。这是单步跷跷板恒等式的核心机制，具体前提条件与映射对应则由正式构造给出。",
-        "One may therefore lift one side and pair on the opposite group, or lift the other side first and pair back; under suitable convergence and normalization hypotheses supplied by the formal construction, interchanging the order of integration equates the two pairings."
+        "现在取 ⟦f⟧ 在 ⟦G_2⟧ 上、⟦g⟧ 在 ⟦G^{\\prime}_1⟧ 上。先沿下方对偶对把 ⟦f⟧ 提升到 ⟦G^{\\prime}_2⟧，限制到 ⟦G^{\\prime}_1⟧ 后与 ⟦g⟧ 配对。反向先沿上方对偶对把 ⟦g⟧ 提升到 ⟦G_1⟧，限制到 ⟦G_2⟧ 后在同一配对约定下与 ⟦f⟧ 配对。两条路径都对 ⟦G_2⟧ 与 ⟦G^{\\prime}_1⟧ 上的同一个核积分。在适当的收敛与归一化条件下，Fubini 换序给出等式。",
+        "Take ⟦f⟧ on ⟦G_2⟧ and ⟦g⟧ on ⟦G^{\\prime}_1⟧. Along the lower dual pair, lift ⟦f⟧ to ⟦G^{\\prime}_2⟧, restrict to ⟦G^{\\prime}_1⟧ and pair with ⟦g⟧. In the reverse direction lift ⟦g⟧ along the upper dual pair to ⟦G_1⟧, restrict to ⟦G_2⟧ and pair with ⟦f⟧ under the same convention. Both paths integrate the same restricted kernel over ⟦G_2⟧ and ⟦G^{\\prime}_1⟧. Fubini gives the identity under the appropriate convergence and normalization conditions."
       ],
       [
         "将这一单步恒等式沿 ⟦m⟧ 个阶段连续迭代。下方路径始于不定群 ⟦Y_0⟧，其上没有可用的有限格类求和；上方路径则全部落在正定空间 ⟦X_0,\\ldots,X_m⟧ 上，每一步箭头都化为有限格类之间的矩阵乘法，其矩阵元素可用规范化的 CM theta 导数明确描述。",
