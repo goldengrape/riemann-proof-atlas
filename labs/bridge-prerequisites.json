@@ -132,25 +132,6 @@
       "Each proportion is still 1/4."
     ]
   },
-  "splitting-law": {
-    "goal": [
-      "模 5 得 ⟦X^2+1=(X-2)(X+2)⟧，对应两个范数为 5 的素理想。",
-      "Modulo 5, ⟦X^2+1=(X-2)(X+2)⟧ gives two prime ideals of norm 5."
-    ],
-    "code": "Module[{result},\n result = Table[{p, Factor[x^2 + 1, Modulus -> p]}, {p, {2, 3, 5}}];\n result\n]",
-    "expected": [
-      "依次得到重线因子、不可约二次式和两个线因子。",
-      "The cases give a repeated linear factor, an irreducible quadratic, and two linear factors."
-    ],
-    "task": [
-      "增加素数 7。二次式是否分裂？",
-      "Add the prime 7. Does the quadratic split?"
-    ],
-    "solution": [
-      "模 7 无根，所以仍是不可约二次式。",
-      "There are no roots modulo 7, so it remains an irreducible quadratic."
-    ]
-  },
   "galois-groups": {
     "goal": [
       "⟦5=(2+i)(2-i)⟧ 时共轭交换两个素理想，选定其一所得分解群为 ⟦\\{1\\}⟧；⟦3⟧ 惰性时只有一个素理想，分解群为 ⟦\\{1,c\\}⟧。",
@@ -168,6 +149,25 @@
     "solution": [
       "17 模 4 余 1，分裂且阶数为 1；19 模 4 余 3，惰性且阶数为 2。",
       "The prime 17 is 1 modulo 4, so it splits and the order is 1. The prime 19 is 3 modulo 4, so it is inert and the order is 2."
+    ]
+  },
+  "splitting-law": {
+    "goal": [
+      "模 5 得 ⟦X^2+1=(X-2)(X+2)⟧，对应两个范数为 5 的素理想。",
+      "Modulo 5, ⟦X^2+1=(X-2)(X+2)⟧ gives two prime ideals of norm 5."
+    ],
+    "code": "Module[{result},\n result = Table[{p, Factor[x^2 + 1, Modulus -> p]}, {p, {2, 3, 5}}];\n result\n]",
+    "expected": [
+      "依次得到重线因子、不可约二次式和两个线因子。",
+      "The cases give a repeated linear factor, an irreducible quadratic, and two linear factors."
+    ],
+    "task": [
+      "增加素数 7。二次式是否分裂？",
+      "Add the prime 7. Does the quadratic split?"
+    ],
+    "solution": [
+      "模 7 无根，所以仍是不可约二次式。",
+      "There are no roots modulo 7, so it remains an irreducible quadratic."
     ]
   },
   "hyperbolic-plane": {

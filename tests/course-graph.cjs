@@ -31,14 +31,14 @@ assert.deepEqual(
   [["F", ["fta"]], ["F", ["divisor-sums"]], ["B1", ["mobius-weights"]]]
 );
 assert.deepEqual(
-  ["splitting-law", "galois-groups", "galois-reps", "galois-cohomology", "selmer-toy"].map(id => {
+  ["galois-groups", "splitting-law", "galois-reps", "galois-cohomology", "selmer-toy"].map(id => {
     const row = order[pos.get(id)];
     return [row[1], row[4]];
   }),
   [
     ["B2", ["number-fields", "reciprocity"]],
-    ["B2", ["splitting-law"]],
-    ["B2", ["hecke-L", "galois-groups"]],
+    ["B2", ["galois-groups"]],
+    ["B2", ["hecke-L", "splitting-law"]],
     ["B2", ["galois-reps"]],
     ["D", ["galois-cohomology", "product"]],
   ]
