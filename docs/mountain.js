@@ -179,10 +179,23 @@ function render(host,{lang,selected,done,onSelect}){
  }
  Object.assign(st,{lang,selected,done,onSelect});
  const legend=host.querySelector(".mountain-communities");legend.replaceChildren();
- for(const group of st.communities){const b=document.createElement("button");b.type="button";b.style.borderColor=communityColors[group.id%communityColors.length];b.textContent=group.title[lang]+" · "+group.members.length;b.title=(lang?"Community named by representative lesson: ":"以代表课程标识聚落：")+group.title[lang];b.onclick=()=>st.onSelect(group.representative);legend.append(b)}
+ for(const group of st.communities){const b=document.createElement("button");b.type="button";b.style.borderColor=communityColors[group.id%communityColors.length];b.textContent=window.atlasLocale.title(group.representative,group.title,lang)+" · "+group.members.length;b.title=mountainText(st,"representative","以代表课程标识聚落：","Community named by representative lesson: ")+window.atlasLocale.title(group.representative,group.title,lang);b.onclick=()=>st.onSelect(group.representative);legend.append(b)}
  labels(st);draw(st);
 }
-function labels(st){const en=st.lang,host=st.host;host.querySelector(".mountain-kicker").textContent=en?"DIFFICULTY TERRAIN":"难度地形";host.querySelector(".mountain-title").textContent=en?"Choose your ascent":"选择自己的登山路线";host.querySelector(".mountain-help").textContent=en?"Drag to rotate · Scroll to zoom · Select a point to open its lesson":"拖动旋转 · 滚轮缩放 · 点击节点打开课程";host.querySelector('[data-action="reset"]').textContent=en?"Reset view":"复位视角";host.querySelector('[data-action="route"]').textContent=en?(st.route?"Hide route network":"Show route network"):(st.route?"隐藏路线网":"显示路线网");host.querySelector(".mountain-note").textContent=en?"Height is a heuristic difficulty score from course tiers and prerequisite chains; Lower difficulty places courses farther from the summit, and communities organize their positions around it. Node colors identify communities, named below by representative lessons. Terrain color encodes height; routes follow the surface, with arrows from prerequisites to successors. Routes touching the active lesson are highlighted.":"高度是按课程层级与前置链计算的启发式难度；难度越低越靠外；聚落决定节点围绕山顶的方位。节点颜色区分聚落，下方按钮以代表课程标识各组。色带从浅绿到金黄、赭红、雪白表示由低到高；路线沿曲面铺设，箭头从前置指向后继。当前节点的相邻路线以深色突出。"}
+const mountainText=(st,key,zh,en)=>window.atlasLocale.translate("mountain",key,[zh,en],st.lang);
+const mountainTitle=(st,node)=>window.atlasLocale.title(node.id,node.title,st.lang);
+function labels(st){
+ const host=st.host;
+ const set=(selector,key,zh,en)=>{host.querySelector(selector).textContent=mountainText(st,key,zh,en);};
+ set(".mountain-kicker","kicker","难度地形","DIFFICULTY TERRAIN");
+ set(".mountain-title","title","选择自己的登山路线","Choose your ascent");
+ set(".mountain-help","help","拖动旋转 · 滚轮缩放 · 点击节点打开课程","Drag to rotate · Scroll to zoom · Select a point to open its lesson");
+ set('[data-action="reset"]',"reset","复位视角","Reset view");
+ if(st.route)set('[data-action="route"]',"hide","隐藏路线网","Hide route network");
+ else set('[data-action="route"]',"show","显示路线网","Show route network");
+ set(".mountain-note","note","难度越低越靠外。节点颜色区分聚落，曲面色带表示难度。箭头从前置指向后继。","Easier lessons sit farther out. Node colors show communities, and terrain colors show difficulty. Arrows point from prerequisites to successors.");
+}
+
 function draw(st){const c=st.canvas,box=c.parentElement,w=box.clientWidth,h=box.clientHeight;if(!w||!h)return;const dpr=Math.min(window.devicePixelRatio||1,2);if(c.width!==Math.round(w*dpr)||c.height!==Math.round(h*dpr)){c.width=Math.round(w*dpr);c.height=Math.round(h*dpr)}const ctx=c.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);ctx.fillStyle="#f7f8f4";ctx.fillRect(0,0,w,h);
  const scale=Math.min(w*.42,h*.47)*st.zoom,cy=h*.59;const project=(x,z,y)=>{const side=x*Math.cos(st.yaw)-z*Math.sin(st.yaw),depth=x*Math.sin(st.yaw)+z*Math.cos(st.yaw);return {u:w/2+side*scale,v:cy+(depth*Math.sin(st.tilt)-y*1.12)*scale,dist:depth}};
  const projectPoint=p=>project(p.x,p.z,p.y);
@@ -216,8 +229,8 @@ function draw(st){const c=st.canvas,box=c.parentElement,w=box.clientWidth,h=box.
  }
  st.points=st.nodes.map(node=>({node,...project(node.x,node.z,st.terrain.heightAt(node.x,node.z)+.015)})).sort((a,b)=>a.dist-b.dist);
  for(const p of st.points){const n=p.node,s=n.id===st.selected||n===st.hover,r=s?7:4.1;ctx.beginPath();ctx.arc(p.u,p.v,r,0,2*Math.PI);ctx.fillStyle=communityColors[n.community%communityColors.length];ctx.fill();ctx.strokeStyle=s?"#392b31":"#fff";ctx.lineWidth=s?2.6:1.4;ctx.stroke();if(st.done.has(n.id)){ctx.beginPath();ctx.arc(p.u,p.v,1.3,0,7);ctx.fillStyle="#253a39";ctx.fill()}}
- const focus=st.hover||st.by[st.selected];if(focus){const p=st.points.find(p=>p.node===focus);if(p){ctx.font="600 13px system-ui";const title=focus.title[st.lang],tw=ctx.measureText(title).width,x=clamp(p.u-tw/2-9,8,w-tw-26),y=clamp(p.v-39,15,h-32);ctx.fillStyle="rgba(24,43,43,.94)";ctx.fillRect(x,y,tw+18,27);ctx.fillStyle="#fff";ctx.fillText(title,x+9,y+18)}}
- const tip=st.host.querySelector(".mountain-tooltip");if(st.hover){tip.hidden=false;tip.textContent=(st.lang?"Difficulty ":"难度估计 ")+(st.hover.h*10).toFixed(1)+" / 10 · "+st.hover.title[st.lang]}else tip.hidden=true;
+ const focus=st.hover||st.by[st.selected];if(focus){const p=st.points.find(p=>p.node===focus);if(p){ctx.font="600 13px system-ui";const title=mountainTitle(st,focus),tw=ctx.measureText(title).width,x=clamp(p.u-tw/2-9,8,w-tw-26),y=clamp(p.v-39,15,h-32);ctx.fillStyle="rgba(24,43,43,.94)";ctx.fillRect(x,y,tw+18,27);ctx.fillStyle="#fff";ctx.fillText(title,x+9,y+18)}}
+ const tip=st.host.querySelector(".mountain-tooltip");if(st.hover){tip.hidden=false;tip.textContent=mountainText(st,"difficulty","难度估计 ","Difficulty ")+(st.hover.h*10).toFixed(1)+" / 10 · "+mountainTitle(st,st.hover)}else tip.hidden=true;
 }
 window.buildMountainModel=model;
 window.buildMountainTerrain=buildTerrain;

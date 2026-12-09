@@ -102,9 +102,13 @@ const editorial=[
 ];
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}
-let lang=read("rh-language",0)===1?1:0, current="geo", done=new Set(read("rh-studied",[])), q="";
-const T=k=>ui[k][lang];
-const A=arr=>arr[lang];
+const locale=window.atlasLocale;
+const savedLanguage=read("rh-language",0);
+let lang=Math.max(0,locale.packs.findIndex(p=>p.code===savedLanguage||p===locale.packs[savedLanguage])), current="geo", done=new Set(read("rh-studied",[])), q="";
+const T=k=>locale.translate("ui",k,ui[k],lang);
+const A=arr=>locale.read(arr,lang);
+const name=n=>locale.title(n.id,n.title,lang);
+const local=(zh,en)=>locale.translate("inline",en,[zh,en],lang);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 function notation(tex,displayMode=false){
@@ -130,22 +134,22 @@ const link=(id,body,extra="")=>'<a href="#node-'+id+'" '+extra+'>'+body+'</a>';
 const external=(key,desc=false)=>{const [url,title,sub]=sources[key];return '<a href="'+url+'" target="_blank" rel="noopener">'+esc(A(title))+(desc?'<span>'+esc(A(sub))+'</span>':'')+'</a>'};
 function figure(n){
   const cap=A(window.MANIM_CAPTIONS[n.id]);
-  const label=lang?"Manim example":"Manim 示例图";
+  const label=local("Manim 示例图","Manim example");
   const showSlider=n.id==="balance";
-  const toy=lang?"AM–GM scale analogy, x = 100":"AM–GM 尺度类比，x = 100";
-  return '<figure class="diagram manim-figure"><img width="1056" height="500" loading="lazy" decoding="async" src="./manim/'+n.id+'.webp" alt="'+esc(label)+': '+esc(A(n.title))+'"><figcaption><span class="manim-label">MANIM</span>'+prose(cap)+'</figcaption>'+
+  const toy=local("AM–GM 尺度类比，x = 100","AM–GM scale analogy, x = 100");
+  return '<figure class="diagram manim-figure"><img width="1056" height="500" loading="lazy" decoding="async" src="./manim/'+n.id+'.webp" alt="'+esc(label)+': '+esc(name(n))+'"><figcaption><span class="manim-label">MANIM</span>'+prose(cap)+'</figcaption>'+
     (showSlider?'<div class="manim-playground"><p>'+esc(toy)+'</p><div class="slider"><label for="mSlider">m</label><input id="mSlider" type="range" min="1" max="30" value="10" aria-label="m"><output id="mValue"></output></div></div>':'')+'</figure>';
 }
 function catalog(){
- const lower=q.trim().toLowerCase();const list=nodes.filter(n=>{if(!lower)return true;const h=window.SLOW_LESSONS?.[n.id]?.history;return [n.id,...n.title,...n.statement,...(h?[...h.who,...h.when]:[])].join(" ").toLowerCase().includes(lower);});
- $("#progress").textContent=(lang?done.size+" / "+nodes.length+" "+T("progress"):T("progress")+" "+done.size+" / "+nodes.length+" "+T("lessons"));
+ const lower=q.trim().toLocaleLowerCase(locale.packs[lang].code);const list=nodes.filter(n=>{if(!lower)return true;const h=window.SLOW_LESSONS?.[n.id]?.history;return [n.id,name(n),...n.title,A(n.statement),...n.statement,...(h?[A(h.who),A(h.when),...h.who,...h.when]:[])].join(" ").toLocaleLowerCase(locale.packs[lang].code).includes(lower);});
+ $("#progress").textContent=(lang%2?done.size+" / "+nodes.length+" "+T("progress"):T("progress")+" "+done.size+" / "+nodes.length+" "+T("lessons"));
  $("#clearQuery").hidden=!lower;
  $("#groups").innerHTML=Object.keys(group).map(g=>{
   const match=list.filter(n=>n.phase===g);if(!match.length)return "";
-  return '<details '+(lower||g===by[current].phase?'open':'')+'><summary>'+esc(A(group[g]))+' <span>('+match.length+')</span></summary><ul>'+match.map(n=>'<li>'+link(n.id,(done.has(n.id)?'<span class="tick" aria-hidden="true">✓</span>':'')+esc(A(n.title)),'class="node" '+(n.id===current?'aria-current="true"':''))+'</li>').join("")+'</ul></details>';
+  return '<details '+(lower||g===by[current].phase?'open':'')+'><summary>'+esc(locale.translate("group",g,group[g],lang))+' <span>('+match.length+')</span></summary><ul>'+match.map(n=>'<li>'+link(n.id,(done.has(n.id)?'<span class="tick" aria-hidden="true">✓</span>':'')+esc(name(n)),'class="node" '+(n.id===current?'aria-current="true"':''))+'</li>').join("")+'</ul></details>';
  }).join("")||'<p class="empty">'+esc(T("notFound"))+'</p>';
 }
-const chips=ids=>'<div class="chips">'+ids.map(id=>link(id,esc(A(by[id].title)))).join("")+'</div>';
+const chips=ids=>'<div class="chips">'+ids.map(id=>link(id,esc(name(by[id])))).join("")+'</div>';
 function videoList(videos){
  const kindLabels={direct:"videoDirect",background:"videoBackground",overview:"videoOverview"};
  return '<ul class="video-references">'+videos.map(video=>{
@@ -184,7 +188,7 @@ function renderLesson(){
  const n=by[current], used=nodes.filter(v=>v.need.includes(n.id)).map(v=>v.id), pos=order.indexOf(n);
  const detailed=window.SLOW_LESSONS?.[n.id];
  const refs=[n.src,n.id==="functional"?"dlmf":null,n.id==="rh"?"audit":null,...((n.phase==="S"||n.phase==="D")?["lean"]:[])].filter((v,i,a)=>v&&a.indexOf(v)===i);
- const p=v=>'<div class="step-copy">'+prose(A(v))+'</div>';
+ const p=v=>'<div class="step-copy"'+(locale.packs[lang].notice?' lang="en"':"")+'>'+prose(A(v))+'</div>';
  const sequence=(rows,klass)=>'<ol class="step-sequence '+klass+'">'+rows.map(x=>'<li>'+p(x)+'</li>').join('')+'</ol>';
  const section=(id,title,body)=>'<section class="reading" id="'+id+'"><h3 tabindex="-1">'+esc(T(title))+'</h3>'+body+'</section>';
  const videos=detailed?.videos??[];
@@ -193,9 +197,9 @@ function renderLesson(){
  if(videos.length)jump.push(["lesson-videos","videoReferences"]);
  const nav='<nav class="lesson-toc" aria-label="'+esc(T("toc"))+'"><span>'+esc(T("toc"))+'</span>'+jump.map(([id,name])=>'<button type="button" data-read-jump="'+id+'">'+esc(T(name))+'</button>').join("")+'</nav>';
  const foot='<div class="lesson-bottom"><button type="button" id="studied" aria-pressed="'+done.has(n.id)+'">'+esc(T(done.has(n.id)?"unseen":"seen"))+'</button><a href="#atlas">'+esc(T("back"))+'</a>'+(pos>=0&&pos<order.length-1?link(order[pos+1].id,esc(T("next"))):'')+'</div>';
- const intro='<span class="badge '+n.phase+'">'+esc(T("depth"+n.phase))+'</span><h2>'+esc(A(n.title))+'</h2><p class="translation" lang="'+(lang?'zh-CN':'en')+'">'+esc(n.title[1-lang])+'</p>';
+ const intro='<span class="badge '+n.phase+'">'+esc(T("depth"+n.phase))+'</span><h2>'+esc(name(n))+'</h2><p class="translation" lang="'+(lang===1?'zh-CN':'en')+'">'+esc(n.title[lang===1?0:1])+'</p>';
  const claim=section("lesson-claim","meaning",'<div class="statement">'+prose(A(n.statement))+(window.COURSE_MATH?.[n.id]?mathBlock(window.COURSE_MATH[n.id]):'')+'</div>');
- const companion=n.id==="square-root"?'<p class="lesson-meta">'+link("balance",esc(lang?"Optional analogy: AM–GM scale intuition":"选读类比：AM–GM 尺度直观（独立于正式依赖）"))+'</p>':n.id==="balance"?'<p class="lesson-meta">'+link("square-root",esc(lang?"Return to the two-cutoff square-root step":"返回正式证明中的平方根步骤"))+'</p>':"";
+ const companion=n.id==="square-root"?'<p class="lesson-meta">'+link("balance",esc(local("选读类比：AM–GM 尺度直观（独立于正式依赖）","Optional analogy: AM–GM scale intuition")))+'</p>':n.id==="balance"?'<p class="lesson-meta">'+link("square-root",esc(local("返回正式证明中的平方根步骤","Return to the two-cutoff square-root step")))+'</p>':"";
  const need=companion+'<h3>'+esc(T("need"))+'</h3>'+(n.need.length?chips(n.need):'<p class="lesson-meta">'+esc(T("first"))+'</p>')+(used.length?'<h3>'+esc(T("use"))+'</h3>'+chips(used):'');
  const ownList=(detailed?.refs??[]).filter(r=>/^https:\/\//.test(r.url));
  const ownBases=new Set(ownList.map(r=>r.url.split("#")[0]));
@@ -205,7 +209,7 @@ function renderLesson(){
  const sourceLinks=more.length?'<h3>'+esc(T("moreReading"))+'</h3><div class="lesson-refs">'+more.join("")+'</div>':'';
  const glossary='<dl class="glossary">'+detailed.terms.map(([term,definition])=>'<dt>'+prose(A(term))+'</dt><dd>'+prose(A(definition))+'</dd>').join("")+'</dl>';
  const hist=detailed?.history?'<section class="reading history-card" id="lesson-history"><h3 tabindex="-1">'+esc(T("historyHead"))+'</h3><dl class="history-meta"><div class="history-fact"><dt>'+esc(T("historyWho"))+'</dt><dd>'+prose(A(detailed.history.who))+'</dd></div><div class="history-fact"><dt>'+esc(T("historyWhen"))+'</dt><dd>'+prose(A(detailed.history.when))+'</dd></div></dl><div class="step-copy history-story">'+prose(A(detailed.history.context))+'</div></section>':'';
- $("#lesson").innerHTML=intro+'<div class="lesson-lead">'+p(detailed.lead)+'</div>'+nav+hist+section("lesson-terms","terms",glossary)+claim+
+ $("#lesson").innerHTML=intro+(locale.packs[lang].notice?'<p class="lesson-meta">'+esc(locale.packs[lang].notice)+'</p>':'')+'<div class="lesson-lead">' +p(detailed.lead)+'</div>'+nav+hist+section("lesson-terms","terms",glossary)+claim+
   section("lesson-proof",n.phase==="D"?"guide":"direct",sequence(detailed.steps,"proof"))+
   section("lesson-example","worked",sequence(detailed.example,"example"))+
   section("lesson-figure","figread",p(detailed.figure)+figure(n))+
@@ -219,12 +223,12 @@ function renderLesson(){
  if($("#mSlider")){const slider=$("#mSlider");const update=()=>{const m=Number(slider.value);$("#mValue").textContent="m="+m+" · "+(m+100/m).toFixed(2);};slider.addEventListener("input",update);update();}
  $("#studied").addEventListener("click",()=>{done.has(current)?done.delete(current):done.add(current);write("rh-studied",[...done]);catalog();renderMap();const b=$("#studied");b.setAttribute("aria-pressed",String(done.has(current)));b.textContent=T(done.has(current)?"unseen":"seen")});
 }
-function route(){ $("#route").innerHTML=routes.map(([num,id,title,sub])=>link(id,'<b>'+num+'</b><strong>'+esc(A(title))+'</strong><small>'+esc(A(sub))+'</small>',id===current?'aria-current="true"':'')).join(""); }
+function route(){ $("#route").innerHTML=routes.map(([num,id,title,sub])=>link(id,'<b>'+num+'</b><strong>'+esc(locale.packs[lang].route?.[id]?.[0]??A(title))+'</strong><small>'+esc(locale.packs[lang].route?.[id]?.[1]??A(sub))+'</small>',id===current?'aria-current="true"':'')).join(""); }
 function showGraph(){
  const seen=new Set(), used=new Set();
  const oldOpen=new Set([...$("#dependencyGraph").querySelectorAll("details[open]")].map(x=>x.dataset.node));
  const draw=(id,depth)=>{
-  const n=by[id], exists=seen.has(id), anchor=link(id,esc(A(n.title)));
+  const n=by[id], exists=seen.has(id), anchor=link(id,esc(name(n)));
   if(exists)return '<li class="xref">'+anchor+' <small>'+esc(T("reused"))+'</small></li>';
   seen.add(id);used.add(id);
   if(!n.need.length)return '<li>'+anchor+'</li>';
@@ -234,7 +238,7 @@ function showGraph(){
  const crown=draw("rh",0);
  const corollary=by["grh-extension"]?'<li><details data-node="corollary-grh"><summary>'+esc(T("corollaryBranch"))+'</summary><ul>'+draw("grh-extension",1)+'</ul></details></li>':"";
  const extraNodes=nodes.filter(n=>!used.has(n.id));
- const extras=extraNodes.length?'<li><details open><summary>'+esc(T("intuitionBranch"))+'</summary><ul>'+extraNodes.map(n=>'<li>'+link(n.id,esc(A(n.title)))+'</li>').join("")+'</ul></details></li>':"";
+ const extras=extraNodes.length?'<li><details open><summary>'+esc(T("intuitionBranch"))+'</summary><ul>'+extraNodes.map(n=>'<li>'+link(n.id,esc(name(n)))+'</li>').join("")+'</ul></details></li>':"";
  $("#dependencyGraph").innerHTML='<ul>'+crown+corollary+extras+'</ul>';
 }
 function renderMap(){
@@ -244,9 +248,9 @@ function renderMap(){
  if(mount&&window.renderProofMindmap)window.renderProofMindmap(mount,{lang,selected:current,done,onSelect:id=>{const h="#node-"+id;if(location.hash===h)select(id,true);else location.hash=h;}});
 }
 function updateLanguage(){
- document.documentElement.lang=lang?"en":"zh-CN";
+ document.documentElement.lang=locale.packs[lang].code;
  document.querySelectorAll("[data-i]").forEach(el=>{const k=el.dataset.i;if(k==="title")el.innerHTML=T(k);else el.textContent=T(k)});
- $("#language").textContent=lang?"中文":"EN";$("#language").setAttribute("aria-label",lang?"切换中文":"Switch to English");$("#search").placeholder=T("searchPh");
+ $("#language").value=String(lang);$("#language").setAttribute("aria-label",local("语言","Language"));$("#search").placeholder=T("searchPh");
  $("#sourceGrid").innerHTML=Object.keys(sources).map(k=>external(k,true)).join("");
  $("#editorial").innerHTML=editorial.map(v=>'<li>'+esc(A(v))+'</li>').join("");
  route();catalog();renderLesson();showGraph();renderMap();
@@ -258,7 +262,8 @@ function select(id,move){
 function hashTarget(){const h=location.hash.slice(6);return location.hash.startsWith("#node-")&&by[h]?h:null}
 window.addEventListener("hashchange",()=>{const t=hashTarget();if(t)select(t,true)});
 document.addEventListener("click",e=>{const a=e.target.closest('a[href^="#node-"]');if(a&&location.hash===a.hash)select(a.hash.slice(6),true)});
-$("#language").addEventListener("click",()=>{lang=1-lang;write("rh-language",lang);updateLanguage()});
+$("#language").replaceChildren(...locale.packs.map((pack,i)=>{const option=new Option(pack.label,String(i));option.lang=pack.code;return option;}));
+$("#language").addEventListener("change",e=>{lang=Number(e.target.value);write("rh-language",locale.packs[lang].code);updateLanguage()});
 $("#search").addEventListener("input",e=>{q=e.target.value;catalog()});
 $("#clearQuery").addEventListener("click",()=>{q="";$("#search").value="";catalog();$("#search").focus()});
 $("#start").addEventListener("click",()=>select("geo",false));
