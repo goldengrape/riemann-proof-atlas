@@ -22,4 +22,21 @@ for(const n of a.nodes){
 }
 for(let x=-1.3;x<=1.3;x+=.08)for(let z=-1.3;z<=1.3;z+=.08){const h=a.surface(x,z);assert.ok(Number.isFinite(h)&&h>=0&&h<=1,"terrain overshoot")}
 assert.ok(!a.by.balance&&!a.by["grh-extension"]);
+const terrain=context.window.buildMountainTerrain(a);
+const expected=new Set(a.nodes.flatMap(n=>n.deps.map(d=>d+"→"+n.id)));
+const rendered=new Set(),arrows=new Set();
+for(const face of terrain.faces)for(const segment of face.segments){
+ const edge=segment.from+"→"+segment.to;
+ rendered.add(edge);
+ if(segment.arrow){
+  assert.ok(!arrows.has(edge),`duplicate arrow for ${edge}`);
+  arrows.add(edge);
+ }
+ const {a:p,b:q}=segment;
+ const midpointHeight=terrain.heightAt((p.x+q.x)/2,(p.z+q.z)/2);
+ assert.ok(Math.abs((p.y+q.y)/2-midpointHeight-.005)<1e-8,`route leaves mesh on ${edge}`);
+}
+assert.equal(terrain.edgeCount,153);
+assert.deepEqual(rendered,expected);
+assert.deepEqual(arrows,expected);
 console.log(`Mountain model: ${a.nodes.length} nodes, ${a.similarityLinks} semantic links, monotone dependency ascent and exact node heights passed.`);

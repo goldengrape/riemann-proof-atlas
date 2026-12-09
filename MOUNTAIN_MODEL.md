@@ -20,12 +20,12 @@ Starting with individual nodes, greedily merge communities while the weighted mo
 
 Place community centers using attraction proportional to inter-community affinity and pairwise repulsion. Within communities, nodes attract along affinity edges, repel one another, and are weakly drawn to their community center. More advanced nodes receive a weak pull toward the summit, while low nodes avoid a small summit neighborhood; there is no fixed target ring for every difficulty. Larger height differences increase preferred horizontal separation. RH is fixed at the origin. Deterministic starting coordinates and iteration order make the result reproducible.
 
-Node colors distinguish communities; terrain colors encode difficulty independently. Community buttons open their representative lessons. Cross-community prerequisite edges remain available when their endpoint is selected.
+Node colors distinguish communities; terrain colors encode difficulty independently. Community buttons open their representative lessons. The route network includes cross-community prerequisites.
 
 ## Surface and reading
 
 At horizontal point `p`, interpolate node heights with positive Shepard weights `w_i = exp(-distance²/0.32) / distance²`, plus a broad low-weight radial hill. The singularity is removable: return the exact node height at a node coordinate. Unlike the previous fixed denominator offset, this agrees continuously with the node heights. Positive weights keep the surface within the range of its inputs and prevent interpolation overshoot. The enlarged terrain fades smoothly to the floor outside the lesson positions.
 
-Draw a denser 95×95 grid with continuous green–gold–terracotta–snow elevation colors. Only edges incident to the selected or hovered node are shown, with arrows pointing from prerequisite to successor. Shared prerequisites can form closed undirected outlines in the full graph; they are not directed cycles. The underlying 153 prerequisite edges remain unchanged and are checked to rise strictly. Canvas uses no third-party script or network request.
+Draw a 96×96 grid with continuous elevation colors. Project each directed prerequisite edge vertically onto the rendered mesh and split it at triangle boundaries. Draw each segment with its triangle so foreground terrain can cover distant routes. All 153 edges appear as thin lines with arrows from prerequisite to successor. Edges incident to the active lesson are highlighted. A route may cross a valley between its endpoints. The strict height increase applies to the lesson endpoints.
 
 The layout is a way to browse a prerequisite graph, not an optimal hiking route or a claim that conceptual distance is known objectively. Readers can still open lessons through the original directory and dependency tree.
