@@ -29,3 +29,7 @@ node tests/wolfram-delimiters.cjs
 node tests/content-integrity.cjs
 python3 tests/ui-audit.py
 ```
+
+### Interface locales
+
+Load `docs/locale.js` first, then register locale packs from `docs/locales/` before the application scripts. Each pack supplies a BCP 47 code, a native label, the source language index (0 for Simplified Chinese, 1 for English), and optional translations keyed by component and message or lesson ID. The language menu reads the registered packs. An optional text transform lets Traditional Chinese reuse Chinese course content while preserving delimited math. Turkish currently covers the interface and course titles, with an English fallback for lesson content.

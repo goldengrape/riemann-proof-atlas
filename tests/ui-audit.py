@@ -587,7 +587,7 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
 
     # English mode checks
     page.evaluate("() => window.scrollTo(0, 0)")
-    page.click("#language")
+    page.locator("#language").select_option("0" if page.locator("#language").input_value() == "1" else "1")
     page.wait_for_timeout(120)
     assert page.get_attribute("html", "lang") == "en"
     brand_txt = page.locator("#brand").inner_text()
@@ -685,7 +685,7 @@ def audit_desktop(page, base_url: str, shots_dir: Path | None) -> dict:
     page.emulate_media(reduced_motion="no-preference")
 
     # Reset back to Chinese for tablet/mobile passes
-    page.click("#language")
+    page.locator("#language").select_option("0" if page.locator("#language").input_value() == "1" else "1")
     return summary
 
 
@@ -729,10 +729,10 @@ def audit_tablet(page, base_url: str, shots_dir: Path | None) -> None:
     save_shot(page, shots_dir, "tablet_zh_lesson_sandwich.png")
 
     # Verify EN tablet search placeholder fit, then restore ZH before mobile sweep
-    page.click("#language")
+    page.locator("#language").select_option("0" if page.locator("#language").input_value() == "1" else "1")
     page.wait_for_timeout(120)
     check_search_placeholder_fit(page, "tablet-en")
-    page.click("#language")
+    page.locator("#language").select_option("0" if page.locator("#language").input_value() == "1" else "1")
     page.wait_for_timeout(120)
 
 
@@ -793,7 +793,7 @@ def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
     save_shot(page, shots_dir, "mobile_zh_lab.png")
 
     # EN mobile top screenshot + single-line nav control checks
-    page.click("#language")
+    page.locator("#language").select_option("0" if page.locator("#language").input_value() == "1" else "1")
     page.evaluate("() => window.scrollTo(0, 0)")
     check_page_health(page, "mobile-390-en-top")
     nav_wrap = page.evaluate(
@@ -808,7 +808,7 @@ def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
     )
     assert not nav_wrap, f"Mobile EN header controls wrapped vertically: {nav_wrap}"
     save_shot(page, shots_dir, "mobile_en_top.png")
-    page.click("#language")
+    page.locator("#language").select_option("0" if page.locator("#language").input_value() == "1" else "1")
 
     # Exhaustive 86 x 2 x 2 width sweep (390px & 360px, ZH & EN) + verify all 86 Manim .webp images
     node_ids = page.evaluate("() => COURSE.map(r => r[0])")
@@ -821,7 +821,7 @@ def audit_mobile_and_sweep(page, base_url: str, shots_dir: Path | None) -> int:
         for target_lang in (0, 1):
             cur_lang = 1 if page.get_attribute("html", "lang") == "en" else 0
             if cur_lang != target_lang:
-                page.click("#language")
+                page.locator("#language").select_option("0" if page.locator("#language").input_value() == "1" else "1")
             lang_name = "en" if target_lang else "zh"
             for nid in node_ids:
                 page.evaluate(

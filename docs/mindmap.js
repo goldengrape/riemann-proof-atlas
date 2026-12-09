@@ -99,8 +99,8 @@ function initialize(host){
  const foot=H("div","mm-foot"), key=H("div","mm-key"), cross=H("span","mm-cross"), extra=H("div","mm-extra");
  for(const level of ["F","B1","B2","D","S"]){const l=H("span","mm-level-key mm-level-"+level);l.dataset.label="legend"+level;key.append(l);}
  key.append(cross);foot.append(key,extra);host.replaceChildren(top,tools,main,foot);
- const tr=k=>copy[k][st.lang];
- const title=id=>meta.get(id).title[st.lang];
+ const tr=k=>window.atlasLocale.translate("map",k,copy[k],st.lang);
+ const title=id=>window.atlasLocale.title(id,meta.get(id).title,st.lang);
  const glyphW=str=>Array.from(str).reduce((a,c)=>a+(/[\u3000-\u9fff\uff00-\uffef]/.test(c)?1.04:/[MW@mw]/.test(c)?.9:/[A-Z]/.test(c)?.74:/[ ilItj.,’'()1:]/.test(c)?.36:.65),0);
  const trimTo=(s,cap)=>{
   let out=s.trim();
@@ -130,10 +130,10 @@ function initialize(host){
   return best;
  };
  const showTitle=(id,w,has=false)=>{
-  const full=id==="rh"?(st.lang?"Riemann hypothesis":"黎曼猜想（RH）"):title(id);
+  const full=title(id);
   const isMob=st.w<610, fontPx=isMob?11.5:12.2, rightPad=has?24:14, cap=(w-24-rightPad)/fontPx;
   if(glyphW(full)<=cap)return [full];
-  if(st.lang){
+  if(window.atlasLocale.packs[st.lang].source===1){
    const words=full.split(/\s+/);
    const two=words.length>=2?splitTwo(words," ",cap,false):null;
    if(two&&glyphW(two[0])<=cap&&glyphW(two[1])<=cap)return two;
@@ -445,7 +445,7 @@ function initialize(host){
  });
  st.update=opts=>{
   const prev=st.selected;
-  st.lang=opts.lang?1:0;st.selected=opts.selected;st.done=opts.done instanceof Set?opts.done:new Set();st.onSelect=opts.onSelect;
+  st.lang=opts.lang??0;st.selected=opts.selected;st.done=opts.done instanceof Set?opts.done:new Set();st.onSelect=opts.onSelect;
   updateText();layout();
   if(prev&&prev!==st.selected&&st.poses.has(st.selected))ensureInView(st.selected);
  };
