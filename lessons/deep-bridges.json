@@ -828,6 +828,10 @@
         "Denominators connect to congruences because a form orthogonal to the lift over the complex numbers can still nearly agree with it modulo powers of ⟦\\ell⟧, preventing direct separation in integral coordinates. Galois representations translate such congruences into the lengths of Selmer groups: Rubinstein §14 imports a finite-level Euler-system bound for odd classes and handles even classes and the untwisted case by separate arguments."
       ],
       [
+        "复习有限 Selmer 模型中的乘 5 与乘 25：两者模 5 都为零，余核却分别有一层和两层 ⟦\\mathbb F_5⟧。在一个离散赋值环里，若换基把矩阵化成对角元 ⟦\\ell^{a_i}u_i⟧（⟦u_i⟧ 为单位），有限余核的长度是 ⟦\\sum_i a_i⟧，也就是行列式赋值。这个算例说明长度怎样变成赋值预算。本节正式比较仍引用 §14 给出的算术上界。",
+        "Recall multiplication by 5 and 25 in the finite Selmer model. Both reduce to zero modulo 5, but their cokernels have one and two ⟦\\mathbb F_5⟧ layers. Over a discrete valuation ring, if changes of basis produce diagonal entries ⟦\\ell^{a_i}u_i⟧ with unit ⟦u_i⟧, the finite cokernel has length ⟦\\sum_i a_i⟧, the determinant valuation. This calculation explains how length supplies a valuation budget. The full comparison still uses the arithmetic bounds cited in Section 14."
+      ],
+      [
         "最后将各素点处积累的局部界汇总，借助乘积公式传递为无穷远度量上的总体积比较。其中一阶比较的估计恰恰折算出原论证中未用来检测素数余项的那些方向，给出定理 C 的主项 ⟦Dh⟧（即环境维数 ⟦D⟧ 乘以每维共同尺度 ⟦h⟧）。这就是深层局部输入通过乘积公式与上界定理 A、B 汇合之处。",
         "Combining all local bounds through the product formula yields a comparison of archimedean covolumes. The one-step estimates recover the scale of the directions not spent on prime-remainder detection, producing the main term ⟦Dh⟧ in Theorem C (ambient dimension ⟦D⟧ times the shared per-dimension scale ⟦h⟧). Through the product formula, these deep arithmetic inputs meet Theorems A and B on the same scale."
       ]

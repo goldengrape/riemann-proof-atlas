@@ -1,8 +1,8 @@
 # Riemann Proof Atlas figure sources
 
-Reproducible pure-notation mathematical figures for all 66 lessons under `docs/manim/*.webp`:
+Reproducible pure-notation mathematical figures for all 86 lessons under `docs/manim/*.webp`:
 
-- **Unified pure-notation renderer (all 66 figures)**:
+- **Unified pure-notation renderer (all 86 figures)**:
   Run offline using Playwright Chromium, local KaTeX fonts under `docs/vendor/katex`, and Pillow:
 
       python3 manim/render_figures.py

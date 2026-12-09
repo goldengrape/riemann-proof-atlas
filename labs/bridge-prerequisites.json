@@ -1,0 +1,382 @@
+{
+  "complex-basics": {
+    "goal": [
+      "取单位圆 ⟦\\gamma(t)=e^{it}⟧。积分 ⟦\\int_0^{2\\pi}(1/\\gamma)\\gamma'\\,dt=2\\pi i⟧。原点的奇点解释了它为何不满足圆盘版定理的条件。",
+      "On the unit circle ⟦\\gamma(t)=e^{it}⟧, the parameter integral ⟦\\int_0^{2\\pi}(1/\\gamma)\\gamma'\\,dt=2\\pi i⟧. The singularity at zero prevents application of the disk theorem."
+    ],
+    "code": "Module[{result},\n result = Integrate[I, {t, 0, 2 Pi}];\n result\n]",
+    "expected": [
+      "输出为 ⟦2\\pi i⟧。",
+      "The result is ⟦2\\pi i⟧."
+    ],
+    "task": [
+      "把被积函数改为 2 I，比较结果。",
+      "Change the integrand to 2 I and compare the result."
+    ],
+    "solution": [
+      "积分翻倍，得到 ⟦4\\pi i⟧。",
+      "The integral doubles to ⟦4\\pi i⟧."
+    ]
+  },
+  "uniform-convergence": {
+    "goal": [
+      "逐项比较得到在整个区间上有效的尾和上界。",
+      "Termwise comparison gives a tail bound valid over the whole interval."
+    ],
+    "code": "Module[{result},\n result = Table[{n, Sum[2^-k, {k, n + 1, Infinity}]}, {n, 1, 5}];\n result\n]",
+    "expected": [
+      "上界依次为 1/2、1/4、1/8、1/16 和 1/32。",
+      "The bounds are 1/2, 1/4, 1/8, 1/16 and 1/32."
+    ],
+    "task": [
+      "把底数从 2 改为 3，观察尾和。",
+      "Change the base from 2 to 3 and inspect the tails."
+    ],
+    "solution": [
+      "尾和变为 ⟦3^{-n}/2⟧。",
+      "The tail becomes ⟦3^{-n}/2⟧."
+    ]
+  },
+  "groups-rings": {
+    "goal": [
+      "模 5 的非零平方是 1 与 4，另一个陪集是 2 与 3。两个非平方相乘落在平方陪集，因此负号相乘为正。",
+      "The nonzero squares modulo 5 are 1 and 4, and the other coset is 2 and 3. Multiplying two nonsquares lands in the square coset, accounting for the product of two negative signs."
+    ],
+    "code": "Module[{result},\n result = Table[Mod[-1, 2^k], {k, 1, 6}];\n result\n]",
+    "expected": [
+      "1、3、7、15、31、63。",
+      "The residues are 1, 3, 7, 15, 31 and 63."
+    ],
+    "task": [
+      "把素数 2 改为 3，比较各级代表元。",
+      "Change the prime from 2 to 3 and compare the representatives."
+    ],
+    "solution": [
+      "第 k 项变为 ⟦3^k-1⟧。",
+      "The kth entry is now ⟦3^k-1⟧."
+    ]
+  },
+  "matrix-groups": {
+    "goal": [
+      "模长为一的圆是紧的；双曲旋转保持符号为一正一负的型，并沿无界双曲线移动。",
+      "The unit circle is compact. A boost preserves the form of signature one plus and one minus and moves along an unbounded hyperbola."
+    ],
+    "code": "Module[{j = DiagonalMatrix[{1, -1}], a = {{5/3, 4/3}, {4/3, 5/3}}},\n Transpose[a].j.a]",
+    "expected": [
+      "返回对角元 1、−1。",
+      "Returns the diagonal matrix with entries 1 and −1."
+    ],
+    "task": [
+      "交换两个非对角元的共同符号，再核对保持型。",
+      "Reverse the sign of both off-diagonal entries and check the form again."
+    ],
+    "solution": [
+      "仍得到同一矩阵，这相当于把双曲旋转换成它的逆。",
+      "The same form is returned, because the sign change gives the inverse boost."
+    ]
+  },
+  "l2-spaces": {
+    "goal": [
+      "在 ⟦[0,1]⟧ 上把 ⟦f(x)=x⟧ 投影到常数，得到 1/2，余项的范数平方为 1/12。",
+      "On ⟦[0,1]⟧ the projection of ⟦f(x)=x⟧ onto constants is 1/2, and the squared residual norm is 1/12."
+    ],
+    "code": "Module[{result},\n result = Integrate[(x - 1/2)^2, {x, 0, 1}];\n result\n]",
+    "expected": [
+      "输出为 1/12。",
+      "The result is 1/12."
+    ],
+    "task": [
+      "把常数 1/2 改为 0，比较平方误差。",
+      "Change the constant from 1/2 to 0 and compare the squared error."
+    ],
+    "solution": [
+      "误差变为 1/3，大于 1/12。",
+      "The error grows from 1/12 to 1/3."
+    ]
+  },
+  "explicit-formula": {
+    "goal": [
+      "前两行比较极点和零点贡献的留数，末行给出平衡围道误差的高度尺度。",
+      "The first two lines compare the residues at a pole and a zero. The last line gives the contour height that balances the error terms."
+    ],
+    "code": "Module[{result},\n result = Total[MangoldtLambda /@ Range[10]] // FullSimplify;\n result\n]",
+    "expected": [
+      "输出为 ⟦\\log(2520)⟧。",
+      "The result is ⟦\\log(2520)⟧."
+    ],
+    "task": [
+      "把上限从 10 改为 11，求差。",
+      "Change the upper limit from 10 to 11 and find the change."
+    ],
+    "solution": [
+      "增加 ⟦\\log11⟧。",
+      "The sum increases by ⟦\\log11⟧."
+    ]
+  },
+  "pnt-fixed-modulus": {
+    "goal": [
+      "固定模数使特征表和例外零点固定。把例外项与线性主项相比，其比例按负幂衰减。",
+      "Fixing the modulus fixes the characters and any exceptional zero. Relative to the linear main term, its contribution decays by a negative power."
+    ],
+    "code": "Module[{result},\n result = Table[{a, EulerPhi[8], 1/EulerPhi[8]}, {a, {1, 3, 5, 7}}];\n result\n]",
+    "expected": [
+      "四个剩余类的主项比例都是 1/4。",
+      "Each reduced class has main-term proportion 1/4."
+    ],
+    "task": [
+      "计算模 5 的四个非零剩余类的主项比例。",
+      "Compute the main-term proportions for the four nonzero classes modulo 5."
+    ],
+    "solution": [
+      "每类仍为 1/4。",
+      "Each proportion is still 1/4."
+    ]
+  },
+  "galois-groups": {
+    "goal": [
+      "⟦5=(2+i)(2-i)⟧ 时共轭交换两个素理想，选定其一所得分解群为 ⟦\\{1\\}⟧；⟦3⟧ 惰性时只有一个素理想，分解群为 ⟦\\{1,c\\}⟧。",
+      "For ⟦5=(2+i)(2-i)⟧, conjugation exchanges the two primes, so either decomposition group is ⟦\\{1\\}⟧. At inert prime ⟦3⟧ there is one prime, and its decomposition group is ⟦\\{1,c\\}⟧."
+    ],
+    "code": "Module[{primes, split, stabilizer},\n primes = {2, 3, 5, 7, 13};\n split = If[# == 2, \"ramified\", If[Mod[#, 4] == 1, \"split\", \"inert\"]] & /@ primes;\n stabilizer = If[# == \"split\", 1, 2] & /@ split;\n Transpose[{primes, split, stabilizer}]\n]",
+    "expected": [
+      "输出 ⟦2,3,5,7,13⟧ 的类型依次为分歧、惰性、分裂、惰性、分裂；选定素理想的分解群阶数依次是 2、2、1、2、1。",
+      "For ⟦2,3,5,7,13⟧ the types are ramified, inert, split, inert, split; the decomposition group orders are 2, 2, 1, 2, 1."
+    ],
+    "task": [
+      "在列表中加入 17 和 19，用 ⟦p\\bmod4⟧ 判断类型与分解群阶数。",
+      "Add 17 and 19; determine their types and decomposition group orders using ⟦p\\bmod4⟧."
+    ],
+    "solution": [
+      "17 模 4 余 1，分裂且阶数为 1；19 模 4 余 3，惰性且阶数为 2。",
+      "The prime 17 is 1 modulo 4, so it splits and the order is 1. The prime 19 is 3 modulo 4, so it is inert and the order is 2."
+    ]
+  },
+  "splitting-law": {
+    "goal": [
+      "模 5 得 ⟦X^2+1=(X-2)(X+2)⟧，对应两个范数为 5 的素理想。",
+      "Modulo 5, ⟦X^2+1=(X-2)(X+2)⟧ gives two prime ideals of norm 5."
+    ],
+    "code": "Module[{result},\n result = Table[{p, Factor[x^2 + 1, Modulus -> p]}, {p, {2, 3, 5}}];\n result\n]",
+    "expected": [
+      "依次得到重线因子、不可约二次式和两个线因子。",
+      "The cases give a repeated linear factor, an irreducible quadratic, and two linear factors."
+    ],
+    "task": [
+      "增加素数 7。二次式是否分裂？",
+      "Add the prime 7. Does the quadratic split?"
+    ],
+    "solution": [
+      "模 7 无根，所以仍是不可约二次式。",
+      "There are no roots modulo 7, so it remains an irreducible quadratic."
+    ]
+  },
+  "hyperbolic-plane": {
+    "goal": [
+      "⟦z=1/4+i/4⟧ 在单位圆内。应用 ⟦S⟧ 得 ⟦-2+2i⟧，再平移两次到 ⟦2i⟧。",
+      "The point ⟦z=1/4+i/4⟧ is inside the unit circle. Applying ⟦S⟧ gives ⟦-2+2i⟧, and two translations give ⟦2i⟧."
+    ],
+    "code": "Module[{result},\n result = Integrate[1/Sqrt[1-x^2], {x, -1/2, 1/2}];\n result\n]",
+    "expected": [
+      "输出为 ⟦\\pi/3⟧。",
+      "The result is ⟦\\pi/3⟧."
+    ],
+    "task": [
+      "把实部区间缩为从 −1/4 到 1/4，比较面积。",
+      "Narrow the real interval to −1/4 through 1/4 and compare areas."
+    ],
+    "solution": [
+      "面积变为 ⟦2\\arcsin(1/4)⟧，小于原来的 ⟦\\pi/3⟧。",
+      "The area becomes ⟦2\\arcsin(1/4)⟧, smaller than ⟦\\pi/3⟧."
+    ]
+  },
+  "mean-square": {
+    "goal": [
+      "对 ⟦D(t)=1+2^{-it}⟧，积分恰为 ⟦2T+2\\sin(T\\log2)/\\log2⟧。",
+      "For ⟦D(t)=1+2^{-it}⟧ the integral is exactly ⟦2T+2\\sin(T\\log2)/\\log2⟧."
+    ],
+    "code": "Module[{result},\n result = Integrate[2 + 2 Cos[t Log[2]], {t, 0, 2 Pi/Log[2]}];\n result\n]",
+    "expected": [
+      "输出为 ⟦4\\pi/\\log 2⟧。",
+      "The result is ⟦4\\pi/\\log 2⟧."
+    ],
+    "task": [
+      "把积分上限减半。振荡项的积分仍然为零吗？",
+      "Halve the upper limit. Does the oscillatory term still integrate to zero?"
+    ],
+    "solution": [
+      "仍为零，因为此时正弦的参数是 ⟦\\pi⟧。",
+      "Yes, because the sine argument is now ⟦\\pi⟧."
+    ]
+  },
+  "zero-counting": {
+    "goal": [
+      "对 ⟦f(z)=z-1/2⟧、⟦R=1⟧，圆周对数平均为 0，中心值为 ⟦-\\log2⟧，故 Jensen 和为 ⟦\\log2⟧。",
+      "For ⟦f(z)=z-1/2⟧ and ⟦R=1⟧ the boundary mean is zero and the center log modulus is ⟦-\\log2⟧, so the Jensen sum is ⟦\\log2⟧."
+    ],
+    "code": "Module[{result},\n result = NIntegrate[Log[Abs[Exp[I t] - 1/2]], {t, 0, 2 Pi}]/(2 Pi);\n result\n]",
+    "expected": [
+      "圆周平均在数值误差内为零。",
+      "The boundary mean is zero up to numerical error."
+    ],
+    "task": [
+      "把零点 1/2 改为 2。圆周平均怎样变？",
+      "Move the zero from 1/2 to 2. How does the boundary mean change?"
+    ],
+    "solution": [
+      "结果变为 ⟦\\log2⟧。零点在圆外，平均等于中心的对数模长。",
+      "The mean becomes ⟦\\log2⟧. The root is outside, so the mean equals the center log modulus."
+    ]
+  },
+  "twist-averaging": {
+    "goal": [
+      "用同一张 Jacobi 符号表核对先按参数求和再平方，与按指标对展开后求和的结果。",
+      "Use the same Jacobi-symbol table to compare squaring the sum for each parameter with expanding into sums over index pairs."
+    ],
+    "code": "Module[{ns = {1, 3, 5, 7, 9, 11}, vals, sums, pairs},\n vals = Table[JacobiSymbol[-v, n], {v, 1, 6}, {n, ns}];\n sums = Total /@ vals;\n pairs = Transpose[vals].vals;\n {sums, Total[sums^2], Total[Flatten[pairs]]}\n]",
+    "expected": [
+      "六个和值依次为 0、2、0、0、3、4。两种平方和算法都得到 29。",
+      "The six sums are 0, 2, 0, 0, 3 and 4. Both calculations of the second moment give 29."
+    ],
+    "task": [
+      "把参数上限改为 5。最后一项被删去后，平方和差多少？",
+      "Change the parameter limit to 5. How much does the second moment lose when the last row is omitted?"
+    ],
+    "solution": [
+      "少了最后的 4²，平方和降到 13。",
+      "The omitted term is the last square, 4², leaving 13."
+    ]
+  },
+  "minkowski-space": {
+    "goal": [
+      "在 ⟦\\mathbb Q(i)⟧ 中只有一个复处，⟦1+i⟧ 的模长平方为 2，所生成素理想的范数也为 2，有限处因子为 1/2。",
+      "In ⟦\\mathbb Q(i)⟧ there is one complex place. The element ⟦1+i⟧ has squared modulus 2, and its prime ideal has norm 2, giving finite factor 1/2."
+    ],
+    "code": "Module[{result},\n result = FullSimplify[{Abs[1 + I]^2, (3 + 2 Sqrt[2]) (3 - 2 Sqrt[2])}];\n result\n]",
+    "expected": [
+      "两个结果分别为 2 和 1。",
+      "The two results are 2 and 1."
+    ],
+    "task": [
+      "把 1+i 改成 2+i，核对归一化复绝对值。",
+      "Replace 1+i by 2+i and check the normalized complex absolute value."
+    ],
+    "solution": [
+      "第一项变为 5。",
+      "The first entry becomes five."
+    ]
+  },
+  "galois-reps": {
+    "goal": [
+      "一个示意 Frobenius 多项式 ⟦X^2-7X+11⟧ 模 5 后为 ⟦X^2-2X+1⟧，迹记为 2，行列式记为 1。",
+      "The illustrative Frobenius polynomial ⟦X^2-7X+11⟧ reduces modulo 5 to ⟦X^2-2X+1⟧ with trace 2 and determinant 1."
+    ],
+    "code": "Module[{result},\n result = PolynomialMod[x^2 - 7 x + 11, 5];\n result\n]",
+    "expected": [
+      "⟦x^2+3x+1⟧，等价于 ⟦x^2-2x+1⟧。",
+      "The result is ⟦x^2+3x+1⟧, equivalent to ⟦x^2-2x+1⟧."
+    ],
+    "task": [
+      "把剩余域的素数换成 7，再读出迹。",
+      "Change the residue characteristic to 7 and read the trace."
+    ],
+    "solution": [
+      "一次项消失，迹为零。",
+      "The linear term vanishes, so the trace is zero."
+    ]
+  },
+  "cm-values": {
+    "goal": [
+      "⟦\\Theta(q)=1+2q+2q^4+\\cdots⟧。一次归一化导数的前两项是 ⟦2q+8q^4⟧，二次的前两项是 ⟦2q+32q^4⟧。",
+      "From ⟦\\Theta(q)=1+2q+2q^4+\\cdots⟧ the first normalized derivative starts ⟦2q+8q^4⟧ and the second starts ⟦2q+32q^4⟧."
+    ],
+    "code": "Module[{result},\n result = Expand[q D[q D[1 + 2 q + 2 q^4 + 2 q^9, q], q]];\n result\n]",
+    "expected": [
+      "输出为 ⟦2q+32q^4+162q^9⟧。",
+      "The result is ⟦2q+32q^4+162q^9⟧."
+    ],
+    "task": [
+      "只求一次归一化导数，核对 q 的九次项。",
+      "Apply only one normalized derivative and check the term of degree nine."
+    ],
+    "solution": [
+      "九次项系数为 18。",
+      "The ninth coefficient is 18."
+    ]
+  },
+  "theta-lift-toy": {
+    "goal": [
+      "取普通求和内积。先把核作用到第一个向量，或先把共轭转置作用到第二个向量，两边的配对都等于 4。",
+      "With ordinary sum inner products, apply the kernel to the first vector or its conjugate transpose to the second. Both pairings give 4."
+    ],
+    "code": "Module[{result},\n result = Module[{k = {{1, 2}, {3, 4}}, f = {1, 0}, g = {1, 1}}, {(k.f).g,\n  f.(Transpose[k].g)}];\n result\n]",
+    "expected": [
+      "左右配对均为 4。",
+      "Both pairings are 4."
+    ],
+    "task": [
+      "把 f 改成 (0,1)，再比较两边的值。",
+      "Set f to (0,1) and compare the pairings again."
+    ],
+    "solution": [
+      "两边都变为 6。",
+      "Both become six."
+    ]
+  },
+  "selmer-toy": {
+    "goal": [
+      "第一式给 ⟦x=-y⟧，第二式给 ⟦z=-y⟧。取 ⟦t=-y⟧ 后，核就是所有 ⟦t(1,-1,1)⟧，共五个元素。",
+      "The first equation gives ⟦x=-y⟧ and the second gives ⟦z=-y⟧. Setting ⟦t=-y⟧ shows the kernel consists of all ⟦t(1,-1,1)⟧, five vectors."
+    ],
+    "code": "Module[{result},\n result = Select[Tuples[Range[0, 4], 3], Mod[{{1, 1, 0}, {0, 1, 1}}.#, 5] == {0, 0} &];\n result\n]",
+    "expected": [
+      "得到五个核向量，包含 (1,4,1)。",
+      "Returns five kernel vectors, including (1,4,1)."
+    ],
+    "task": [
+      "在矩阵末尾加行 (1,0,0)，看看哪些向量保留。",
+      "Append the row (1,0,0) and see which vectors remain."
+    ],
+    "solution": [
+      "将右边也改为三个零后，只有零向量通过。",
+      "With three zeros on the right, only the zero vector passes."
+    ]
+  },
+  "density-toy": {
+    "goal": [
+      "图中每列的平方和为 27，阈值为 4。只有候选 31 在两列都低于阈值。",
+      "Each model column has square sum 27 and threshold 4. Only candidate 31 is below the threshold in both columns."
+    ],
+    "code": "Module[{d = {7, 23, 31}, j = {{5, 1, 1}, {1, 5, 1}}},\n {Total[#^2] & /@ j, Pick[d, Max /@ Transpose[j], _?(# < 4 &)]}]",
+    "expected": [
+      "两列平方和都是 27，剩下标签 31。",
+      "The column sums of squares are both 27, and only 31 remains."
+    ],
+    "task": [
+      "将第二列也改为 (5,1,1)，核对候选并集。",
+      "Change the second column to (5,1,1) and check the union of bad candidates."
+    ],
+    "solution": [
+      "两列都只排除 7，保留 23、31。",
+      "Both columns exclude only 7, leaving 23 and 31."
+    ]
+  },
+  "galois-cohomology": {
+    "goal": [
+      "取 ⟦D=\\langle(1,0)\\rangle\\subset G⟧，限制后 ⟦c_{a,b}|_D(x,0)=ax⟧。若只允许零局部类，就须 ⟦a=0⟧，保留 ⟦c_{0,b}⟧ 五类；再取 ⟦D\\!'=\\langle(0,1)\\rangle⟧ 并也要求零，则只剩 ⟦c_{0,0}⟧。",
+      "Take ⟦D=\\langle(1,0)\\rangle\\subset G⟧. Restriction gives ⟦c_{a,b}|_D(x,0)=ax⟧. Allowing only the zero local class forces ⟦a=0⟧ and leaves five ⟦c_{0,b}⟧. Requiring zero also on ⟦D\\!'=\\langle(0,1)\\rangle⟧ leaves only ⟦c_{0,0}⟧."
+    ],
+    "code": "Module[{classes, restricted, allowed},\n classes = Tuples[Range[0, 4], 2];\n restricted = Mod[First[#], 5] & /@ classes;\n allowed = Pick[classes, Unitize[restricted], 0];\n {Length[classes], allowed, Length[allowed]}\n]",
+    "expected": [
+      "先得到 25 个 ⟦(a,b)⟧，再留下 ⟦(0,0)⟧ 到 ⟦(0,4)⟧ 共五类。",
+      "There are initially 25 pairs ⟦(a,b)⟧, then five allowed classes from ⟦(0,0)⟧ through ⟦(0,4)⟧."
+    ],
+    "task": [
+      "再对第二坐标轴要求限制为零，计算保留的类。",
+      "Also require zero restriction along the second coordinate axis and count the remaining classes."
+    ],
+    "solution": [
+      "两次条件分别令 ⟦a=0⟧ 和 ⟦b=0⟧，因此只留下 ⟦(0,0)⟧。",
+      "The two conditions force ⟦a=0⟧ and ⟦b=0⟧, leaving only ⟦(0,0)⟧."
+    ]
+  }
+}

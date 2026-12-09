@@ -1062,8 +1062,12 @@
         "When ⟦\\chi=\\psi⟧, the quotient character is identically ⟦1⟧ and sums to the group order ⟦|G|⟧; when ⟦\\chi\\ne\\psi⟧, it is nontrivial and sums to zero. Both cases combine into the orthogonality identity ⟦|G|^{-1}\\sum_{g\\in G}\\chi(g)\\overline{\\psi(g)}=\\delta_{\\chi,\\psi}⟧."
       ],
       [
-        "另需固定 ⟦g\\in G⟧ 而对全体特征求平均。若 ⟦g\\ne1_G⟧，将有限阿贝尔群拆成循环群直积后可在非平凡分量上取特征 ⟦\\eta⟧ 使 ⟦\\eta(g)\\ne1⟧；把所有特征乘 ⟦\\eta⟧ 重排，即得平均值为 ⟦0⟧（在 ⟦g=1_G⟧ 时为 ⟦1⟧）。",
-        "A dual average fixes ⟦g\\in G⟧ and averages over all characters. In a finite abelian group, any ⟦g\\ne1_G⟧ has a nontrivial coordinate in a cyclic decomposition, yielding a character ⟦\\eta⟧ with ⟦\\eta(g)\\ne1⟧; permuting the characters by multiplying by ⟦\\eta⟧ forces the average to vanish for ⟦g\\ne1_G⟧ and equal ⟦1⟧ when ⟦g=1_G⟧."
+        "现在固定 ⟦g\\ne1_G⟧，在它生成的循环子群上定义一个把 ⟦g⟧ 送到非平凡单位根的特征。要把子群 ⟦H⟧ 上的特征 ⟦\\eta⟧ 延到含 ⟦a⟧ 的较大子群，取最小的 ⟦m>0⟧ 使 ⟦a^m\\in H⟧，选 ⟦z^m=\\eta(a^m)⟧，再令 ⟦\\eta(ha^j)=\\eta(h)z^j⟧。代表元相差的整数次幂由 ⟦z^m⟧ 的等式吸收，所以定义与代表元无关。",
+        "Fix ⟦g\\ne1_G⟧ and give its cyclic subgroup a character taking ⟦g⟧ to a nonidentity root of unity. To extend a character ⟦\\eta⟧ on ⟦H⟧ by adjoining ⟦a⟧, take the least ⟦m>0⟧ with ⟦a^m\\in H⟧, choose ⟦z^m=\\eta(a^m)⟧, and set ⟦\\eta(ha^j)=\\eta(h)z^j⟧. The equality for ⟦z^m⟧ absorbs any change of representative."
+      ],
+      [
+        "群是阿贝尔群，所以延拓保乘法。有限次扩张后得到全群特征 ⟦\\eta⟧，仍有 ⟦\\eta(g)\\ne1⟧。把全体特征乘 ⟦\\eta⟧ 只是重排，故在 ⟦g⟧ 处的平均值等于其自身乘 ⟦\\eta(g)⟧，只能是零。在单位元处每项都是 1。",
+        "Because the group is abelian, the extension is multiplicative. Finitely many enlargements give a character ⟦\\eta⟧ on the whole group still satisfying ⟦\\eta(g)\\ne1⟧. Multiplication by ⟦\\eta⟧ permutes all the characters, so the average at ⟦g⟧ equals itself times ⟦\\eta(g)⟧ and must vanish. Every summand equals 1 at the identity."
       ]
     ],
     "example": [

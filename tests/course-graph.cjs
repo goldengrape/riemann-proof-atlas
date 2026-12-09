@@ -30,6 +30,19 @@ assert.deepEqual(
   }),
   [["F", ["fta"]], ["F", ["divisor-sums"]], ["B1", ["mobius-weights"]]]
 );
+assert.deepEqual(
+  ["galois-groups", "splitting-law", "galois-reps", "galois-cohomology", "selmer-toy"].map(id => {
+    const row = order[pos.get(id)];
+    return [row[1], row[4]];
+  }),
+  [
+    ["B2", ["number-fields", "reciprocity"]],
+    ["B2", ["galois-groups"]],
+    ["B2", ["hecke-L", "splitting-law"]],
+    ["B2", ["galois-reps"]],
+    ["D", ["galois-cohomology", "product"]],
+  ]
+);
 for (let i = 0; i < order.length - 1; i++) {
   const rA = PHASE_RANK[order[i][1]], rB = PHASE_RANK[order[i + 1][1]];
   assert.ok(rB >= rA, `Phase regression in linear order: ${order[i][0]}(${order[i][1]}) -> ${order[i + 1][0]}(${order[i + 1][1]})`);
