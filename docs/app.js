@@ -238,6 +238,8 @@ function showGraph(){
  $("#dependencyGraph").innerHTML='<ul>'+crown+corollary+extras+'</ul>';
 }
 function renderMap(){
+ const mountain=$("#mountain");
+ if(mountain&&window.renderCourseMountain)window.renderCourseMountain(mountain,{lang,selected:current,done,onSelect:id=>{const h="#node-"+id;if(location.hash===h)select(id,true);else location.hash=h;}});
  const mount=$("#mindmap");
  if(mount&&window.renderProofMindmap)window.renderProofMindmap(mount,{lang,selected:current,done,onSelect:id=>{const h="#node-"+id;if(location.hash===h)select(id,true);else location.hash=h;}});
 }
